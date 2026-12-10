@@ -1,6 +1,6 @@
 ## Higher Category Formalization Project
 
-### Members
+### Co-founders
 
 - **Keima Akasaka**
   - Affiliation: Chiba University (ALDIC-PhD Program)
