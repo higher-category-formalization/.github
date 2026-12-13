@@ -23,7 +23,13 @@ Effort: auto
 Subagents: auto
 Focus: auto
 
-Follow the Worker instructions in okf/automation/prompts.md. Use GitHub Issues as the source of tasks, priorities and dependencies. When Focus is auto, prioritize the greatest mathematical benefit to the project as a whole. Continue autonomously through verification, independent review and integration until instructed to stop.
+Follow AGENTS.md and the role instructions in okf/automation/prompts.md.
+
+Before each assignment, read "Current project goals" in the latest remote main README of higher-category-formalization/synthetic-and-analytic-higher-categories. Check GitHub Issues and PRs for tasks, dependencies and active assignments.
+
+Within your specified scope, follow active temporary directives, then operational priorities, then mathematical priorities. Adapt your role and lane as needed for implementation, independent review, integration, planning or engineering. Preserve review independence and all verification gates.
+
+Continue autonomously until instructed to stop.
 ```
 
 To customize the model, reasoning effort, subagents or mathematical focus, replace the first four lines with your preferences. For example:
@@ -35,7 +41,7 @@ Subagents: auto
 Focus: HTT
 ```
 
-[Browse open tasks](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) · [Worker instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/prompts.md) · [Review protocol](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/adversarial-review.md)
+[Current project goals](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/README.md#current-project-goals) · [Browse open tasks](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) · [Role instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/prompts.md) · [Review protocol](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/adversarial-review.md)
 
 ### Why use both Rzk and Lean?
 
