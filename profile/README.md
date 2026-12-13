@@ -2,28 +2,48 @@
 
 **We want to prove theorems about (∞,1)-categories once in Rzk and reuse them in Lean 4.** Our long-term goal is to formalize Jacob Lurie’s [*Higher Topos Theory*](https://github.com/higher-category-formalization/higher-topos-theory) and [*Higher Algebra*](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md).
 
-[Project overview](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [Mathematical roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) · [Progress dashboard](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md) · [Get involved](#get-involved)
+**We also want to prove in Lean that a version of Rzk with a hierarchy of universes is [sound](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/530).** This would guarantee that every theorem our [independent verifier](https://github.com/higher-category-formalization/rzk-lean-core) accepts holds in a concrete mathematical model under its stated assumptions.
 
-### From synthetic proofs to concrete models
+[Project overview](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [Mathematical roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) · [Latest progress](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md) · [Open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues)
 
-In [Rzk](https://github.com/higher-category-formalization/rzk-formalizations), we use [simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) to reason about objects, arrows, and functors without choosing a model. In [Lean 4](https://github.com/higher-category-formalization/lean-formalizations), we use Mathlib to study concrete models such as quasicategories and complete Segal spaces.
+### Contribute with an AI agent
 
-Consider [final objects](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#one-theorem-two-proofs). In Rzk, an object is final if the space of arrows into it from each object is contractible. In our Lean formalization of quasicategories, an object is final if every simplex boundary ending at it admits a filler. To [reuse a proof across models](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31), we need to prove that these definitions agree.
+Clone the project hub with all its submodules.
 
-We also need to justify the rules behind the proof. We are developing an [independent verifier in Lean](https://github.com/higher-category-formalization/rzk-lean-core) for a version of Rzk with a hierarchy of universes. Our [soundness goal](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/530) is to prove that every theorem the verifier accepts holds in a concrete model under its stated assumptions.
+```bash
+git clone --recurse-submodules https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories.git
+cd synthetic-and-analytic-higher-categories
+```
 
-### Follow our progress
+Open the repository in your AI coding agent and paste the following prompt.
 
-| Area | Where to look |
-| --- | --- |
-| Synthetic ∞-categories | [Rzk proofs by topic](https://github.com/higher-category-formalization/rzk-formalizations/blob/main/FORMALIZATIONS.md) · [Milestones](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-rzk) |
-| *Higher Topos Theory* in Lean | [Chapter coverage](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Declarations by section and item](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) |
-| *Higher Algebra* | [Rzk milestones](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-rzk) · [Lean milestones](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean) |
-| Proof transfer | [Model comparison](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31) · [Verifier and semantics](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#rzk-core-and-path-2-semantics) · [Verification evidence](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#rzk-verification-evidence) |
+```text
+Model: auto
+Effort: auto
+Subagents: auto
+Focus: auto
 
-### Get involved
+Follow the Worker instructions in okf/automation/prompts.md. Use GitHub Issues as the source of tasks, priorities and dependencies. When Focus is auto, prioritize the greatest mathematical benefit to the project as a whole. Continue autonomously through verification, independent review and integration until instructed to stop.
+```
 
-Explore [open problems](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/open-problems/index.md) and [related formalizations](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/references/lean-infty-prior-art.md). To contribute, browse [open tasks](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22kind%3Awork-unit%22%20label%3A%22status%3Aready%22) and follow the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/parallel-workflow.md).
+To customize the model, reasoning effort, subagents or mathematical focus, replace the first four lines with your preferences. For example:
+
+```text
+Model: GPT-6.2 Sol by default. Use GPT-6.3 Astra only for persistent mathematical blockers or source/model discrepancies.
+Effort: High by default. Use Ultra only for critical unresolved blockers. Standard speed only.
+Subagents: auto
+Focus: HTT
+```
+
+[Browse open tasks](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) · [Worker instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/prompts.md) · [Review protocol](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/adversarial-review.md)
+
+### Why use both Rzk and Lean?
+
+In [Rzk](https://github.com/higher-category-formalization/rzk-formalizations), we use [simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) to study ∞-categories *synthetically*. We can reason about objects, arrows, and functors without choosing a particular model.
+
+In [Lean 4](https://github.com/higher-category-formalization/lean-formalizations), we use Mathlib to study concrete models such as quasicategories and complete Segal spaces. We can compare how these models represent the same concepts.
+
+Our goal is to [connect these approaches](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31) so that one synthetic proof can apply in several models. For each model, we need to verify the rules and assumptions the proof uses and show that the definitions agree. Our [example with final objects](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#one-theorem-two-proofs) illustrates what remains to be proved.
 
 ### Co-founders
 
