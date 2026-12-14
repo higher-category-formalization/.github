@@ -2,7 +2,7 @@
 
 Where does a formal proof diverge from the argument on paper? This page collects counterexamples, differences between source editions, extra assumptions in our translations and tests of the Rzk checker. Follow the links to inspect the proofs, examples and recorded test results.
 
-[Statements and proofs](#statements-and-proofs) · [Extra assumptions](#extra-assumptions-in-our-proofs) · [Rzk checker behavior](#rzk-checker-behavior) · [Open questions](#open-questions)
+[Statements and proofs](#statements-and-proofs) · [Extra assumptions](#extra-assumptions-in-our-proofs) · [Rzk checker behavior](#rzk-checker-behavior) · [Open questions](#open-questions) · [Issue index](#issue-index)
 
 ## Statements and proofs
 
@@ -60,3 +60,29 @@ The Hurkens example isolates the effect of the safety setting. These runs establ
 The [model audit](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1402#issuecomment-7688134094) identifies a **conditional obstruction** to the proposed interpretation. Applying it to the concrete Reedy model still requires a semantic substitution and a comparison from interpreted sections to sections of the boundary restriction. The existing soundness theorem retains its stated hypotheses.
 
 [Open mathematical and metatheoretic problems](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/open-problems/index.md)
+
+## Issue index
+
+This index includes open and closed public reports across the organization. The daily check looks for `source:erratum` and selected phrases in issue titles. It proposes changes for review. The explanations above are maintained separately.
+
+**Lean checked** links to a formal proof. **Regression tested** links to a specific checker test. **Unverified** means the index records neither for that report, even if the issue is closed. [How reports are selected and verified](../scripts/README.md)
+
+<!-- findings:start -->
+
+| Issue | Topic | Report | Evidence |
+| --- | --- | --- | --- |
+| [Hub #1421](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1421) | Source correction | `Clarify the starting-point quantifier in Riehl–Shulman v5 Proposition 8.13` | Unverified |
+| [Hub #1306](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1306) | Source correction | `Correct the deformation retract fiber index in the IAS proof of HTT Lemma 2.2.3.7` | Unverified |
+| [Hub #1289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1289) | Source correction | `Correct the fibration direction in the IAS proof of HTT Corollary 2.2.3.14` | Unverified |
+| [Hub #1037](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1037) | Source correction | `Check the intermediate evaluation point in the pinned TeX proof of HTT 2.2.4.1` | Unverified |
+| [Hub #781](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/781) | Source correction | `Example 1.1.5.9 needs finite chains for the literal hom identification` | Unverified |
+| [Hub #722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/722) | Counterexample | `Check the counterexample and fixed-section correction for HTT 2.1.2.11` | [Lean checked](https://github.com/higher-category-formalization/higher-topos-theory/blob/0486af503fe2a06e676410ea7d1ad8bdc2ca0744/HigherToposTheory/Chapter2/SectionHomotopies.lean#L268-L276) |
+| [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689) | Rzk checker | `Check invariant conversion traces and replay the upstream variance counterexamples` | [Regression tested](https://github.com/higher-category-formalization/rzk-lean-core/pull/33) |
+| [Hub #633](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/633) | Source correction | `Correct the relative right-fibration citation in the IAS proof of HTT Proposition 1.2.4.3` | Unverified |
+| [Hub #626](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/626) | Source correction | `Correct the essential-surjectivity justification in the IAS proof of HTT Corollary 2.4.4.5` | Unverified |
+| [Hub #625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/625) | Counterexample | `Formalize the arbitrary-base Cartesian triangle cancellation counterexample` | [Lean checked](https://github.com/higher-category-formalization/lean-formalizations/pull/381) |
+| [Hub #615](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/615) | Source correction | `Record the restriction-map typo in the IAS proof of HTT Lemma 2.4.5.1` | Unverified |
+| [Hub #355](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355) | Source correction | `Reconcile the fiberwise homotopy hypothesis in HTT 2.1.2.11` | [Lean checked](https://github.com/higher-category-formalization/higher-topos-theory/blob/0486af503fe2a06e676410ea7d1ad8bdc2ca0744/HigherToposTheory/Chapter2/SectionHomotopies.lean#L268-L276) |
+| [Hub #312](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/312) | Source correction | `Reconcile the printed alternative in HTT Proposition 2.1.2.5` | Unverified |
+
+<!-- findings:end -->
