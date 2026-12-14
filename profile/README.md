@@ -4,7 +4,7 @@
 
 **We also want to prove in Lean that a version of Rzk with a hierarchy of universes is [sound](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/530).** This would guarantee that every theorem our [independent verifier](https://github.com/higher-category-formalization/rzk-lean-core) accepts holds in a concrete mathematical model under its stated assumptions.
 
-[Project overview](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [Mathematical roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) · [Latest progress](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md) · [Open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues)
+[Project overview](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [Mathematical roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) · [Latest progress](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md) · [Findings from Formalization](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md) · [Open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues)
 
 ### Contribute with an AI agent
 
