@@ -6,6 +6,22 @@
 
 [Project overview](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [Mathematical roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) · [Latest progress](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md) · [Findings from Formalization](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md) · [Open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues)
 
+### From a proof in Rzk to a theorem in Lean
+
+In [Rzk](https://github.com/higher-category-formalization/rzk-formalizations), we use [simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) to reason about ∞-categories without choosing a model. In [Lean](https://github.com/higher-category-formalization/lean-formalizations), we can prove the corresponding theorem directly in a concrete model. Can we reuse the Rzk proof instead?
+
+```mermaid
+flowchart LR
+    R["Synthetic proof in Rzk"] -. "Proof transport" .-> T["Theorem in a concrete model in Lean"]
+    L["Independent proof in Lean"] --> T
+```
+
+The dotted arrow is our [proof transport goal](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31). For each model, we need to show that the rules used in the Rzk proof are sound under its stated assumptions and that the interpreted statement matches the theorem we want in Lean.
+
+#### First example · Final objects
+
+If an object is final, the constant diagram at that object is final in the functor category. We already have [independent proofs in Rzk and Lean](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#one-theorem-two-proofs). The Lean proof uses quasicategories. Our [first transport test](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/707) asks whether the Rzk proof yields this result in complete Segal spaces.
+
 ### Contribute with an AI agent
 
 Clone the project hub with all its submodules.
@@ -42,14 +58,6 @@ Focus: HTT
 ```
 
 [Current project goals](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/README.md#current-project-goals) · [Browse open tasks](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) · [Role instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/prompts.md) · [Review protocol](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/adversarial-review.md)
-
-### Why use both Rzk and Lean?
-
-In [Rzk](https://github.com/higher-category-formalization/rzk-formalizations), we use [simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) to study ∞-categories *synthetically*. We can reason about objects, arrows, and functors without choosing a particular model.
-
-In [Lean 4](https://github.com/higher-category-formalization/lean-formalizations), we use Mathlib to study concrete models such as quasicategories and complete Segal spaces. We can compare how these models represent the same concepts.
-
-Our goal is to [connect these approaches](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31) so that one synthetic proof can apply in several models. For each model, we need to verify the rules and assumptions the proof uses and show that the definitions agree. Our [example with final objects](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#one-theorem-two-proofs) illustrates what remains to be proved.
 
 ### Co-founders
 
