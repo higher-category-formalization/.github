@@ -11,12 +11,28 @@
 In [Rzk](https://github.com/higher-category-formalization/rzk-formalizations), we use [simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) to reason about ∞-categories without choosing a model. In [Lean](https://github.com/higher-category-formalization/lean-formalizations), we can prove the corresponding theorem directly in a concrete model. Can we reuse the Rzk proof instead?
 
 ```mermaid
-flowchart LR
-    R["Synthetic proof in Rzk"] -. "Proof transport" .-> T["Theorem in a concrete model in Lean"]
-    L["Independent proof in Lean"] --> T
+flowchart TB
+    A["Higher Topos Theory<br/>Higher Algebra"]
+
+    A --> B["Synthetic Approach<br/>Rzk / sHoTT"]
+    A --> C["Analytic Approach<br/>Lean 4 / Mathlib"]
+
+    B --> D["Verified Rzk Compiler"]
+    D --> E["Soundness & Semantics"]
+    E --> F["Proof Transfer"]
+    C --> F
+
+    F --> G["Theorems reusable across<br/>models of ∞-categories"]
+
+    style B fill:#dbeafe,color:#111
+    style C fill:#dcfce7,color:#111
+    style D fill:#fef3c7,color:#111
+    style E fill:#fef3c7,color:#111
+    style F fill:#ede9fe,color:#111
+    style G fill:#fce7f3,color:#111
 ```
 
-The dotted arrow is our [proof transport goal](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31). For each model, we need to show that the rules used in the Rzk proof are sound under its stated assumptions and that the interpreted statement matches the theorem we want in Lean.
+**Proof Transfer** is our [proof transport goal](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31). For each model, we need to show that the rules used in the Rzk proof are sound under its stated assumptions and that the interpreted statement matches the theorem we want in Lean.
 
 #### First example · Final objects
 
