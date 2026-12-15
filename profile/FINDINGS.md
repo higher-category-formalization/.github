@@ -79,6 +79,14 @@ This index includes open and closed public reports across the organization. The 
 
 | Issue | Topic | Report | Evidence |
 | --- | --- | --- | --- |
+| [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833) | Source correction | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` | Unverified |
+| [Hub #1831](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1831) | Source correction | `HTT Proposition 2.3.4.5 proof cites conditions (2) and (3) of Definition 2.3.4.1, meaning (1) and (2)` | Unverified |
+| [Hub #1827](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1827) | Source correction | `HTT Lemma 2.3.3.6 proof: Δ^{1,2}×Δⁿ should be Δ^{0,2}×Δⁿ, and the target of H should be Δ²×Δⁿ` | Unverified |
+| [Hub #1805](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1805) | Source correction | `HTT Proposition 2.4.1.8 proof: Δ^{m+1} for Δ^{n+1}, and K × Δ¹ for K × {0}` | Unverified |
+| [Hub #1789](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1789) | Source correction | `Read S for T in HTT Definition 2.4.7.2 and the proof of Lemma 2.4.7.5` | Unverified |
+| [Hub #1786](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1786) | Source correction | `Cite 2.4.1.7 and 2.4.2.7 rather than 2.4.2.8 in HTT Remarks 2.4.2.13 and 2.4.2.14` | Unverified |
+| [Hub #1785](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1785) | Source correction | `Read r for p in three places of the proof of HTT Proposition 2.4.2.11` | Unverified |
+| [Hub #1730](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1730) | Source correction | `Use σ = s₀(ē), not s₁(ē), as the vertex of D_{/ē} before HTT Proposition 2.4.4.2` | Unverified |
 | [Hub #1543](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1543) | Source correction | `Clarify which endpoint the undercategory projection uses before Rasekh Theorem 3.44` | Unverified |
 | [Hub #1535](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1535) | Source correction | `Clarify why presheaf restriction preserves colimits in CCW Theorem 13.4.5` | Unverified |
 | [Hub #1499](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1499) | Source correction | `Record the cubical inclusion wording in the pinned HTT 2.2.5.2 transcript` | Unverified |
