@@ -11,7 +11,7 @@
 In [Rzk](https://github.com/higher-category-formalization/rzk-formalizations), we use [simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) to reason about ∞-categories without choosing a model. In [Lean](https://github.com/higher-category-formalization/lean-formalizations), we can prove the corresponding theorem directly in a concrete model. Can we reuse the Rzk proof instead?
 
 ```mermaid
-flowchart TB
+flowchart LR
     A["Higher Topos Theory<br/>Higher Algebra"]
 
     A --> B["Synthetic Approach<br/>Rzk / sHoTT"]
