@@ -1,12 +1,12 @@
-name: Propose formalization findings
+name: Refresh public findings index
 
 on:
-  # Scheduled runs paused; restore cron '17 0 * * *' to resume.
+  schedule:
+    - cron: '17 0 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
   issues: read
 
 concurrency:
@@ -14,15 +14,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  propose:
+  refresh:
     if: github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - name: Test index and PR handling
-        run: python3 -m unittest discover -s scripts
-      - name: Propose changes and request review
+      - run: python3 -m unittest discover -s scripts
+      - name: Generate the public issue list
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/propose_findings.py
+        run: python3 scripts/findings.py
+      - name: Publish only the generated page
+        run: |
+          git add -- profile/FINDINGS.md
+          git diff --cached --check
+          if git diff --cached --quiet -- profile/FINDINGS.md; then
+            echo "No changes."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public findings index' -- profile/FINDINGS.md
+          git push origin HEAD:refs/heads/main
