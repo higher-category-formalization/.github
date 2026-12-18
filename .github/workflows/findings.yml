@@ -1,8 +1,7 @@
 name: Propose formalization findings
 
 on:
-  schedule:
-    - cron: '17 0 * * *'
+  # Scheduled runs paused; restore cron '17 0 * * *' to resume.
   workflow_dispatch:
 
 permissions:
