@@ -83,6 +83,8 @@ Focus: HTT
 
 [![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 
+[![Riehl–Verity and Cisinski source coverage in Lean](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/shared-books.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean)
+
 ### Co-founders
 
 - **Keima Akasaka**
