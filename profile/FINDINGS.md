@@ -4,6 +4,14 @@ Where does a formal proof diverge from the argument on paper? This page collects
 
 [Statements and proofs](#statements-and-proofs) · [Extra assumptions](#extra-assumptions-in-our-proofs) · [Rzk checker behavior](#rzk-checker-behavior) · [Open questions](#open-questions) · [Issue index](#issue-index)
 
+## Help check a possible correction
+
+Start with a passage in the table below. For example, in HTT 2.1.2.11, does the homotopy have to keep the section fixed at every instant? Check the wording in your edition and the assumptions earlier in the section. [Join the discussion on this example](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355).
+
+For other passages, find the report in the [issue index](#issue-index) or [browse suspected source errors](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue%20label%3Asource%3Aerratum). Please comment with the edition, page or statement number, and the step you think works or fails. If a later edition resolves the problem, a link to the revised passage helps.
+
+The tables below explain individual findings. The automated index also lists unverified reports. A checked counterexample applies to the precise statement tested, which can differ between editions.
+
 ## Statements and proofs
 
 References to the IAS edition of [Jacob Lurie’s *Higher Topos Theory* (HTT)](https://www.math.ias.edu/~lurie/papers/HTT.pdf) use the April 9, 2017 PDF. We identify the separate TeX transcription where relevant.
