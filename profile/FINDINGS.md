@@ -10,6 +10,11 @@ and include the edition and page where relevant.
 
 | Issue | Topic | Report |
 | --- | --- | --- |
+| [Hub #2379](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2379) | Source correction | `The added last-horn face has penultimate coordinate zero in Proposition 5.3.1.15` |
+| [Hub #2375](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2375) | Source correction | `Correct the sphere dimension in Proposition 5.3.1.15` |
+| [Hub #2348](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2348) | Counterexample | `Identify the flat tensor and its terminal counterexample (HTT 3.1.4.5)` |
+| [Hub #2224](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2224) | Source correction | `Correct the replacement prism display in Proposition 3.1.3.5` |
+| [Hub #2209](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2209) | Source correction | `Make Cartesian-edge preservation explicit in Proposition 3.1.3.5` |
 | [Hub #2159](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2159) | Source correction | `Lemma 2.4.6.2 refers to the filler before it is introduced` |
 | [Hub #2123](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2123) | Source correction | `Correct the targets in 2.4.7.7 and 2.4.7.8 (IAS p. 141)` |
 | [Hub #2106](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2106) | Source correction | `Proposition 5.3.3.3 uses a cofinal map into I` |
