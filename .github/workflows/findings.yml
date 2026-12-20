@@ -1,6 +1,12 @@
 name: Refresh public findings index
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - profile/finding/README.md
+      - scripts/findings.py
+      - .github/workflows/findings.yml
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:

@@ -71,7 +71,7 @@ def safe_title(title):
 
 
 def render(records):
-    rows = []
+    rows = {}
     for repo, number in sorted(records, key=lambda k: (k[0], -k[1])):
         item = records[repo, number]
         category = topic(repo, item)
@@ -79,24 +79,87 @@ def render(records):
             continue
         name = "Hub" if repo == HUB else repo
         link = f"[{name} #{number}](https://github.com/{ORG}/{repo}/issues/{number})"
-        rows.append(f"| {link} | {category} | `{safe_title(item['title'])}` |")
+        rows[repo, number] = (link, category, safe_title(item["title"]))
     if not rows:
         raise RuntimeError("Refusing to replace the findings index with an empty result")
+
+    groups = {}
+    headings = []
+    htt = None
+    guide = Path(__file__).resolve().parents[1] / "profile/finding/README.md"
+    for line in guide.read_text(encoding="utf-8").splitlines():
+        if line.startswith("##"):
+            depth = len(line.split()[0])
+            headings = headings[:depth - 2] + [line]
+            if line.endswith("— Higher Topos Theory"):
+                htt = headings
+        elif line.startswith("| ["):
+            # Only the first cell identifies the issue. Reports can cite other issues.
+            issue, *details, _ = line.strip("| ").split(" | ")
+            match = re.search(rf"https://github\.com/{ORG}/([^/]+)/issues/(\d+)\)", issue)
+            if not match:
+                raise ValueError(f"Invalid guide issue: {issue}")
+            key = match[1], int(match[2])
+            if key not in rows:
+                continue
+            if len(details) == 3:
+                edition, passage, page = details
+                location = f"{passage}<br>{edition} · {page}"
+                column = "Passage"
+            else:
+                repo, code = details
+                location = code.replace("](#", "](finding/README.md#") + f"<br>{repo}"
+                column = "Code"
+            groups.setdefault(tuple(headings), (column, []))[1].append((key, location))
+
+    # New issues can precede the guide. Use only explicit HTT passage numbers.
+    indexed = {key for _, entries in groups.values() for key, _ in entries}
+    if htt:
+        for key, (_, _, title) in rows.items():
+            if key in indexed:
+                continue
+            passage = re.search(r"\bHTT\s+(?:(?:Lemma|Proposition|Remark|Corollary|Example|Definition|Theorem|Prop\.)\s+)?([1-7A])\.(\d+)\.\d+\.\d+\b", title)
+            if passage:
+                chapter, section = passage.groups()
+                parent = "Appendix A" if chapter == "A" else f"Chapter {chapter}"
+                path = (*htt, f"#### {parent}", f"##### Section {chapter}.{section}")
+                groups.setdefault(path, ("Passage", []))[1].append((key, passage[0]))
+
+    def section_order(path):
+        if htt and list(path[:2]) == htt:
+            chapter, section = path[-1].split()[-1].split(".")
+            return (0, chapter == "A", chapter, int(section))
+        return (1,)  # Preserve editorial order for other works and implementations.
+
+    tables = []
+    previous = ()
+    for path in sorted(groups, key=section_order):
+        column, entries = groups[path]
+        for i, heading in enumerate(path):
+            if path[:i + 1] != previous[:i + 1]:
+                tables.extend(["", heading])
+        tables.extend(["", f"| Issue | {column} | Report |", "| --- | --- | --- |"])
+        previous = path
+        for key, location in entries:
+            link, category, title = rows.pop(key)
+            tables.append(f"| {link}<br>{category} | {location} | `{title}` |")
+    if rows:
+        tables.extend(["", "## Unclassified", "", "| Issue | Topic | Report |", "| --- | --- | --- |"])
+        tables.extend(f"| {link} | {category} | `{title}` |" for link, category, title in rows.values())
+
     return "\n".join([
         "# Findings from Formalization",
         "",
         "> **All reports on this page are unverified.** Inclusion means a public issue matched",
         "> a label or title search. Closing an issue does not confirm a report.",
         "",
+        "The [reading guide](finding/README.md) supplies sections and code labels. New HTT reports use explicit passage numbers in their titles.",
         "Topics are assigned automatically. For context or corrections, follow the issue link",
         "and include the edition and page where relevant.",
         "",
         f"[Notes on proposed errata (PDF)](https://github.com/{ORG}/.github/blob/main/profile/finding/findings.pdf) · "
         f"[Browse source reports](https://github.com/{ORG}/{HUB}/issues?q=is%3Aissue%20label%3Asource%3Aerratum)",
-        "",
-        "| Issue | Topic | Report |",
-        "| --- | --- | --- |",
-        *rows,
+        *tables,
         "",
     ])
 
