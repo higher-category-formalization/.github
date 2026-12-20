@@ -1,7 +1,8 @@
 # Findings by source and implementation
 
-> **All reports on this page are unverified.** Inclusion means a public issue matched
-> a label or title search. Closing an issue does not confirm a report.
+> **This is an index of reports, not a list of author-confirmed errata.**
+> Neither inclusion nor issue closure establishes that a correction has been accepted.
+> A Lean check is evidence for the exact test or counterexample it verifies.
 
 [Source texts](#source-texts) · [Formalization and implementation](#formalization-and-implementation) · [Unclassified](#unclassified) · [Mathematical notes (PDF)](findings.pdf) · [Automatic issue index](../FINDINGS.md)
 
@@ -13,12 +14,19 @@ This reading guide groups reports by the passage or code they concern. A problem
 
 **IAS** denotes the [April 2017 PDF](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Pages refer to printed numbers unless marked PDF. **TeX** denotes the [fixed transcript at 38bec533](https://github.com/mjdonovan/HTT/tree/38bec533b6c3f80180a4d33425dd329e21602a67). Line numbers locate transcript reports where the printed wording remains uncertain.
 
-#### Chapters 1 and 2
+Use the GitHub issue number as the report ID and the original proposition, lemma, or section number to locate the passage. Titles of new source reports should identify the book, the passage, and the issue in one line. Use `source:erratum` for reports about the source text, not for implementation-only problems.
+
+#### Chapter 1
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
 | [#781](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/781) | IAS | Example 1.1.5.9 | 23 | The mapping object uses finite chains. An arbitrary poset can also have infinite chains. |
 | [#633](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/633) | IAS | Prop. 1.2.4.3 | 61 | For restriction to the boundary, use the dual of Prop. 2.1.2.1. Cor. 2.1.2.2 covers the projection. |
+
+#### Chapter 2
+
+| Issue | Edition | Passage | Page or lines | Report |
+| --- | --- | --- | --- | --- |
 | [#312](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/312) | TeX | Prop. 2.1.2.5 | chap2sec1-leftfib.tex L281–296 | A discrete two-point example tests whether left fibrancy alone suffices for the relative comparison. |
 | [#355](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355) | IAS | Prop. 2.1.2.11 | 65 | A homotopy over the base can move the section. The lifting square needs it fixed throughout. [Lean example](#lean-htt-book) |
 | [#1306](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1306) | IAS | Lemma 2.2.3.7 | 83 | The final face begins at n−i, so the retraction should use the fiber over n−i. |
@@ -39,7 +47,7 @@ This reading guide groups reports by the passage or code they concern. A problem
 | [#2123](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2123) | IAS | Prop. 2.4.7.7 and Lemma 2.4.7.8 | 141 | The comparison lands over A × T. The following homotopy takes values in Y. |
 | [#1869](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1869) | PDF, date unspecified | Prop. 2.4.7.10 | 142 | Use D × C. The report also identifies a failure of the filtration for n ≥ 2. |
 
-#### Chapters 3 to 5 and Appendix A
+#### Chapter 3
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
@@ -49,17 +57,35 @@ This reading guide groups reports by the passage or code they concern. A problem
 | [#2625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2625) | IAS | Cor. 3.1.4.3 | 161 | The pushout-product glues along A × A′ and lands in B × B′. The triviality condition refers to f or f′. |
 | [#2069](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2069) | IAS | Lemma 3.2.2.9 | 183 | The second pushout needs the entire last edge. |
 | [#2711](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711) | IAS | Cor. 3.2.2.13 (2) | 187 | An r-coCartesian edge lies in T, the domain of r ∶ T → S. Its projection to S determines both pullbacks. |
+
+#### Chapter 4
+
+| Issue | Edition | Passage | Page or lines | Report |
+| --- | --- | --- | --- | --- |
 | [#2567](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2567) | IAS | Cor. 4.1.2.3 | 229 | Folding two intervals joined at their terminal vertex identifies their initial vertices. The induced map fails to be monic, so it cannot be right anodyne. [Lean correction](#lean-htt-book) |
 | [#2024](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2024) | IAS | Prop. 4.2.1.6 | 241 | Keep K on the left of the join. The left anodyne inclusion acts on the right. |
 | [#2091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2091) | IAS | After Def. 4.2.2.1 | 243 | The left adjoint sends X to K ⋄ₛ X, keeping K fixed. |
 | [#2033](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2033) | IAS | Lemma 4.2.2.3 | 243–244 | For n ≥ 2 the intermediate prism attachments fail to be horn pushouts. |
+
+#### Chapter 5
+
+| Issue | Edition | Passage | Page or lines | Report |
+| --- | --- | --- | --- | --- |
 | [#2410](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2410) | IAS | Remark 5.3.1.6 | 382 | Model the n-sphere by the boundary of the (n+1)-simplex. For n = 0 the two endpoints of an interval give the required two points. |
 | [#1974](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1974) | IAS | Lemma 5.3.1.14 | PDF 402 | A simplex can have identified boundary faces. The induction needs a justification for applying an inclusion lemma. |
 | [#2375](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2375) | IAS | Prop. 5.3.1.15 | 385 | The mapping space and nullhomotopy domain are both spheres of dimension n−2. |
 | [#2379](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2379) | IAS | Prop. 5.3.1.15 | 385 | The added last-horn face sets the penultimate coordinate to zero. |
 | [#1956](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1956) | IAS | Lemma 5.3.2.6 | 392 | The initial fiber is weakly contractible but can fail the Kan condition. [Shared example](#lean-shared-library) · [Book version](#lean-htt-book) |
 | [#2106](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2106) | IAS | Prop. 5.3.3.3 | 394 | The cofinal map N(A) → I has the target needed for restriction from Fun(I, 𝒮). |
+
+#### Appendix A
+
+| Issue | Edition | Passage | Page or lines | Report |
+| --- | --- | --- | --- | --- |
 | [#2761](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2761) | IAS | Example A.1.5.4 | 800 | Each stage map is a pushout of a member of S. It need not belong to S unless the class is closed under pushouts. |
+| [#2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910) | IAS | Lemma A.2.6.9, observation (ii) | 822–823 | The intermediate subset in the proof needs to be **good**, not just small. The lemma statement is unchanged in the proposed reading. |
+| [#2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938) | IAS | Prop. A.3.1.10 | 854–856 | The proposed correction reverses the displayed tensor comparison so its direction matches the hom-set computation used in the proof. |
+| [#2949](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2949) | IAS | Lemma A.3.2.26 | 865–866 | A [Lean-checked counterexample in #2944](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2944#issuecomment-7884152869) shows that the fixed-object-function mapping-space corners need not be fibrant and the indicated vertical maps need not be fibrations. This does not refute A.3.2.24. |
 
 ### Denis-Charles Cisinski — Higher Categories and Homotopical Algebra
 
