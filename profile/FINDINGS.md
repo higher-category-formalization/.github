@@ -6,10 +6,16 @@
 Topics are assigned automatically. For context or corrections, follow the issue link
 and include the edition and page where relevant.
 
-[Browse source reports](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue%20label%3Asource%3Aerratum)
+[Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf) · [Browse source reports](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue%20label%3Asource%3Aerratum)
 
 | Issue | Topic | Report |
 | --- | --- | --- |
+| [Hub #2761](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2761) | Source correction | `Clarify the stage maps for linearly ordered S-trees in A.1.5.4` |
+| [Hub #2711](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711) | Source correction | `Name T as the edge target in Corollary 3.2.2.13` |
+| [Hub #2625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2625) | Source correction | `Correct the pushout-product corners in Corollary 3.1.4.3` |
+| [Hub #2567](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2567) | Counterexample | `Verify a fold-map counterexample and corrected pushout gluing (HTT 4.1.2.3)` |
+| [Hub #2467](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2467) | Source correction | `Formalize pushout stability of cofinal maps (HTT 4.1.2.7) and pushout gluing of right anodyne maps (HTT 4.1.2.3)` |
+| [Hub #2410](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2410) | Source correction | `Shift the simplicial sphere dimension in Remark 5.3.1.6` |
 | [Hub #2379](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2379) | Source correction | `The added last-horn face has penultimate coordinate zero in Proposition 5.3.1.15` |
 | [Hub #2375](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2375) | Source correction | `Correct the sphere dimension in Proposition 5.3.1.15` |
 | [Hub #2348](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2348) | Counterexample | `Identify the flat tensor and its terminal counterexample (HTT 3.1.4.5)` |

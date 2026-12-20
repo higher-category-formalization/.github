@@ -91,6 +91,7 @@ def render(records):
         "Topics are assigned automatically. For context or corrections, follow the issue link",
         "and include the edition and page where relevant.",
         "",
+        f"[Notes on proposed errata (PDF)](https://github.com/{ORG}/.github/blob/main/profile/finding/findings.pdf) · "
         f"[Browse source reports](https://github.com/{ORG}/{HUB}/issues?q=is%3Aissue%20label%3Asource%3Aerratum)",
         "",
         "| Issue | Topic | Report |",

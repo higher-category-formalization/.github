@@ -17,6 +17,7 @@ class IndexTests(unittest.TestCase):
         result = f.render(rows)
         self.assertEqual(result, f.render(dict(reversed(list(rows.items())))))
         self.assertIn("All reports on this page are unverified", result.split("| Issue")[0])
+        self.assertIn("https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf", result.split("| Issue")[0])
         self.assertNotIn("Lean checked", result)
         self.assertNotIn("Evidence", result)
         self.assertEqual(result.count("/issues/625"), 2)
