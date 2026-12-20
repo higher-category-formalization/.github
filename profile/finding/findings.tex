@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,tikz-cd}
+\setlength{\textwidth}{158mm}
+\setlength{\oddsidemargin}{1mm}
+\setlength{\textheight}{242mm}
+\setlength{\topmargin}{-14mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\entry}[2]{\subsection*{#1\hfill{\small\normalfont #2}}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\D}{\Delta}
+\begin{document}
+\begin{center}
+{\LARGE Notes on proposed errata}\\[5pt]
+{\large Higher categories and directed type theory}
+\end{center}
+These are unverified reports from Higher Category Formalization. Issue
+numbers refer to the project Hub. Quotation marks indicate excerpts.
+Formulas sometimes abbreviate the source notation.
+
+\section*{1. Jacob Lurie, Higher Topos Theory}
+IAS edition, April 9, 2017 (HTT), printed pages.\par
+Transcript reports use the \texttt{mjdonovan/HTT} transcript at revision \texttt{38bec533}.
+
+\entry{Example 1.1.5.9, p.~23}{\#781}
+The description of $P_{a,b}$ uses “linearly ordered subsets” with
+endpoints $a,b$. Insert \emph{finite}. For example, take
+$A=\mathbb Q\cap[0,1]$. The whole interval would otherwise give a vertex
+of the proposed mapping object from $0$ to $1$.
+
+Write $A$ as the filtered union of its finite subposets containing
+the endpoints. Each simplex of $NA$ occurs at a finite stage, and the
+realization functor $\mathfrak C$ preserves this colimit. Each stage
+contributes chains in a finite set. Composition takes finite unions, so
+even a composite cannot produce the proposed infinite vertex.
+The corrected formula is
+\[
+ \Map_{\mathfrak C[NA]}(a,b)\cong
+ N\{S\subseteq A: S\text{ a finite chain},\ \min S=a,\ \max S=b\}.
+\]
+
+\entry{Proposition 1.2.4.3, p.~61}{\#633}
+The proof cites “Corollary 2.1.2.2 again”. The second map forgets
+part of a diagram. For a fixed simplex the map in question is
+\[
+ C_{/\D^{n-2}}\longrightarrow C_{/\partial\D^{n-2}}.
+\]
+Apply the dual of Proposition 2.1.2.1 to the boundary inclusion and
+$C\to *$. The corollary alone treats projection to $C$.
+
+\entry{Proposition 2.1.2.5, transcript, lines 281--296}{\#312}
+In \texttt{chap2sec1-leftfib.tex}, left fibrancy alone in the second
+alternative would allow $X=\{x,y\}\to *$ for discrete $X$ and
+$\varnothing\subset\D^0$, with the vertex sent to $x$. The comparison
+$X_{x/}\to X$ misses $y$, so fails even the lift against
+$\varnothing\to\D^0$. The IAS edition already requires that
+“$i$ is anodyne” in this branch. The example fails that requirement.
+
+\newpage
+\section*{2. A homotopy that moves the section}
+\entry{HTT, Proposition 2.1.2.11, p.~65}{\#355, \#722}
+The text assumes a “(fiberwise) simplicial homotopy” and concludes
+“Then $s$ is left anodyne.” Write $p:X\to S$, $ps=\id_S$, and
+$h:X\times\D^1\to X$ over $S$, with $h_0=sp$ and $h_1=\id_X$.
+
+\textbf{Counterexample.}
+Let $M=\{1,0\}$ under multiplication, viewed as a one-object category.
+Take $X=NM$, $S=*$ and let $s$ pick the unique vertex. The constant
+functor sends every arrow to $1$. A natural transformation from it to
+the identity has component $0$, since $m0=0\cdot1$ for every $m$.
+Its nerve gives exactly the required homotopy. The trace of the chosen
+vertex is the nonidentity loop $0$.
+
+Let $M$ act on itself by left multiplication. In the category of
+elements an arrow over $m$ starting at $a$ has target $ma$. The projection
+is a discrete opfibration, so its nerve $q:Y\to X$ is a left fibration.
+Consider the square
+\[
+\begin{tikzcd}
+ * \arrow[r,"1"] \arrow[d,"s"'] & Y \arrow[d,"q"]\\
+ X \arrow[r,"\id_X"'] \arrow[ur,dashed] & X .
+\end{tikzcd}
+\]
+A diagonal would lift the loop $0$ to a loop at $1$. Its unique lift
+starting at $1$ ends at $0$. Thus the square has no diagonal.
+
+\textbf{Sufficient correction.} Require the homotopy to be relative to
+the section, i.e.\ impose the equality of simplicial maps
+\[
+             h(s\times\id_{\D^1})=s\,\mathrm{pr}_1 .
+\]
+Take an arbitrary square from $s$ to a left fibration $r:E\to B$
+with top $g:S\to E$ and bottom $k:X\to B$.
+Over $kh$ prescribe $gp$ at time zero and $g\,\mathrm{pr}_1$ along the
+section cylinder. They agree on the intersection since $ps=\id_S$.
+The new equality makes the second prescription lie over $kh$.
+
+The section is a monomorphism. The initial-endpoint pushout product
+\[
+ (X\times\{0\})\cup_{S\times\{0\}}(S\times\D^1)
+       \longrightarrow X\times\D^1
+\]
+is left anodyne. Lift against $r$ and restrict to time one. This gives
+the desired diagonal for the original square.
+
+\newpage
+\section*{3. Reading the maps in HTT, Chapter 2}
+\entry{Straightening and the cube, pp.~83--89}{\#1306, \#1289, \#1037, \#1499}
+In Lemma 2.2.3.7 the final face has vertices $n-i,\ldots,n$.
+Retract to the fiber over its first vertex $n-i$. Taking $i=0$ already
+distinguishes the two indices. In Corollary 2.2.3.14, p.~87, read
+“covariant fibration” as \emph{contravariant fibration}, since the
+structure maps are right fibrations.
+
+Two further reports concern \texttt{chap2sec2-equivalence.tex}.
+At line 841 of the proof of 2.2.4.1, evaluate
+$(\mathrm{St}_S S_{/y})(x)$ at $x$ to match the domain of $f''$.
+At line 1242 in Lemma 2.2.5.2, compare the IAS text on p.~89,
+“trivial cofibration”. For the middle horn of a triangle the inclusion
+is an endpoint $\{v\}\subset\D^1$. It is a weak equivalence and a
+monomorphism, but a lift against itself with identity horizontal maps
+would make it an isomorphism. Thus “trivial fibration” fails here.
+
+\entry{Indices and references, pp.~103--127}{\#1827, \#1831, \#1805, \#1785, \#1786}
+In Lemma 2.3.3.6 the relevant edge joins $0$ to $2$, so the domain
+piece is $\D^{\{0,2\}}\times\D^n$ and $H$ lands in $\D^2\times\D^n$.
+In Proposition 2.3.4.5 refer to conditions (1) and (2) of Definition 2.3.4.1.
+
+In Proposition 2.4.1.8 use $\D^{m+1}$ and the full cylinder $K\times\D^1$.
+The endpoint alone carries no homotopy parameter. In the proof of
+2.4.2.11 check the three occurrences of $p$ that denote $r$.
+Remarks 2.4.2.13 and 2.4.2.14 use 2.4.1.7 and 2.4.2.7 respectively.
+
+\entry{Slices and pullbacks, pp.~130--133}{\#1730, \#626, \#2103}
+Before Proposition 2.4.4.2 use $s_0(\bar e)$ as the slice vertex.
+It repeats the source of $\bar e$, whereas $s_1$ repeats the target.
+
+In Corollary 2.4.4.5 replace “Since $q$ is fully faithful” by
+“Since $q$ is essentially surjective”. To lift $X$ up to equivalence
+one first needs a $Y$ and an equivalence $qY\simeq pX$. Full faithfulness
+only compares maps between objects already in the image. A Cartesian
+lift of the equivalence then supplies the required object in the pullback.
+
+In Lemma 2.4.4.8 use initiality in the pullback total space over $\D^n$.
+The boundary vertex above $0$ lives there. Its projection alone cannot
+supply maps in the total space.
+
+\entry{Lemmas 2.4.5.1 and 2.4.6.2, pp.~135--136}{\#615, \#2159}
+Restrict $C_f$ to $C_{f|_{\partial\D^n}}$ and likewise for $D$.
+Restriction keeps the ambient category fixed. In Lemma 2.4.6.2,
+“the restriction of $h$” must refer to the given horn $h_0$.
+The filler $h$ is what the lemma promises to construct.
+
+\newpage
+\section*{4. Cartesian edges and marked simplices}
+\entry{HTT, Section 2.4.7, pp.~140--142}{\#1789, \#2123, \#1869}
+In Definition 2.4.7.2 and the proof of Lemma 2.4.7.5 use $S$ for the
+base denoted by $T$ in the reported passages. In Proposition 2.4.7.7,
+the definition of “good” repeats $A\times T'$ on both sides.
+The base change of $T'\to T$ gives
+\[
+ X\times_{S\times T}(A\times T')\longrightarrow
+ X\times_{S\times T}(A\times T).
+\]
+In Lemma 2.4.7.8 read $h:B\times\D^1\to Y$. Both $g$ and $pf$ land
+in $Y$. Projection to $T$ loses the data to be lifted.
+In Proposition 2.4.7.10 the proposed factor order is $D\times C$.
+The reported filtration problem for $n\ge2$ is separate from this swap.
+
+\entry{Proposition 3.1.3.5, pp.~156--157}{\#2209, \#2224}
+The phrase “both $q$ and $q\circ p$ are Cartesian fibrations” leaves
+a condition on $p$ implicit. Require $p$ to preserve Cartesian edges.
+
+On $\{0,1\}^2$ take the product order $X$ and the lexicographic order
+$Y$. Project both to the first coordinate in $[1]$. The identity on
+pairs defines a monotone map $p:X\to Y$ over $[1]$. Pass to nerves.
+Each fiber map is an isomorphism. Both projections are Cartesian
+fibrations, as one sees by finding the greatest predecessor over $0$
+of each $(1,j)$:
+\[
+\begin{array}{c|cc}
+ & X & Y\\ \hline
+ (1,0)&(0,0)&(0,1)\\
+ (1,1)&(0,1)&(0,1)
+\end{array}
+\]
+Thus $(0,0)\to(1,0)$ loses its Cartesian property. Moreover
+$(0,1)\to(1,0)$ exists only in $Y$, so $p$ is not full.
+Even the induced map of naturally marked objects requires the missing
+condition.
+
+On p.~157 the boundary prism must be glued along its terminal face.
+Writing $K$ for the simplex, the overlap of $\partial K\times\D^1$
+and $K\times\{1\}$ is precisely $\partial K\times\{1\}$.
+
+\entry{Proposition 3.1.1.5 and Lemma 3.2.2.9}{\#1847, \#2069}
+On p.~149 take $n=1$. The marked square has a marked horizontal
+edge at time zero. The flat prism contributes no such marking, and
+the prescribed top edge cannot supply it. The asserted pushout thus
+fails in marked simplicial sets. On p.~183 the second pushout must
+retain the entire last edge. Its endpoints alone do not specify the
+map on that edge.
+
+\newpage
+\section*{5. Joins, horns and filtered categories}
+\entry{HTT 4.2.1.6 and 4.2.2.1, pp.~241--243}{\#2024, \#2091}
+A map $Y\to X^{p/}$ represents a map $K\diamond Y\to X$ extending
+$p:K\to X$. Thus a left anodyne inclusion $A_0\subset A$ acts in
+the second variable. The lifting problem uses
+\[
+ (K\diamond A_0)\amalg_{K_0\diamond A_0}(K_0\diamond A)
+ \longrightarrow K\diamond A .
+\]
+Likewise, after Definition 4.2.2.1 read $X\mapsto K\diamond_S X$
+in place of $X\mapsto X\diamond_S S$. The canonical left inclusion
+then gives the required object under $K$.
+
+\entry{Lemma 4.2.2.3, pp.~243--244}{\#2033}
+Start with $B=(\Lambda^n_n\times\D^1)\cup(\D^n\times\partial\D^1)$.
+The proposed order attaches prism simplices $\sigma_n,\ldots,\sigma_0$,
+where $\sigma_k$ runs from $(0,0)$ to $(k,0)$, then from $(k,1)$
+to $(n,1)$. For $n=2$ consider the second attachment
+\[
+ \sigma_1=[(0,0),(1,0),(1,1),(2,1)].
+\]
+Its last face lies over the missing edge $01$, crosses levels and
+contains $(1,1)$, which $\sigma_2$ lacks. Thus $d_3\sigma_1$ is
+absent from $B\cup\sigma_2$, although $\Lambda^3_1$ requires it.
+The same last-face test works for $0<k<n$. A repair must account
+for the prism over the missing face before using these inner horns.
+
+\entry{Lemma 5.3.1.14, p.~384}{\#1974}
+An attaching map $\partial\D^n\to K'$ can identify vertices. For the
+simplicial circle $\D^1/\partial\D^1$ both endpoints attach to one
+point. Joining with a new vertex identifies the two edges to that
+vertex. The resulting map is no longer an inclusion, so the invocation
+of Lemma 2.1.2.3 needs another argument.
+
+\entry{Proposition 5.3.1.15, p.~385}{\#2375, \#2379}
+The endpoint mapping space is the boundary of an $(n-1)$-cube.
+Read $S^{n-2}$ for $S^{n-1}$ both there and in the nullhomotopy.
+For $n=2$ this boundary consists of two points.
+
+In the next cube the coface omitting $n$ belongs to
+$\Lambda^{n+1}_{n+1}$. Its chains never contain $n$, so the added
+face has $p(n)=0$. The printed condition $p(0)=p(n)=p(n+1)=1$
+instead forces the omitted vertex to occur.
+
+\newpage
+\section*{6. Fibers and restriction functors}
+\entry{HTT, Lemma 5.3.2.6, p.~392}{\#1956, \#1955, \#2089}
+The conclusion is “a contractible Kan complex”. Under the stated
+hypotheses read \emph{a weakly contractible simplicial set}.
+
+Take $\D^1\to *$. This is a Cartesian fibration since $\D^1=N[1]$
+is an $\infty$-category and identities lift the base identity.
+Its total space is filtered because $1$ is terminal.
+The fiber over the initial object of the base is $\D^1$ itself.
+A horn $\Lambda^2_0$ with edges $0\to1$ and $\id_0$ would require
+a reverse arrow $1\to0$ to fill it. There is none.
+
+The proof compares the opposite fiber to the opposite total space
+by cofinality. This gives a weak homotopy equivalence, which suffices
+for weak contractibility. In Lemma 5.3.2.7 the map is a right fibration,
+whose fibers are Kan, so the application still works.
+
+\entry{HTT, Proposition 5.3.3.3, p.~394}{\#2106}
+Read $i:N(A)\to I$. Restriction along it has the displayed type
+$i^*:\mathrm{Fun}(I,\mathcal S)\to\mathrm{Fun}(N(A),\mathcal S)$.
+A map into $S$ would instead restrict diagrams indexed by $S$.
+
+\entry{D.-C. Cisinski, Higher Categories and Homotopical Algebra}{\#1908}
+Author's PDF, July 4, 2019, p.~141, 4.1.13--14.
+The displayed $\Map_C(F,G)\to\Map_C(F',G)$ reverses restriction.
+For $i:F\hookrightarrow F'$ over $C$, a family $F'\times K\to G$
+restricts along $i\times\id_K$. With $H$ denoting internal Hom,
+the corrected pullback in (4.1.13.1) is
+\[
+\begin{tikzcd}[column sep=large]
+ \Map_C(F',G)\arrow[r]\arrow[d,"i^*"'] & H(F',G)\arrow[d]\\
+ \Map_C(F,G)\arrow[r] & H(F,G)\times_{H(F,C)} H(F',C).
+\end{tikzcd}
+\]
+The lower arrow pairs a family over $C$ with the given map $F'\to C$.
+
+\entry{Cisinski, Cnossen and Walde, Synthetic Category Theory I}{\#1535}
+Theorem 13.4.5, December 10, 2026, p.~415 (November 14, p.~407).
+The phrase “has a left adjoint and thus commutes with colimits”
+explains preservation of limits. For colimits evaluate at $a$:
+\[
+ (u^*\operatorname{colim}_j P_j)(a)
+ \simeq \operatorname{colim}_j P_j(u(a))
+ =\operatorname{colim}_j(u^*P_j)(a).
+\]
+This uses pointwise colimits in presheaf categories.
+
+\newpage
+\section*{7. Directed arrows and their starting points}
+\entry{Riehl and Shulman, A Type Theory for Synthetic $\infty$-Categories}{\#1421}
+arXiv:1705.07442v5, Proposition 8.13, pp.~40--41.
+The opening says “Let $A$ be a type and fix $a:A$.”
+For a single $a$, covariance of $x\mapsto\mathrm{hom}_A(a,x)$
+only controls composition of pairs
+\[
+             a\xrightarrow{f} b\xrightarrow{g}c .
+\]
+Indeed the input for transport along $g$ is an element of the fiber
+over $b$, hence precisely an arrow with source $a$. To recover the
+Segal condition, quantify over the starting point:
+\[
+ A\text{ is Segal}\quad\Longleftrightarrow\quad
+ \prod_{a:A}\mathrm{isCovariant}
+     \bigl(x\mapsto\mathrm{hom}_A(a,x)\bigr).
+\]
+The forward implication holds for each chosen $a$ and is all that
+Theorem 9.1 needs.
+
+\entry{N. Rasekh, Yoneda Lemma for Simplicial Spaces}{\#1543}
+arXiv:1711.03160v3, p.~31, before Theorem 3.44.
+Replace “takes each morphism to its source” by “takes each morphism
+to its target”. In the notation of Section 2.3(4), $s=d_1$ and
+$t=d_0$. Definition 3.41 fixes $s=x$, so the projection sends
+$(x\to y)$ to $y$. Using $s$ would give a constant map on objects.
+
+\section*{Appendix. Formalization checks}
+These examples record limits of stronger assertions or checks on code.
+They do not constitute additional corrections to the cited books.
+
+\entry{Lean examples for HTT}{\#625, \#2065, \#2348}
+The triangle test for 2.4.1.7 drops the quasicategory hypothesis on
+the base. Cartesian second and composite edges then need not force
+the first edge to be Cartesian. The finite example for Remark 2.4.2.12
+tests the distinction between local and global Cartesian lifts.
+For Remark 3.1.4.5 the collapse $\D^1\to *$ is a weak homotopy
+equivalence. With flat markings over a point it still distinguishes
+the two nonisomorphic objects of $[1]$ from the single object of $*$,
+so the resulting functor fails to be a categorical equivalence.
+
+\entry{Rzk declarations and checker tests}{\#1833, \#689}
+In \texttt{rzk-shott}, \texttt{I-detects-discreteness} uses an equivalence
+$A\simeq(\mathbb I\to A)$. To test discreteness one must check the
+specific map $a\mapsto(t\mapsto a)$. An unspecified equivalence supplies
+no inverse laws for this map. Separately, \texttt{rzk-lean-core} uses
+\texttt{ConversionCertificate.lean} for conversion traces and variance
+regression tests.
+\end{document}
