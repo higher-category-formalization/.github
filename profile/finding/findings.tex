@@ -215,6 +215,14 @@ The printed index $A\times B'$ fails already for $f=\id_*$ and
 $f':\varnothing\to *$, since the second leg would map a point to
 $\varnothing$. Read “either $f$ or $g$” with $f'$ in place of $g$.
 
+\entry{Proposition 3.2.1.11, p.~174}{\#2957}
+In case (1) of the proof, the nontrivial prism comparison is
+$St_\phi^+(f)(v_0)$, not its evaluation at $v_n$. The other evaluations
+are already identified as isomorphisms. For $n=2$, $i=1$, the lower
+edge of the square is absent from its upper sheet and vertical
+boundary. The prism inclusion is proper even after pushout: that edge
+is not in the glued subobject. This changes the proof, not the statement.
+
 \entry{Corollary 3.2.2.13, p.~187}{\#2711}
 In (2) replace “An edge $\D^1\to Z$” by an edge $e:\D^1\to T$.
 For $r:T\to S$, the composite $re$ gives the base edge. The defining
@@ -237,10 +245,21 @@ Every right anodyne map is monic, so the conclusion fails.
 
 Label the top row $A'\leftarrow A\to A''$, the bottom row
 $B'\leftarrow B\to B''$ and the verticals $f',f,f''$ from left to right.
-A sufficient extra hypothesis is that $c:A'\amalg_A B\to B'$ is
+Under the printed assumptions the final map of pushouts is cofinal.
+If that final map is also monic, it is right anodyne by the
+cofinal-monomorphism criterion. One stronger, sufficient extra
+hypothesis is that $c:A'\amalg_A B\to B'$ is
 monic. The inclusion of $A'$ is a pushout of $f$, and its composite
 with $c$ is $f'$. Right anodyne cancellation gives the result for $c$.
 The map of pushouts now factors by first pushing out $f''$ and then $c$.
+
+\entry{Proposition 5.2.8.17, p.~378}{\#2959}
+Write $f=s_R(f)s_L(f)$. The degenerate factorization $(f,\id)$ for an
+arrow in the left class forces $s_R(f)$ to be invertible. Replace $s_L$
+by $s_R$ both after that triangle and in criterion $(*)$. The dual
+criterion for the right class tests the left factor. A non-bijective
+surjection followed by an identity in sets distinguishes the two
+tests. The proposition is unchanged.
 
 \entry{Remark 5.3.1.6, p.~382}{\#2410}
 For “the simplicial $n$-sphere $\partial\D^n$” read $\partial\D^{n+1}$.
@@ -248,14 +267,6 @@ Its realization is the boundary of an $(n+1)$-ball. At $n=0$ the two
 vertices of $\partial\D^1$ encode two choices, while $\partial\D^0$
 is empty.
 
-\entry{Example A.1.5.4, p.~800}{\#2761}
-Read “morphisms belonging to $S$” as \emph{pushouts of morphisms in
-$S$}. Definition A.1.5.1 gives such a pushout from the colimit of the
-strict prefix at each stage. For $S=\{\varnothing\to *\}$ in sets,
-attaching a point to a two-element root gives a map from two elements
-to three. It lies outside $S$ unless one enlarges the class.
-
-\newpage
 \section*{6. Joins, horns and filtered categories}
 \entry{HTT 4.2.1.6 and 4.2.2.1, pp.~241--243}{\#2024, \#2091}
 A map $Y\to X^{p/}$ represents a map $K\diamond Y\to X$ extending
@@ -283,6 +294,16 @@ absent from $B\cup\sigma_2$, although $\Lambda^3_1$ requires it.
 The same last-face test works for $0<k<n$. A repair must account
 for the prism over the missing face before using these inner horns.
 
+\entry{Lemma 4.4.2.1, p.~295}{\#2390}
+The right-hand square has initial span on $\{y,z,y'\}$, so the
+undercategory on the right of $\psi$ should restrict to that span.
+Its inclusion into $\{x,y,z,x',y'\}$ is right anodyne, not left
+anodyne. Indeed the relevant upper slices in this grid poset have
+initial objects (for $x$ use $y$, for $x'$ use $y'$, and for a
+point of the span use itself). The cofinal monomorphism gives
+the required trivial fibration of undercategories. The pasting
+criterion is unchanged.
+
 \entry{Lemma 5.3.1.14, p.~384}{\#1974}
 An attaching map $\partial\D^n\to K'$ can identify vertices. For the
 simplicial circle $\D^1/\partial\D^1$ both endpoints attach to one
@@ -300,7 +321,6 @@ $\Lambda^{n+1}_{n+1}$. Its chains never contain $n$, so the added
 face has $p(n)=0$. The printed condition $p(0)=p(n)=p(n+1)=1$
 instead forces the omitted vertex to occur.
 
-\newpage
 \section*{7. Fibers and restriction functors}
 \entry{HTT, Lemma 5.3.2.6, p.~392}{\#1956, \#1955, \#2089}
 The conclusion is “a contractible Kan complex”. Under the stated
@@ -323,6 +343,151 @@ Read $i:N(A)\to I$. Restriction along it has the displayed type
 $i^*:\mathrm{Fun}(I,\mathcal S)\to\mathrm{Fun}(N(A),\mathcal S)$.
 A map into $S$ would instead restrict diagrams indexed by $S$.
 
+\entry{Lemma 5.4.5.11, pp.~440--441}{\#2873}
+Part (1) requires a $\tau$-small diagram shape $K$, in addition to
+any $\kappa$-small bound needed in context. With
+$\mathcal I=\mathcal J=K=N(\mathbb N)$, $p=f=\id$,
+$\tau=\aleph_0$, and regular uncountable $\kappa$, all printed
+hypotheses hold but the undercategory is empty: there is no upper
+bound for the entire chain. In the corrected proof one glues the
+given cone and the test along their common subdiagram and applies
+$\tau$-filteredness to the resulting $\tau$-small shape, rather than
+applying the join lemma without its contractibility premise.
+In part (2), it is the test $K'$, not $K$, that is assumed weakly
+contractible. See Yonatan Harpaz's replacement proof, linked in the
+issue. The cited uses in the book take $K=\D^0$.
+
+\entry{Lemma 5.4.5.13 and Corollary 5.4.6.7, pp.~441, 448}{\#2872}
+The printed pullback fixes only one end of $K\times\D^1$.
+Use restriction to both ends, with target
+$\operatorname{Fun}(K,\mathcal C)^2$. The bottom source is
+$\mathcal C$, mapped by $c\mapsto(p,\operatorname{const}_c)$
+for the fat undercategory and by
+$c\mapsto(\operatorname{const}_c,p)$ for the fat overcategory.
+For discrete two-point $K$ and $\mathcal C=[1]$, the cylinder
+from $(0,0)$ to $(0,1)$ passes the one-end test but has no
+single cone vertex; reverse the test using $(0,1)\to(1,1)$
+for the other variance. The correction concerns the proof
+diagrams, not a counterexample to either conclusion. The issue
+credits Giulio Lo Monaco and David Yang for the diagnosis and repair.
+
+\section*{HTT, Appendix A}
+\entry{Example A.1.5.4, p.~800}{\#2761}
+Read “morphisms belonging to $S$” as \emph{pushouts of morphisms in
+$S$}. Definition A.1.5.1 gives such a pushout from the colimit of the
+strict prefix at each stage. For $S=\{\varnothing\to *\}$ in sets,
+attaching a point to a two-element root gives a map from two elements
+to three. It lies outside $S$ unless one enlarges the class.
+
+\entry{Lemma A.1.5.11, p.~806}{\#2965}
+The compact object is the descended root $X'$, not $X$.
+The proof descends to one of the $\kappa$-compact stages $X_i$
+in the chosen presentation of $X$ and then pushes the tree out
+along $X'\to X$. In sets at $\kappa=\aleph_0$, even an empty
+tree over $\mathbb N$ cannot make its original root compact:
+the identity on $\mathbb N$ factors through no finite stage.
+The same missing prime occurs in the March 2012 author PDF,
+p.~805 (PDF p.~823).
+
+\entry{Lemma A.2.6.9, pp.~822--823}{\#2910}
+In observation (ii) require the $\tau$-small subset $B'\subseteq B$
+containing the seed $B_0$ to be good. Condition $(2'_\tau)$ is used
+to keep the canonical root map in the specified class of weak
+equivalences at each alternating enlargement. Smallness alone
+does not do so. The statement of the lemma need not change.
+
+\entry{Remark A.2.9.10, pp.~836--837}{\#2881}
+An incoming colimit computes $L_J(X)$, not $M_J(X)$. In the
+walking arrow $0\to1$, take all arrows right and only identities
+left. For $X(0)=\varnothing$, $X(1)=*$ the incoming colimit at
+$1$ is empty, whereas the matching index is empty and its limit
+is terminal. The distinguished factorization supplies an initial
+object in each required comma category for the right latching
+index, hence finality for colimits. Use the dual limit comparison
+for matching. If the right class has nonidentity endomorphisms,
+require only right arrows with distinct endpoints to belong to
+the comparison slice; a right endomorphism contradicts condition (2).
+
+\entry{Reedy filtration and model structure, pp.~837--845}{\#2852}
+The printed degree axiom only compares distinct objects. The one-object
+category with endomorphisms $(\mathbb N,+)$, all arrows left and only
+identities right, therefore admits the stage-zero good filtration.
+The generator has no factorization through an earlier object, so
+A.2.9.17 has an empty nerve. The stage comparison in A.2.9.14 is
+$\D^0\to N(\mathbb N,+)$ and misses the generator. The latching and
+matching data of A.2.9.15 also forget the endomorphism action:
+the identity and the transposition on a two-point set give
+inequivalent extensions with identical stage data.
+
+For A.2.9.19, use sets with all maps weak equivalences,
+injections cofibrations and surjections fibrations. On the two-point
+set let the generator act by transposition. The map of this diagram
+to the terminal diagram satisfies the printed relative matching
+surjectivity condition: the matching map is either the
+transposition itself (positive arrows indexed from the initial
+generator) or the map to the point (empty matching index).
+Yet it cannot lift against the empty-to-terminal diagram, which
+satisfies (C) and (W), since there is no fixed point. The same
+lift obstructs the printed injective comparison A.2.9.22(ii).
+The stricter Reedy framework excludes nonidentity distinguished
+endomorphisms. Book PR 866 verifies the bounded obstruction,
+not the unrestricted theorem.
+
+\entry{Proposition A.3.1.10, pp.~854--856}{\#2938}
+With only the right adjoint $G$ enriched, its action on mapping
+objects followed by the unit at $X$ induces a natural map
+$\operatorname{Hom}_{\mathcal D}(S\otimes FX,Y)
+ \to\operatorname{Hom}_{\mathcal D}(F(S\otimes X),Y)$.
+Evaluate at the identity for $Y=S\otimes FX$ to obtain the
+mate $F(S\otimes X)\to S\otimes FX$. Reverse the printed
+comparison in the construction and the proposition. This is
+the direction used by precomposition in the forward proof;
+the weak-equivalence condition is on that mate.
+
+\entry{Lemma A.3.2.26, pp.~865--866}{\#2949}
+The corner-fibrancy and vertical-fibration claims can fail when
+the source inclusion is an identity, a length-zero cell
+composition. In Kan simplicial sets take $H=\Lambda^2_1$,
+embed it in a Kan replacement $X$, and embed $X\amalg_H X$
+in a Kan replacement $Y$. The two maps $X\to Y$ have strict
+equalizer $H$. Take a three-object enriched source with terminal
+homs $01$ and $02$, two discrete arrows in hom $12$, and equal
+composites. Use corresponding target homs $X,Y$ and the
+two-point label set, with composition given by the two maps
+$X\to Y$. With the identity object function, a horn in the
+mapping object uses the original horn in $X$ and the two
+unchanged discrete labels. A filler would retract $\D^2$ onto
+$H$, which has no simplex with that boundary.
+
+The identity target square gives a nonfibrant corner. Taking
+the vertical maps to the terminal enriched category instead
+gives a vertical map from that corner to a point that is not
+a fibration. Neither identity-horizontal example refutes the
+homotopy pullback conclusion. The downstream argument in
+A.3.2.24 needs a separate repair. Reviewed Shared draft 857
+recovers the ordinary fixed-label diagonal for a supplied batched
+relative cell complex. It does not establish retract closure, the
+object-adjoining homotopy, or the full theorem.
+
+\entry{Proposition A.3.3.9, pp.~873--874}{\#2868}
+The retract step concerns properties of restriction and its unit.
+For a retract $g$ of $f$ in the arrow category, with source maps
+$i,r$ and target maps $i',r'$, use the mates in
+\[
+ g^*\simeq r_!i_!g^*\longrightarrow r_!f^*i'_!
+       \longrightarrow g^*r'_!i'_!\simeq g^* .
+\]
+Mate pasting makes the composite the identity. The middle
+functor preserves projective cofibrations if $f^*$ does,
+since both left Kan extensions are left Quillen. Precompose
+with $g_!$ and use $i'_!g_!\simeq f_!i_!$: compatibility
+with units exhibits the $g$-unit as a retract of the transported
+$f$-unit. This explains both clauses without assuming that
+restriction along either retraction preserves cofibrations.
+The proposition stands. See David Yang's question and
+Yonatan Harpaz's argument linked in the issue.
+
+\newpage
 \entry{D.-C. Cisinski, Higher Categories and Homotopical Algebra}{\#1908}
 Author's PDF, July 4, 2019, p.~141, 4.1.13--14.
 The displayed $\Map_C(F,G)\to\Map_C(F',G)$ reverses restriction.
@@ -348,7 +513,6 @@ explains preservation of limits. For colimits evaluate at $a$:
 \]
 This uses pointwise colimits in presheaf categories.
 
-\newpage
 \section*{8. Directed arrows and their starting points}
 \entry{Riehl and Shulman, A Type Theory for Synthetic $\infty$-Categories}{\#1421}
 arXiv:1705.07442v5, Proposition 8.13, pp.~40--41.
@@ -376,6 +540,7 @@ to its target”. In the notation of Section 2.3(4), $s=d_1$ and
 $t=d_0$. Definition 3.41 fixes $s=x$, so the projection sends
 $(x\to y)$ to $y$. Using $s$ would give a constant map on objects.
 
+\newpage
 \section*{Appendix. Formalization checks}
 These examples record limits of stronger assertions or checks on code.
 They do not constitute additional corrections to the cited books.

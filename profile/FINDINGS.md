@@ -10,6 +10,17 @@ and include the edition and page where relevant.
 
 | Issue | Topic | Report |
 | --- | --- | --- |
+| [Hub #2965](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2965) | Source correction | `The descended root is κ-compact in Lemma A.1.5.11` |
+| [Hub #2959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959) | Source correction | `Swap the factor subscript in Proposition 5.2.8.17` |
+| [Hub #2957](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2957) | Source correction | `Use the initial vertex in the prism computation of Proposition 3.2.1.11` |
+| [Hub #2949](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2949) | Source correction | `Lemma A.3.2.26 can have nonfibrant mapping-space corners and nonfibrational vertical maps` |
+| [Hub #2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938) | Source correction | `Reverse the tensor mate in Proposition A.3.1.10` |
+| [Hub #2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910) | Source correction | `Good subset omitted from observation (ii) of A.2.6.9` |
+| [Hub #2881](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2881) | Source correction | `Latching colimit in Remark A.2.9.10` |
+| [Hub #2873](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2873) | Source correction | `Size hypothesis and proof in Lemma 5.4.5.11` |
+| [Hub #2872](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2872) | Source correction | `Constant endpoint missing in 5.4.5.13 and 5.4.6.7` |
+| [Hub #2868](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2868) | Source correction | `Clarify the retract step in the proof of A.3.3.9` |
+| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852) | Source correction | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` |
 | [Hub #2761](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2761) | Source correction | `Clarify the stage maps for linearly ordered S-trees in A.1.5.4` |
 | [Hub #2711](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711) | Source correction | `Name T as the edge target in Corollary 3.2.2.13` |
 | [Hub #2625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2625) | Source correction | `Correct the pushout-product corners in Corollary 3.1.4.3` |

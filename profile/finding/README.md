@@ -6,7 +6,7 @@
 
 [Source texts](#source-texts) · [Formalization and implementation](#formalization-and-implementation) · [Unclassified](#unclassified) · [Mathematical notes (PDF)](findings.pdf) · [Automatic issue index](../FINDINGS.md)
 
-This reading guide groups reports by the passage or code they concern. A problem in a proof can leave the theorem intact. Some implementation tasks illustrate a limitation the author already describes. Follow the issue number for the argument or to suggest a correction.
+This reading guide groups reports by the passage or code they concern. A problem in a proof can leave the theorem intact. Some implementation tasks illustrate a limitation the author already describes. Follow the issue number for the argument or to suggest a correction. This guide can include relevant passages documented in implementation issues that do not match the automatic title and label rules.
 
 ## Source texts
 
@@ -55,6 +55,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#2209](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2209) | IAS | Prop. 3.1.3.5 | 156–157 | A finite poset example shows why the comparison must preserve Cartesian edges. |
 | [#2224](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2224) | IAS | Prop. 3.1.3.5 | 157 | Glue along the terminal face and use the full interval in the boundary prism. |
 | [#2625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2625) | IAS | Cor. 3.1.4.3 | 161 | The pushout-product glues along A × A′ and lands in B × B′. The triviality condition refers to f or f′. |
+| [#2957](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2957) | IAS | Prop. 3.2.1.11 (proof, case (1)) | 174 (PDF 192) | Use the initial vertex v₀ for the nontrivial prism pushout; evaluation at all other vertices is an isomorphism. |
 | [#2069](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2069) | IAS | Lemma 3.2.2.9 | 183 | The second pushout needs the entire last edge. |
 | [#2711](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711) | IAS | Cor. 3.2.2.13 (2) | 187 | An r-coCartesian edge lies in T, the domain of r ∶ T → S. Its projection to S determines both pullbacks. |
 
@@ -66,26 +67,34 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#2024](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2024) | IAS | Prop. 4.2.1.6 | 241 | Keep K on the left of the join. The left anodyne inclusion acts on the right. |
 | [#2091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2091) | IAS | After Def. 4.2.2.1 | 243 | The left adjoint sends X to K ⋄ₛ X, keeping K fixed. |
 | [#2033](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2033) | IAS | Lemma 4.2.2.3 | 243–244 | For n ≥ 2 the intermediate prism attachments fail to be horn pushouts. |
+| [#2390](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2390) | IAS | Lemma 4.4.2.1 (proof) | 295 (PDF 313) | In the right-square comparison, use the span on {y, z, y′} and a right anodyne inclusion. The pasting law is unchanged; its corrected form is implemented in `HigherToposTheory/Chapter4/PushoutPasting.lean`. |
 
 #### Chapter 5
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
+| [#2959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959) | IAS | Prop. 5.2.8.17 (proof) | 378 (PDF 396) | Invertibility of sᵣ(f), not sₗ(f), detects membership in the left class. Correct the sentence after the degenerate triangle and the criterion (*). |
 | [#2410](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2410) | IAS | Remark 5.3.1.6 | 382 | Model the n-sphere by the boundary of the (n+1)-simplex. For n = 0 the two endpoints of an interval give the required two points. |
 | [#1974](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1974) | IAS | Lemma 5.3.1.14 | PDF 402 | A simplex can have identified boundary faces. The induction needs a justification for applying an inclusion lemma. |
 | [#2375](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2375) | IAS | Prop. 5.3.1.15 | 385 | The mapping space and nullhomotopy domain are both spheres of dimension n−2. |
 | [#2379](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2379) | IAS | Prop. 5.3.1.15 | 385 | The added last-horn face sets the penultimate coordinate to zero. |
 | [#1956](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1956) | IAS | Lemma 5.3.2.6 | 392 | The initial fiber is weakly contractible but can fail the Kan condition. [Shared example](#lean-shared-library) · [Book version](#lean-htt-book) |
 | [#2106](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2106) | IAS | Prop. 5.3.3.3 | 394 | The cofinal map N(A) → I has the target needed for restriction from Fun(I, 𝒮). |
+| [#2873](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2873) | IAS | Lemma 5.4.5.11 | 440–441 (PDF 458–459) | In part (1), add the τ-small bound on K. The identity diagram on ℕ has no cone if only κ-smallness with κ > ℵ₀ is required. The weakly contractible test shape in part (2) is K′. |
+| [#2872](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2872) | IAS | Lemma 5.4.5.13 and Cor. 5.4.6.7 (proofs) | 441, 448 (PDF 459, 466) | Restrict the cylinder to both ends. The end not fixed by p is the constant diagram at the varying cone vertex, on opposite ends in the two proofs. |
 
 #### Appendix A
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
 | [#2761](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2761) | IAS | Example A.1.5.4 | 800 | Each stage map is a pushout of a member of S. It need not belong to S unless the class is closed under pushouts. |
+| [#2965](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2965) | IAS; 2012 author PDF | Lemma A.1.5.11 | 806 (PDF 824); 805 (PDF 823) | Compactness is asserted for the descended root X′, not the arbitrary original root X. |
 | [#2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910) | IAS | Lemma A.2.6.9, observation (ii) | 822–823 | The intermediate subset in the proof needs to be **good**, not just small. The lemma statement is unchanged in the proposed reading. |
+| [#2881](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2881) | IAS | Remark A.2.9.10 | 836–837 (PDF 854–855) | The incoming colimit computes the latching object. The dual outgoing limit computes the matching object. If nonidentity right endomorphisms are allowed, the incoming slice must exclude equal endpoints. |
+| [#2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852) | IAS | Prop. A.2.9.14, Lemma A.2.9.17, Prop. A.2.9.19 | 837–841 (PDF 855–859) | A one-object category with endomorphism monoid ℕ passes the printed degree condition. It can have an empty earlier-factorization nerve and a failed stage pushout; a fixed-point-free action also obstructs the asserted lifting axiom. Exclude nonidentity endomorphisms in the distinguished classes for the strict Reedy setting. |
 | [#2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938) | IAS | Prop. A.3.1.10 | 854–856 | The proposed correction reverses the displayed tensor comparison so its direction matches the hom-set computation used in the proof. |
-| [#2949](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2949) | IAS | Lemma A.3.2.26 | 865–866 | A [Lean-checked counterexample in #2944](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2944#issuecomment-7884152869) shows that the fixed-object-function mapping-space corners need not be fibrant and the indicated vertical maps need not be fibrations. This does not refute A.3.2.24. |
+| [#2949](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2949) | IAS | Lemma A.3.2.26 | 865–866 | A [Lean-checked counterexample in #2944](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2944#issuecomment-7884152869) shows that the fixed-object-function mapping-space corners need not be fibrant and the indicated vertical maps need not be fibrations. This does not refute A.3.2.24. Reviewed [Shared draft 857](https://github.com/higher-category-formalization/lean-formalizations/pull/857) checks the fixed-label ordinary diagonal for supplied batched relative cell complexes. Retracts and the full theorem remain separate. |
+| [#2868](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2868) | IAS | Prop. A.3.3.9 (proof) | 873–874 (PDF 891–892) | The claim stands. Use the retract of restriction functors constructed with left Kan extensions and Beck–Chevalley mates; a raw restriction along either retraction need not preserve projective cofibrations. |
 
 ### Denis-Charles Cisinski — Higher Categories and Homotopical Algebra
 
@@ -122,7 +131,7 @@ The code column gives a declaration or a file within the named repository. Lean 
 | [#722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/722) | higher-topos-theory | `isLeftAnodyne_of_section_fixedHomotopy` | Compare a moving section with the fixed-section correction to [HTT 2.1.2.11](#chapters-1-and-2). |
 | [#2065](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2065) | higher-topos-theory | `exists_cartesianFibration_counterexample_of_fiberwise` | A finite example illustrates why the local criterion cannot be strengthened to a global one (HTT Remark 2.4.2.12). |
 | [#2348](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2348) | higher-topos-theory | `intervalCollapse_flatTensorOverUnit_counterexample` | Tensoring with the marked unit sends the interval collapse to a map that fails Cartesian equivalence (HTT Remark 3.1.4.5). |
-| [#2467](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2467) | higher-topos-theory | `isRightAnodyne_of_isPushout_of_isRightAnodyne_of_mono` | For [HTT 4.1.2.3](#chapters-3-to-5-and-appendix-a), require the comparison A′ ⨿_A B → B′ to be monic. The same issue treats pushout stability of cofinal maps in 4.1.2.7. |
+| [#2467](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2467) | higher-topos-theory | `isRightAnodyne_of_isPushout_of_isRightAnodyne_of_mono` | For [HTT 4.1.2.3](#chapter-4), the induced map of pushouts is cofinal under the printed hypotheses. If that induced map is also monic, it is right anodyne. The same issue treats pushout stability of cofinal maps in 4.1.2.7. |
 | [#2089](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2089) | higher-topos-theory | `isWeaklyContractible_initialFiber_of_isCartesianFibration` | Apply the [shared result](#lean-shared-library) to [HTT 5.3.2.6](#chapters-3-to-5-and-appendix-a). The right-fibration case also gives Kan. |
 
 ### Lean (Shared library)
