@@ -33,7 +33,6 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
-| [Hub #312](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/312)<br>Source correction | Prop. 2.1.2.5<br>TeX · chap2sec1-leftfib.tex L281–296 | `Reconcile the printed alternative in HTT Proposition 2.1.2.5` |
 | [Hub #355](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355)<br>Source correction | Prop. 2.1.2.11<br>IAS · 65 | `Reconcile the fiberwise homotopy hypothesis in HTT 2.1.2.11` |
 
 ##### Section 2.2
@@ -42,8 +41,6 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #1306](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1306)<br>Source correction | Lemma 2.2.3.7<br>IAS · 83 | `Correct the deformation retract fiber index in the IAS proof of HTT Lemma 2.2.3.7` |
 | [Hub #1289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1289)<br>Source correction | Cor. 2.2.3.14<br>IAS · 86–87 | `Correct the fibration direction in the IAS proof of HTT Corollary 2.2.3.14` |
-| [Hub #1037](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1037)<br>Source correction | 2.2.4.1<br>TeX · chap2sec2-equivalence.tex L841 | `Check the intermediate evaluation point in the pinned TeX proof of HTT 2.2.4.1` |
-| [Hub #1499](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1499)<br>Source correction | Lemma 2.2.5.2<br>TeX · chap2sec2-equivalence.tex L1242 | `Record the cubical inclusion wording in the pinned HTT 2.2.5.2 transcript` |
 
 ##### Section 2.3
 

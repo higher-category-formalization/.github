@@ -12,7 +12,7 @@ This reading guide groups reports by the passage or code they concern. A problem
 
 ### Jacob Lurie — Higher Topos Theory
 
-**IAS** denotes the [April 2017 PDF](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Pages refer to printed numbers unless marked PDF. **TeX** denotes the [fixed transcript at 38bec533](https://github.com/mjdonovan/HTT/tree/38bec533b6c3f80180a4d33425dd329e21602a67). Line numbers locate transcript reports where the printed wording remains uncertain.
+**IAS** denotes the [April 2017 PDF](https://www.math.ias.edu/~lurie/papers/HTT.pdf). Pages refer to printed numbers unless marked PDF.
 
 Use the GitHub issue number as the report ID and the original proposition, lemma, or section number to locate the passage. Titles of new source reports should identify the book, the passage, and the issue in one line. Use `source:erratum` for reports about the source text, not for implementation-only problems.
 
@@ -36,7 +36,6 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
-| [#312](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/312) | TeX | Prop. 2.1.2.5 | chap2sec1-leftfib.tex L281–296 | A discrete two-point example tests whether left fibrancy alone suffices for the relative comparison. |
 | [#355](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355) | IAS | Prop. 2.1.2.11 | 65 | A homotopy over the base can move the section. The lifting square needs it fixed throughout. [Lean example](#lean-htt-book) |
 
 ##### Section 2.2
@@ -45,8 +44,6 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | --- | --- | --- | --- | --- |
 | [#1306](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1306) | IAS | Lemma 2.2.3.7 | 83 | The final face begins at n−i, so the retraction should use the fiber over n−i. |
 | [#1289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1289) | IAS | Cor. 2.2.3.14 | 86–87 | The lifting argument on p. 87 concerns a contravariant fibration. |
-| [#1037](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1037) | TeX | 2.2.4.1 | chap2sec2-equivalence.tex L841 | Evaluating at x instead of y makes the target of f′ match the source of f″. |
-| [#1499](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1499) | TeX | Lemma 2.2.5.2 | chap2sec2-equivalence.tex L1242 | In dimension two the cube inclusion is an endpoint of an interval. It fails a lift required of a trivial fibration. |
 
 ##### Section 2.3
 

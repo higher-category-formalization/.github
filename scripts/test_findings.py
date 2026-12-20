@@ -11,6 +11,13 @@ def item(title, number=1):
 
 
 class IndexTests(unittest.TestCase):
+    def test_transcript_only_reports_are_excluded_by_repository_and_number(self):
+        rows = {(f.HUB, n): item("Source correction", n) for n in (312, 1037, 1499)}
+        rows["another", 312] = item("Source correction", 312)
+        result = f.render(rows)
+        self.assertNotIn(f"/{f.HUB}/issues/", result)
+        self.assertIn("/another/issues/312", result)
+
     def test_idempotence_safety_and_disclaimer(self):
         rows = {(f.HUB, 625): item("Counterexample"), ("another", 625): item("Missing hypothesis"),
                 (f.HUB, 89): item("Rzk bug | `x`\n<!-- findings:end --> [bad](url)")}

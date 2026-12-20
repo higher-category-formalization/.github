@@ -9,6 +9,12 @@ from urllib.parse import urlencode
 ORG = "higher-category-formalization"
 HUB = "synthetic-and-analytic-higher-categories"
 PAGE = Path("profile/FINDINGS.md")
+# The April 9, 2017 IAS edition of HTT already has the correct wording.
+TRANSCRIPT_ONLY = {
+    (HUB, 312),   # 2.1.2.5 requires i anodyne in the second alternative.
+    (HUB, 1037),  # 2.2.4.1 evaluates both maps at x.
+    (HUB, 1499),  # 2.2.5.2 calls the cube inclusion a trivial cofibration.
+}
 TOPICS = {
     "Counterexample": ("counterexample", "false as stated"),
     "Assumptions": ("missing hypothesis", "missing assumption", "missing hypotheses"),
@@ -73,6 +79,8 @@ def safe_title(title):
 def render(records):
     rows = {}
     for repo, number in sorted(records, key=lambda k: (k[0], -k[1])):
+        if (repo, number) in TRANSCRIPT_ONLY:
+            continue
         item = records[repo, number]
         category = topic(repo, item)
         if not category:
