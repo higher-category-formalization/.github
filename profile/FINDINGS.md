@@ -63,7 +63,7 @@ and include the edition and page where relevant.
 | [Hub #2159](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2159)<br>Source correction | Lemma 2.4.6.2<br>IAS · 136 | `Lemma 2.4.6.2 refers to the filler before it is introduced` |
 | [Hub #1789](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1789)<br>Source correction | Def. 2.4.7.2 and Lemma 2.4.7.5<br>IAS · 140 | `Read S for T in HTT Definition 2.4.7.2 and the proof of Lemma 2.4.7.5` |
 | [Hub #2123](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2123)<br>Source correction | Prop. 2.4.7.7 and Lemma 2.4.7.8<br>IAS · 141 | `Correct the targets in 2.4.7.7 and 2.4.7.8 (IAS p. 141)` |
-| [Hub #1869](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1869)<br>Source correction | Prop. 2.4.7.10<br>PDF, date unspecified · 142 | `Read D × C for C × D in HTT Proposition 2.4.7.10; its proof's filtration fails for n ≥ 2` |
+| [Hub #1869](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1869)<br>Source correction | Prop. 2.4.7.10<br>IAS · 142 (PDF 160) | `Read D × C for C × D in HTT Proposition 2.4.7.10; its proof's filtration fails for n ≥ 2` |
 
 #### Chapter 3
 
@@ -88,7 +88,7 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
-| [Hub #3006](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3006)<br>Source correction | HTT 3.3.1.6 | `HTT 3.3.1.6 proof should say contravariant equivalence` |
+| [Hub #3006](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3006)<br>Source correction | Cor. 3.3.1.6<br>IAS · 208–209 | `HTT 3.3.1.6 proof should say contravariant equivalence` |
 
 #### Chapter 4
 
@@ -106,12 +106,25 @@ and include the edition and page where relevant.
 | [Hub #2091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2091)<br>Source correction | After Def. 4.2.2.1<br>IAS · 243 | `Fix the functor formula for the relative fat undercategory (4.2.2.1)` |
 | [Hub #2033](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2033)<br>Source correction | Lemma 4.2.2.3<br>IAS · 243–244 | `The filtration in the proof of Lemma 4.2.2.3 is not by horn pushouts for n ≥ 2` |
 
+##### Section 4.3
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3120](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3120)<br>Source correction | Remark 4.3.1.2<br>IAS · 261 | `Remark 4.3.1.2, second paragraph, needs D to be an ∞-category` |
+
 #### Chapter 5
+
+##### Section 5.1
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3131](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3131)<br>Source correction | Lemma 5.1.5.4<br>IAS · 326 | `Variance in the proof of Lemma 5.1.5.4` |
 
 ##### Section 5.2
 
 | Issue | Passage | Report |
 | --- | --- | --- |
+| [Hub #3062](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3062)<br>Source correction | Lemma 5.2.6.7<br>IAS · 364 | `Yoneda target in the proof of Lemma 5.2.6.7` |
 | [Hub #2959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959)<br>Source correction | Prop. 5.2.8.17 (proof)<br>IAS · 378 (PDF 396) | `Swap the factor subscript in Proposition 5.2.8.17` |
 
 ##### Section 5.3
@@ -131,14 +144,53 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #2873](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2873)<br>Source correction | Lemma 5.4.5.11<br>IAS · 440–441 (PDF 458–459) | `Size hypothesis and proof in Lemma 5.4.5.11` |
 | [Hub #2872](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2872)<br>Source correction | Lemma 5.4.5.13 and Cor. 5.4.6.7 (proofs)<br>IAS · 441, 448 (PDF 459, 466) | `Constant endpoint missing in 5.4.5.13 and 5.4.6.7` |
+| [Hub #3039](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3039)<br>Source correction | Lemma 5.4.6.4<br>IAS · 446 | `Target undercategory in the proof of Lemma 5.4.6.4` |
+| [Hub #3052](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3052)<br>Source correction | Lemma 5.4.6.5<br>IAS · 447 | `Cofinality rank in the last sentence of the proof of Lemma 5.4.6.5` |
+| [Hub #3053](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3053)<br>Source correction | Props. 5.4.6.6 and 5.5.3.12<br>IAS · 447, 469 | `Domain of the projection tests in Propositions 5.4.6.6 and 5.5.3.12` |
+
+##### Section 5.5
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3181](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3181)<br>Source correction | Lemma 5.5.2.1<br>IAS · 462–463 | `Lemma 5.5.2.1 uses the wrong variance for the Yoneda restriction` |
+| [Hub #3104](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3104)<br>Source correction | Lemmas 5.5.4.3–4<br>IAS · 474–475 | `HTT 5.5.4.3–5.5.4.4 need strict κ ＜ τ in addition to the cardinal-power bound` |
+
+#### Chapter 6
+
+##### Section 6.2
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3163](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3163)<br>Source correction | Construction 6.2.2.9<br>IAS · 580 | `Construction 6.2.2.9 labels the final plus arrow π! instead of ρ!` |
+| [Hub #3080](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3080)<br>Source correction | Prop. 6.2.3.7(3)<br>IAS · 588 | `Functor direction in Proposition 6.2.3.7(3)` |
+| [Hub #3143](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3143)<br>Source correction | Remark 6.2.3.8<br>IAS · 588 | `Remark 6.2.3.8: the base change of f should map to S, not X` |
+
+##### Section 6.5
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3085](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3085)<br>Source correction | Lemma 6.5.2.3<br>IAS · 666–667 | `Conclusion of Lemma 6.5.2.3 should read 𝒞′-localization of C` |
 
 #### Chapter 7
+
+##### Section 7.1
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3103](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3103)<br>Source correction | Lemma 7.1.4.1(2)<br>IAS · 698 | `Empty finite subset in Lemma 7.1.4.1(2)` |
 
 ##### Section 7.2
 
 | Issue | Passage | Report |
 | --- | --- | --- |
-| [Hub #3013](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3013)<br>Source correction | HTT Lemma 7.2.4.12 | `HTT Lemma 7.2.4.12 Heyting dimension bound should be ＜ m - k instead of ＜ m - 1 - k` |
+| [Hub #3184](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3184)<br>Source correction | Prop. 7.2.2.4(2)<br>IAS · 725 | `Proposition 7.2.2.4 repeats U(S) in the product factors` |
+| [Hub #3013](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3013)<br>Source correction | Lemma 7.2.4.12<br>IAS · 744–745 | `HTT Lemma 7.2.4.12 Heyting dimension bound should be ＜ m - k instead of ＜ m - 1 - k` |
+
+##### Section 7.3
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130)<br>Source correction | Lemma 7.3.5.1 and Thm. 7.3.5.2<br>IAS · 777–778 | `HTT 7.3.5.1–7.3.5.2 display the compact-open restriction arrows in reverse` |
 
 #### Appendix A
 
@@ -153,9 +205,9 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
-| [Hub #2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910)<br>Source correction | Lemma A.2.6.9, observation (ii)<br>IAS · 822–823 | `Good subset omitted from observation (ii) of A.2.6.9` |
+| [Hub #2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910)<br>Source correction | Lemma A.2.6.9, observations (ii)–(iii)<br>IAS · 822–823 | `Good subset omitted from observation (ii) of A.2.6.9` |
 | [Hub #2881](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2881)<br>Source correction | Remark A.2.9.10<br>IAS · 836–837 (PDF 854–855) | `Latching colimit in Remark A.2.9.10` |
-| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | Prop. A.2.9.14, Lemma A.2.9.17, Prop. A.2.9.19<br>IAS · 837–841 (PDF 855–859) | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` |
+| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | Props. A.2.9.14, A.2.9.19 and Lemmas A.2.9.17, A.2.9.20<br>IAS · 837–842 (PDF 855–860) | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` |
 
 ##### Section A.3
 
@@ -164,6 +216,11 @@ and include the edition and page where relevant.
 | [Hub #2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938)<br>Source correction | Prop. A.3.1.10<br>IAS · 854–856 | `Reverse the tensor mate in Proposition A.3.1.10` |
 | [Hub #2949](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2949)<br>Source correction | Lemma A.3.2.26<br>IAS · 865–866 | `Lemma A.3.2.26 can have nonfibrant mapping-space corners and nonfibrational vertical maps` |
 | [Hub #2868](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2868)<br>Source correction | Prop. A.3.3.9 (proof)<br>IAS · 873–874 (PDF 891–892) | `Clarify the retract step in the proof of A.3.3.9` |
+| [Hub #3109](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3109)<br>Source correction | Remark A.3.5.8<br>IAS · 894 | `Test incomparable marked ranks in the lower-chart localization colimit (HTT A.3.5.8)` |
+| [Hub #3176](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3176)<br>Source correction | Prop. A.3.5.10<br>IAS · 895 | `Test the target of the homotopy colimit at a terminal rank (A.3.5.10)` |
+| [Hub #3093](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3093)<br>Source correction | Def. A.3.6.5<br>IAS · 899 | `Unspecified strong cofibrancy in Definition A.3.6.5` |
+| [Hub #3091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3091)<br>Source correction | Prop. A.3.6.10<br>IAS · 900 | `Target of the final homotopy-category arrow in Proposition A.3.6.10` |
+| [Hub #3100](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3100)<br>Source correction | Lemma A.3.6.14<br>IAS · 902 | `Variance of G in Lemma A.3.6.14` |
 
 ### Denis-Charles Cisinski — Higher Categories and Homotopical Algebra
 
@@ -218,12 +275,3 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/README.md#code-references)<br>rzk-lean-core | `Check invariant conversion traces and replay the upstream variance counterexamples` |
 | [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` |
-
-## Unclassified
-
-| Issue | Topic | Report |
-| --- | --- | --- |
-| [Hub #3062](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3062) | Source correction | `Yoneda target in the proof of Lemma 5.2.6.7` |
-| [Hub #3053](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3053) | Source correction | `Domain of the projection tests in Propositions 5.4.6.6 and 5.5.3.12` |
-| [Hub #3052](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3052) | Source correction | `Cofinality rank in the last sentence of the proof of Lemma 5.4.6.5` |
-| [Hub #3039](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3039) | Source correction | `Target undercategory in the proof of Lemma 5.4.6.4` |

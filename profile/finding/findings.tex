@@ -211,6 +211,9 @@ For $r:T\to S$, the composite $re$ gives the base edge. The defining
 bijection for $T$ then turns $e$ into a map $\D^1\times_S X\to Y$
 over $S$, hence a map to $\D^1\times_S Y$ over $\D^1$.
 
+\entry{Corollary 3.3.1.6, pp.~208--209}{\#3006}
+The gap map $W\to W'$ between the original and replacement pullbacks is a \emph{contravariant} equivalence. The proof compares fibers of right fibrations by Corollary 2.2.3.13; the printed statement already specifies the contravariant model structure.
+
 \entry{Corollary 4.1.2.3, p.~229}{\#2467, \#2567}
 The assumption that “$u$ and $v$ are monomorphisms” does not ensure
 that the map of pushouts is monic. Write $I=\D^1$ and $t:*\to I$
@@ -235,21 +238,6 @@ monic. The inclusion of $A'$ is a pushout of $f$, and its composite
 with $c$ is $f'$. Right anodyne cancellation gives the result for $c$.
 The map of pushouts now factors by first pushing out $f''$ and then $c$.
 
-\entry{Proposition 5.2.8.17, p.~378}{\#2959}
-Write $f=s_R(f)s_L(f)$. The degenerate factorization $(f,\id)$ for an
-arrow in the left class forces $s_R(f)$ to be invertible. Replace $s_L$
-by $s_R$ both after that triangle and in criterion $(*)$. The dual
-criterion for the right class tests the left factor. A non-bijective
-surjection followed by an identity in sets distinguishes the two
-tests. The proposition is unchanged.
-
-\entry{Remark 5.3.1.6, p.~382}{\#2410}
-For “the simplicial $n$-sphere $\partial\D^n$” read $\partial\D^{n+1}$.
-Its realization is the boundary of an $(n+1)$-ball. At $n=0$ the two
-vertices of $\partial\D^1$ encode two choices, while $\partial\D^0$
-is empty.
-
-\section*{6. Joins, horns and filtered categories}
 \entry{HTT 4.2.1.6 and 4.2.2.1, pp.~241--243}{\#2024, \#2091}
 A map $Y\to X^{p/}$ represents a map $K\diamond Y\to X$ extending
 $p:K\to X$. Thus a left anodyne inclusion $A_0\subset A$ acts in
@@ -276,6 +264,9 @@ absent from $B\cup\sigma_2$, although $\Lambda^3_1$ requires it.
 The same last-face test works for $0<k<n$. A repair must account
 for the prism over the missing face before using these inner horns.
 
+\entry{Remark 4.3.1.2, p.~261}{\#3120}
+The second paragraph uses Proposition 2.1.2.1 for $\mathcal D\to\D^0$, requiring $\mathcal D$ to be an $\infty$-category. Take $f=\id_{\Lambda^2_1}$ and the cone on the empty diagram at $0$. The slice projection has no lift of $1\to2$ starting at $0\to1$: there is no triangle on $0,1,2$. Thus the left-fibration claim can fail. The first paragraph's equivalence criterion for $f$-colimits does not need the added assumption.
+
 \entry{Lemma 4.4.2.1, p.~295}{\#2390}
 The right-hand square has initial span on $\{y,z,y'\}$, so the
 undercategory on the right of $\psi$ should restrict to that span.
@@ -286,6 +277,27 @@ point of the span use itself). The cofinal monomorphism gives
 the required trivial fibration of undercategories. The pasting
 criterion is unchanged.
 
+\entry{Lemma 5.1.5.4, p.~326}{\#3131}
+In the proof of $(1)\Leftrightarrow(3)$ read \emph{covariant}. The numbered condition and the limit test with left fibrations in Corollary 3.3.3.4 already have this variance.
+
+\entry{Lemma 5.2.6.7, p.~364}{\#3062}
+Both proof descriptions of the functor being extended should use $j_{\mathcal C'} f$. Here $f$ lands in $\mathcal C'$, the composite $H G$ has domain $\mathcal P(\mathcal C')$, and the equation $Fj_{\mathcal C}\simeq j_{\mathcal C'}f$ already has the correct types.
+
+\entry{Proposition 5.2.8.17, p.~378}{\#2959}
+Write $f=s_R(f)s_L(f)$. The degenerate factorization $(f,\id)$ for an
+arrow in the left class forces $s_R(f)$ to be invertible. Replace $s_L$
+by $s_R$ both after that triangle and in criterion $(*)$. The dual
+criterion for the right class tests the left factor. A non-bijective
+surjection followed by an identity in sets distinguishes the two
+tests. The proposition is unchanged.
+
+\entry{Remark 5.3.1.6, p.~382}{\#2410}
+For “the simplicial $n$-sphere $\partial\D^n$” read $\partial\D^{n+1}$.
+Its realization is the boundary of an $(n+1)$-ball. At $n=0$ the two
+vertices of $\partial\D^1$ encode two choices, while $\partial\D^0$
+is empty.
+
+\section*{6. Joins, horns and filtered categories}
 \entry{Lemma 5.3.1.14, p.~384}{\#1974}
 An attaching map $\partial\D^n\to K'$ can identify vertices. For the
 simplicial circle $\D^1/\partial\D^1$ both endpoints attach to one
@@ -339,6 +351,15 @@ In part (2), it is the test $K'$, not $K$, that is assumed weakly
 contractible. See Yonatan Harpaz's replacement proof, linked in the
 issue. The cited uses in the book take $K=\D^0$.
 
+\entry{Lemma 5.4.6.4, p.~446}{\#3039}
+In the proof square the lower right corner is $\mathcal J_{(fq)|_{K'}/}$. The left column is in $\mathcal I$; the right column, including after restriction, is in $\mathcal J$. No change to the cardinal hypotheses is needed.
+
+\entry{Lemma 5.4.6.5, p.~447}{\#3052}
+The final use of Lemma 5.4.6.3 uses $\kappa$-cofinality of $u,v$, supplied by 5.4.6.4 and 5.4.5.11, together with the distinct $\tau$-small bound on the colimits. Read $\kappa$-cofinal in that sentence.
+
+\entry{Propositions 5.4.6.6 and 5.5.3.12, pp.~447, 469}{\#3053}
+The two tests use $p'f,q'f$ where $p',q'$ start at $\mathcal X'$. Use $f:\mathcal C\to\mathcal X'$ in both statements and the first proof's continuity criterion; the special case is $f=\id_{\mathcal X'}$.
+
 \entry{Lemma 5.4.5.13 and Corollary 5.4.6.7, pp.~441, 448}{\#2872}
 The printed pullback fixes only one end of $K\times\D^1$.
 Use restriction to both ends, with target
@@ -352,6 +373,41 @@ single cone vertex; reverse the test using $(0,1)\to(1,1)$
 for the other variance. The correction concerns the proof
 diagrams, not a counterexample to either conclusion. The issue
 credits Giulio Lo Monaco and David Yang for the diagnosis and repair.
+
+\entry{Lemma 5.5.2.1, pp.~462--463}{\#3181}
+The printed composite uses $\Map(f,-)$. Take $S=\D^0$, $f=\varnothing$: the Yoneda vertex is $*$, so $\Map(\varnothing,*)\simeq *$, not $\varnothing$. The typed composite is
+\[
+ S\xrightarrow{\,y^{\mathrm{op}}\,}\mathcal P(S^{\mathrm{op}})^{\mathrm{op}}
+   \xrightarrow{\Map(-,f)}\widehat{\mathcal S}.
+\]
+Yoneda identifies the value at $s$ with $f(s)$ naturally. In the proof, $\phi^{\mathrm{op}}$ must start at $S$ and the presheaf model must have target $\mathcal P(S^{\mathrm{op}})$. Proposition 5.5.2.2 already uses the corrected composite.
+
+\entry{Lemmas 5.5.4.3--4, pp.~474--475}{\#3104}
+The printed sharp-bound relation allows $\tau=\kappa$ when $\kappa$ is strongly inaccessible (Remark A.2.6.4). Index by the ordinal $\kappa$, take $X_\alpha=*$ and $Y_\alpha=\{0,1\}$ discrete, and use the constant-at-$0$ transition on $Y$ for each strict inequality. The maps $*\to Y_\alpha$ pick $0$. The colimit is an equivalence, but any nonempty $\kappa$-small $\kappa$-filtered subposet has a greatest element, where the original map is not an equivalence. This also gives the one-map counterexample for 5.5.4.4. Add $\kappa<\tau$; Book PR 1029 checks the corrected 5.5.4.3 and the equality obstruction. The downstream argument in 5.5.4.2 can choose $\tau$ strictly larger.
+
+\entry{Construction 6.2.2.9, p.~580}{\#3163}
+The last arrow is $\rho_!$, so $\mathcal F^\dagger=\rho_!\pi_* e^*(\mathcal F)$. The middle functor $\pi_*$ lands in $\mathcal P(\operatorname{Cov}(\mathcal C))$, which is exactly the source of $\rho_!$. Book PR 1076 uses this typed composite.
+
+\entry{Proposition 6.2.3.7(3), p.~588}{\#3080}
+The functor in (3) goes from $\mathcal X$ to $\mathcal Y$. Its left exactness preserves the \v{C}ech nerve and its colimit preservation preserves the resolution, in that direction. This is separate from the projection in the next remark.
+
+\entry{Remark 6.2.3.8, p.~588}{\#3143}
+Replace $X\times_T S\to X$ by $X\times_T S\to S$. For $X=T$ a discrete two-point space and $f=\id_X$, take $S=*$ over one point. The projection to $S$ is the identity; the projection to $X$ is not even surjective on components. The geometric-morphism notation in the same remark is not part of this correction.
+
+\entry{Lemma 6.5.2.3, pp.~666--667}{\#3085}
+Read that $C'$ is a $\mathcal C'$-localization of $C$. In $\D^1\times\D^1\to\D^1$ (second projection), take the full subcategory on pairs with first coordinate $1$. The fiber map $(0,0)\to(1,0)$ is a localization onto that full subcategory in its fiber, not an equivalence. The printed proof's last line has the intended local objects.
+
+\entry{Lemma 7.1.4.1(2), p.~698}{\#3103}
+Restrict $V_0$ to nonempty finite subsets. If $V_0=\varnothing$, its nerve factors through every $F'(U')$, so (2) requires $U'\le U$ for every $U'$. The natural numbers with their least element and the principal simplicial presheaf at $1$ meet the hypotheses but have no greatest element. Lemma 7.1.5.2 uses nonempty support tests.
+
+\entry{Proposition 7.2.2.4(2), p.~725}{\#3184}
+The prose repeats $U(S)$. Use $U(S)\times U(S')$, since the two faces meet at a vertex whose value is terminal. For the nerve of the group of order two, take $[3]$ split into $\{0,1\}$ and $\{1,2,3\}$. Restriction to the two faces gives $2\cdot4=8$ choices; the repeated product only has $4$. Book PR 1011 uses the two distinct maps.
+
+\entry{Lemma 7.2.4.12, pp.~744--745}{\#3013}
+On the one-point space, the discrete two-point sheaf is strongly $0$-connective: a boundary of dimension at least one maps constantly when it is connected, and for $\partial\D^1$ one may remove the point. For $m=1$, send the two boundary vertices of $\D^1$ to distinct points. The printed bound $<m-1-k=0$ forces the exceptional set to be empty, where no extension exists. The proposed bound $<m-k$ matches Definition 7.2.4.8 and the compact-open application in 7.2.4.13. That definition tests compact open $U$; the printed lemma does not repeat that restriction. This argument does not extend the repair to arbitrary open $U$.
+
+\entry{Lemma 7.3.5.1 and Theorem 7.3.5.2, pp.~777--778}{\#3130}
+The presheaf is contravariant. In both hypotheses the pullback square starts at $\mathcal F(U\cup V)$, maps to $\mathcal F(U)$ and $\mathcal F(V)$, and ends at $\mathcal F(U\cap V)$. The final proof square of 7.3.5.1 is already oriented this way.
 
 \section*{HTT, Appendix A}
 \entry{Example A.1.5.4, p.~800}{\#2761}
@@ -377,6 +433,10 @@ containing the seed $B_0$ to be good. Condition $(2'_\tau)$ is used
 to keep the canonical root map in the specified class of weak
 equivalences at each alternating enlargement. Smallness alone
 does not do so. The statement of the lemma need not change.
+
+In observation (iii), the cobase change is the bottom horizontal
+leg $Y(B')\to Y(B\cup B')$, not a vertical map. This is also the
+leg used by the following composite from $X$.
 
 \entry{Remark A.2.9.10, pp.~836--837}{\#2881}
 An incoming colimit computes $L_J(X)$, not $M_J(X)$. In the
@@ -414,6 +474,20 @@ lift obstructs the printed injective comparison A.2.9.22(ii).
 The stricter Reedy framework excludes nonidentity distinguished
 endomorphisms. Book PR 866 verifies the bounded obstruction,
 not the unrestricted theorem.
+
+For A.2.9.20 alone reverse the choice: all maps are right and only
+identities are left. The right slice has objects $n\in\mathbb N$
+and arrows $n\to m$ for $m\le n$. Its positive sieve and full
+slice have terminal elements $1$ and $0$. Let $F$ be empty and
+$G$ a two-point set with every positive endomorphism acting by the
+constant map to zero. The original relative latching map is the
+empty inclusion, but the sieve comparison is $G(1)$, not injective.
+The proposed extra assumption is that all distinguished right
+endomorphisms are identities. In the induction on p.~842 read
+\emph{cofibration}, not equivalence: already on a singleton
+Reedy index and with empty smaller sieve, the comparison can be
+$\varnothing\to\D^0$ in the Kan--Quillen model structure.
+Hub work unit 3202 tracks the strengthened comparison.
 
 \entry{Proposition A.3.1.10, pp.~854--856}{\#2938}
 With only the right adjoint $G$ enriched, its action on mapping
@@ -468,6 +542,24 @@ $f$-unit. This explains both clauses without assuming that
 restriction along either retraction preserves cofibrations.
 The proposition stands. See David Yang's question and
 Yonatan Harpaz's argument linked in the issue.
+
+\entry{Remark A.3.5.8, p.~894}{\#3109}
+Use integer-module enrichment with the trivial base model structure and two incomparable ranks. Give each identity object scalar endomorphisms and put the zero module off the diagonal. The map from the tensor unit $\mathbb Z$ into the zero module still classifies a zero morphism. A mark on it belongs to neither chart. The local attachments preserve the charts, but inverting the zero morphism globally forces both identities to be zero. Shared PR 868 checks this obstruction; connected support is a sufficient condition for the strict comparison in the separate Shared PR 869. This does not settle derived gluing.
+
+\entry{Proposition A.3.5.10, p.~895}{\#3176}
+The prose names $\mathcal C$, whereas the display and the proof name $\mathcal C[W^{-1}]$. Index by one rank, use the walking arrow in set enrichment, and mark its arrow. The homotopy colimit is the sole localized chart, with one isomorphism class; the unlocalized walking arrow has two. Shared PR 871 checks the terminal-stage comparison and the invariant in the localization. This identifies the intended target but does not establish the general derived comparison.
+
+\entry{Def. A.3.6.5, p.~899}{\#3093}
+The proposed reading of \emph{strongly cofibrant} for $F'$ is \emph{projectively cofibrant}. In the proof of A.3.6.10 the two tensor diagrams have this property by the left Quillen property; a projective fibrant replacement by a trivial cofibration preserves it. This is a terminology clarification.
+
+\entry{Proposition A.3.6.10, p.~900}{\#3091}
+The final arrow is postcomposition by $P\to X$. Its codomain is $\operatorname{Hom}_{\mathrm h\mathbf A}([W]\times[Y],[X])$, as in the mapping-space comparison after the page break. The statement is unchanged.
+
+\entry{Lemma A.3.6.14, p.~902}{\#3100}
+Use $G:A^{\mathrm{op}}\to\mathbf A$ to match $\pi:B\to A^{\mathrm{op}}$. Then $\pi^*G=G\pi$, and the slice over the first coordinate in $A^{\mathrm{op}}$ has $a\le a_0$ in $A$, as used in the proof.
+
+\entry{Lemma A.3.7.1, p.~908}{\#3069}
+The second pushout in the proof is $P=A\amalg_{A'}Y$, formed from $f:A'\to A$ and $u:A'\to Y$. Its leg equality gives the required factorization after fibrant replacement. The inclusion $Y\to P$ is a weak equivalence by left properness. Neither the first pushout nor the statement changes. The source correction is recorded in the review of the now integrated Book PR 1010.
 
 \newpage
 \entry{D.-C. Cisinski, Higher Categories and Homotopical Algebra}{\#1908}
