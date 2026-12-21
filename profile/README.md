@@ -10,20 +10,14 @@ We also formalize Jacob Lurie’s [*Higher Topos Theory*](https://github.com/hig
 
 [![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 
-[Book counts at Hub revision `c0d4299f`](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/c0d4299ffcb5a310a5e302c57f9edca18f9299a1/okf/generated/progress.md#higher-topos-theory-in-lean) · [Latest chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
+[Latest book counts and chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 
-| Higher Topos Theory | Proved in Lean | Reused | Covered | Coverage |
-| --- | ---: | ---: | ---: | ---: |
-| Chapters 1–7 and Appendix A | 686 | 60 | 746 / 1,730 | 43.1% |
-
-### Other Projects
-
-The two Lean book counts use the same [snapshot](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/c0d4299ffcb5a310a5e302c57f9edca18f9299a1/okf/generated/progress.md#riehlverity-and-cisinski-in-lean) as the HTT table.
+## Other Projects
 
 | Project | Status | What you can read or check |
 | --- | --- | --- |
-| [Riehl–Verity](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Partial Lean coverage | [*Elements of ∞-Category Theory*](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean) covers 125 of 1,097 entries, including 53 reused results. |
-| [Cisinski](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9) | Partial Lean coverage | [*Higher Categories and Homotopical Algebra*](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean) covers 51 of 848 entries, including 45 reused results. |
+| [Riehl–Verity](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Partial Lean coverage | [*Elements of ∞-Category Theory*](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean) |
+| [Cisinski](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9) | Partial Lean coverage | [*Higher Categories and Homotopical Algebra*](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean) |
 | [Rzk libraries](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/30) | New proofs and definitions paused | [Existing proofs](https://github.com/higher-category-formalization/rzk-formalizations) include the final-object example. [Verification records](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#rzk-verification-evidence) track the checks. |
 | [Directed type theory (DTT)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/directed-type-theory/index.md) | Active | The [C1 implementation roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/directed-type-theory/implementation-roadmap.md) connects the rules of the theory to an independent verifier in Lean. |
 | [mRsk](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1982) | Active | The [compiler](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1090) targets C1. [Soundness](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/530) and [proof transfer](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31) remain open. |
