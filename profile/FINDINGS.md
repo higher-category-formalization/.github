@@ -314,3 +314,9 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/README.md#code-references)<br>rzk-lean-core | `Check invariant conversion traces and replay the upstream variance counterexamples` |
 | [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` |
+
+## Unclassified
+
+| Issue | Topic | Report |
+| --- | --- | --- |
+| [Hub #3427](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3427) | Source correction | `The enriched small-object factorization in Remark A.1.2.6 needs an extra hypothesis` |
