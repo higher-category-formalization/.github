@@ -154,6 +154,8 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #3181](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3181)<br>Source correction | Lemma 5.5.2.1<br>IAS · 462–463 | `Lemma 5.5.2.1 uses the wrong variance for the Yoneda restriction` |
 | [Hub #3104](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3104)<br>Source correction | Lemmas 5.5.4.3–4<br>IAS · 474–475 | `HTT 5.5.4.3–5.5.4.4 need strict κ ＜ τ in addition to the cardinal-power bound` |
+| [Hub #3232](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3232)<br>Source correction | HTT Lemma 5.5.5.10 | `HTT Lemma 5.5.5.10 needs saturation in the slice conclusion` |
+| [Hub #3225](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3225)<br>Source correction | HTT Remark 5.5.6.27 | `HTT Remark 5.5.6.27 needs a Postnikov pretower in the converse` |
 
 #### Chapter 6
 
@@ -191,6 +193,7 @@ and include the edition and page where relevant.
 | Issue | Passage | Report |
 | --- | --- | --- |
 | [Hub #3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130)<br>Source correction | Lemma 7.3.5.1 and Thm. 7.3.5.2<br>IAS · 777–778 | `HTT 7.3.5.1–7.3.5.2 display the compact-open restriction arrows in reverse` |
+| [Hub #3240](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3240)<br>Source correction | HTT Remark 7.3.1.17 | `HTT Remark 7.3.1.17 is false for arbitrary topological spaces` |
 
 #### Appendix A
 
@@ -221,6 +224,7 @@ and include the edition and page where relevant.
 | [Hub #3093](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3093)<br>Source correction | Def. A.3.6.5<br>IAS · 899 | `Unspecified strong cofibrancy in Definition A.3.6.5` |
 | [Hub #3091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3091)<br>Source correction | Prop. A.3.6.10<br>IAS · 900 | `Target of the final homotopy-category arrow in Proposition A.3.6.10` |
 | [Hub #3100](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3100)<br>Source correction | Lemma A.3.6.14<br>IAS · 902 | `Variance of G in Lemma A.3.6.14` |
+| [Hub #3253](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3253)<br>Source correction | HTT A.3.2.17 | `Source erratum for the all-cofibrancy inference in HTT A.3.2.17` |
 
 ### Denis-Charles Cisinski — Higher Categories and Homotopical Algebra
 
@@ -275,3 +279,15 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/README.md#code-references)<br>rzk-lean-core | `Check invariant conversion traces and replay the upstream variance counterexamples` |
 | [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` |
+
+## Unclassified
+
+| Issue | Topic | Report |
+| --- | --- | --- |
+| [Hub #3300](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3300) | Source correction | `The ω-compactness claims in Corollary 5.5.7.4(3) and (5) fail for n = −1` |
+| [Hub #3298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3298) | Source correction | `Use κ-compact in the retract criterion of Corollary 5.5.7.3(5)` |
+| [Hub #3291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3291) | Source correction | `The shifted square in the proof of Lemma 5.5.9.8 omits the empty old family` |
+| [Hub #3281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3281) | Source correction | `The literal closed-support subcomplex in Lemma 7.1.5.2 need not be Kan` |
+| [Hub #3278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3278) | Source correction | `Use a projective trivial fibration in the proof of Lemma A.3.4.15` |
+| [Hub #3252](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3252) | Source correction | `Mixed support map in the proof of Lemma 5.5.9.7 need not be a monomorphism` |
+| [Hub #3250](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3250) | Source correction | `Connectivity indices in the proof of Lemma 6.5.2.7` |
