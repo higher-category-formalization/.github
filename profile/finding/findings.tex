@@ -211,6 +211,12 @@ For $r:T\to S$, the composite $re$ gives the base edge. The defining
 bijection for $T$ then turns $e$ into a map $\D^1\times_S X\to Y$
 over $S$, hence a map to $\D^1\times_S Y$ over $\D^1$.
 
+\entry{Remark 3.2.5.3, p.~196}{\#3384}
+The canonical map is $M^{\mathrm{op}}(\phi)\to N_f(I)$ over $\D^n$: restrict a simplex and transport it to the value at the last vertex of the restriction. Each strict vertex fiber is identified with the corresponding diagram value. For the vertex-zero inclusion $\D^0\to\D^1$, the comparison is $\Lambda^2_1\hookrightarrow\D^2$ with base labels $(0,1,1)$. The only reverse map over the base collapses the fiber over $1$. Book PR 786 implements the corrected map and fiber isomorphisms, not the literal direction.
+
+\entry{Remark 3.2.5.14, pp.~199--200}{\#3349}
+The marked base-change square must have $(\mathrm{Set}_{\D}^{+})_{/N(C)}$ as its lower-right corner. The left adjoint in Remark 3.2.5.13 already has this domain; an ordinary category $C$ does not itself supply the simplicial base. The unmarked diagram in Remark 3.2.5.8 agrees.
+
 \entry{Corollary 3.3.1.6, pp.~208--209}{\#3006}
 The gap map $W\to W'$ between the original and replacement pullbacks is a \emph{contravariant} equivalence. The proof compares fibers of right fibrations by Corollary 2.2.3.13; the printed statement already specifies the contravariant model structure.
 
@@ -263,6 +269,14 @@ contains $(1,1)$, which $\sigma_2$ lacks. Thus $d_3\sigma_1$ is
 absent from $B\cup\sigma_2$, although $\Lambda^3_1$ requires it.
 The same last-face test works for $0<k<n$. A repair must account
 for the prism over the missing face before using these inner horns.
+
+\entry{Theorem 4.2.4.1, pp.~257, 259}{\#3387}
+In the statement (1) is the model homotopy-colimit condition and (2) is the coherent-nerve colimit condition. On p.~259 the mapping-space reformulation starts from (2); the criterion that $\beta$ be a weak equivalence is equivalent to (1); and the evident implication starts from (1). Change those three references only. The local primed labels can stay as they are. For a separate input to the proof see Hub issue 3400.
+
+\entry{4.2.4.4 and A.3.4.14, pp.~258, 890}{\#3400}
+This concerns both Proposition 4.2.4.4 and Corollary A.3.4.14. In Rezk's simplicial folk model on small categories use $C=BC_2$ and the full subcategory of thin groupoids with two components of different cardinalities. The coherent action can swap the components of a groupoid with one object in one component and two in the other. A strict action on any object in the chunk cannot do so: an automorphism would have to biject the two object sets. Equivariant equivalence preserves the induced component action. Thus the strict diagram localization can miss a coherent diagram.
+
+The original argument needs strict representatives whose values stay in the chunk. Saturation under isomorphism in the coefficient homotopy category suffices, including the ambient case. Cofibrant indexing is a separate sufficient case. The Lean checkpoint cited in the issue treats corrected hypotheses, not the printed generality. This identifies a restriction on applying Proposition 4.2.4.4, not a counterexample to Theorem 4.2.4.1.
 
 \entry{Remark 4.3.1.2, p.~261}{\#3120}
 The second paragraph uses Proposition 2.1.2.1 for $\mathcal D\to\D^0$, requiring $\mathcal D$ to be an $\infty$-category. Take $f=\id_{\Lambda^2_1}$ and the cone on the empty diagram at $0$. The slice projection has no lift of $1\to2$ starting at $0\to1$: there is no triangle on $0,1,2$. Thus the left-fibration claim can fail. The first paragraph's equivalence criterion for $f$-colimits does not need the added assumption.
@@ -337,6 +351,15 @@ Read $i:N(A)\to I$. Restriction along it has the displayed type
 $i^*:\mathrm{Fun}(I,\mathcal S)\to\mathrm{Fun}(N(A),\mathcal S)$.
 A map into $S$ would instead restrict diagrams indexed by $S$.
 
+\entry{Corollary 5.4.1.5, pp.~421--422}{\#3405}
+A discrete Kan complex on exactly $\kappa$ vertices is essentially small at a larger small regular cardinal, but its $\pi_0$ has size $\kappa$ and no model with fewer than $\kappa$ nondegenerate simplices can map onto those components. In (6) read essentially $\kappa$-small. The proof already invokes the fixed-cardinal criterion of Proposition 5.4.1.2.
+
+\entry{Example 5.4.1.8, p.~423}{\#3398}
+Take $D=\D^0$ and $C$ discrete with too many objects for the chosen smallness universe. Evaluation identifies $\operatorname{Fun}(D,C)$ with $C$, locally but not essentially small. Replace the opening conclusion by local smallness. For a small model of $D$, the vertices appearing in any small family of transformation diagrams lie in an essentially small full subcategory of $C$. The printed proof and the final presheaf application use this local conclusion.
+
+\entry{Lemma 5.4.5.6, p.~437}{\#3323}
+The hypothesis gives the comparison $F(\infty)\to F(*)$ as a weak equivalence, not the analogous comparison for $F'$. The last comparison $f$ does belong to $F'$, so the final sentence concludes that $F'$ is a homotopy-colimit diagram. The pullback displays and neighboring use are consistent with this reading.
+
 \entry{Lemma 5.4.5.11, pp.~440--441}{\#2873}
 Part (1) requires a $\tau$-small diagram shape $K$, in addition to
 any $\kappa$-small bound needed in context. With
@@ -374,6 +397,9 @@ for the other variance. The correction concerns the proof
 diagrams, not a counterexample to either conclusion. The issue
 credits Giulio Lo Monaco and David Yang for the diagnosis and repair.
 
+\entry{Lemma 5.4.7.5, p.~450}{\#3339}
+The corepresentable functor $F$ takes values in spaces, and the forward proof exhibits $F(D)$ as a retract of the $\tau$-compact space $F(D_\alpha)$. It is $F(D)$ whose compactness yields the requested essential smallness of the mapping space. No change to the statement or reverse implication is needed.
+
 \entry{Lemma 5.5.2.1, pp.~462--463}{\#3181}
 The printed composite uses $\Map(f,-)$. Take $S=\D^0$, $f=\varnothing$: the Yoneda vertex is $*$, so $\Map(\varnothing,*)\simeq *$, not $\varnothing$. The typed composite is
 \[
@@ -385,6 +411,32 @@ Yoneda identifies the value at $s$ with $f(s)$ naturally. In the proof, $\phi^{\
 \entry{Lemmas 5.5.4.3--4, pp.~474--475}{\#3104}
 The printed sharp-bound relation allows $\tau=\kappa$ when $\kappa$ is strongly inaccessible (Remark A.2.6.4). Index by the ordinal $\kappa$, take $X_\alpha=*$ and $Y_\alpha=\{0,1\}$ discrete, and use the constant-at-$0$ transition on $Y$ for each strict inequality. The maps $*\to Y_\alpha$ pick $0$. The colimit is an equivalence, but any nonempty $\kappa$-small $\kappa$-filtered subposet has a greatest element, where the original map is not an equivalence. This also gives the one-map counterexample for 5.5.4.4. Add $\kappa<\tau$; Book PR 1029 checks the corrected 5.5.4.3 and the equality obstruction. The downstream argument in 5.5.4.2 can choose $\tau$ strictly larger.
 
+\entry{Lemma 5.5.5.10, p.~489}{\#3232}
+In $N(\mathrm{Set})$ the surjections contain equivalences and are closed under composition, pushouts and small arrow-category colimits. Over $1$ the induced class is still the surjections. For an inclusion $i:1\to 2$ and the fold $p:2\to1$, both $p$ and $pi$ are surjective but $i$ is not. The slice projection preserves colimits, so ordinary saturation and the small-generation argument survive. For strong saturation assume the original class is already strongly saturated.
+
+\entry{Remark 5.5.6.27, p.~500}{\#3225}
+In spaces put $A=\{0,1\}\times BC_2$ at the apex and every positive stage, with identity tail maps. Put $\{0,1\}$ at stage zero and send both components to $1$ along every map into it. The tail is coinitial and eventually constant, and the stages have the intended truncation ranks, but the apex map to stage zero is not a truncation. A Postnikov pretower, as actually used in the proof, makes $X(k)\to X(n)$ a truncation for $k\ge n$. Combine this with the eventual equivalence after applying $\tau_{\le n}$. Use the opposite index for the decreasing transitions.
+
+\entry{Corollary 5.5.7.3, p.~502}{\#3298}
+For $L=\id$ on $N(\mathrm{Set})$ and $\kappa=\aleph_1$, a countable infinite set is $\kappa$-compact: its countably many elements and equality checks lift along an $\aleph_1$-filtered diagram. It cannot be a retract of a finite set, whereas unqualified compactness means $\omega$-compactness. The printed proof factors the identity through the image of a $\kappa$-compact object, so this is the required size in (5). The next corollary has separate obstructions in Hub issue 3300.
+
+\entry{Corollary 5.5.7.4, p.~502}{\#3300}
+For (5) take the nerve of a category of many-sorted sets with sorts $X_n,Y$ and a free operation $Y\times\prod_nX_n\to Y$. Countable presentations give $\aleph_1$-compact generation. The subterminal reflector remembers supports, and $\{Y\}$ is compact in the support lattice. Over the filtered diagram of singleton $Y$ and singleton $X_n$ for finitely many $n$, the ambient colimit has $Y=\mathbb N$ with successor operation. Stage elements of $Y$ land at $0$. Every object with support $\{Y\}$ admits a constant map to $1$ in the colimit's $Y$ that cannot factor through a stage.
+
+For (3) instead give $Y$ an involution and a specified element when all $X_n$ are inhabited. In filtered ambient colimits the newly required element can be added in a free two-element orbit, without introducing fixed points. The object with only one fixed $Y$-point is therefore compact, since its represented functor takes fixed points. Its support is not compact among subterminal supports: the join of the finite supports in the $X_n$ sorts must add $Y$. At the given regular cardinal the proof of 5.5.7.3 yields the corrected $\kappa$-compact versions.
+
+\entry{Lemma 5.5.9.7, pp.~519, 524--525}{\#3252}
+On finite sets take $F(A)$ to be the nerve of the codiscrete groupoid on $A\amalg\{*\}$. With output $\{0,1\}$, the two operations from a single one-point factor and a label edge from its point to $*$ give different restricted classes with identical support. Evaluating at ordinary first vertices (and recording undefined otherwise) is invariant under the restricted balancing relations. In the full envelope append the empty factor with a constant $*$ label. Both operations then have empty domain and their $\beta$-images coincide. Thus the strict pullback is not identified with the support image by (i). The separate replacement proof independently reviewed in Book PR 1176 works directly with strict pullbacks; the example does not disprove the weak equivalence.
+
+\entry{Lemma 5.5.9.8, p.~522}{\#3291}
+In the one-object unit simplicial category attach $\partial\D^1\hookrightarrow\D^1$ to the free boundary diagram. Evaluation at the singleton envelope object makes both shifted terms empty: there is no surjection from one index onto a nonempty old family plus one fresh index. The first stage nonetheless contains the fresh edge. The repaired construction attaches a free all-fresh branch and uses the shifted Kan extension for mixed tuples, with the full boundary of each fresh support. This is a correction to the proof, not its statement.
+
+\entry{Proposition 6.1.5.3, p.~565}{\#3344}
+The source's opening description of $X$ assumes the presentation that the proposition is proving. Retain the four Giraud hypotheses of the statement. The proof uses presentability and compact finite limits to choose the site, the Ind reflection to construct the localization, and 6.1.5.2 to obtain left exactness.
+
+\entry{Proposition 6.2.1.2, pp.~573--575}{\#3353}
+In the successor step the ambient $\mathcal X$ is $\kappa$-accessible, so $Y_\beta$ is a $\kappa$-filtered colimit of $\kappa$-compact objects. The next sentence genuinely uses $\kappa$-compactness of $A$ to factor its map into one stage. In $(**)$ use $S'$ rather than $S$ for the family giving the successor pushouts, as in the construction on p.~575. Well-order simultaneous cells if expressing each successor as a single pushout.
+
 \entry{Construction 6.2.2.9, p.~580}{\#3163}
 The last arrow is $\rho_!$, so $\mathcal F^\dagger=\rho_!\pi_* e^*(\mathcal F)$. The middle functor $\pi_*$ lands in $\mathcal P(\operatorname{Cov}(\mathcal C))$, which is exactly the source of $\rho_!$. Book PR 1076 uses this typed composite.
 
@@ -394,20 +446,38 @@ The functor in (3) goes from $\mathcal X$ to $\mathcal Y$. Its left exactness pr
 \entry{Remark 6.2.3.8, p.~588}{\#3143}
 Replace $X\times_T S\to X$ by $X\times_T S\to S$. For $X=T$ a discrete two-point space and $f=\id_X$, take $S=*$ over one point. The projection to $S$ is the identity; the projection to $X$ is not even surjective on components. The geometric-morphism notation in the same remark is not part of this correction.
 
+\entry{Lemma 6.3.4.2, p.~610}{\#3333}
+The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
+
 \entry{Lemma 6.5.2.3, pp.~666--667}{\#3085}
 Read that $C'$ is a $\mathcal C'$-localization of $C$. In $\D^1\times\D^1\to\D^1$ (second projection), take the full subcategory on pairs with first coordinate $1$. The fiber map $(0,0)\to(1,0)$ is a localization onto that full subcategory in its fiber, not an equivalence. The printed proof's last line has the intended local objects.
+
+\entry{Lemma 6.5.2.7, p.~668}{\#3250}
+For finite $n$, reflect arrow objects into the $(n-1)$-truncated morphisms, using relative truncation at the original target. The fold $\{0,1\}\to *$ is $0$-connective yet already $0$-truncated, so the printed reflector at rank zero would fix a nonequivalence. Also $D(\infty)=\bigcap_{m<\infty}D(m)$, not the union: the same fold lies in $D(0)$ but not $D(1)$. These are proof corrections.
+
+\entry{Proposition 7.1.2.1, pp.~692--693}{\#3304}
+For $f:Y\to Z$ over $X$, postcomposition sends $\operatorname{Sing}_X(Y,U)$ to $\operatorname{Sing}_X(Z,U)$, independently of the restriction in the open $U$. At $X=U=*$ and $Y=\varnothing$, $Z=*$ there is not even a reverse map in degree zero. Both model tests and the relative adjunction use the forward map.
 
 \entry{Lemma 7.1.4.1(2), p.~698}{\#3103}
 Restrict $V_0$ to nonempty finite subsets. If $V_0=\varnothing$, its nerve factors through every $F'(U')$, so (2) requires $U'\le U$ for every $U'$. The natural numbers with their least element and the principal simplicial presheaf at $1$ meet the hypotheses but have no greatest element. Lemma 7.1.5.2 uses nonempty support tests.
 
+\entry{Lemma 7.1.5.2, pp.~704--705}{\#3281}
+Use the identity on a discrete two-point space, with labels $0<1<2$. Give the empty open to label sets containing both $1$ and $2$, and the whole space otherwise. The chart edges $01$ and $02$ separately satisfy the support condition. At their common vertex the closures of the two outer supports meet, so any two witnessing neighborhoods meet there, contrary to the required empty intersection. There is no filler in the literal subcomplex, even though the full mapping space has one. The same literal inclusion has a checked simplicial homotopy inverse using normalized barycentric cutoff; neither the Kan assertion nor the global-witness step is needed for that narrower conclusion.
+
 \entry{Proposition 7.2.2.4(2), p.~725}{\#3184}
 The prose repeats $U(S)$. Use $U(S)\times U(S')$, since the two faces meet at a vertex whose value is terminal. For the nerve of the group of order two, take $[3]$ split into $\{0,1\}$ and $\{1,2,3\}$. Restriction to the two faces gives $2\cdot4=8$ choices; the repeated product only has $4$. Book PR 1011 uses the two distinct maps.
+
+\entry{Remark 7.2.3.3, p.~738}{\#3319}
+Marde\v{s}i\'c's one-dimensional compact Hausdorff example (Theorem 4, p.~291, 1960) has no presentation as an inverse limit of compact polyhedra of dimension at most one. Finite simplicial complexes are such polyhedra. Compact metrizability suffices by the finite-polyhedron inverse-sequence theorem; it is not claimed necessary for a given space. The forward direction is unaffected.
 
 \entry{Lemma 7.2.4.12, pp.~744--745}{\#3013}
 On the one-point space, the discrete two-point sheaf is strongly $0$-connective: a boundary of dimension at least one maps constantly when it is connected, and for $\partial\D^1$ one may remove the point. For $m=1$, send the two boundary vertices of $\D^1$ to distinct points. The printed bound $<m-1-k=0$ forces the exceptional set to be empty, where no extension exists. The proposed bound $<m-k$ matches Definition 7.2.4.8 and the compact-open application in 7.2.4.13. That definition tests compact open $U$; the printed lemma does not repeat that restriction. This argument does not extend the repair to arbitrary open $U$.
 
-\entry{Lemma 7.3.5.1 and Theorem 7.3.5.2, pp.~777--778}{\#3130}
-The presheaf is contravariant. In both hypotheses the pullback square starts at $\mathcal F(U\cup V)$, maps to $\mathcal F(U)$ and $\mathcal F(V)$, and ends at $\mathcal F(U\cap V)$. The final proof square of 7.3.5.1 is already oriented this way.
+\entry{Remark 7.3.1.17, p.~755}{\#3240}
+Include a point into the indiscrete two-point space. The inverse-image map on opens gives an isomorphism of sites, so the associated geometric morphism is an equivalence and is proper. The singleton image is not closed even before base change. The report does not propose a general repaired converse; the forward theorem is unaffected.
+
+\entry{Lemma 7.3.5.1 and Theorem 7.3.5.2, pp.~777--778}{\#3130, \#3322}
+The presheaf is contravariant. In both hypotheses the pullback square starts at $\mathcal F(U\cup V)$, maps to $\mathcal F(U)$ and $\mathcal F(V)$, and ends at $\mathcal F(U\cap V)$. The final proof square of 7.3.5.1 is already oriented this way. In the theorem all four entries concern the same restricted presheaf $\mathcal F_0$, including the intersection term.
 
 \section*{HTT, Appendix A}
 \entry{Example A.1.5.4, p.~800}{\#2761}
@@ -500,6 +570,14 @@ comparison in the construction and the proposition. This is
 the direction used by precomposition in the forward proof;
 the weak-equivalence condition is on that mate.
 
+\entry{Before Definition A.3.2.1, p.~857}{\#3356}
+In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis.
+
+\entry{A.3.2.17 and A.3.2.20--21, pp.~863--864}{\#3253}
+The ordinary Cartesian coslice tests (A2) alone and fails (A4). Harpaz's square-zero tensor\footnote{\texttt{mathoverflow.net/a/243418}} gives the stronger example: put $\mathcal B=\{0,1\}/\mathrm{Set}$ and use $\mathrm{Set}\times\mathcal B$ with all maps weak, injections as cofibrations and surjections as fibrations. The tensor has set part $S\times T$ and coslice part $(S\cdot Y)\amalg_{\mathcal B}(T\cdot X)$, where dots denote copowers. It has a cofibrant unit $(1,0_{\mathcal B})$ and preserves colimits in each variable by adjunction. Splitting each set injection into its old labels and complement gives the mixed copower pushout-product condition. The object $(\varnothing,\{0,1\}\to1)$ is not cofibrant.
+
+The strong monoidal Quillen inclusion and projection between this model and sets with all maps weak exhibit the missing domain premise in A.3.2.20--21. Both intrinsic strict-inversion tests pass in the supplied enrichments. Neither the remark nor these transfer examples refute A.3.2.24 under the full applicable hypotheses, and tensoring here preserves all weak equivalences, unlike Hub issue 3356.
+
 \entry{Lemma A.3.2.26, pp.~865--866}{\#2949}
 The corner-fibrancy and vertical-fibration claims can fail when
 the source inclusion is an identity, a length-zero cell
@@ -525,6 +603,9 @@ recovers the ordinary fixed-label diagonal for a supplied batched
 relative cell complex. It does not establish retract closure, the
 object-adjoining homotopy, or the full theorem.
 
+\entry{Proposition A.3.3.8, pp.~872--873}{\#3361}
+For $f:\mathcal C\to\mathcal C'$ use $x,y\in\mathcal C$ and the local cofibration $\Map_{\mathcal C}(x,y)\to\Map_{\mathcal C'}(fx,fy)$. Carry that convention through the free-evaluation argument and the graph into $\mathcal C'\times\mathcal D$ followed by projection. The adjunctions in the statement keep their original variance.
+
 \entry{Proposition A.3.3.9, pp.~873--874}{\#2868}
 The retract step concerns properties of restriction and its unit.
 For a retract $g$ of $f$ in the arrow category, with source maps
@@ -543,6 +624,9 @@ restriction along either retraction preserves cofibrations.
 The proposition stands. See David Yang's question and
 Yonatan Harpaz's argument linked in the issue.
 
+\entry{Lemma A.3.4.15, p.~891}{\#3278}
+The intended factorization is a projective cofibration followed by a projective trivial fibration. The latter is still an objectwise weak equivalence, as needed to control the target classes. At the one-object unit index in Kan--Quillen simplicial sets, the printed cofibration--cofibration pair cannot factor the fold $\D^0\amalg\D^0\to\D^0$ because it is not monic.
+
 \entry{Remark A.3.5.8, p.~894}{\#3109}
 Use integer-module enrichment with the trivial base model structure and two incomparable ranks. Give each identity object scalar endomorphisms and put the zero module off the diagonal. The map from the tensor unit $\mathbb Z$ into the zero module still classifies a zero morphism. A mark on it belongs to neither chart. The local attachments preserve the charts, but inverting the zero morphism globally forces both identities to be zero. Shared PR 868 checks this obstruction; connected support is a sufficient condition for the strict comparison in the separate Shared PR 869. This does not settle derived gluing.
 
@@ -557,6 +641,11 @@ The final arrow is postcomposition by $P\to X$. Its codomain is $\operatorname{H
 
 \entry{Lemma A.3.6.14, p.~902}{\#3100}
 Use $G:A^{\mathrm{op}}\to\mathbf A$ to match $\pi:B\to A^{\mathrm{op}}$. Then $\pi^*G=G\pi$, and the slice over the first coordinate in $A^{\mathrm{op}}$ has $a\le a_0$ in $A$, as used in the proof.
+
+\entry{Proposition A.3.6.15, pp.~902--903}{\#3407}
+For $b\le a$, covariance gives $Y(b)\to Y(a)$ while $W(a)$ maps to $C\times Y(a)$. The second projection in the displayed mapping-space pullback would require $W(a)\to Y(b)$. In sets use $A=\{0<1<\infty\}$, $C=X=Z(a)=*$, $Y(0)=\varnothing$ and $Y(1)=Y(\infty)=*$, with $P(a,b)=Y(b)$. The needed projection at $(1,0)$ does not exist. The fixed-first-coordinate arrow is $(a,b)\to(a,a)$, not the reverse.
+
+A separate proof route passes to the presentable underlying category. Product preservation gives internal exponentials, and currying the coherent family $Z(a)\times Y(b)\to X$ on the twisted-arrow index gives a natural transformation $Z\to X^{Y(-)}$. The diagonal components are equivalences by the weak exponential hypothesis. Mapping out of a test object times the colimit in $Y$ computes the required limit. This does not validate the printed intermediate diagram or count as a formalization.
 
 \entry{Lemma A.3.7.1, p.~908}{\#3069}
 The second pushout in the proof is $P=A\amalg_{A'}Y$, formed from $f:A'\to A$ and $u:A'\to Y$. Its leg equality gives the required factorization after fibrant replacement. The inclusion $Y\to P$ is a weak equivalence by left properness. Neither the first pushout nor the statement changes. The source correction is recorded in the review of the now integrated Book PR 1010.
@@ -628,6 +717,17 @@ For Remark 3.1.4.5 the collapse $\D^1\to *$ is a weak homotopy
 equivalence. With flat markings over a point it still distinguishes
 the two nonisomorphic objects of $[1]$ from the single object of $*$,
 so the resulting functor fails to be a categorical equivalence.
+
+\entry{Lean universe scope in HTT 6.1.3.3}{\#3185}
+The mounted global wrapper assumes colimits of all shapes in the same
+universe as the ambient simplicial set $X$. In particular it gives
+coproducts indexed by the set of all edges of $X$. If there are two
+different parallel homotopy classes, choosing between them on each
+summand would inject the powerset of the edge set into the morphisms
+out of the coproduct, contradicting Cantor's theorem. The homotopy
+category is therefore thin under that hypothesis. The per-shape theorem
+has no such global premise. This is a statement-scope finding in the
+formalization; the smaller indexing universe of Book PR 1107 avoids the argument.
 
 \entry{Rzk declarations and checker tests}{\#1833, \#689}
 In \texttt{rzk-shott}, \texttt{I-detects-discreteness} uses an equivalence
