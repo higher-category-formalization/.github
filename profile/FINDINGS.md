@@ -26,6 +26,7 @@ and include the edition and page where relevant.
 | Issue | Passage | Report |
 | --- | --- | --- |
 | [Hub #633](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/633)<br>Source correction | Prop. 1.2.4.3<br>IAS · 61 | `Correct the relative right-fibration citation in the IAS proof of HTT Proposition 1.2.4.3` |
+| [Hub #3443](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3443)<br>Source correction | Rem. 1.2.5.4<br>IAS; 2012 author PDF · 36 (PDF 54 in both) | `HTT source erratum in 1.2.5.4 — the compactly generated equivalence subspace` |
 
 #### Chapter 2
 
@@ -214,6 +215,7 @@ and include the edition and page where relevant.
 | Issue | Passage | Report |
 | --- | --- | --- |
 | [Hub #3184](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3184)<br>Source correction | Prop. 7.2.2.4(2)<br>IAS · 725 | `Proposition 7.2.2.4 repeats U(S) in the product factors` |
+| [Hub #3472](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3472)<br>Source correction | Lemma 7.2.2.10<br>IAS; 2012 author PDF · 726 (PDF 744); 724 (PDF 742) | `HTT 7.2.2.10 needs finite limits (or finite products) in X` |
 | [Hub #3319](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3319)<br>Source correction | Rem. 7.2.3.3<br>IAS · 738 ([PDF 756](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=756)) | `Remark 7.2.3.3 needs metrizability for the finite-complex converse` |
 | [Hub #3013](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3013)<br>Source correction | Lemma 7.2.4.12<br>IAS · 744–745 | `HTT Lemma 7.2.4.12 Heyting dimension bound should be ＜ m - k instead of ＜ m - 1 - k` |
 
@@ -231,6 +233,7 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
+| [Hub #3427](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3427)<br>Source correction | Rem. A.1.2.6<br>IAS; 2012 author PDF · 791 (PDF 809); 790 (PDF 808) | `The enriched small-object factorization in Remark A.1.2.6 needs an extra hypothesis` |
 | [Hub #2761](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2761)<br>Source correction | Example A.1.5.4<br>IAS · 800 | `Clarify the stage maps for linearly ordered S-trees in A.1.5.4` |
 | [Hub #2965](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2965)<br>Source correction | Lemma A.1.5.11<br>IAS; 2012 author PDF · 806 (PDF 824); 805 (PDF 823) | `The descended root is κ-compact in Lemma A.1.5.11` |
 
@@ -259,7 +262,6 @@ and include the edition and page where relevant.
 | [Hub #3091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3091)<br>Source correction | Prop. A.3.6.10<br>IAS · 900 | `Target of the final homotopy-category arrow in Proposition A.3.6.10` |
 | [Hub #3100](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3100)<br>Source correction | Lemma A.3.6.14<br>IAS · 902 | `Variance of G in Lemma A.3.6.14` |
 | [Hub #3407](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3407)<br>Source correction | Prop. A.3.6.15<br>IAS · 902–903 ([PDF 920–921](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=920)) | `Type the comparison diagram in Proposition A.3.6.15` |
-| [Hub #3373](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3373)<br>Counterexample | HTT A.3.2.17 | `Verify the full four-axiom cofibrancy counterexample (HTT A.3.2.17)` |
 
 ### Denis-Charles Cisinski — Higher Categories and Homotopical Algebra
 
@@ -300,6 +302,7 @@ and include the edition and page where relevant.
 | [Hub #2348](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2348)<br>Counterexample | [Interval collapse](finding/README.md#code-references)<br>higher-topos-theory | `Identify the flat tensor and its terminal counterexample (HTT 3.1.4.5)` |
 | [Hub #2467](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2467)<br>Source correction | [Pushout map](finding/README.md#code-references)<br>higher-topos-theory | `Formalize pushout stability of cofinal maps (HTT 4.1.2.7) and pushout gluing of right anodyne maps (HTT 4.1.2.3)` |
 | [Hub #2089](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2089)<br>Counterexample | [Initial fiber](finding/README.md#code-references)<br>higher-topos-theory | `Adopt the corrected initial-fiber statement and counterexample for HTT 5.3.2.6` |
+| [Hub #3373](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3373)<br>Counterexample | [Square-zero cofibrancy](finding/README.md#code-references)<br>higher-topos-theory | `Verify the full four-axiom cofibrancy counterexample (HTT A.3.2.17)` |
 
 ### Lean (Shared library)
 
@@ -314,9 +317,3 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/README.md#code-references)<br>rzk-lean-core | `Check invariant conversion traces and replay the upstream variance counterexamples` |
 | [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` |
-
-## Unclassified
-
-| Issue | Topic | Report |
-| --- | --- | --- |
-| [Hub #3427](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3427) | Source correction | `The enriched small-object factorization in Remark A.1.2.6 needs an extra hypothesis` |
