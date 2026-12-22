@@ -173,6 +173,8 @@ in $Y$. Projection to $T$ loses the data to be lifted.
 In Proposition 2.4.7.10 the proposed factor order is $D\times C$.
 The reported filtration problem for $n\ge2$ is separate from this swap.
 
+Book PR 434 is mounted for the corrected two-factor projection in 2.4.7.7; the relative homotopy and retraction in 2.4.7.8--9 remain planned.
+
 \entry{Proposition 3.1.3.5, pp.~156--157}{\#2209, \#2224}
 The phrase “both $q$ and $q\circ p$ are Cartesian fibrations” leaves
 a condition on $p$ implicit. Require $p$ to preserve Cartesian edges.
@@ -373,6 +375,30 @@ Read $i:N(A)\to I$. Restriction along it has the displayed type
 $i^*:\mathrm{Fun}(I,\mathcal S)\to\mathrm{Fun}(N(A),\mathcal S)$.
 A map into $S$ would instead restrict diagrams indexed by $S$.
 
+\entry{Definition 5.3.6.5 and later misprints}{\#3536}
+\textbf{Notation and references.} In Definition 5.3.6.5 (p.~415)
+the prescribed diagrams are colimit diagrams: require
+$\mathcal K$-indexed colimits. Nonempty subsets of a two-element
+set form a poset with binary unions but no product of the two atoms.
+Thus binary colimits and binary limits are genuinely different inputs.
+The subsequent corrections in the same issue concern:
+\begin{itemize}
+\item Proposition 6.5.2.16(2), p.~671: it is $u$, not $f$, that
+is $\infty$-connective. The induction proves this for each finite rank.
+\item Proposition 7.3.2.12, p.~762:
+$\pi^*:\operatorname{Sub}(1_{\mathcal Y})\to
+\operatorname{Sub}(1_{\mathcal X})$ and $U\in
+\operatorname{Sub}(1_{\mathcal Y})$ for $\pi_*:\mathcal X\to\mathcal Y$.
+The displayed slice diagram uses precisely these types.
+\item Definition 7.3.6.1, p.~780: $p^*$ is the left adjoint of $p_*$.
+\item Proposition 7.3.6.6, p.~782: the proof of (1) implies (3)
+cites itself. Use the relevant direction in 7.3.6.4: by proper
+base change at $y$ the unit on a constant coefficient $K$ gives
+$K\to\Gamma(X_y,\operatorname{const}K)$, an equivalence for a
+cell-like map. No enough-points assumption is needed in that direction.
+\end{itemize}
+The last observation is a reference repair, not a disproof of the proposition.
+
 \entry{Corollary 5.4.1.5, pp.~421--422}{\#3405}
 A discrete Kan complex on exactly $\kappa$ vertices is essentially small at a larger small regular cardinal, but its $\pi_0$ has size $\kappa$ and no model with fewer than $\kappa$ nondegenerate simplices can map onto those components. In (6) read essentially $\kappa$-small. The proof already invokes the fixed-cardinal criterion of Proposition 5.4.1.2.
 
@@ -435,6 +461,7 @@ The printed sharp-bound relation allows $\tau=\kappa$ when $\kappa$ is strongly 
 
 \entry{Lemma 5.5.5.10, p.~489}{\#3232}
 In $N(\mathrm{Set})$ the surjections contain equivalences and are closed under composition, pushouts and small arrow-category colimits. Over $1$ the induced class is still the surjections. For an inclusion $i:1\to 2$ and the fold $p:2\to1$, both $p$ and $pi$ are surjective but $i$ is not. The slice projection preserves colimits, so ordinary saturation and the small-generation argument survive. For strong saturation assume the original class is already strongly saturated.
+In the ordinary slice of sets the least strongly saturated class containing surjections is exactly the maps preserving the support in $X$. Indeed the support reflector is left adjoint to the inclusion of subsets, its units are surjective, and two-out-of-three forces every map whose reflection is invertible into the saturation. The reflected equivalence class is itself strongly saturated by colimit preservation.
 
 \entry{Remark 5.5.6.27, p.~500}{\#3225}
 In spaces put $A=\{0,1\}\times BC_2$ at the apex and every positive stage, with identity tail maps. Put $\{0,1\}$ at stage zero and send both components to $1$ along every map into it. The tail is coinitial and eventually constant, and the stages have the intended truncation ranks, but the apex map to stage zero is not a truncation. A Postnikov pretower, as actually used in the proof, makes $X(k)\to X(n)$ a truncation for $k\ge n$. Combine this with the eventual equivalence after applying $\tau_{\le n}$. Use the opposite index for the decreasing transitions.
@@ -458,6 +485,7 @@ The source's opening description of $X$ assumes the presentation that the propos
 
 \entry{Proposition 6.2.1.2, pp.~573--575}{\#3353}
 In the successor step the ambient $\mathcal X$ is $\kappa$-accessible, so $Y_\beta$ is a $\kappa$-filtered colimit of $\kappa$-compact objects. The next sentence genuinely uses $\kappa$-compactness of $A$ to factor its map into one stage. In $(**)$ use $S'$ rather than $S$ for the family giving the successor pushouts, as in the construction on p.~575. Well-order simultaneous cells if expressing each successor as a single pushout.
+On p.~574 with $i,j$ fixed, the colimit over $l\ge k$ of $q_{ij,l}$ recovers $q_{ij}$, not the full $q$, which was separately decomposed over $i,j$.
 
 \entry{Construction 6.2.2.9, p.~580}{\#3163}
 The last arrow is $\rho_!$, so $\mathcal F^\dagger=\rho_!\pi_* e^*(\mathcal F)$. The middle functor $\pi_*$ lands in $\mathcal P(\operatorname{Cov}(\mathcal C))$, which is exactly the source of $\rho_!$. Book PR 1076 uses this typed composite.
@@ -471,11 +499,49 @@ Replace $X\times_T S\to X$ by $X\times_T S\to S$. For $X=T$ a discrete two-point
 \entry{Lemma 6.3.4.2, p.~610}{\#3333}
 The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
 
+\entry{Prop. 6.3.5.5 and Cor. 6.3.5.6, pp.~618, 620--621}{\#3571}
+\textbf{Strict versus homotopy fibre.} Let $\mathcal X=\mathcal S$,
+$U=\varnothing$, and $\mathcal Z$ be the nerve of the groupoid with
+two objects $a,b$ and exactly one arrow between any two objects.
+The latter is an $\infty$-topos equivalent to the point. The slice
+over $U$ has only the empty space (in the Kan model), and $\pi^*$
+is constant. Precomposition sends each object of $\mathcal Z$
+to a constant functor. The functor $F$ assigning $a$ to the empty
+space and $b$ otherwise is related by an edge to the constant
+$a$ functor. This edge admits no lift with that starting object:
+the endpoint of any lift would still give a constant functor.
+The strict fibre over $F$ is empty although
+$\Map(1_{\mathcal Z},F(U))$ is contractible.
+Replace the source by an equivalent left fibration over the target,
+and read the fibre description as a homotopy fibre. This follows
+from the classifying property in 6.3.5.5; Book PR 1400 gives a
+corrected factorization, not a proof of literal strict lifting.
+
+The proof of 6.3.5.5 also needs $\alpha_0:1_U\to U$ in the
+correspondence, with image adjoint to $\id_U$, rather than target
+$1_{\mathcal X}$. On p.~621 the right Kan extension in the
+forward direction of $(*)$ is from $\mathcal M'$ (which contains
+$1_U$), not just $\mathcal X$, as the actual pullback square shows.
+For instance take $U$ a discrete two-point space, and take $F_0$
+on $\mathcal S_{/U}$ to be inverse image at one point. Then the
+retracted diagram gives $F(1_U)=*$ and $F|_{\mathcal X}\simeq\id$.
+Right Kan extension from $\mathcal X$ alone would instead give
+$U$ at $1_U$, since the corresponding coslice has initial
+object $\id_U$. The latter is a companion proof correction.
+
+\entry{Lemma 6.4.5.6, pp.~655--656}{\#3577}
+In the last sentence read
+$\operatorname{Shv}_{\le n-1}(\mathcal C)$, not
+$\operatorname{Shv}_{\le n-1}(\mathcal Y)$.
+The supplied $f_*$ lands in $\mathcal P(\mathcal C)$ and the
+upper right of the comparison square has the former sheaf category.
+This is a proof notation correction.
+
 \entry{Lemma 6.5.2.3, pp.~666--667}{\#3085}
 Read that $C'$ is a $\mathcal C'$-localization of $C$. In $\D^1\times\D^1\to\D^1$ (second projection), take the full subcategory on pairs with first coordinate $1$. The fiber map $(0,0)\to(1,0)$ is a localization onto that full subcategory in its fiber, not an equivalence. The printed proof's last line has the intended local objects.
 
 \entry{Lemma 6.5.2.7, p.~668}{\#3250}
-For finite $n$, reflect arrow objects into the $(n-1)$-truncated morphisms, using relative truncation at the original target. The fold $\{0,1\}\to *$ is $0$-connective yet already $0$-truncated, so the printed reflector at rank zero would fix a nonequivalence. Also $D(\infty)=\bigcap_{m<\infty}D(m)$, not the union: the same fold lies in $D(0)$ but not $D(1)$. These are proof corrections.
+For finite $n$, reflect arrow objects into the $(n-1)$-truncated morphisms, using relative truncation at the original target. The fold $\{0,1\}\to *$ is $0$-connective yet already $0$-truncated, so the printed reflector at rank zero would fix a nonequivalence. Also $D(\infty)=\bigcap_{m<\infty}D(m)$, not the union: the same fold lies in $D(0)$ but not $D(1)$. These are proof corrections. The ambient category for accessibility and colimit closure in the statement on p.~667 is $\operatorname{Fun}(\D^1,\mathcal X)$, not $\mathcal X$.
 
 \entry{Proposition 7.1.2.1, pp.~692--693}{\#3304}
 For $f:Y\to Z$ over $X$, postcomposition sends $\operatorname{Sing}_X(Y,U)$ to $\operatorname{Sing}_X(Z,U)$, independently of the restriction in the open $U$. At $X=U=*$ and $Y=\varnothing$, $Z=*$ there is not even a reverse map in degree zero. Both model tests and the relative adjunction use the forward map.
@@ -483,8 +549,46 @@ For $f:Y\to Z$ over $X$, postcomposition sends $\operatorname{Sing}_X(Y,U)$ to $
 \entry{Lemma 7.1.4.1(2), p.~698}{\#3103}
 Restrict $V_0$ to nonempty finite subsets. If $V_0=\varnothing$, its nerve factors through every $F'(U')$, so (2) requires $U'\le U$ for every $U'$. The natural numbers with their least element and the principal simplicial presheaf at $1$ meet the hypotheses but have no greatest element. Lemma 7.1.5.2 uses nonempty support tests.
 
-\entry{Lemma 7.1.5.2, pp.~704--705}{\#3281}
+\entry{Lemma 7.1.4.2, pp.~700--701}{\#3528}
+\textbf{Proof scope.} The source calls $X$ a topological space,
+but the proof chooses a partition of unity and a locally finite
+refinement because $X$ is paracompact, and uses the open
+$F_\sigma$ basis of Proposition 7.1.1.1.
+On an uncountable set with the co-countable topology the only
+open $F_\sigma$ subsets are $\varnothing$ and $X$ (proper closed
+sets are countable), so this collection is not a basis.
+Retain paracompact Hausdorffness, as in the application in
+Theorem 7.1.4.3 and the restricted Book PR 1362.
+The failure of the proof as written is not itself a counterexample
+to the unit under every possible interpretation of the site.
+
+\entry{Lem. 7.1.5.2, Rem. 7.1.5.3, pp.~704--706}{\#3281, \#3548}
 Use the identity on a discrete two-point space, with labels $0<1<2$. Give the empty open to label sets containing both $1$ and $2$, and the whole space otherwise. The chart edges $01$ and $02$ separately satisfy the support condition. At their common vertex the closures of the two outer supports meet, so any two witnessing neighborhoods meet there, contrary to the required empty intersection. There is no filler in the literal subcomplex, even though the full mapping space has one. The same literal inclusion has a checked simplicial homotopy inverse using normalized barycentric cutoff; neither the Kan assertion nor the global-witness step is needed for that narrower conclusion.
+
+Independently let $X=Y=*$ and choose $U(S)=\varnothing$ exactly
+when $S$ contains both $0$ and $2$. The fibre is the horn
+$\Lambda^2_1$. Its two affine edges, individually permissible,
+meet at vertex $1$ where both outer closed supports must meet
+in any filling. Thus even a point gives the obstruction.
+In (b) use $U(\varnothing)=Y$. The second inclusion in
+Remark 7.1.5.3 concerns a supplied Kan subcomplex closed under
+the indicated straight-line homotopies, not Kan-ness of the
+literal support subcomplex. Nor can one replace the literal
+subcomplex by the union of the singular face images: a path
+traversing both edges with a pause at vertex $1$ has separated
+closed outer supports, but does not lie in either face.
+
+\textbf{Consequence for Lemma 7.1.5.7 (p.~709).}
+Write $M$ for the point support subcomplex just considered.
+For the discrete space $X=\{a,b\}\to Y=*$ and its closed
+subspace $X'=\{a\}$ the printed restriction is
+$M\times M\to M$, since witnesses on the two clopen pieces
+combine. Use a constant vertex on the $a$-piece of a lifting
+square and the unfillable horn on the $b$-piece. A lift would
+fill that horn, so the map is not a Kan fibration. The proof of
+7.1.5.8 (p.~711) explicitly invokes this fibration for tower
+restrictions. This identifies a further proof gap, not a
+counterexample to the theorem or a new independently filed issue.
 
 \entry{Proposition 7.2.2.4(2), p.~725}{\#3184}
 The prose repeats $U(S)$. Use $U(S)\times U(S')$, since the two faces meet at a vertex whose value is terminal. For the nerve of the group of order two, take $[3]$ split into $\{0,1\}$ and $\{1,2,3\}$. Restriction to the two faces gives $2\cdot4=8$ choices; the repeated product only has $4$. Book PR 1011 uses the two distinct maps.
@@ -512,12 +616,61 @@ in the March 10, 2012 author PDF (printed p.~724).
 
 \entry{Remark 7.2.3.3, p.~738}{\#3319}
 Marde\v{s}i\'c's one-dimensional compact Hausdorff example (Theorem 4, p.~291, 1960) has no presentation as an inverse limit of compact polyhedra of dimension at most one. Finite simplicial complexes are such polyhedra. Compact metrizability suffices by the finite-polyhedron inverse-sequence theorem; it is not claimed necessary for a given space. The forward direction is unaffected.
+Alternatively Marde\v{s}i\'c's Theorem 1 (p.~285) retains compact Hausdorffness by using compact metrizable stages of dimension at most $\dim X$. Presenting those stages individually by inverse sequences of polyhedra gives a double inverse limit, not a compatible single polyhedral system; Theorem 4 rules out such a flattening in general. For uncountable $I$, the zero-dimensional product $2^I$ has a cofiltered presentation by its finite coordinate sets, but no sequence of metrizable stages can yield it (it is not first-countable).
 
 \entry{Lemma 7.2.4.12, pp.~744--745}{\#3013}
 On the one-point space, the discrete two-point sheaf is strongly $0$-connective: a boundary of dimension at least one maps constantly when it is connected, and for $\partial\D^1$ one may remove the point. For $m=1$, send the two boundary vertices of $\D^1$ to distinct points. The printed bound $<m-1-k=0$ forces the exceptional set to be empty, where no extension exists. The proposed bound $<m-k$ matches Definition 7.2.4.8 and the compact-open application in 7.2.4.13. That definition tests compact open $U$; the printed lemma does not repeat that restriction. This argument does not extend the repair to arbitrary open $U$.
 
+If cocompactness means $U\setminus K$ is compact relative
+to $U$, the compact-open hypothesis also matters separately.
+Take countably many disjoint Sierpi\'nski spaces with a point
+at infinity, whose neighborhoods contain all but finitely many
+whole copies. Let $V=X$ and delete infinity to obtain $U$.
+The terminal sheaf meets the strong-connectivity tests with
+empty deletion. But a compact subset of $U$ meets only finitely
+many copies. Any $K$ with compact complement in $U$ then contains
+an entire Sierpi\'nski copy, whose generic singleton is compact
+open but not closed in $\overline K$. The dimension-zero
+criterion rules out dimension $<1$. Thus even for $m=1,k=0$
+the corrected numerical bound alone does not suffice under this
+relative interpretation. Require compact open $U$ as in the next lemma.
+
+\entry{Opening of Section 7.3, p.~749}{\#3578}
+The displayed comparison $q_*p'_*\simeq p_*q'_*$ has source
+sheaves on $X'$ and target sheaves on $Y$. The prose reverses
+these types. The base-change mate $q^*p_*\to p'_*q'^*$
+already goes from sheaves on $X$ to sheaves on $Y'$.
+Neither the displayed comparison nor properness changes.
+
 \entry{Remark 7.3.1.17, p.~755}{\#3240}
 Include a point into the indiscrete two-point space. The inverse-image map on opens gives an isomorphism of sites, so the associated geometric morphism is an equivalence and is proper. The singleton image is not closed even before base change. The report does not propose a general repaired converse; the forward theorem is unaffected.
+
+Even $T_0$ does not suffice: include an infinite cofinite
+space into its sobrification by adding a generic point. The
+opens correspond under restriction, but the image omits the
+generic point and is not closed. Under the stronger hypothesis
+that inverse image on opens is bijective, surjectivity is
+equivalent to closedness and to universal closedness: a closed
+map must have dense closed image, while surjectivity and the
+inducing topology imply that every base-changed projection
+is surjective and inducing. Moreover with a sober source
+and $T_0$ target the inverse-image bijection gives a homeomorphism.
+These are special criteria, not a converse for arbitrary proper
+geometric morphisms.
+
+\entry{Corollary 7.3.4.10, pp.~773--774}{\#3516}
+\textbf{Inherited hypothesis.} Restore locally compact Hausdorff
+as in Theorem 7.3.4.9. Without Hausdorffness, the poset of compact
+subsets need not admit the intersections used in the
+$\mathcal K$-sheaf condition. For instance adjoin two distinct
+limit points to the discrete natural numbers, with cofinite
+tails as their respective neighborhoods. Each limit point
+together with $\mathbb N$ is compact, and the space is locally
+compact, but the two compact sets intersect in noncompact
+$\mathbb N$. The printed preceding section assumes Hausdorffness;
+the mounted Book PR 1335 retains the contextual hypothesis.
+This is an omission of the explicit scope, not a disproof of
+the contextual theorem.
 
 \entry{Lemma 7.3.5.1 and Theorem 7.3.5.2, pp.~777--778}{\#3130, \#3322}
 The presheaf is contravariant. In both hypotheses the pullback square starts at $\mathcal F(U\cup V)$, maps to $\mathcal F(U)$ and $\mathcal F(V)$, and ends at $\mathcal F(U\cap V)$. The final proof square of 7.3.5.1 is already oriented this way. In the theorem all four entries concern the same restricted presheaf $\mathcal F_0$, including the intersection term.
@@ -541,6 +694,8 @@ adds $p$ and changes the ordinary classes; it does not preserve the
 conclusion for the original singleton. Book PR 1247 checks the
 obstruction, not a general corrected enriched construction.
 The March 10, 2012 author PDF has the same claim (printed p.~790).
+
+In the powerset family with generators $\varnothing\to g$ ($g\in G$), put $d(B)=\bigcup_{g\subseteq B,\ g\in G}g$. The ordinary middle object for $A\subseteq B$ is forced to be $A\cup d(B)$. The implication-enriched comparisons exist for all arrows precisely when $d(B)=B\cap d(\Omega)$ for every $B\subseteq\Omega$: each supported singleton must itself be a generator. This scoped criterion does not assert a general enriched small-object argument.
 
 \entry{Example A.1.5.4, p.~800}{\#2761}
 Read “morphisms belonging to $S$” as \emph{pushouts of morphisms in

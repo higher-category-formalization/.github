@@ -142,6 +142,7 @@ and include the edition and page where relevant.
 | [Hub #2379](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2379)<br>Source correction | Prop. 5.3.1.15<br>IAS · 385 | `The added last-horn face has penultimate coordinate zero in Proposition 5.3.1.15` |
 | [Hub #1956](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1956)<br>Source correction | Lemma 5.3.2.6<br>IAS · 392 | `The initial fiber in Lemma 5.3.2.6 need not be Kan` |
 | [Hub #2106](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2106)<br>Source correction | Prop. 5.3.3.3<br>IAS · 394 | `Proposition 5.3.3.3 uses a cofinal map into I` |
+| [Hub #3536](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3536)<br>Source correction | Def. 5.3.6.5; Prop. 6.5.2.16(2); Prop. 7.3.2.12; Def. 7.3.6.1; Prop. 7.3.6.6 (proof)<br>IAS · 415, 671, 762, 780, 782 ([PDF 433](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=433)) | `Misprints in 5.3.6.5, 6.5.2.16, 7.3.2.12 and 7.3.6.1` |
 
 ##### Section 5.4
 
@@ -192,6 +193,13 @@ and include the edition and page where relevant.
 | Issue | Passage | Report |
 | --- | --- | --- |
 | [Hub #3333](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3333)<br>Source correction | Lemma 6.3.4.2<br>IAS · 610 ([PDF 628](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=628)) | `Correct the codomain in Lemma 6.3.4.2(2)` |
+| [Hub #3571](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3571)<br>Source correction | Prop. 6.3.5.5 (proof); Cor. 6.3.5.6<br>IAS · 618, 620–621 ([PDF 636](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=636)) | `Corollary 6.3.5.6 holds only up to equivalence; target of α₀ in the proof of 6.3.5.5` |
+
+##### Section 6.4
+
+| Issue | Passage | Report |
+| --- | --- | --- |
+| [Hub #3577](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3577)<br>Source correction | Lem. 6.4.5.6 (proof)<br>IAS · 655–656 ([PDF 674](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=674)) | `HTT 6.4.5.6 — incorrect site in the final line of the proof` |
 
 ##### Section 6.5
 
@@ -209,6 +217,7 @@ and include the edition and page where relevant.
 | [Hub #3304](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3304)<br>Source correction | Prop. 7.1.2.1<br>IAS · 692–693 ([PDF 710–711](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=710)) | `Reverse both relative singular arrows in Proposition 7.1.2.1` |
 | [Hub #3103](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3103)<br>Source correction | Lemma 7.1.4.1(2)<br>IAS · 698 | `Empty finite subset in Lemma 7.1.4.1(2)` |
 | [Hub #3281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3281)<br>Source correction | Lemma 7.1.5.2<br>IAS · 704–705 ([PDF 722–723](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=722)) | `The literal closed-support subcomplex in Lemma 7.1.5.2 need not be Kan` |
+| [Hub #3548](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3548)<br>Source correction | Lem. 7.1.5.2; Rem. 7.1.5.3; consequence for 7.1.5.7<br>IAS · 704–706, 709 ([PDF 722](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=722)) | `HTT source erratum in 7.1.5.2 (and 7.1.5.3) — Map^0_{Top/Y}(X, ｜F｜_Y) is not a Kan complex` |
 
 ##### Section 7.2
 
@@ -223,6 +232,7 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
+| [Hub #3578](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3578)<br>Source correction | §7.3 opening<br>IAS · 749 ([PDF 767](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=767)) | `Section 7.3 — reversed domain and codomain in the direct-image comparison prose` |
 | [Hub #3240](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3240)<br>Source correction | Rem. 7.3.1.17<br>IAS · 755 ([PDF 773](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=773)) | `HTT Remark 7.3.1.17 is false for arbitrary topological spaces` |
 | [Hub #3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130)<br>Source correction | Lemma 7.3.5.1 and Thm. 7.3.5.2<br>IAS · 777–778 | `HTT 7.3.5.1–7.3.5.2 display the compact-open restriction arrows in reverse` |
 | [Hub #3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322)<br>Source correction | Lemma 7.3.5.1 and 7.3.5.2<br>IAS · 777–778 ([PDF 795–796](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=795)) | `Reverse arrows in condition (2) of Lemma 7.3.5.1 and Theorem 7.3.5.2` |
@@ -317,10 +327,3 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/README.md#code-references)<br>rzk-lean-core | `Check invariant conversion traces and replay the upstream variance counterexamples` |
 | [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` |
-
-## Unclassified
-
-| Issue | Topic | Report |
-| --- | --- | --- |
-| [Hub #3548](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3548) | Source correction | `HTT source erratum in 7.1.5.2 (and 7.1.5.3) — Map^0_{Top/Y}(X, ｜F｜_Y) is not a Kan complex` |
-| [Hub #3536](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3536) | Source correction | `Misprints in 5.3.6.5, 6.5.2.16, 7.3.2.12 and 7.3.6.1` |
