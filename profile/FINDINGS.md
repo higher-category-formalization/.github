@@ -317,3 +317,10 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/README.md#code-references)<br>rzk-lean-core | `Check invariant conversion traces and replay the upstream variance counterexamples` |
 | [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` |
+
+## Unclassified
+
+| Issue | Topic | Report |
+| --- | --- | --- |
+| [Hub #3548](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3548) | Source correction | `HTT source erratum in 7.1.5.2 (and 7.1.5.3) — Map^0_{Top/Y}(X, ｜F｜_Y) is not a Kan complex` |
+| [Hub #3536](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3536) | Source correction | `Misprints in 5.3.6.5, 6.5.2.16, 7.3.2.12 and 7.3.6.1` |
