@@ -1,39 +1,49 @@
-## Higher Category Formalization Project
+# Higher Category Formalization Project
 
-**How can we use a synthetic proof about ∞-categories in Lean?** We are developing mRsk, a variant of Rzk, and working to interpret its proofs in concrete models of higher categories.
+The Higher Category Formalization Project (HCF) has two research objectives.
 
-We also formalize Jacob Lurie’s [*Higher Topos Theory*](https://github.com/higher-category-formalization/higher-topos-theory) directly in Lean. This gives us a way to compare the statements, hypotheses and proofs in the two approaches.
+- **Higher Topos Theory in Lean.** We are formalizing Jacob Lurie’s [*Higher Topos Theory*](https://github.com/higher-category-formalization/higher-topos-theory) systematically, including the mathematical prerequisites used in its proofs.
+- **Synthetic proof transfer.** We are developing [mRsk](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1982), a variant of Rzk, and a way to interpret synthetic proofs about ∞-categories in concrete models in Lean.
 
-[Formalization progress](#formalization-progress) · [Other Projects](#other-projects) · [Project hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [Mathematical roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) · [Findings](#findings) · [AI contributor guide](#contribute-with-an-ai-agent)
+[HTT Progress](#main-formalization-progress) · [Findings](#findings) · [Research Overview](#research-overview) · [Contributions](#contributions) · [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme)
 
-### Formalization progress
+<a id="formalization-progress"></a>
+
+## Main Formalization Progress
+
+### Higher Topos Theory in Lean
+
+The graph tracks numbered entries in the book. The two curves distinguish results proved in our Lean development from total coverage including results reused from existing libraries.
 
 [![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 
-[Latest book counts and chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
+[Current counts and chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) · [Lean code](https://github.com/higher-category-formalization/higher-topos-theory)
 
-## Other Projects
+## Findings
 
-| Project | Status | What you can read or check |
-| --- | --- | --- |
-| [Riehl–Verity](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Partial Lean coverage | [*Elements of ∞-Category Theory*](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean) |
-| [Cisinski](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9) | Partial Lean coverage | [*Higher Categories and Homotopical Algebra*](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean) |
-| [Rzk libraries](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/30) | New proofs and definitions paused | [Existing proofs](https://github.com/higher-category-formalization/rzk-formalizations) · [Verification records](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#rzk-verification-evidence) |
-| [Directed type theory (DTT)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/directed-type-theory/index.md) | Active | The [C1 implementation roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/directed-type-theory/implementation-roadmap.md) connects the rules of the theory to an independent verifier in Lean. |
-| [mRsk](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1982) | Active | The [compiler](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1090) targets C1. [Soundness](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/530) and [proof transfer](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31) remain open. |
-| [Higher Algebra](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) | Paused | The [book roadmap](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#lurie--higher-algebra) records partial work on pointed and stable ∞-categories. |
+Formalization can reveal missing hypotheses, ambiguities and possible errors in the mathematical literature. We also record unexpected behavior in proof checkers. These reports are preliminary. If you have checked a passage, please share the edition, page number and your observations on the linked issue.
 
-[![Riehl–Verity source coverage in Lean](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/rv.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean)
+**[Findings from Formalization](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md)** · [Notes on Proposed Errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
 
-[![Cisinski source coverage in Lean](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/cisinski.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#riehlverity-and-cisinski-in-lean)
+## Research Overview
 
-### Findings
+### Higher Topos Theory
 
-[Findings from formalization](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md) lists **unverified reports** of possible source errors, missing assumptions and checker behavior. [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf) gives mathematical explanations and counterexamples for selected reports. If you recognize a passage, please share your edition and page number on the linked issue.
+We work with concrete models of ∞-categories, primarily quasicategories. The [source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) connects numbered statements to Lean declarations. Its notes explain which hypotheses a proof uses and which parts of a statement remain open.
 
-### From a proof in Rzk to a theorem in Lean
+The [shared Lean library](https://github.com/higher-category-formalization/lean-formalizations) supplies constructions used across books. Our [mathematical blueprint](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) relates these constructions to their synthetic counterparts.
 
-In [Rzk](https://github.com/higher-category-formalization/rzk-formalizations), we use [simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) to reason about ∞-categories without choosing a model. In [Lean](https://github.com/higher-category-formalization/lean-formalizations), we can prove the corresponding theorem directly in a concrete model. Can we reuse the Rzk proof instead?
+### Synthetic Higher Category Theory
+
+[Simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) lets us reason about ∞-categories without first choosing a concrete model. Our [Rzk formalizations](https://github.com/higher-category-formalization/rzk-formalizations) use this approach.
+
+In mRsk, types inhabit a hierarchy of universes. The [compiler](https://github.com/higher-category-formalization/rzk-lean-core) under development translates declarations into explicit derivations in [C1](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/directed-type-theory/index.md), a directed type theory designed for independent checking in Lean.
+
+<a id="from-a-proof-in-rzk-to-a-theorem-in-lean"></a>
+
+### Semantics and Proof Transfer
+
+The diagram shows our research goals. To use a synthetic proof in a concrete model, we must justify the rules used in the proof and show that the interpreted statement gives the intended Lean theorem, with the required hypotheses and maps. Both [full soundness](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/530) and [proof transfer](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31) remain open.
 
 ```mermaid
 flowchart LR
@@ -57,48 +67,24 @@ flowchart LR
     style G fill:#fce7f3,color:#111
 ```
 
-**Proof Transfer** is our [proof transport goal](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31). For each model, we need to show that the rules used in the Rzk proof are sound under its stated assumptions and that the interpreted statement matches the theorem we want in Lean.
+## Other Projects
 
-### Contribute with an AI agent
+| Project | Scope |
+| --- | --- |
+| [Riehl–Verity](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Lean formalization of *Elements of ∞-Category Theory* |
+| [Cisinski](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9) | Lean formalization of *Higher Categories and Homotopical Algebra* |
+| [Higher Algebra](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) | Lurie’s *Higher Algebra*, including pointed and stable ∞-categories (paused) |
+| [Rzk libraries](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/30) | Synthetic formalizations of higher category theory (new proofs and definitions paused) |
 
-Use the following steps to give your AI coding agent a task and prepare its work for review.
+<a id="contribute-with-an-ai-agent"></a>
 
-Clone the project hub with all its submodules.
+## Contributions
 
-```bash
-git clone --recurse-submodules https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories.git
-cd synthetic-and-analytic-higher-categories
-```
+We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/parallel-workflow.md).
 
-Open the repository in your AI coding agent and paste the following prompt.
+[Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [AI Agent Instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#agent-instructions)
 
-```text
-Model: auto
-Effort: auto
-Subagents: auto
-Focus: auto
-
-Follow AGENTS.md and the role instructions in okf/automation/prompts.md.
-
-Before each assignment, read "Current project goals" in the latest remote main README of higher-category-formalization/synthetic-and-analytic-higher-categories. Check GitHub Issues and PRs for tasks, dependencies and active assignments.
-
-Within your specified scope, follow active temporary directives, then operational priorities, then mathematical priorities. Adapt your role and lane as needed for implementation, independent review, integration, planning or engineering. Preserve review independence and all verification gates.
-
-Continue autonomously until instructed to stop.
-```
-
-To customize the model, reasoning effort, subagents or mathematical focus, replace the first four lines with your preferences. For example:
-
-```text
-Model: GPT-6.2 Sol by default. Use GPT-6.3 Astra only for persistent mathematical blockers or source/model discrepancies.
-Effort: High by default. Use Ultra only for critical unresolved blockers. Standard speed only.
-Subagents: auto
-Focus: HTT
-```
-
-[Current project goals](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/README.md#current-project-goals) · [Browse open tasks](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) · [Role instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/prompts.md) · [Review protocol](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/adversarial-review.md)
-
-### Co-founders
+## Co-founders
 
 - **Keima Akasaka**
   - Affiliation: Chiba University (ALDIC-PhD Program)
