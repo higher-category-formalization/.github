@@ -47,6 +47,7 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
+| [Hub #3852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3852)<br>Source correction | §2.3.1 (ordinary correspondences)<br>IAS · 98 (PDF 116) | `§2.3.1 p. 98: the represented correspondence embedding reverses natural transformations` |
 | [Hub #1827](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1827)<br>Source correction | Lemma 2.3.3.6<br>IAS · 103 | `HTT Lemma 2.3.3.6 proof: Δ^{1,2}×Δⁿ should be Δ^{0,2}×Δⁿ, and the target of H should be Δ²×Δⁿ` |
 | [Hub #1831](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1831)<br>Source correction | Prop. 2.3.4.5<br>IAS · 107–108 | `HTT Proposition 2.3.4.5 proof cites conditions (2) and (3) of Definition 2.3.4.1, meaning (1) and (2)` |
 
@@ -242,13 +243,17 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
+| [Hub #3851](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3851)<br>Source correction | Remark 7.2.1.16<br>IAS · 723 (PDF 741) | `The lower ∞-topoi in Remark 7.2.1.16 need not be 1-localic` |
 | [Hub #3184](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3184)<br>Source correction | Prop. 7.2.2.4(2)<br>IAS · 725 | `Proposition 7.2.2.4 repeats U(S) in the product factors` |
 | [Hub #3472](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3472)<br>Source correction | Lemma 7.2.2.10<br>IAS; 2012 author PDF · 726 (PDF 744); 724 (PDF 742) | `HTT 7.2.2.10 needs finite limits (or finite products) in X` |
 | [Hub #3660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3660)<br>Source correction | Notation 7.2.2.22<br>IAS · 731 (PDF 749) | `Left vertical label in Notation 7.2.2.22` |
 | [Hub #3662](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3662)<br>Source correction | Lemma 7.2.2.25<br>IAS · 733–734 (PDF 751, 752) | `Banded mapping-space and fibre labels in Lemma 7.2.2.25` |
 | [Hub #3319](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3319)<br>Source correction | Rem. 7.2.3.3<br>IAS · 738 ([PDF 756](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=756)) | `Remark 7.2.3.3 needs metrizability for the finite-complex converse` |
 | [Hub #3659](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3659)<br>Source correction | Proposition 7.2.4.5(3)<br>IAS · 743 (PDF 761) | `Frontier-cover contradiction in Proposition 7.2.4.5(3)` |
+| [Hub #3854](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3854)<br>Source correction | Remark 7.2.4.11<br>IAS · 744 (PDF 762) | `Split at the connectivity k, not the dimension n, in the proof of Remark 7.2.4.11` |
 | [Hub #3013](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3013)<br>Source correction | Lemma 7.2.4.12<br>IAS · 744–745 | `HTT Lemma 7.2.4.12 Heyting dimension bound should be ＜ m - k instead of ＜ m - 1 - k` |
+| [Hub #3857](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3857)<br>Source correction | Theorem 7.2.4.14 (proof)<br>IAS · 747 (PDF 765) | `The final gluing step must retain the whole prescribed open U` |
+| [Hub #3856](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3856)<br>Source correction | Corollary 7.2.4.15<br>IAS · 747 (PDF 765) | `Direct image along a merely continuous map need not preserve strong 0-connectivity` |
 
 ##### Section 7.3
 
@@ -278,7 +283,7 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910)<br>Source correction | Lemma A.2.6.9, observations (ii)–(iii)<br>IAS · 822–823 | `Good subset omitted from observation (ii) of A.2.6.9` |
 | [Hub #2881](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2881)<br>Source correction | Remark A.2.9.10<br>IAS · 836–837 (PDF 854–855) | `Latching colimit in Remark A.2.9.10` |
-| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | Props. A.2.9.14, A.2.9.19; Lemmas A.2.9.17, A.2.9.20; Example A.2.9.22(ii)<br>IAS · 837–842, 845 (PDF 855–860, 863) | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` |
+| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | A.2.9.14–17, .19–20, .22(ii), .26<br>IAS · 837–842, 845, 847 (PDF 855–860, 863, 865) | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` |
 
 ##### Section A.3
 
