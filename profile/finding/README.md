@@ -88,6 +88,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#2069](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2069) | IAS | Lemma 3.2.2.9 | 183 | The second pushout needs the entire last edge. |
 | [#2711](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711) | IAS | Cor. 3.2.2.13 (2) | 187 | An r-coCartesian edge lies in T, the domain of r ∶ T → S. Its projection to S determines both pullbacks. |
 | [#3384](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3384) | IAS | Rem. 3.2.5.3 | 196 ([PDF 214](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=214)) | The canonical strict-fiber isomorphism goes from the opposite mapping simplex to the relative nerve, not conversely. [Book PR #786](https://github.com/higher-category-formalization/higher-topos-theory/pull/786) implements the corrected direction. |
+| [#3639](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3639) | IAS | Remark 3.2.5.10(3) | 197–198 (PDF 215, 216) | Strict counit straightening identifies two of the four chains ending at 2; the minimum comparison descends. [Book PR #1451](https://github.com/higher-category-formalization/higher-topos-theory/pull/1451) is merged. |
 | [#3349](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3349) | IAS | Rem. 3.2.5.14 | 199–200 ([PDF 217–218](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=217)) | The lower-right corner of the marked base-change square is over N(C), not over C. |
 
 ##### Section 3.3
@@ -95,6 +96,8 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
 | [#3006](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3006) | IAS | Cor. 3.3.1.6 | 208–209 | The comparison of the two pullbacks is contravariant, not covariant, as the right-fibration fiber test requires. |
+| [#3655](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3655) | IAS | Definition 3.3.2.2 | 211 (PDF 229) | Compose with the fibrewise opposite before taking the opposite classifying diagram; otherwise fibres are opposite. [Book PR #939](https://github.com/higher-category-formalization/higher-topos-theory/pull/939) is open. |
+| [#3661](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3661) | IAS | Corollary 3.3.3.2 | 216 (PDF 234) | Take the limit of the opposite diagram in Cat∞, equivalently the colimit in Cat∞ᵒᵖ. [Book PR #1473](https://github.com/higher-category-formalization/higher-topos-theory/pull/1473) is open. |
 
 #### Chapter 4
 
@@ -132,12 +135,15 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
+| [#3663](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3663) | IAS | Lemma 5.1.4.4 | 322 (PDF 340) | The lifted triangle is in D₍/p₎, not D₍/q₎. [Book PR #962](https://github.com/higher-category-formalization/higher-topos-theory/pull/962) uses the intended type. |
 | [#3131](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3131) | IAS | Lemma 5.1.5.4 | 326 | The proof uses a covariant equivalence, as in clause (1) and the left-fibration test cited there. |
 
 ##### Section 5.2
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
+| [#3585](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3585) | IAS | Lemma 5.2.5.3(3) | 356 (PDF 374) | Restore K in the product domain and in id_K×diag. [Book PR #847](https://github.com/higher-category-formalization/higher-topos-theory/pull/847) uses the corrected restriction. |
+| [#3581](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581) | IAS | Remark 5.2.6.4 | 362–363 (PDF 380, 381) | Reverse eleven vertical arrows across five diagrams; leave the horizontal arrows unchanged. |
 | [#3062](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3062) | IAS | Lemma 5.2.6.7 | 364 | The functor extended along j_C is j_C′ ∘ f, as the displayed Kan-extension equation already indicates. |
 | [#2959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959) | IAS | Prop. 5.2.8.17 (proof) | 378 (PDF 396) | Invertibility of sᵣ(f), not sₗ(f), detects membership in the left class. Correct the sentence after the degenerate triangle and the criterion (*). |
 
@@ -151,6 +157,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#2379](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2379) | IAS | Prop. 5.3.1.15 | 385 | The added last-horn face sets the penultimate coordinate to zero. |
 | [#1956](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1956) | IAS | Lemma 5.3.2.6 | 392 | The initial fiber is weakly contractible but can fail the Kan condition. [Shared example](#lean-shared-library) · [Book version](#lean-htt-book) |
 | [#2106](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2106) | IAS | Prop. 5.3.3.3 | 394 | The cofinal map N(A) → I has the target needed for restriction from Fun(I, 𝒮). |
+| [#3590](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3590) | IAS | Propositions 5.3.5.13–14 | 409–410 (PDF 427, 428) | Three misprints in .13; in .14 apply right exactness to Yoneda, not the representable presheaf. [Book PR #1425](https://github.com/higher-category-formalization/higher-topos-theory/pull/1425) merged. |
 | [#3536](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3536) | IAS | Def. 5.3.6.5; Prop. 6.5.2.16(2); Prop. 7.3.2.12; Def. 7.3.6.1; Prop. 7.3.6.6 (proof) | 415, 671, 762, 780, 782 ([PDF 433](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=433)) | Five local corrections: colimits rather than limits; u rather than f; reverse the subobject inverse-image type and take U on Y; p* is the left adjoint; use the proof of 7.3.6.4 for the cell-like-to-trivial-fibre direction, not the self-reference. |
 
 ##### Section 5.4
@@ -159,6 +166,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | --- | --- | --- | --- | --- |
 | [#3405](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3405) | IAS | Cor. 5.4.1.5 | 421–422 ([PDF 439–440](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=439)) | Condition (6) needs essential κ-smallness for the fixed κ. |
 | [#3398](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3398) | IAS | Example 5.4.1.8 | 423 ([PDF 441](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=441)) | For essentially small D and locally small C, Fun(D,C) is locally small, not essentially small. |
+| [#3640](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3640) | IAS | Lemma 5.4.3.3 | 430 (PDF 448) | The simultaneous family requires 5.4.3.2, not 5.4.3.1 (downstream source note in the Issue). |
 | [#3323](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3323) | IAS | Lemma 5.4.5.6 | 437 ([PDF 455](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=455)) | The known comparison is for F; the final conclusion is for F′. |
 | [#2873](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2873) | IAS | Lemma 5.4.5.11 | 440–441 (PDF 458–459) | In part (1), add the τ-small bound on K. The identity diagram on ℕ has no cone if only κ-smallness with κ > ℵ₀ is required. The weakly contractible test shape in part (2) is K′. |
 | [#2872](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2872) | IAS | Lemma 5.4.5.13 and Cor. 5.4.6.7 (proofs) | 441, 448 (PDF 459, 466) | Restrict the cylinder to both ends. The end not fixed by p is the constant diagram at the varying cone vertex, on opposite ends in the two proofs. |
@@ -166,6 +174,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#3052](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3052) | IAS | Lemma 5.4.6.5 | 447 | The last line of the proof uses κ-cofinality for u and v, not τ-cofinality. |
 | [#3053](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3053) | IAS | Props. 5.4.6.6 and 5.5.3.12 | 447, 469 | Both projections have source X′; use f : C → X′ and specialize to id_X′ in both propositions. |
 | [#3339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3339) | IAS | Lemma 5.4.7.5 | 450 ([PDF 468](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=468)) | The retract argument proves τ-compactness of F(D), not D. |
+| [#3700](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3700) | IAS | Proposition 5.4.7.10 | 452 (PDF 470) | Literal intersection can fail accessibility without repleteness. [Book PR #1486](https://github.com/higher-category-formalization/higher-topos-theory/pull/1486) adds stability under equivalence. |
 
 ##### Section 5.5
 
@@ -196,13 +205,18 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#3163](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3163) | IAS | Construction 6.2.2.9 | 580 | The final plus arrow is ρ!, left Kan extension along ρ, not π!. |
 | [#3080](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3080) | IAS | Prop. 6.2.3.7(3) | 588 | Read F : X → Y. It takes an effective epimorphism in X to one in Y. |
 | [#3143](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3143) | IAS | Remark 6.2.3.8 | 588 | The base change of X → T along S → T is X ×_T S → S. The other projection need not be an effective epimorphism. |
+| [#3584](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3584) | IAS | Lemma 6.2.4.5 | 598 (PDF 616) | Replace F′ by its image in F, not conversely. |
+| [#3174](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3174) | IAS | Proposition 6.2.4.6(2) | 599 (PDF 617) | The effective cover u″ must land in Y′, so the refinement and actual lift both typecheck. Downstream Issue comment. |
 
 ##### Section 6.3
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
+| [#3638](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3638) | IAS | Proposition 6.3.3.8; proof of 6.3.3.1 | 609 (PDF 627) | Require a topos fibration, not arbitrary p or Cartesian with topos fibres. Correct the adjacent base variance. Higher verification open. |
 | [#3333](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3333) | IAS | Lemma 6.3.4.2 | 610 ([PDF 628](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=628)) | The composite in (2) takes values in D, not C. |
+| [#3636](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3636) | IAS | Remark 6.3.4.10 | 615 (PDF 633) | Proposed corepresenter Fun(Cᵒᵖ,X) corrects mate variance. Full higher comparison remains open. |
 | [#3571](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3571) | IAS | Prop. 6.3.5.5 (proof); Cor. 6.3.5.6 | 618, 620–621 ([PDF 636](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=636)) | Strict precomposition need not be a left fibration; replace its source up to equivalence and use the homotopy fibre. In the proof the arrow from 1_U targets U; the right Kan extension is from the full subcategory including 1_U. [Book PR #1400](https://github.com/higher-category-formalization/higher-topos-theory/pull/1400) addresses the corrected scope; the literal row remains planned. |
+| [#3665](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3665) | IAS | Lemma 6.3.5.21 | 628–629 (PDF 646, 647) | In (c) compare S(f)→S(id_Y); in (d) right Kan extend. The representing Hom is over LTop; keep fibrewise limit conditions. |
 
 ##### Section 6.4
 
@@ -214,8 +228,12 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 
 | Issue | Edition | Passage | Page or lines | Report |
 | --- | --- | --- | --- | --- |
+| [#3645](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3645) | IAS | Remark 6.5.1.15 | 662 (PDF 680) | Require finite n; presheaf infinity-connective morphisms are equivalences but those in a nonhypercomplete localization need not be. [Book PR #1462](https://github.com/higher-category-formalization/higher-topos-theory/pull/1462) merged. |
+| [#3647](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3647) | IAS | Remark 6.5.1.15 (formal counterexample) | 662 (PDF 680) | Formal counterpart of [#3645](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3645): independently reviewed [Book PR #1462](https://github.com/higher-category-formalization/higher-topos-theory/pull/1462) is merged; no proof of the unrestricted statement. |
 | [#3085](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3085) | IAS | Lemma 6.5.2.3 | 666–667 | The conclusion is a C′-subcategory localization of the object C. Taking all objects as local would incorrectly force an equivalence. |
 | [#3250](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3250) | IAS | Lemma 6.5.2.7 | 668 ([PDF 686](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=686)) | Use (n−1)-truncated morphisms at finite rank and the intersection of the finite-rank classes at infinity. The ambient category in the statement is Fun(Δ¹,X), not X (p. 667). |
+| [#3672](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3672) | IAS | Proposition 6.5.2.8 | 668 (PDF 686) | The last step needs 1-connectivity, not 0-connectivity; the original ∞-connectivity is sufficient. |
+| [#3667](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3667) | IAS | Proposition 6.5.2.13 | 670 (PDF 688) | The image f*(u), rather than u, is inverted by the hypercomplete target. Open [Book PR #1390](https://github.com/higher-category-formalization/higher-topos-theory/pull/1390). |
 
 #### Chapter 7
 
@@ -228,6 +246,9 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#3528](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3528) | IAS | Lem. 7.1.4.2 (scope) | 700–701 ([PDF 719](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=719)) | The proof uses paracompactness and an open Fσ basis, not an arbitrary space. Retain the paracompact Hausdorff scope of the following theorem; the proof gap does not by itself refute the unit assertion. [Book PR #1362](https://github.com/higher-category-formalization/higher-topos-theory/pull/1362) uses the restricted scope. |
 | [#3281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3281) | IAS | Lemma 7.1.5.2 | 704–705 ([PDF 722–723](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=722)) | The literal support subcomplex need not be Kan or admit a common witness for finite parameters; its inclusion is still a homotopy equivalence. |
 | [#3548](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3548) | IAS | Lem. 7.1.5.2; Rem. 7.1.5.3; consequence for 7.1.5.7 | 704–706, 709 ([PDF 722](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=722)) | Independent point-fibre horn confirms [#3281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3281). The same horn obstructs the printed closed-subspace Kan fibration even for a nonempty closed subspace; the tower proof in 7.1.5.8 needs additional justification. The second inclusion in 7.1.5.3 is distinct. [Open Book PR #1373](https://github.com/higher-category-formalization/higher-topos-theory/pull/1373) records the formal obstruction and the corrected scope. |
+| [#3673](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3673) | IAS | Corollary 7.1.5.5 | 708 (PDF 726) | Shrink the locally finite ambient opens by ambient extensions of the prescribed Uᵥ; normalize the primed coordinates. [Book PR #1441](https://github.com/higher-category-formalization/higher-topos-theory/pull/1441) open. |
+| [#3583](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3583) | IAS | Lemma 7.1.5.7; Proposition 7.1.5.8 | 709, 711 (PDF 727, 729) | Downstream of [#3281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3281) and [#3548](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3548): nonempty closed restriction can fail Kan lifting. K in the strict-limit comparison is the full mapping space, not Map⁰; the tower proof gap is not a counterexample to the theorem. |
+| [#3657](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3657) | IAS | Remark 7.1.6.5 | 714 (PDF 732) | Take Sh(Y)→Sh(X) after passing to the opposite functor category. |
 
 ##### Section 7.2
 
@@ -235,7 +256,11 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | --- | --- | --- | --- | --- |
 | [#3184](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3184) | IAS | Prop. 7.2.2.4(2) | 725 | The second product factor is U(S′), as in the displayed pair of restriction maps. |
 | [#3472](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3472) | IAS; 2012 author PDF | Lemma 7.2.2.10 | 726 (PDF 744); 724 (PDF 742) | Without finite products, forgetting the basepoint need not preserve the Segal square of a group object. A two-element group gives a 10-versus-9 test. Finite products suffice; [Book PR #1285](https://github.com/higher-category-formalization/higher-topos-theory/pull/1285) proves the finite-limit version. The application to ∞-topoi survives. |
+| [#3598](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3598) | IAS | Lemma 7.2.2.11(2)(c) | 728 (PDF 746) | The conclusion is n-connectivity, not (n−1)-truncatedness. Downstream source note. |
+| [#3660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3660) | IAS | Notation 7.2.2.22 | 731 (PDF 749) | The left vertical arrow is f′, the right is f. |
+| [#3662](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3662) | IAS | Lemma 7.2.2.25 | 733–734 (PDF 751, 752) | Differentiate the banded summand Z″ and fibre ψ″ from unbanded Z′ and ψ′. |
 | [#3319](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3319) | IAS | Rem. 7.2.3.3 | 738 ([PDF 756](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=756)) | Compact Hausdorffness alone does not give the finite-complex inverse-limit converse; compact metrizability suffices. [Mardešić, Theorem 4](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-4/issue-2/On-covering-dimension-and-inverse-limits-of-compact-spaces/10.1215/ijm/1255455869.pdf#page=14). Alternatively retain compact Hausdorffness and use compact metrizable stages of bounded dimension ([Mardešić, Theorem 1](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-4/issue-2/On-covering-dimension-and-inverse-limits-of-compact-spaces/10.1215/ijm/1255455869.pdf#page=8)). |
+| [#3659](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3659) | IAS | Proposition 7.2.4.5(3) | 743 (PDF 761) | A neighbourhood disjoint from U gives b∉B, not b∈B. Use the strict frontier bound. [Book PR #953](https://github.com/higher-category-formalization/higher-topos-theory/pull/953) merged. |
 | [#3013](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3013) | IAS | Lemma 7.2.4.12 | 744–745 | The stronger printed bound fails even on a point. The bound used in 7.2.4.13 is < m − k; the argument from strong connectivity applies to compact open U. If cocompactness is relative to U, arbitrary noncompact U can fail even the corrected bound; keep U compact open. |
 
 ##### Section 7.3
@@ -244,7 +269,10 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | --- | --- | --- | --- | --- |
 | [#3578](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3578) | IAS | §7.3 opening | 749 ([PDF 767](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=767)) | The displayed pushforward comparison goes from sheaves on X′ to sheaves on Y, not the reverse. The base-change mate already goes from X to Y′. |
 | [#3240](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3240) | IAS | Rem. 7.3.1.17 | 755 ([PDF 773](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=773)) | Properness of the sheaf-topos map need not imply universal closedness of the underlying map of spaces. Even T₀ alone does not suffice. Under the stronger assumption of a bijection on opens, surjectivity is equivalent to universal closedness; a sober source and T₀ target give a homeomorphism. |
+| [#3664](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3664) | IAS | Proposition 7.3.2.7 | 761 (PDF 779) | Use the fully faithful inclusion π_*, not reflector π*. [Book PR #1175](https://github.com/higher-category-formalization/higher-topos-theory/pull/1175) merged. |
+| [#3732](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3732) | IAS | Lemma 7.3.3.5 | 765 (PDF 783) | Axes union is not full. Haine–Ramzi–Steinebrunner Cor. 5.9 repairs the full hull and slice comparisons; [Book PR #1513](https://github.com/higher-category-formalization/higher-topos-theory/pull/1513) uses a separate route. |
 | [#3516](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3516) | IAS | Cor. 7.3.4.10 (scope) | 773–774 ([PDF 791](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=791)) | Read locally compact Hausdorff as in 7.3.4.9; intersections of compact subsets need not be compact without Hausdorffness. [Book PR #1335](https://github.com/higher-category-formalization/higher-topos-theory/pull/1335) is mounted with the contextual hypothesis. |
+| [#3668](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3668) | IAS | Corollary 7.3.4.11 | 775 (PDF 793) | Correct compact/open index and interchange upper φ_U and φ_K labels; keep the bottom arrows. |
 | [#3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130) | IAS | Lemma 7.3.5.1 and Thm. 7.3.5.2 | 777–778 | Reverse both displayed restriction squares: they start at the value on the union and end at the intersection. See also [#3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322). |
 | [#3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322) | IAS | Lemma 7.3.5.1 and 7.3.5.2 | 777–778 ([PDF 795–796](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=795)) | Same display correction as [#3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130). In the theorem the intersection term also needs the subscript ₀. |
 
@@ -264,7 +292,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | --- | --- | --- | --- | --- |
 | [#2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910) | IAS | Lemma A.2.6.9, observations (ii)–(iii) | 822–823 | The intermediate subset needs to be **good**. In (iii) the pushout gives the bottom horizontal leg, not the lower vertical leg. The statement is unchanged. |
 | [#2881](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2881) | IAS | Remark A.2.9.10 | 836–837 (PDF 854–855) | The incoming colimit computes the latching object. The dual outgoing limit computes the matching object. If nonidentity right endomorphisms are allowed, the incoming slice must exclude equal endpoints. |
-| [#2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852) | IAS | Props. A.2.9.14, A.2.9.19 and Lemmas A.2.9.17, A.2.9.20 | 837–842 (PDF 855–860) | A one-object category with endomorphism monoid ℕ passes the printed degree condition. It can have an empty earlier-factorization nerve and a failed stage pushout; a fixed-point-free action also obstructs the asserted lifting axiom. Exclude nonidentity endomorphisms in the distinguished classes for the strict Reedy setting. [A.2.9.20](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=859) needs the right-sided condition; its induction claims a cofibration, not an equivalence. |
+| [#2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852) | IAS | Props. A.2.9.14, A.2.9.19; Lemmas A.2.9.17, A.2.9.20; Example A.2.9.22(ii) | 837–842, 845 (PDF 855–860, 863) | A one-object category with endomorphism monoid ℕ passes the printed degree condition. It can have an empty earlier-factorization nerve and a failed stage pushout; a fixed-point-free action also obstructs the asserted lifting axiom and A.2.9.22(ii), now recorded as refuted in the mounted Book ledger. Exclude nonidentity endomorphisms in the distinguished classes for the strict Reedy setting. [A.2.9.20](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=859) needs the right-sided condition; its induction claims a cofibration, not an equivalence. |
 
 ##### Section A.3
 
@@ -357,7 +385,9 @@ Short labels in the Code column link to the [declaration names and file paths](#
 
 ### Lean–Rzk bridge
 
-No report in this selection primarily concerns the bridge.
+| Issue | Repository | Code | Report |
+| --- | --- | --- | --- |
+| [#3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738) | rzk-lean-core | C1Guard.relativeTest; C1ReedyLift.lifting | Pointwise relative lifts need not assemble naturally over the walking parallel pair. The checked contributor handoff under [#1732](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1732) gives a global lifting-property criterion and marks-compatible subfunctors; repository adoption and independent review remain pending. |
 
 ## Unclassified
 
