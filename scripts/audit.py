@@ -81,5 +81,95 @@ def reviews(data, sample):
             raise ValueError(f"unexpected or repeated review {record}")
         if outcome not in OUTCOMES[track] or not EVIDENCE.fullmatch(url):
             raise ValueError(f"invalid outcome or evidence URL for {record}")
+        if track == "Findings" and url.split("#")[0] != f"{HUB}/issues/{key}":
+            raise ValueError(f"wrong Findings issue for {record}")
         results[record] = outcome, url
     return results
+
+
+def render(sample_text, review_text, prior_text):
+    rows = list(csv.DictReader(io.StringIO(sample_text)))
+    sample = {(r["track"], r["id"]) for r in rows}
+    if len(rows) != len(sample) or Counter(t for t, _ in sample) != {t: SIZE for t in TRACKS}:
+        raise ValueError("incomplete or repeated sample")
+    results = reviews(review_text, sample)
+    prior = reviews(prior_text, sample)
+    lines = [
+        "# HTT audit dashboard", "",
+        "[How to review a passage](METHOD.md) · [Sample](sample.csv) · [New reviews](reviews.csv) · "
+        "[Prior evidence](prior.csv) · [Findings](../FINDINGS.md)", "",
+        "The **Book** sample asks whether the Lean declarations capture the cited passage. "
+        "The **Findings** sample asks whether the source supports a reported discrepancy. "
+        "Each row needs a fresh human reading for this pilot. Earlier checks are shown separately.", "",
+        "| Sample | Eligible | Selected | New readings | Pending | Prior records |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for track, total in TRACKS.items():
+        count = sum(t == track for t, _ in results)
+        previous = sum(t == track for t, _ in prior)
+        lines.append(f"| [{track}](#{track.lower()}) | {total:,} | {SIZE} | {count} | "
+                     f"{SIZE-count} | {previous} |")
+    lines += ["", "A reading can be inconclusive. Pending means no new decision is recorded. "
+              "These counts measure review progress. Neither sample estimates the accuracy of all AI output.",
+              "", "### A discrepancy in our own summary", "",
+              "For [#1805](" + HUB + "/issues/1805#issuecomment-7892029952), the issue body gives "
+              "the intended simplex and cylinder terms. The frozen guide reverses the substitutions. "
+              "See the [correction](" + ORG + ".github/commit/f5faba9687cf60ef162fe7ec4f8ae86f9160ebc0" +
+              "). Check the original report and the summary separately.", "",
+              "### Related checks", "",
+              "[The Book pilot](" + ORG + "higher-topos-theory/pull/1900) examines three definitions "
+              "in the cofinality criterion and exercises seven text mutations. Its [CI run](" + ORG +
+              "higher-topos-theory/actions/runs/51525003914) tests change detection. "
+              "No blinded reviewer score is available."]
+    for track in TRACKS:
+        counts = Counter(v[0] for k, v in results.items() if k[0] == track)
+        lines += ["", f"## {track}", "",
+                  " · ".join(f"{key.capitalize()} **{counts[key]}**" for key in OUTCOMES[track]), ""]
+        if track == "Book":
+            lines.extend([f"[Fixed ledger]({LEDGER_URL}) · Rows marked proved or reused, including definitions.",
+                          "", "| HTT | IAS edition, April 2017 | New reading | Prior evidence |"])
+        else:
+            lines.extend([f"[Fixed reading guide]({GUIDE_URL}) · Review the reported discrepancy in the cited edition. "
+                          "Issue discussions can change after selection.", "",
+                          "| Hub report | Frozen summary | New reading | Prior evidence |"])
+        lines.append("| --- | --- | --- | --- |")
+        for row in rows:
+            if row["track"] != track:
+                continue
+            key, locator = row["id"], row["locator"]
+            if track == "Book":
+                number, label = locator.split(" ", 1)
+                # GitHub shows CSV as a table. Use the raw source view for line anchors.
+                entry = f"[{key}]({LEDGER_URL}?plain=1#L{number}) | {label}"
+            else:
+                entry = f"[#{key}]({HUB}/issues/{key}) | [Guide]({GUIDE_URL}?plain=1#L{locator})"
+            cells = []
+            for register, empty in [(results, "Pending"), (prior, "—")]:
+                if (track, key) in register:
+                    outcome, url = register[track, key]
+                    cells.append(f"[{outcome}]({url})")
+                else:
+                    cells.append(empty)
+            lines.append(f"| {entry} | {cells[0]} | {cells[1]} |")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-sample", nargs=2, type=Path, metavar=("LEDGER", "GUIDE"))
+    parser.add_argument("--write", action="store_true", help="update the dashboard only")
+    args = parser.parse_args()
+    sample = (ROOT / "sample.csv").read_text(encoding="utf-8")
+    if args.verify_sample and sample != select(*args.verify_sample):
+        raise SystemExit("Sample differs from the fixed draw")
+    output = render(sample, (ROOT / "reviews.csv").read_text(encoding="utf-8"),
+                    (ROOT / "prior.csv").read_text(encoding="utf-8"))
+    page = ROOT / "README.md"
+    if args.write:
+        page.write_text(output, encoding="utf-8")
+    elif page.read_text(encoding="utf-8") != output:
+        raise SystemExit("Stale audit dashboard. Run python3 scripts/audit.py --write")
+
+
+if __name__ == "__main__":
+    main()
