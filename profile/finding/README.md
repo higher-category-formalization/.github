@@ -294,6 +294,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | [#3668](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3668) | Cor. 7.3.4.11<br>IAS p. 775 | Correct compact/open index and interchange upper φ_U and φ_K labels; keep the bottom arrows. | — | — |
 | [#3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130) | Lemma 7.3.5.1 and Thm. 7.3.5.2<br>IAS pp. 777–778 | Reverse both displayed restriction squares: they start at the value on the union and end at the intersection. See also [#3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322). | — | — |
 | [#3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322) | Lemma 7.3.5.1 and 7.3.5.2<br>IAS pp. 777–778 | Same display correction as [#3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130). In the theorem the intersection term also needs the subscript ₀. | — | — |
+| [#4075](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4075) | (ZR3) before Prop. 7.3.6.10<br>IAS p. 784 | The report asks whether boundedness on power-bounded elements is part of the valuation convention. The proposed clarification concerns the description of points. The report does not challenge Proposition 7.3.6.10. | — | — |
 
 #### Appendix A
 

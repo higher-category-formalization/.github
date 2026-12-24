@@ -5,7 +5,7 @@
 
 **Machine** = formal check · **Independent** = separate review, possibly AI-assisted · **Human** = comparison with the cited source by a person. **Checked by** gives optional public credit. A dash means no entry is recorded. [How to read the checks](finding/README.md#reading-the-checks)
 
-**HTT source checks in the [reading guide](finding/README.md#jacob-lurie--higher-topos-theory)** · 32 of 145 reports checked by a person · 32 supported · 0 partial · 0 disputed · 0 inconclusive. These checks cover selected reports. They cannot establish the accuracy of all reports.
+**HTT source checks in the [reading guide](finding/README.md#jacob-lurie--higher-topos-theory)** · 32 of 146 reports checked by a person · 32 supported · 0 partial · 0 disputed · 0 inconclusive. These checks cover selected reports. They cannot establish the accuracy of all reports.
 
 This index lists search matches. The guide also includes reports outside the search. IAS page numbers refer to the printed April 9, 2017 edition. New reports may await page references.
 Topics are assigned automatically. For context or corrections, follow the issue link
@@ -270,6 +270,7 @@ and include the edition and page where relevant.
 | [Hub #3668](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3668)<br>Source correction | Cor. 7.3.4.11<br>IAS p. 775 | `Compact/open restriction labels in proof of Corollary 7.3.4.11` | — | — |
 | [Hub #3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130)<br>Source correction | Lemma 7.3.5.1 and Thm. 7.3.5.2<br>IAS pp. 777–778 | `HTT 7.3.5.1–7.3.5.2 display the compact-open restriction arrows in reverse` | — | — |
 | [Hub #3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322)<br>Source correction | Lemma 7.3.5.1 and 7.3.5.2<br>IAS pp. 777–778 | `Reverse arrows in condition (2) of Lemma 7.3.5.1 and Theorem 7.3.5.2` | — | — |
+| [Hub #4075](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4075)<br>Source correction | (ZR3) before Prop. 7.3.6.10<br>IAS p. 784 | `(ZR3) before 7.3.6.10 needs the raw power-bounded valuation condition` | — | — |
 
 #### Appendix A
 
