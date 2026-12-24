@@ -364,3 +364,9 @@ and include the edition and page where relevant.
 | Issue | Code | Report |
 | --- | --- | --- |
 | [Hub #3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738)<br>Counterexample | C1Guard.relativeTest; C1ReedyLift.lifting<br>rzk-lean-core | `Land the indexed free-mark lifting criterion and parallel-pair counterexample` |
+
+## Unclassified
+
+| Issue | Topic | Report |
+| --- | --- | --- |
+| [Hub #4075](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4075) | Source correction | `(ZR3) before 7.3.6.10 needs the raw power-bounded valuation condition` |
