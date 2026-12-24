@@ -333,6 +333,38 @@ strict involution. Book draft 1435 reports the full coherent-nerve
 and Bergner construction; the independent bounded checks
 do not substitute for review of that draft.
 
+\entry{Remark 4.2.4.5, p.~258}{\#3965}
+\textbf{Projective versus injective chunks.}
+Definition A.3.4.9 (p.~888) only requires the projective
+diagram model structure. A paper argument in Hub issue 3965
+uses the simplicial folk model on categories, $C=BF$ for a
+free group $F$ on countably many generators, and the full
+subcategory $U$ of countable groupoids equivalent to $BC_2$.
+For the projective factorizations one can enlarge the object
+set by countably many free $F$-orbits while keeping the
+underlying groupoid equivalent to $BC_2$. The reported
+obstruction on the injective side uses the inclusion
+$EF\hookrightarrow E(F\amalg\{*\})$, where $E$ denotes the
+indiscrete groupoid and the new object is fixed. It is an
+objectwise trivial cofibration. An extension would make an
+equivariant functor $EF\to X$ equivalent to the constant
+functor at a fixed object of $X$. The argument distinguishes
+$2^{\aleph_0}$ isomorphism classes by homomorphisms
+$F\to C_2$, but $X$ has only countably many objects.
+It concludes that there are no injectively fibrant objects
+in this chunk, unlike the projective case. The asserted
+projective comparison uses freeness of $F$ and $H^2(F;C_2)=0$.
+This is a reported paper counterexample, including that
+comparison, not a kernel-checked result.
+
+Separate Book PR 1762 at the independently reviewed head
+\texttt{8cd122ca} proves the comparison for the full ambient
+category and for full subcategories containing both
+projective cofibrant and injective fibrant replacements.
+The latter is a sufficient additional hypothesis; the
+unrestricted printed row remains planned. This is separate
+from the strictification obstruction of issue 3400.
+
 \entry{Remark 4.3.1.2, p.~261}{\#3120}
 The second paragraph uses Proposition 2.1.2.1 for $\mathcal D\to\D^0$, requiring $\mathcal D$ to be an $\infty$-category. Take $f=\id_{\Lambda^2_1}$ and the cone on the empty diagram at $0$. The slice projection has no lift of $1\to2$ starting at $0\to1$: there is no triangle on $0,1,2$. Thus the left-fibration claim can fail. The first paragraph's equivalence criterion for $f$-colimits does not need the added assumption.
 
@@ -566,6 +598,18 @@ For $u:\mathcal F'\to\mathcal F$ take $\mathcal F'\twoheadrightarrow\mathrm{Im}(
 
 \entry{Proposition 6.2.4.6(2), p.~599}{\#3174}
 For the pullback projections $u':Y'\to f(C)$ and $s:Y'\to Y$, the effective cover $u'':\coprod f(C_\alpha)\to Y'$ must land in $Y'$. This types the base refinement $u'u''\iota_\alpha$ and the lift $su''\iota_\alpha$. A cover into $Y$ alone need not lift to the pullback. The downstream note is separate from open Book PR 1098.
+
+\entry{Proposition 6.3.2.2, pp.~603--604}{\#3947}
+\textbf{Typing correction.} In the printed square both
+$p'^*,q'^*$ start at $\mathcal X'$. Hence the tested functor
+must have type $f^*:\mathcal Z\to\mathcal X'$, and the identity
+specialization is $f^*=\id_{\mathcal X'}$. In the first
+claim of the proof the topos property to establish is that of
+$\mathcal X'$, not of $\mathcal X$. The subsequent given topoi
+$\mathcal X,\mathcal Y'$ keep their notation. The work unit
+3947 quotes the typed statement; this correction was checked
+against the source and is analogous to issue 3053. It is
+not a counterexample or an additional mathematical premise.
 
 \entry{Proposition 6.3.3.8; proof of 6.3.3.1, p.~609}{\#3638}
 The proof invokes a presentable-fibration premise not stated. Over $[1]$ retain all objects and vertical maps of $[1]\times\mathcal S$, but only mixed arrows with inhabited target. Cartesian sections are equivalent to inhabited spaces: an allowed mixed Cartesian arrow is an equivalence on the coefficient, and every inhabited space has its identity bridge. There is no initial object, since the two constants into a discrete pair are distinct. Both evaluations of the point section are right geometric morphisms from the degenerate topos, yet the section category is not a topos. Even Cartesian with topos fibres is insufficient: the tower of spaces with propositional truncation transitions has limit the category of propositions, lacking disjoint coproducts. Require a topos fibration with geometric transitions. In the following proof of 6.3.3.1 the Cartesian base is $N(A)$, not $N(A)^{op}$. In the tower example the transition can be the actual split support functor on the Kan coherent nerve (empty versus inhabited, with section by the empty space and point). This checks the obstruction independently of a strict skeletal presentation. Full higher formal verification remains open.
@@ -1158,6 +1202,43 @@ The prose names $\mathcal C$, whereas the display and the proof name $\mathcal C
 \entry{Def. A.3.6.5, p.~899}{\#3093}
 The proposed reading of \emph{strongly cofibrant} for $F'$ is \emph{projectively cofibrant}. In the proof of A.3.6.10 the two tensor diagrams have this property by the left Quillen property; a projective fibrant replacement by a trivial cofibration preserves it. This is a terminology clarification.
 
+\entry{Remark A.3.6.7, p.~899}{\#3974}
+\textbf{False as printed.} Condition $(*)$ of Definition
+A.3.6.5 uses an objectwise weak equivalence
+$F'(a)\to F(a)\times Y$ to the strict product.
+A projectively cofibrant $F(a)$ need not be fibrant.
+
+Take the four-element diamond $A=\{0,e,y,1\}$ with $e,y$
+incomparable. Cofibrations are all maps, weak equivalences
+are the identities and $e\to1$, and fibrations are all maps
+except $e\to1$. These classes satisfy the two factorization
+and lifting systems; the fibrant objects are $0,y,1$.
+The reflection to the chain $B=\{0<y<1\}$ sends $e$ to $1$.
+With the trivial model structure on $B$ this is a Quillen
+equivalence (the unit is a weak equivalence and the counit
+is the identity). In $B$, product with any object preserves
+colimits, since meet distributes over joins. In $A$ take
+a one-point diagram $F=e$, $Y=y$ and $F'=0=e\times y$.
+All objects are cofibrant, yet the homotopy product is
+$1\times y=y$, not $0$. Thus both printed invariance
+assertions fail. Right properness fails here by pulling back
+$e\to1$ along the fibration $y\to1$.
+
+Replace the premise of $(*)$ by the requirement that each
+$F'(a)$ exhibit the homotopy product of $F(a)$ and $Y$.
+The resulting condition is transported by Quillen
+equivalences. The printed condition implies the corrected
+one; in a right proper model category with fibrant $Y$ the
+two agree. Book PR 1754 at \texttt{f230bcb5} reports the
+counterexample and both corrected invariance results,
+including
+$\texttt{HomotopyProductPreservesHomotopyColimits}$.
+Its re-review confirms the resolution of the earlier
+comment-only issue; it remains an open, unmounted PR.
+The finite model's two weak factorization systems and its
+strict/derived meet difference were also checked by
+enumerating the nine poset arrows.
+
 \entry{Proposition A.3.6.10, p.~900}{\#3091}
 The final arrow is postcomposition by $P\to X$. Its codomain is $\operatorname{Hom}_{\mathrm h\mathbf A}([W]\times[Y],[X])$, as in the mapping-space comparison after the page break. The statement is unchanged.
 
@@ -1166,6 +1247,17 @@ Use $G:A^{\mathrm{op}}\to\mathbf A$ to match $\pi:B\to A^{\mathrm{op}}$. Then $\
 
 \entry{Proposition A.3.6.15, pp.~902--903}{\#3407}
 For $b\le a$, covariance gives $Y(b)\to Y(a)$ while $W(a)$ maps to $C\times Y(a)$. The second projection in the displayed mapping-space pullback would require $W(a)\to Y(b)$. In sets use $A=\{0<1<\infty\}$, $C=X=Z(a)=*$, $Y(0)=\varnothing$ and $Y(1)=Y(\infty)=*$, with $P(a,b)=Y(b)$. The needed projection at $(1,0)$ does not exist. The fixed-first-coordinate arrow is $(a,b)\to(a,a)$, not the reverse.
+
+There is a separate transport step at the beginning of
+the proof: p.~903 uses Remark A.3.6.4 in reducing to a
+simplicial Quillen-equivalent model, then invokes (iii).
+Remark A.3.6.4 transports weak-exponential data, not the
+printed strict-product condition. Issue 3974 shows why
+one must first pass to the derived multiplication condition
+and transport that condition; Book PR 1754 proves the
+corresponding comparison and invariance. This is a distinct
+proof dependency, neither a counterexample to A.3.6.15
+nor a repair of its off-diagonal map.
 
 A separate proof route passes to the presentable underlying category. Product preservation gives internal exponentials, and currying the coherent family $Z(a)\times Y(b)\to X$ on the twisted-arrow index gives a natural transformation $Z\to X^{Y(-)}$. The diagonal components are equivalences by the weak exponential hypothesis. Mapping out of a test object times the colimit in $Y$ computes the required limit. This does not validate the printed intermediate diagram or count as a formalization.
 
