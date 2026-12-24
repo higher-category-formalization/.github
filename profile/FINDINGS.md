@@ -266,6 +266,7 @@ and include the edition and page where relevant.
 | [Hub #3668](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3668)<br>Source correction | Corollary 7.3.4.11<br>IAS · 775 (PDF 793) | `Compact/open restriction labels in proof of Corollary 7.3.4.11` |
 | [Hub #3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130)<br>Source correction | Lemma 7.3.5.1 and Thm. 7.3.5.2<br>IAS · 777–778 | `HTT 7.3.5.1–7.3.5.2 display the compact-open restriction arrows in reverse` |
 | [Hub #3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322)<br>Source correction | Lemma 7.3.5.1 and 7.3.5.2<br>IAS · 777–778 ([PDF 795–796](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=795)) | `Reverse arrows in condition (2) of Lemma 7.3.5.1 and Theorem 7.3.5.2` |
+| [Hub #4075](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4075)<br>Source correction | (ZR3), before Prop. 7.3.6.10<br>IAS · 784 ([PDF 802](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=802)) | `(ZR3) before 7.3.6.10 needs the raw power-bounded valuation condition` |
 
 #### Appendix A
 
@@ -364,9 +365,3 @@ and include the edition and page where relevant.
 | Issue | Code | Report |
 | --- | --- | --- |
 | [Hub #3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738)<br>Counterexample | C1Guard.relativeTest; C1ReedyLift.lifting<br>rzk-lean-core | `Land the indexed free-mark lifting criterion and parallel-pair counterexample` |
-
-## Unclassified
-
-| Issue | Topic | Report |
-| --- | --- | --- |
-| [Hub #4075](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4075) | Source correction | `(ZR3) before 7.3.6.10 needs the raw power-bounded valuation condition` |

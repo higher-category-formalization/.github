@@ -145,9 +145,13 @@ In Lemma 2.3.3.6 the relevant edge joins $0$ to $2$, so the domain
 piece is $\D^{\{0,2\}}\times\D^n$ and $H$ lands in $\D^2\times\D^n$.
 In Proposition 2.3.4.5 refer to conditions (1) and (2) of Definition 2.3.4.1.
 
-In Proposition 2.4.1.8 use $\D^{m+1}$ and the full cylinder $K\times\D^1$.
-The endpoint alone carries no homotopy parameter. In the proof of
-2.4.2.11 check the three occurrences of $p$ that denote $r$.
+In Proposition 2.4.1.8 (pp.~118--119), use
+$\Lambda_m^{n+1}\subseteq\D^{n+1}$, not $\D^{m+1}$.
+The second proof diagram has target $Y$, not $X$.
+In the pushout over $\partial K\times\{0\}$ use
+$K\times\{0\}$ as the second summand, not $K\times\D^1$:
+the printed fold duplicates top boundary vertices for $K=\D^1$.
+In the proof of 2.4.2.11 check the three occurrences of $p$ that denote $r$.
 Remarks 2.4.2.13 and 2.4.2.14 use 2.4.1.7 and 2.4.2.7 respectively.
 
 \entry{Slices and pullbacks, pp.~130--133}{\#1730, \#626, \#2103}
@@ -352,8 +356,21 @@ functor at a fixed object of $X$. The argument distinguishes
 $2^{\aleph_0}$ isomorphism classes by homomorphisms
 $F\to C_2$, but $X$ has only countably many objects.
 It concludes that there are no injectively fibrant objects
-in this chunk, unlike the projective case. The asserted
-projective comparison uses freeness of $F$ and $H^2(F;C_2)=0$.
+in this chunk, unlike the projective case. A later paper
+argument supplies the projective comparison without computing
+$H^2(F;C_2)$. For any countable group $G$ a weak action with
+functors $P_g$ and coherent isomorphisms $c_{h,g}:P_hP_g\simeq
+P_{hg}$ is strictified on objects $(g,x)$, with arrows
+$\operatorname{Hom}_X(P_gx,P_hy)$. Translation by $k$ acts
+on an arrow $a$ by
+$c_{k,h}\,P_k(a)\,c_{k,g}^{-1}$. The coherence equation
+gives a strict action free on objects, hence projectively
+cofibrant; evaluation is an underlying equivalence. For
+free object actions, a pseudoequivariant functor can be
+strictified by choosing orbit representatives and conjugating
+by its coherence isomorphisms. The resulting transformation
+groupoids give the mapping-space comparison. The injective
+cardinality obstruction still uses the free group $F$.
 This is a reported paper counterexample, including that
 comparison, not a kernel-checked result.
 
@@ -664,6 +681,28 @@ conditional assemblies, not the unrestricted assertions.
 \entry{Lemma 6.3.5.21, pp.~628--629}{\#3665}
 Write $\delta$ for the identity-arrow embedding in the etale arrow category. Target evaluation is left adjoint to $\delta$: $(f\downarrow\delta)$ has initial square $(f,\id_Y)$. By two-out-of-three, inverting common-target squares in (b) is equivalent to the corrected (c), $S(f:X\to Y)\to S(\id_Y)$. This is pointwise right, not left, Kan extension along $\delta$. For $f$ the slice of spaces over the empty object, the represented sheaf at the degenerate topos composed with target evaluation satisfies (b); the printed comparison is empty space to point because no left exact cocontinuous functor from the degenerate topos to spaces exists. The representing Hom on p.628 is over LTop; sections of $p_0$ must obey the fibrewise limit conditions. This is a gap in the proof, not a refutation of the sheaf-topos assertion.
 
+For an etale arrow $p:X\to Y=X_{/U}$, write $q:Y\to X$
+for the forgetful projection, so $q\dashv p$. Both preserve the
+original small colimits. On the large self-sheaves (functors
+preserving the original small limits), precomposition with
+$q^{op}$ is left adjoint to precomposition with $p^{op}$.
+The former is left exact by pointwise limits; $q$ itself need
+not be left exact. For $V=(W\to U)$ the section edge
+$\gamma:A_X\to A_Yp^{op}$ has mate
+\[
+ A_X(W)\xrightarrow{\gamma_W} A_Y(pW)
+ \xrightarrow{A_Y(\eta_V^{op})}A_Y(V),
+\]
+where $\eta_V:V\to pqV$ is the graph of $W\to U$.
+The pullbacks along the projection $W\times U\to W$ and the
+graph $W\to W\times U$ compose to the identity pullback,
+giving precisely the common-target square in (b). An
+invertible mate detects the coCartesian edge. This is a
+source-level repair conditional on the coherent
+section/slice/pushout identifications in the proof; it does
+not supply the general transition in 6.3.5.18 or the whole
+lemma.
+
 \entry{Lemma 6.4.5.6, pp.~655--656}{\#3577}
 In the last sentence read
 $\operatorname{Shv}_{\le n-1}(\mathcal C)$, not
@@ -720,7 +759,14 @@ the indicated straight-line homotopies, not Kan-ness of the
 literal support subcomplex. Nor can one replace the literal
 subcomplex by the union of the singular face images: a path
 traversing both edges with a pause at vertex $1$ has separated
-closed outer supports, but does not lie in either face.
+closed outer supports, but does not lie in either face. A later source
+argument proposes a general weak homotopy equivalence of the
+literal inclusion under the original paracompact Hausdorff and
+cellular-support assumptions. It uses finite-pair approximation
+after subdivision, preserving the incoming simplexwise
+supports, rather than requiring one common support family on
+the whole incoming complex. This argument is not a Lean proof
+of the general weak equivalence and does not restore Kan-ness.
 
 \textbf{Consequence for Lemma 7.1.5.7 (p.~709).}
 Write $M$ for the point support subcomplex just considered.
@@ -756,6 +802,34 @@ the inverse to restriction, including maps. Neither argument
 establishes the original unrestricted space-valued result.
 The issue records the paper proofs and native checks of
 neighbourhood extension and core-union openness only.
+
+A subsequent source argument in issue 3583 proposes descent for
+each finite truncation rank $n$. Conditional on this argument,
+write $C=\operatorname{Shv}(X)$, $C_k=\operatorname{Shv}(X_k)$,
+$D=\lim_k C_k$. Geometric inverse images commute coherently
+with truncation: by adjunction the image of the truncation
+unit has the same universal property against all truncated
+targets. Set $\operatorname{Post}(C)=\lim_n C_{\le n}$, with
+truncation transitions. Interchanging limits of categories gives
+\[
+ \operatorname{Post}(C)\simeq\lim_k\operatorname{Post}(C_k)
+ \simeq\operatorname{Post}(D).
+\]
+This is not hypercompletion by definition. If all stages have
+convergent Postnikov towers, actual untruncated restriction is
+an equivalence exactly when the ambient comparison to
+$\operatorname{Post}(C)$ is. A sufficient additional condition
+is an open cover by paracompact Hausdorff spaces of finite
+covering dimension, with no uniform bound: the local dimension
+bound and the convergence result 7.2.1.10 apply on those opens
+and their closed-stage intersections, and open restrictions
+preserve limits and jointly detect equivalences. This uses
+the proposed finite-rank result, not a verified unrestricted
+theorem (Book PR 1458's convergence assembly remains
+conditional). Closed inverse images need not preserve tower
+limits: in $\{0\}\cup\{1/m:m\ge1\}$ the descending tail opens
+containing $0$ have empty interior of their intersection, but
+each restricts to the terminal sheaf at $0$.
 
 \entry{Corollary 7.1.5.5, p.~708}{\#3673}
 The ambient union $A_v$ of refinement members need not restrict inside $U_v$: take the two-point discrete space $X=Y$ with singleton $U_v$ and every $W_y=X$, then refine by the single open $X$. Choose ambient $T_v$ restricting precisely to $U_v$ and use $A_v\cap T_v$. Every point of $U_v$ occurs in a contributing refinement member, so this restriction is exactly $U_v$. Shrinking preserves local finiteness; use the primed extended coordinates for normalization. Open Book PR 1441 uses this repair.
@@ -987,6 +1061,45 @@ The ambient category for $M_K$ is indexed by $N(K(X))^{op}$. The printed open in
 
 \entry{Lemma 7.3.5.1 and Theorem 7.3.5.2, pp.~777--778}{\#3130, \#3322}
 The presheaf is contravariant. In both hypotheses the pullback square starts at $\mathcal F(U\cup V)$, maps to $\mathcal F(U)$ and $\mathcal F(V)$, and ends at $\mathcal F(U\cap V)$. The final proof square of 7.3.5.1 is already oriented this way. In the theorem all four entries concern the same restricted presheaf $\mathcal F_0$, including the intersection term.
+
+\entry{(ZR3) before Proposition 7.3.6.10, p.~784}{\#4075}
+\textbf{Point-description clarification.}
+If the higher-rank seminorm convention does not already
+impose boundedness on power-bounded elements, continuity and
+extension of the scalar norm are insufficient. Set
+$A=\mathbb Q_p\langle T\rangle$ with
+$A^\circ=\mathbb Z_p\langle T\rangle$ and use additive
+valuations. For $f\ne0$ put
+\[
+ m(f)=\min_i v_p(a_i),\qquad
+ P_f=\overline{p^{-m(f)}f},\qquad
+ v(f)=(m(f),-\deg P_f)
+\]
+in $\mathbb Z\times_{\rm lex}\mathbb Z$, with $v(0)=+\infty$.
+The residue polynomial is finite and nonzero. Reduction of
+normalized products is multiplication of nonzero polynomials,
+so both coordinates of the valuation add. For sums with
+equal minima the residue degree cannot increase beyond the
+larger degree; cancellation instead increases the first
+coordinate. This proves the ultrametric inequality.
+The valuation is continuous (a Gauss neighborhood
+$p^N A^\circ$ lies in every strict valuation ball whose first
+coordinate is below $N$), and on scalars it is $(v_p,0)$.
+But $v(T)=(0,-1)<0$, whereas $T$ is power-bounded.
+The rational subdomain with denominator $1$ and numerators
+$1,T$ is the entire rigid disk; the unbounded valuation
+fails the displayed rational inequality. Thus require
+$v(a)\ge0$ for every $a\in A^\circ$ before passing to the
+rank-one quotient. The first-coordinate Gauss coarsening
+cannot detect this defect. Huber, \emph{A generalization of
+formal schemes and rigid analytic varieties}, Math. Z. 217
+(1994), Lemma 4.4 and Proposition 4.5(i), p.~543, identify
+the integral subring and the rigid/adic site comparison.
+Book PR 1681 separately assumes an integral bound; it is not
+a mounted proof of the unrestricted theorem. This is a
+source-level counterexample to the raw point description
+without that bound, not to Proposition 7.3.6.10 for the
+actual Zariski--Riemann space.
 
 \section*{HTT, Appendix A}
 \entry{Remark A.1.2.6, p.~791}{\#3427}
