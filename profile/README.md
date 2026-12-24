@@ -13,6 +13,8 @@ The Higher Category Formalization Project (HCF) has two research objectives.
 
 ### Higher Topos Theory in Lean
 
+[**HTT Reader · What did we prove?**](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/e6f547e42bfa8a9e57b1e42104ede8d11bdb66ef/reader/README.md) Explore a counterexample, two uses of Joyal’s Theorem A and an open comparison. Each example links to Lean code and distinguishes machine checks, independent reviews and human source checks.
+
 The graph tracks numbered entries in the book. The two curves distinguish results proved in our Lean development from total coverage including results reused from existing libraries.
 
 [![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
@@ -30,8 +32,6 @@ Formalization can reveal missing hypotheses, ambiguities and possible errors in 
 ### Higher Topos Theory
 
 We work with concrete models of ∞-categories, primarily quasicategories. The [source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) connects numbered statements to Lean declarations. Its notes explain which hypotheses a proof uses and which parts of a statement remain open.
-
-**Follow one theorem.** [Joyal’s Theorem A](https://github.com/higher-category-formalization/higher-topos-theory/blob/937790821e8f0b22ef070743f3eaa8abfab7d1d9/HigherToposTheory/Chapter4/QuillenTheoremA.lean#L96-L111) (HTT 4.1.3.1, IAS p. 236) tests cofinality using comma objects. See [why the two endpoints of an interval behave differently](https://github.com/higher-category-formalization/higher-topos-theory/blob/937790821e8f0b22ef070743f3eaa8abfab7d1d9/Examples/Cofinality.lean#L34-L48), then [how the theorem detects filteredness](https://github.com/higher-category-formalization/higher-topos-theory/blob/937790821e8f0b22ef070743f3eaa8abfab7d1d9/HigherToposTheory/Chapter5/DiagonalCofinal.lean#L539-L560). The [HTT Reader prototype](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/4104) explores this reading path offline.
 
 The [shared Lean library](https://github.com/higher-category-formalization/lean-formalizations) supplies constructions used across books. Our [mathematical blueprint](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) relates these constructions to their synthetic counterparts.
 
