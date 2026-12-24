@@ -23,14 +23,37 @@ class IndexTests(unittest.TestCase):
                 (f.HUB, 89): item("Rzk bug | `x`\n<!-- findings:end --> [bad](url)")}
         result = f.render(rows)
         self.assertEqual(result, f.render(dict(reversed(list(rows.items())))))
-        self.assertIn("All reports on this page are unverified", result.split("| Issue")[0])
+        self.assertIn("Preliminary reports", result.split("| Issue")[0])
         self.assertIn("https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf", result.split("| Issue")[0])
         self.assertNotIn("Lean checked", result)
         self.assertNotIn("Evidence", result)
         self.assertEqual(result.count("/issues/625"), 2)
         self.assertIn("Rzk checker", result)
         self.assertIn("Assumptions", result)
-        self.assertTrue(all(line.count("|") == 4 for line in result.splitlines() if line.startswith("|")))
+        self.assertTrue(all(line.count("|") == 6 for line in result.splitlines() if line.startswith("|")))
+
+    def test_evidence_is_scoped_to_the_guide_issue(self):
+        rows = {(f.HUB, 355): item("Source correction"), ("other", 355): item("Source correction"),
+                ("other", 77): item("HTT Lemma 2.1.2.10 source correction")}
+        result = f.render(rows)
+        line = next(s for s in result.splitlines() if s.startswith("| [Hub #355]"))
+        self.assertIn("IAS p. 65", line)
+        self.assertNotIn("PDF", line)
+        for check in ("Machine", "Independent", "Human · supported"):
+            self.assertIn(f"[{check}](", line)
+        self.assertTrue(all(s.endswith("| — | — |") for s in result.splitlines() if s.startswith("| [other ")))
+
+    def test_only_documented_human_outcomes_count(self):
+        self.assertIsNone(f.human_outcome("[Independent](https://example.org/review)", "—"))
+        for outcome in f.OUTCOMES:
+            check = f"[Human · {outcome}](https://example.org/source)"
+            self.assertEqual(f.human_outcome(check, "—"), outcome)
+            self.assertEqual(f.human_outcome(check, "Reviewer"), outcome)
+        for invalid in ("[Human · approved](https://example.org)", "Human · supported", check+"<br>"+check):
+            with self.assertRaises(ValueError):
+                f.human_outcome(invalid, "—")
+        with self.assertRaises(ValueError):
+            f.human_outcome("—", "Reviewer")
 
     def test_guardrails(self):
         with self.assertRaises(RuntimeError):
