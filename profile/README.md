@@ -31,6 +31,8 @@ Formalization can reveal missing hypotheses, ambiguities and possible errors in 
 
 We work with concrete models of ∞-categories, primarily quasicategories. The [source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) connects numbered statements to Lean declarations. Its notes explain which hypotheses a proof uses and which parts of a statement remain open.
 
+**Follow one theorem.** [Joyal’s Theorem A](https://github.com/higher-category-formalization/higher-topos-theory/blob/937790821e8f0b22ef070743f3eaa8abfab7d1d9/HigherToposTheory/Chapter4/QuillenTheoremA.lean#L96-L111) (HTT 4.1.3.1, IAS p. 236) tests cofinality using comma objects. See [why the two endpoints of an interval behave differently](https://github.com/higher-category-formalization/higher-topos-theory/blob/937790821e8f0b22ef070743f3eaa8abfab7d1d9/Examples/Cofinality.lean#L34-L48), then [how the theorem detects filteredness](https://github.com/higher-category-formalization/higher-topos-theory/blob/937790821e8f0b22ef070743f3eaa8abfab7d1d9/HigherToposTheory/Chapter5/DiagonalCofinal.lean#L539-L560). The [HTT Reader prototype](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/4104) explores this reading path offline.
+
 The [shared Lean library](https://github.com/higher-category-formalization/lean-formalizations) supplies constructions used across books. Our [mathematical blueprint](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/index.md) relates these constructions to their synthetic counterparts.
 
 ### Synthetic Higher Category Theory
