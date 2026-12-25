@@ -3,7 +3,7 @@
 The Higher Category Formalization Project (HCF) has two research objectives.
 
 - **Higher Topos Theory in Lean.** We are formalizing Jacob Lurie’s [*Higher Topos Theory*](https://github.com/higher-category-formalization/higher-topos-theory) systematically, including the mathematical prerequisites used in its proofs.
-- **Synthetic proof transfer.** We are developing [mRsk](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1982), a variant of Rzk, and a way to interpret synthetic proofs about ∞-categories in concrete models in Lean.
+- **Synthetic proof transfer.** We study which rules and assumptions let us prove results about ∞-categories synthetically and interpret those proofs in concrete models in Lean.
 
 [HTT Progress](#main-formalization-progress) · [Findings](#findings) · [Research Overview](#research-overview) · [Contributions](#contributions) · [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme)
 
@@ -37,27 +37,27 @@ The [shared Lean library](https://github.com/higher-category-formalization/lean-
 
 [Simplicial homotopy type theory](https://github.com/rzk-lang/sHoTT) lets us reason about ∞-categories without first choosing a concrete model. Our [Rzk formalizations](https://github.com/higher-category-formalization/rzk-formalizations) use this approach.
 
-In mRsk, types inhabit a hierarchy of universes. The [compiler](https://github.com/higher-category-formalization/rzk-lean-core) under development translates declarations into explicit derivations in [C1](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/directed-type-theory/index.md), a directed type theory designed for independent checking in Lean.
+Our [synthetic mathematics blueprint](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/synthetic-proof-transfer.md) starts from mathematical questions and asks which rules, universe bounds and assumptions each proof needs. The [earlier C1 work](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/05-rzk-core-and-cctt-semantics.md) records checked examples and the implementation history.
 
 <a id="from-a-proof-in-rzk-to-a-theorem-in-lean"></a>
 
 ### Semantics and Proof Transfer
 
-The diagram shows our research goals. To use a synthetic proof in a concrete model, we must justify the rules used in the proof and show that the interpreted statement gives the intended Lean theorem, with the required hypotheses and maps. Both [full soundness](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/530) and [proof transfer](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/31) remain open.
+For a given proof, we must justify the rules it uses in a concrete model and show that its interpretation gives the intended Lean statement, including the hypotheses and specified maps.
 
 ```mermaid
 flowchart LR
-    A["Higher Topos Theory<br/>Higher Algebra"]
+    A["A theorem about<br/>∞-categories"]
 
-    A --> B["Synthetic Approach<br/>Rzk / sHoTT"]
-    A --> C["Analytic Approach<br/>Lean 4 / Mathlib"]
+    A --> B["Synthetic proof<br/>sHoTT / directed type theory"]
+    A --> C["Target theorem<br/>Lean 4 / Mathlib"]
 
-    B --> D["Verified Rzk Compiler"]
-    D --> E["Soundness & Semantics"]
-    E --> F["Proof Transfer"]
+    B --> D["Identify rules<br/>and assumptions"]
+    D --> E["Interpret in a<br/>concrete model"]
+    E --> F["Compare statements<br/>and specified maps"]
     C --> F
 
-    F --> G["Theorems reusable across<br/>models of ∞-categories"]
+    F --> G["Transferred theorem in Lean"]
 
     style B fill:#dbeafe,color:#111
     style C fill:#dcfce7,color:#111
