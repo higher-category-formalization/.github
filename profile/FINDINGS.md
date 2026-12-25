@@ -5,7 +5,7 @@
 
 **Machine** = formal check · **Independent** = separate review, possibly AI-assisted · **Human** = comparison with the cited source by a person. **Checked by** gives optional public credit. A dash means no entry is recorded. [How to read the checks](finding/README.md#reading-the-checks)
 
-**HTT source checks in the [reading guide](finding/README.md#jacob-lurie--higher-topos-theory)** · 32 of 146 reports checked by a person · 32 supported · 0 partial · 0 disputed · 0 inconclusive. These checks cover selected reports. They cannot establish the accuracy of all reports.
+**HTT source checks in the [reading guide](finding/README.md#jacob-lurie--higher-topos-theory)** · 32 of 147 reports checked by a person · 32 supported · 0 partial · 0 disputed · 0 inconclusive. These checks cover selected reports. They cannot establish the accuracy of all reports.
 
 This index lists search matches. The guide also includes reports outside the search. IAS page numbers refer to the printed April 9, 2017 edition. New reports may await page references.
 Topics are assigned automatically. For context or corrections, follow the issue link
@@ -107,6 +107,7 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #4115](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4115)<br>Source correction | Remark 4.1.1.6; Prop. 2.2.4.1<br>IAS pp. 225, 88 | `Remark 4.1.1.6: the left mapping-space arm needs a reversed weight or subdivision` | — | — |
 | [Hub #2567](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2567)<br>Counterexample | Cor. 4.1.2.3<br>IAS p. 229 | `Verify a fold-map counterexample and corrected pushout gluing (HTT 4.1.2.3)` | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2567#issuecomment-7892037860) | — |
 
 ##### Section 4.2
@@ -288,7 +289,7 @@ and include the edition and page where relevant.
 | --- | --- | --- | --- | --- |
 | [Hub #2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910)<br>Source correction | Lemma A.2.6.9, observations (ii)–(iii)<br>IAS pp. 822–823 | `Good subset omitted from observation (ii) of A.2.6.9` | — | — |
 | [Hub #2881](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2881)<br>Source correction | Rem. A.2.9.10<br>IAS pp. 836–837 | `Latching colimit in Remark A.2.9.10` | — | — |
-| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | A.2.9.14–17, .19–20, .22(ii), .26<br>IAS pp. 837–842, 845, 847 | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` | — | — |
+| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | A.2.9.14–17, .19–20, .22(ii), .23, .26<br>IAS pp. 837–842, 845, 847 | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` | — | — |
 
 ##### Section A.3
 
@@ -369,3 +370,9 @@ and include the edition and page where relevant.
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738)<br>Counterexample | C1Guard.relativeTest; C1ReedyLift.lifting<br>rzk-lean-core | `Land the indexed free-mark lifting criterion and parallel-pair counterexample` | — | — |
+
+## Unclassified
+
+| Issue | Topic | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | Source correction | `The left/right endpoint evaluations are interchanged` | — | — |
