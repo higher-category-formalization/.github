@@ -84,6 +84,8 @@ flowchart LR
 
 ## Contributions
 
+[**Help verify Higher Topos Theory**](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · Pick one passage by topic, check it against the source and share your reasoning. No Lean experience is required for a source check.
+
 We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/parallel-workflow.md).
 
 [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [AI Agent Instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#agent-instructions)
