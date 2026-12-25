@@ -103,6 +103,7 @@ and include the edition and page where relevant.
 
 | Issue | Passage | Report |
 | --- | --- | --- |
+| [Hub #4115](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4115)<br>Source correction | Remark 4.1.1.6<br>IAS · 225 ([PDF 243](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=243)); Prop. 2.2.4.1, 88 | `Remark 4.1.1.6: the left mapping-space arm needs a reversed weight or subdivision` |
 | [Hub #2567](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2567)<br>Counterexample | Cor. 4.1.2.3<br>IAS · 229 | `Verify a fold-map counterexample and corrected pushout gluing (HTT 4.1.2.3)` |
 
 ##### Section 4.2
@@ -284,7 +285,7 @@ and include the edition and page where relevant.
 | --- | --- | --- |
 | [Hub #2910](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2910)<br>Source correction | Lemma A.2.6.9, observations (ii)–(iii)<br>IAS · 822–823 | `Good subset omitted from observation (ii) of A.2.6.9` |
 | [Hub #2881](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2881)<br>Source correction | Remark A.2.9.10<br>IAS · 836–837 (PDF 854–855) | `Latching colimit in Remark A.2.9.10` |
-| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | A.2.9.14–17, .19–20, .22(ii), .26<br>IAS · 837–842, 845, 847 (PDF 855–860, 863, 865) | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` |
+| [Hub #2852](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2852)<br>Source correction | A.2.9.14–17, .19–20, .22(ii), .23, .26<br>IAS · 837–842, 845, 847 (PDF 855–860, 863, 865) | `Reedy distinguished endomorphisms in A.2.9.17 and A.2.9.14` |
 
 ##### Section A.3
 

@@ -258,6 +258,22 @@ The canonical map is $M^{\mathrm{op}}(\phi)\to N_f(I)$ over $\D^n$: restrict a s
 \entry{Remark 3.2.5.10(3), pp.~197--198}{\#3639}
 False strict identification: for $P=[2]$ and $p=2$ there are four chains ending at 2. In straightening along the counit to the ordinary category, the chains $\{0,2\}$ and $\{0,1,2\}$ agree because the two paths from 2 to 0 have the same composite. The value has at most three vertices, so is not isomorphic to the chain nerve. A reported native check of the forgetful comparison onto $N([n])^{op}$ gives a degreewise splitting; it does not identify the entire straightening value. With the identity of the coherent realization instead, the chain model survives. The minimum map factors through the quotient; the dimension-at-most-one calculation in 3.2.5.17 is unaffected. Merged Book PR 1451 checks the non-isomorphism.
 
+A source-level finite-ordinal refinement of the same quotient
+uses reversed labels and normalized flags with cut $m$,
+nested sets $B_i\subseteq[m,n]\cup\{t\}$ containing $m,t$,
+$B_0=\{m,t\}$ and maxima $a_i=\max(B_i-\{t\})$.
+The actual map forgets to $(a_i)_i$. Its simplicial section
+uses the closed intervals $[m,a_i]\cup\{t\}$; closing each
+flag after a monotone switch from $0$ to $1$ gives
+a homotopy from the identity to section-composite. Recutting
+at $a_{\theta(0)}$ commutes with interval closure. This homotopy
+is over the base and constant at every vertex, so after any
+base change it induces pointwise equivalences on functors into
+quasicategories. Hence the comparison is universally a
+categorical equivalence in this finite-ordinal case, despite
+a failed Kan horn on $[2]$. This is a paper calculation,
+not a native comparison in arbitrary posets.
+
 \entry{Remark 3.2.5.14, pp.~199--200}{\#3349}
 The marked base-change square must have $(\mathrm{Set}_{\D}^{+})_{/N(C)}$ as its lower-right corner. The left adjoint in Remark 3.2.5.13 already has this domain; an ordinary category $C$ does not itself supply the simplicial base. The unmarked diagram in Remark 3.2.5.8 agrees.
 
@@ -265,10 +281,56 @@ The marked base-change square must have $(\mathrm{Set}_{\D}^{+})_{/N(C)}$ as its
 The gap map $W\to W'$ between the original and replacement pullbacks is a \emph{contravariant} equivalence. The proof compares fibers of right fibrations by Corollary 2.2.3.13; the printed statement already specifies the contravariant model structure.
 
 \entry{Definition 3.3.2.2, p.~211}{\#3655}
-For coCartesian $X\to S$, the printed rule classifies $X_s^{op}$ by $f(s)$, since the universal Cartesian fibre over $C$ is $C$. Take a poset with two minima and one maximum over a point; it is not equivalent to its opposite. With $r(C)=C^{op}$, use $(r\circ f)^{op}$ to classify $p^{op}$. The extra fibrewise opposite is harmless for groupoids. Open Book PR 939 addresses the corrected relative-nerve comparison.
+For coCartesian $X\to S$, the printed rule classifies $X_s^{op}$ by $f(s)$, since the universal Cartesian fibre over $C$ is $C$. Take a poset with two minima and one maximum over a point; it is not equivalent to its opposite. With $r(C)=C^{op}$, use $(r\circ f)^{op}$ to classify $p^{op}$. The extra fibrewise opposite is harmless for groupoids. Merged Book PR 939 is mounted and uses the corrected relative-nerve comparison, explicitly crediting only the corrected convention.
 
 \entry{Corollary 3.3.3.2, p.~216}{\#3661}
-Cartesian sections compute $\lim p^{op}$ in $\mathrm{Cat}_\infty$, equivalently $\mathrm{colim}\,p$ in its opposite, not the printed limit of $p$. Extend on the right cone by a colimit. Over $[1]$ let $p(0)=*$, $p(1)$ be a discrete pair and the arrow opposite to collapse; the two Cartesian sections correspond to the colimit, while the literal limit selects $*$. The proof concerns categories, not merely spaces. Open Book PR 1473 addresses this variance.
+Cartesian sections compute $\lim p^{op}$ in $\mathrm{Cat}_\infty$, equivalently $\mathrm{colim}\,p$ in its opposite, not the printed limit of $p$. Extend on the right cone by a colimit. Over $[1]$ let $p(0)=*$, $p(1)$ be a discrete pair and the arrow opposite to collapse; the two Cartesian sections correspond to the colimit, while the literal limit selects $*$. The proof concerns categories, not merely spaces. Merged Book PR 1473 is mounted and establishes the corrected variance.
+
+\entry{Remark 4.1.1.6, p.~225}{\#4115}
+\textbf{Variance of the mapping-space comparison.}
+Put $H=\operatorname{Hom}_{\mathfrak C[D]}(x,y)$,
+$M=\operatorname{Hom}^R_D(x,y)$ and
+$N=\operatorname{Hom}^L_D(x,y)$. Proposition 2.2.4.1
+(p.~88) applies to the right mapping space. In $D^{op}$ it
+gives the comparison from $|N^{op}|_Q$ to $H$, not the
+printed $|N|_Q$. The projection $|N|_Q\to N$ itself is valid.
+There is no cosimplicial map from $Q$ to its reversal:
+in degree one the reversed cofaces force opposite endpoints
+of the interval in the standard simplex. Use
+\[
+ M\longleftarrow |M|_Q\longrightarrow H
+ \longleftarrow \operatorname{Sd}(N)\longrightarrow N .
+\]
+The third arrow factors through the natural subdivision duality
+$\operatorname{Sd}(N)\cong\operatorname{Sd}(N^{op})$ and the
+right-mapping comparison; the fourth is the last-vertex map.
+Merged Book PR 1678 proves the four geometric weak equivalences
+under the original hypothesis, strict naturality, and agreement
+with the common-cylinder comparison. The mounted ledger
+explicitly records this correction.
+
+A source-only refinement rules out any strictly natural simplicial
+map for the uncorrected third arrow. Start with $\D^1$ and
+construct a Kan complex $V$ with a $C_2$-action by attaching
+horn fillers in free pairs at each stage, leaving the old interval
+fixed. The horn inclusions are monic; the new complementary
+simplices occur in exchanged pairs. In the sequential union
+every horn is filled and $V^{C_2}=\D^1$ strictly.
+For a Kan complex $W$, use the coherent nerve of the two-object
+simplicial category with forward Hom $W$, backward Hom empty,
+and identity endomorphisms, taking $K=K'=\D^0$ at its endpoints.
+Naturality and the counit would give $|N|_Q\to W$ taking the
+canonical weighted vertex at $w$ to $w$, by restriction from
+the point. For $W=V$, the fixed coherent 2-simplex on $(0,1,1)$
+has long edge labelled $0$, short edge $1$, and the Hom
+interval given by $\D^1\subset V$ (the short edge is the
+composite). Its left-mapping simplex has $d_0=0$, $d_1=1$.
+The corresponding edge of $Q^1$ runs from the $d_1$ endpoint
+to the $d_0$ endpoint. Equivariance would give a fixed edge
+$1\to0$ in $V$, impossible. This paper argument does not
+exclude individual non-natural maps or homotopy-coherent
+comparisons; it does not refute the natural isomorphism in
+the homotopy category or add a native proof claim.
 
 \entry{Corollary 4.1.2.3, p.~229}{\#2467, \#2567}
 The assumption that “$u$ and $v$ are monomorphisms” does not ensure
@@ -459,6 +521,21 @@ by cofinality. This gives a weak homotopy equivalence, which suffices
 for weak contractibility. In Lemma 5.3.2.7 the map is a right fibration,
 whose fibers are Kan, so the application still works.
 
+The initiality assumption must be enriched initiality.
+For $b\in B$, the fibers of the actual representable right
+fibrations $B_{/c}\to B$ are $\operatorname{Hom}^R_B(b,c)$;
+each total has the final vertex $\id_c$, hence is filtered.
+Weak contractibility of these fibers for every $c$ is precisely
+initiality. Ordinary homotopy-category initiality does not suffice:
+take the simplicial abelian group $B=K(C_2,2)$ of normalized
+2-cocycles on simplices. It has one vertex and one edge,
+but the fiber of $B_{/b}\to B$ consists of cocycles on
+$[d+1]$ vanishing on the initial $[d]$. The remaining labels
+$u_{ij}=c_{i,j,d+1}$ satisfy $u_{ik}=u_{ij}+u_{jk}$.
+Consecutive labels identify the fiber with $N(BC_2)$ in all
+degrees, connected but not contractible. This paper check
+clarifies the required initiality, not a new source error.
+
 \entry{HTT, Proposition 5.3.3.3, p.~394}{\#2106}
 Read $i:N(A)\to I$. Restriction along it has the displayed type
 $i^*:\mathrm{Fun}(I,\mathcal S)\to\mathrm{Fun}(N(A),\mathcal S)$.
@@ -466,6 +543,18 @@ A map into $S$ would instead restrict diagrams indexed by $S$.
 
 \entry{Propositions 5.3.5.13--14, pp.~409--410}{\#3590}
 In .13, $g'$ is right adjoint, $G(X)^{op}=X^{op}\circ f$, and the upper-left arrow is $j_C$, not $0$. In .14, an Ind-object need not be a right exact functor: a representable on a discrete two-object category belongs to Ind, but the category is not filtered. Instead the Yoneda embedding is right exact: its comma category over an Ind-object is the filtered total space of that object's right fibration. Apply 5.3.2.5 and then 5.3.2.9. Merged Book PRs 1419 and 1425 distinguish the two conditions and prove the repaired Yoneda result.
+
+Even a terminal base object does not repair the inference.
+Use the finite category with $f,g:a\rightrightarrows c$ distinct,
+$h:c\to t$, $k:a\to t$, and $hf=hg=k$, with $t$ terminal.
+The presheaf $P=y(c)$ is Ind because its category of elements
+has terminal $\id_c$. But for the two-point test space the
+actual category of elements of $P(-)^2$ has
+$(a,(f,g))$ and $(a,(g,f))$ with no common target:
+at $c$ only $(\id_c,\id_c)$ is available and at $t$ there
+are no elements. Thus $P^{op}$ is not right exact (5.3.2.5).
+This stronger counterexample is paper-level and does not alter
+the proved correction using Yoneda.
 
 \entry{Definition 5.3.6.5 and later misprints}{\#3536}
 \textbf{Notation and references.} In Definition 5.3.6.5 (p.~415)
@@ -579,6 +668,17 @@ In the ordinary slice of sets the least strongly saturated class containing surj
 
 \entry{Remark 5.5.6.27, p.~500}{\#3225}
 In spaces put $A=\{0,1\}\times BC_2$ at the apex and every positive stage, with identity tail maps. Put $\{0,1\}$ at stage zero and send both components to $1$ along every map into it. The tail is coinitial and eventually constant, and the stages have the intended truncation ranks, but the apex map to stage zero is not a truncation. A Postnikov pretower, as actually used in the proof, makes $X(k)\to X(n)$ a truncation for $k\ge n$. Combine this with the eventual equivalence after applying $\tau_{\le n}$. Use the opposite index for the decreasing transitions.
+
+For the separate criterion $(*)$ in Spaces, a reported
+bounded native assembly uses actual inverse towers of Kan
+complexes with Kan-fibration transitions. Eventual equivalence
+of the supplied $(n+1)$-truncations gives RLP against the
+finite boundary maps in the required degrees; cofinal tail
+restriction and inverse-limit lifting give the RLP for the
+original projection to stage $k$. It follows that its supplied
+$n$-truncation comparison is invertible. This does not yet
+identify arbitrary coherent towers and their original cone
+legs with such a strict model, nor prove $(*)$ generally.
 
 \entry{Corollary 5.5.7.3, p.~502}{\#3298}
 For $L=\id$ on $N(\mathrm{Set})$ and $\kappa=\aleph_1$, a countable infinite set is $\kappa$-compact: its countably many elements and equality checks lift along an $\aleph_1$-filtered diagram. It cannot be a retract of a finite set, whereas unqualified compactness means $\omega$-compactness. The printed proof factors the identity through the image of a $\kappa$-compact object, so this is the required size in (5). The next corollary has separate obstructions in Hub issue 3300.
@@ -1210,7 +1310,7 @@ identities as right. On two-element sets the latching
 map can assign the constant map to $f_0$ and the identity
 to $f_1$. No action of $g$ can satisfy $gf_0=f_1$.
 With trivial distinguished endomorphisms the corrected
-stage extension equivalence is addressed in open Book PR 1593.
+stage extension equivalence is mounted via Book PR 1593.
 For the original A.2.9.14 square the local condition is
 also necessary: all edges from either leg of the actual
 simplicial pushout are identities or factor through an old
@@ -1218,9 +1318,9 @@ object. This marking is closed under composition; fullness
 of the induced homotopy-category comparison forces every
 nonidentity endomorphism of $j$ to factor through an old
 object. The strict Reedy factorization forces distinguished
-endomorphisms to be identities. Open Book PR 929 treats
-sufficiency, and the linked issue comment checks the
-marking/fullness implication separately.
+endomorphisms to be identities. Book PR 929 treated sufficiency; the corrected stage
+homotopy pushout is now mounted. The linked issue comment
+checks the marking/fullness implication separately.
 
 A.2.9.26 also fails if the endomorphism condition is dropped.
 For the one-object additive monoid $\mathbb N$, take two
@@ -1233,8 +1333,13 @@ $(0,1)$ and $(1,0)$ in the coend pushout become equal in
 the full coend (use $(0,0)$), violating injectivity.
 These are tests of the printed axioms, not a claim that
 the printed Reedy classes actually give a model structure.
-Open Book PR 1382 verifies the corrected model and coend
+Merged Book PR 1382 verifies the corrected model and coend
 bifunctor together and checks a finite counterexample.
+The related Remark A.2.9.23 (p.~845) is still partial on
+mounted main: its proof assumes existence of the Reedy model.
+Book PR 1958 proposes the full corrected comparison under
+trivial distinguished endomorphisms and the combinatorial
+refutation at printed scope; it remains open.
 The coend definition before A.2.9.26 requires small
 colimits, not small limits.
 
@@ -1250,7 +1355,7 @@ the direction used by precomposition in the forward proof;
 the weak-equivalence condition is on that mate.
 
 \entry{Before Definition A.3.2.1, p.~857}{\#3356}
-In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Open stacked Book PR 1641 develops the derived right-lax interpretation and compares it with the strong construction for an all-cofibrant base.
+In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Merged Book PR 1641 is mounted with the derived right-lax interpretation and comparison to the strong construction for an all-cofibrant base.
 
 \entry{A.3.2.17 and A.3.2.20--21, pp.~863--864}{\#3253}
 The ordinary Cartesian coslice tests (A2) alone and fails (A4). Harpaz's square-zero tensor\footnote{\texttt{mathoverflow.net/a/243418}} gives the stronger example: put $\mathcal B=\{0,1\}/\mathrm{Set}$ and use $\mathrm{Set}\times\mathcal B$ with all maps weak, injections as cofibrations and surjections as fibrations. The tensor has set part $S\times T$ and coslice part $(S\cdot Y)\amalg_{\mathcal B}(T\cdot X)$, where dots denote copowers. It has a cofibrant unit $(1,0_{\mathcal B})$ and preserves colimits in each variable by adjunction. Splitting each set injection into its old labels and complement gives the mixed copower pushout-product condition. The object $(\varnothing,\{0,1\}\to1)$ is not cofibrant.
@@ -1313,7 +1418,9 @@ Use integer-module enrichment with the trivial base model structure and two inco
 The prose names $\mathcal C$, whereas the display and the proof name $\mathcal C[W^{-1}]$. Index by one rank, use the walking arrow in set enrichment, and mark its arrow. The homotopy colimit is the sole localized chart, with one isomorphism class; the unlocalized walking arrow has two. Shared PR 871 checks the terminal-stage comparison and the invariant in the localization. This identifies the intended target but does not establish the general derived comparison.
 
 \entry{Def. A.3.6.5, p.~899}{\#3093}
-The proposed reading of \emph{strongly cofibrant} for $F'$ is \emph{projectively cofibrant}. In the proof of A.3.6.10 the two tensor diagrams have this property by the left Quillen property; a projective fibrant replacement by a trivial cofibration preserves it. This is a terminology clarification.
+The proposed reading of \emph{strongly cofibrant} for $F'$ is \emph{projectively cofibrant}. In the proof of A.3.6.10 the two tensor diagrams have this property by the left Quillen property; a projective fibrant replacement by a trivial cofibration preserves it. This is a terminology clarification. Merged Book PR 1494
+removes the unused enrichment binder of the global predicate,
+which quantifies over fibrant objects.
 
 \entry{Remark A.3.6.7, p.~899}{\#3974}
 \textbf{False as printed.} Condition $(*)$ of Definition
@@ -1347,10 +1454,33 @@ counterexample and both corrected invariance results,
 including
 $\texttt{HomotopyProductPreservesHomotopyColimits}$.
 Its re-review confirms the resolution of the earlier
-comment-only issue; it remains an open, unmounted PR.
+comment-only issue. The PR is now mounted; the literal row
+is explicitly refuted, with corrected statements recorded.
 The finite model's two weak factorization systems and its
 strict/derived meet difference were also checked by
 enumerating the nine poset arrows.
+
+A sharper source-level criterion fixes fibrant $Y$. Write
+$M(Y)$ for the printed property, $H(Y)$ for its corrected
+homotopy-product version, and $P(Y)$ for the assertion that
+the strict projections of $X\times Y$ present a homotopy
+product whenever $X$ is cofibrant. Then
+\[
+ M(Y)\ \Longleftrightarrow\ H(Y)\land P(Y),
+ \qquad P(Y)\ \Longleftrightarrow\ W(Y),
+\]
+where $W(Y)$ says product with $Y$ preserves weak equivalences
+between cofibrants. For $M\Rightarrow P$ use a cofibrant
+replacement of $X\times Y$ in the one-point diagram; its
+colimit is itself, and the two actual projections transport
+along the replacement equivalence. Conversely use $P(Y)$
+pointwise on projectively cofibrant $F$ and apply $H(Y)$.
+Product uniqueness in the localization proves $P\Rightarrow W$.
+For $W\Rightarrow P$ replace cofibrant $X$ by a cofibrant-fibrant
+object via a trivial cofibration; the product with fibrant
+$Y$ is now a homotopy product. The guard is factor-specific;
+right properness suffices but is not necessary. This is a
+reported source argument, not a new native theorem.
 
 \entry{Proposition A.3.6.10, p.~900}{\#3091}
 The final arrow is postcomposition by $P\to X$. Its codomain is $\operatorname{Hom}_{\mathrm h\mathbf A}([W]\times[Y],[X])$, as in the mapping-space comparison after the page break. The statement is unchanged.
