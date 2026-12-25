@@ -1,0 +1,25 @@
+name: Verify HTT audit dashboard
+on:
+  pull_request:
+    paths:
+      - 'profile/audit/**'
+      - 'scripts/audit.py'
+      - 'scripts/test_audit.py'
+      - '.github/workflows/htt-audit.yml'
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check sample membership, evidence format and dashboard
+        run: |
+          python3 -B -m unittest discover -s scripts -p test_audit.py
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/higher-category-formalization/higher-topos-theory/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv -o "$RUNNER_TEMP/ledger.csv"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/higher-category-formalization/.github/3233defaa609ed4979554af04c6c60cc66719cc6/profile/finding/README.md -o "$RUNNER_TEMP/guide.md"
+          python3 scripts/audit.py --verify-sample "$RUNNER_TEMP/ledger.csv" "$RUNNER_TEMP/guide.md"

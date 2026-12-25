@@ -17,9 +17,11 @@ The graph tracks numbered entries in the book. The two curves distinguish result
 
 [![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 
-[Current counts and chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) · [Lean code](https://github.com/higher-category-formalization/higher-topos-theory)
+[Current counts and chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) · [Lean code](https://github.com/higher-category-formalization/higher-topos-theory) · [Transparency and reliability report](https://github.com/higher-category-formalization/.github/blob/main/profile/reliability/README.md)
 
 ## Findings
+
+[**HTT audit dashboard**](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) tracks two samples for human review, one on the fidelity of Lean statements and one on the evidence for reported discrepancies.
 
 Formalization can reveal missing hypotheses, ambiguities and possible errors in the mathematical literature. We also record unexpected behavior in proof checkers. These reports are preliminary. If you have checked a passage, please share the edition, page number and your observations on the linked issue.
 
@@ -81,6 +83,8 @@ flowchart LR
 <a id="contribute-with-an-ai-agent"></a>
 
 ## Contributions
+
+[**Help verify Higher Topos Theory**](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · Pick one passage by topic, check it against the source and share your reasoning. No Lean experience is required for a source check.
 
 We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/parallel-workflow.md).
 
