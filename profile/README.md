@@ -21,6 +21,8 @@ The graph tracks numbered entries in the book. The two curves distinguish result
 
 ## Findings
 
+[**HTT audit dashboard**](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) tracks two samples for human review, one on the fidelity of Lean statements and one on the evidence for reported discrepancies.
+
 Formalization can reveal missing hypotheses, ambiguities and possible errors in the mathematical literature. We also record unexpected behavior in proof checkers. These reports are preliminary. If you have checked a passage, please share the edition, page number and your observations on the linked issue.
 
 **[Findings from Formalization](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md)** · [Notes on Proposed Errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
