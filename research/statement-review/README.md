@@ -1,5 +1,7 @@
 # How reliably can reviewers catch a change in mathematical meaning?
 
+**Proposal only.** Recruitment and data collection require a separate decision. Participation is voluntary and has no bearing on merge eligibility.
+
 **Study proposal for maintainer review · no participants recruited and no findings claimed**
 
 A proof checker accepts a proof of the statement it receives. We want to measure when a reader can detect that the statement, or a definition it uses, has drifted from the cited text. This is a possible methods paper alongside HCF's mathematical work.

@@ -117,7 +117,7 @@ def render(sample_text, review_text, prior_text):
               "See the [correction](" + ORG + ".github/commit/f5faba9687cf60ef162fe7ec4f8ae86f9160ebc0" +
               "). Check the original report and the summary separately.", "",
               "### Related checks", "",
-              "[The Book pilot](" + ORG + "higher-topos-theory/pull/1900) examines three definitions "
+              "[The archived Book pilot](" + ORG + "higher-topos-theory/pull/1900) examines three definitions "
               "in the cofinality criterion and exercises seven text mutations. Its [CI run](" + ORG +
               "higher-topos-theory/actions/runs/51525003914) tests change detection. "
               "No blinded reviewer score is available."]

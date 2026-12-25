@@ -17,7 +17,7 @@ For [#1805](https://github.com/higher-category-formalization/synthetic-and-analy
 
 ### Related checks
 
-[The Book pilot](https://github.com/higher-category-formalization/higher-topos-theory/pull/1900) examines three definitions in the cofinality criterion and exercises seven text mutations. Its [CI run](https://github.com/higher-category-formalization/higher-topos-theory/actions/runs/51525003914) tests change detection. No blinded reviewer score is available.
+[The archived Book pilot](https://github.com/higher-category-formalization/higher-topos-theory/pull/1900) examines three definitions in the cofinality criterion and exercises seven text mutations. Its [CI run](https://github.com/higher-category-formalization/higher-topos-theory/actions/runs/51525003914) tests change detection. No blinded reviewer score is available.
 
 ## Book
 

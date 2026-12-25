@@ -4,6 +4,8 @@
 
 [Choose a passage](#choose-a-passage) · [Copy a review](#copy-a-review) · [Credit and privacy](#credit-and-privacy) · [All reports](finding/README.md)
 
+Checking the statement alone is useful. Pick a coherent passage when it settles. There is no deadline or expectation to follow each change.
+
 ## A first check
 
 1. Open Jacob Lurie's [*Higher Topos Theory*, April 9, 2017](https://www.math.ias.edu/~lurie/papers/HTT.pdf) at **printed page 900**, Proposition A.3.6.10. Look at the last arrow of the displayed composite in (ii) ⇒ (i). Write down its source and target using the preceding evaluation map.
@@ -76,7 +78,7 @@ A useful [worked example](https://github.com/higher-category-formalization/synth
 
 ## Credit and privacy
 
-GitHub shows the account posting a public comment. **Additional credit is opt-in** for each check. If you want it, supply the exact display name, GitHub handle or both, and an optional public profile link. You may leave this blank. Credit acknowledges only the cited source comparison. It implies no endorsement of a proof, a replacement statement or HCF as a whole.
+GitHub shows the account that comments. For optional additional credit, provide your GitHub handle. Detailed findings belong on the relevant issue.
 
 For a private initial contact, use the [maintainers' contact information](https://github.com/higher-category-formalization#co-founders). Agree on a redacted public explanation and its links before anything is published. You can request a change or removal of credit from the current page through the same route. Public comments and Git history may remain visible.
 
