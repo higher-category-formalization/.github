@@ -9,6 +9,8 @@ from urllib.parse import urlencode
 ORG = "higher-category-formalization"
 HUB = "synthetic-and-analytic-higher-categories"
 PAGE = Path("profile/FINDINGS.md")
+GUIDE = Path(__file__).resolve().parents[1] / "profile/finding/README.md"
+OUTCOMES = ("supported", "partial", "disputed", "inconclusive")
 # The April 9, 2017 IAS edition of HTT already has the correct wording.
 TRANSCRIPT_ONLY = {
     (HUB, 312),   # 2.1.2.5 requires i anodyne in the second alternative.
@@ -76,6 +78,23 @@ def safe_title(title):
     return clean.translate(str.maketrans({"`": "′", "|": "｜", "<": "＜", ">": "＞", "\\": "＼"}))
 
 
+def human_outcome(checks, credit):
+    outcomes = []
+    for check in checks.split("<br>"):
+        if check == "—":
+            continue
+        match = re.fullmatch(r"\[(Machine|Independent|Human · ([a-z]+))\]\(https://[^\s)]+\)", check)
+        if not match:
+            raise ValueError(f"Invalid evidence link: {check}")
+        if match[2]:
+            outcomes.append(match[2])
+    if len(outcomes) > 1 or (outcomes and outcomes[0] not in OUTCOMES):
+        raise ValueError(f"Expected one human disposition per report: {checks}")
+    if credit != "—" and not outcomes:
+        raise ValueError("Public credit requires a human source check")
+    return outcomes[0] if outcomes else None
+
+
 def render(records):
     rows = {}
     for repo, number in sorted(records, key=lambda k: (k[0], -k[1])):
@@ -94,8 +113,10 @@ def render(records):
     groups = {}
     headings = []
     htt = None
-    guide = Path(__file__).resolve().parents[1] / "profile/finding/README.md"
-    for line in guide.read_text(encoding="utf-8").splitlines():
+    evidence = {}
+    human = {outcome: 0 for outcome in OUTCOMES}
+    htt_count = 0
+    for line in GUIDE.read_text(encoding="utf-8").splitlines():
         if line.startswith("##"):
             depth = len(line.split()[0])
             headings = headings[:depth - 2] + [line]
@@ -103,14 +124,24 @@ def render(records):
                 htt = headings
         elif line.startswith("| ["):
             # Only the first cell identifies the issue. Reports can cite other issues.
-            issue, *details, _ = line.strip("| ").split(" | ")
+            issue, *details, _, checks, credit = line.strip("| ").split(" | ")
             match = re.search(rf"https://github\.com/{ORG}/([^/]+)/issues/(\d+)\)", issue)
             if not match:
                 raise ValueError(f"Invalid guide issue: {issue}")
             key = match[1], int(match[2])
-            if key not in rows:
-                continue
-            if len(details) == 3:
+            if key in evidence:
+                raise ValueError(f"Duplicate guide issue: {issue}")
+            outcome = human_outcome(checks, credit)
+            evidence[key] = checks, credit
+            if htt and headings[:2] == htt:
+                htt_count += 1
+                if outcome:
+                    human[outcome] += 1
+                location, = details
+                if "<br>IAS p" not in location or ".pdf" in line.lower():
+                    raise ValueError(f"Use printed IAS pages for {issue}")
+                column = "Passage"
+            elif len(details) == 3:
                 edition, passage, page = details
                 location = f"{passage}<br>{edition} · {page}"
                 column = "Passage"
@@ -118,6 +149,8 @@ def render(records):
                 repo, code = details
                 location = code.replace("](#", "](finding/README.md#") + f"<br>{repo}"
                 column = "Code"
+            if key not in rows:
+                continue
             groups.setdefault(tuple(headings), (column, []))[1].append((key, location))
 
     # New issues can precede the guide. Use only explicit HTT passage numbers.
@@ -139,6 +172,10 @@ def render(records):
             return (0, chapter == "A", chapter, int(section))
         return (1,)  # Preserve editorial order for other works and implementations.
 
+    def table_header(column):
+        return ["", f"| Issue | {column} | Report | Checks | Checked by |",
+                "| --- | --- | --- | --- | --- |"]
+
     tables = []
     previous = ()
     for path in sorted(groups, key=section_order):
@@ -146,22 +183,34 @@ def render(records):
         for i, heading in enumerate(path):
             if path[:i + 1] != previous[:i + 1]:
                 tables.extend(["", heading])
-        tables.extend(["", f"| Issue | {column} | Report |", "| --- | --- | --- |"])
+        tables.extend(table_header(column))
         previous = path
         for key, location in entries:
             link, category, title = rows.pop(key)
-            tables.append(f"| {link}<br>{category} | {location} | `{title}` |")
+            checks, credit = evidence.get(key, ("—", "—"))
+            tables.append(f"| {link}<br>{category} | {location} | `{title}` | {checks} | {credit} |")
     if rows:
-        tables.extend(["", "## Unclassified", "", "| Issue | Topic | Report |", "| --- | --- | --- |"])
-        tables.extend(f"| {link} | {category} | `{title}` |" for link, category, title in rows.values())
+        tables.extend(["", "## Unclassified", *table_header("Topic")])
+        tables.extend(f"| {link} | {category} | `{title}` | — | — |" for link, category, title in rows.values())
 
     return "\n".join([
         "# Findings from Formalization",
         "",
-        "> **All reports on this page are unverified.** Inclusion means a public issue matched",
-        "> a label or title search. Closing an issue does not confirm a report.",
+        "> **Preliminary reports.** A search match or closed issue alone provides no confirmation.",
+        "> Each check covers only the claim described in its linked evidence.",
         "",
-        "The [reading guide](finding/README.md) supplies sections and code labels. New HTT reports use explicit passage numbers in their titles.",
+        "**Machine** = formal check · **Independent** = separate review, possibly AI-assisted · "
+        "**Human** = comparison with the cited source by a person. "
+        "**Checked by** gives optional public credit. A dash means no entry is recorded. "
+        "[How to read the checks](finding/README.md#reading-the-checks)",
+        "",
+        f"**HTT source checks in the [reading guide](finding/README.md#jacob-lurie--higher-topos-theory)** "
+        f"· {sum(human.values())} of {htt_count} reports checked by a person "
+        f"· {' · '.join(f'{count} {label}' for label, count in human.items())}. "
+        "These checks cover selected reports. They cannot establish the accuracy of all reports.",
+        "",
+        "This index lists search matches. The guide also includes reports outside the search. "
+        "IAS page numbers refer to the printed April 9, 2017 edition. New reports may await page references.",
         "Topics are assigned automatically. For context or corrections, follow the issue link",
         "and include the edition and page where relevant.",
         "",
