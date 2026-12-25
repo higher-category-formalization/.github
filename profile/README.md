@@ -27,6 +27,8 @@ Formalization can reveal missing hypotheses, ambiguities and possible errors in 
 
 ## Research Overview
 
+[**Relations with Other Projects**](https://github.com/higher-category-formalization/.github/blob/main/profile/RELATIONS.md) compares our work with other Lean and Rzk libraries, including two formalizations of the same cofinality criterion.
+
 ### Higher Topos Theory
 
 We work with concrete models of ∞-categories, primarily quasicategories. The [source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) connects numbered statements to Lean declarations. Its notes explain which hypotheses a proof uses and which parts of a statement remain open.
