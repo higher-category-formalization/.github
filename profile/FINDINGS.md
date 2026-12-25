@@ -375,4 +375,5 @@ and include the edition and page where relevant.
 
 | Issue | Topic | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #4177](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4177) | Source correction | `The base and second factor of the internal-Hom pullback are interchanged` | — | — |
 | [Hub #4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | Source correction | `The left/right endpoint evaluations are interchanged` | — | — |
