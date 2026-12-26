@@ -1,6 +1,6 @@
 # Findings index
 
-GitHub Actions rebuilds the [overview](../profile/FINDINGS.md), nine reading guides and [issue index](../profile/FINDINGS-ISSUES.md) daily at 00:17 UTC, on manual dispatch and after the editorial guide, generator or workflow changes on main. New issues in other repositories appear on the next refresh. The PR job runs offline tests with read-only access. Only the main job can publish the eleven named outputs.
+GitHub Actions rebuilds the [overview](../profile/FINDINGS.md), nine reading guides and [issue index](../profile/FINDINGS-ISSUES.md) every six hours (00:17, 06:17, 12:17 and 18:17 UTC), on manual dispatch and after the editorial guide, generator or workflow changes on main. New issues in other repositories appear on the next refresh. The PR job runs offline tests with read-only access. Only the main job can publish the eleven named outputs.
 
 ## Reporting a finding
 
@@ -19,6 +19,19 @@ Summary: The proof invokes 7.5.20, which also requires the lower-right object to
 - It selects a short excerpt from the summary, cited discrepancy, problem or repair. Older reports can use a diagnostic sentence or a descriptive subtitle. This is an extractive summary. Open the linked issue for context and later discussion.
 - Printed page spans in the report take priority. A proof can continue beyond its numbered heading. When pages are absent, an exact reference can supply a starting page marked **(ledger)** from the pinned [HTT](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc43403cd19af649d796949ebb1c4121d042bc77/docs/ledger.csv), [RV](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/rv.csv) or [Cisinski](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/cisinski.csv) ledger. The generator reads only the printed page column. It never downloads a PDF or follows an issue-supplied URL. Give explicit printed pages for CCW and other editions.
 - An automatic row appears in the relevant guide and the report count, marked *Auto*. The checks and public credit stay blank. Ambiguous or incomplete issues remain in the [issue index](../profile/FINDINGS-ISSUES.md). When a single destination is known, they also appear collapsed at the end of that guide. Correct the source issue to retry on the next refresh.
+
+## Implementation findings
+
+Use the `finding` label or have a member, owner or collaborator open a public issue beginning with `[Finding]`. Include an exact declaration or file and a short description of the failure. For example,
+
+```text
+[Finding] Lean–Rzk bridge comparison
+Implementation: Lean–Rzk bridge
+Declaration: Example.compare
+Finding: The comparison requires an extra choice of lift for each boundary.
+```
+
+Use `Lean HTT`, `Lean shared`, `Rzk`, `mRsk` or `Lean–Rzk bridge`. An explicit implementation distinguishes a limitation in code from an erratum in a book it cites. For a generic title the Book, Shared and two Rzk library repositories supply defaults. In the Hub or rzk-lean-core name the component. Scope and review credit remain editorial. For Higher Algebra use the title, exact numbered passage and printed page to join its existing section in Papers.
 
 ## Editing a report
 

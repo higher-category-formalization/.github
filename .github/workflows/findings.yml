@@ -17,10 +17,11 @@ on:
       - scripts/book_titles.json
       - scripts/source_reports.py
       - scripts/test_findings.py
+      - scripts/test_finding_intake.py
       - scripts/test_source_reports.py
       - .github/workflows/findings.yml
   schedule:
-    - cron: '17 0 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
