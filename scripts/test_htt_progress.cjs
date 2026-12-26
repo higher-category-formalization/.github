@@ -57,6 +57,47 @@ test("compare by reference, preserving note-only edits, new entries and reordere
   assert.equal(HTT.summarize(after.values()).covered, 1);
 });
 
+test("the resolution projection follows the ledger and gives no credit to unfinished entries", () => {
+  const after = HTT.parseLedger(csv);
+  assert.equal(HTT.scenarios({sha, after}).allResolved, 0);
+  after.get("1.1.1.1").status = "refuted";
+  const {candidates, withCorrections, allResolved} = HTT.scenarios({sha, after});
+  assert.equal(allResolved, 1);
+  assert.equal(withCorrections, null);
+  assert.equal(candidates.size, 0);
+  assert.equal(HTT.summarize(after.values()).covered, 0);
+});
+
+test("correction candidates are revision-specific and counted once within the refuted set", () => {
+  const pin = "49aa15618acb953ee3f1f2df92f300e5260f7d8f";
+  const refs = [
+    "1.1.5.9", "1.2.5.4", "2.1.2.11", "2.4.7.10", "3.1.3.5", "3.2.5.3", "4.1.2.3", "4.3.1.2",
+    "5.3.2.6", "5.4.1.8", "5.4.5.11", "5.4.7.10", "5.4.7.11", "5.5.2.1", "5.5.4.3", "5.5.4.4",
+    "6.3.5.6", "6.5.1.8", "6.5.1.15", "7.1.4.1", "7.1.6.2", "7.2.3.3", "7.2.4.15", "A.1.5.4",
+    "A.2.9.10", "A.2.9.14", "A.2.9.15", "A.2.9.16", "A.2.9.17", "A.2.9.19", "A.2.9.20",
+    "A.2.9.23", "A.2.9.26", "A.3.2.20", "A.3.5.8", "A.3.5.10", "A.3.6.7"
+  ];
+  const after = new Map(refs.map(id => [id, {status: "refuted"}]));
+  for (const [status, size] of [["proved", 1461], ["reused", 60], ["planned", 154], ["refuted", 18]]) {
+    for (let i = 0; i < size; i++) after.set(status + i, {status});
+  }
+  const before = HTT.summarize(after.values());
+  const proposal = HTT.scenarios({sha: pin, after});
+  assert.equal(before.covered, 1521);
+  assert.equal(before.total, 1730);
+  assert.equal(proposal.candidates.size, 37);
+  assert.match(proposal.candidates.get("7.2.4.15"), /HeytingVanishing\.lean#L3990$/);
+  assert.equal(proposal.withCorrections, 1558);
+  assert.equal(proposal.allResolved, 1576);
+  assert.deepEqual(HTT.summarize(after.values()), before);
+  assert.equal(HTT.scenarios({sha, after}).withCorrections, null);
+  after.get("6.5.1.8").status = "proved";
+  assert.equal(HTT.scenarios({sha: pin, after}).candidates.size, 0);
+  assert.equal(HTT.scenarios({sha: pin, after}).allResolved, 1576);
+  after.delete("6.5.1.8");
+  assert.equal(HTT.scenarios({sha: pin, after}).withCorrections, null);
+});
+
 test("refresh follows changed pins and rejects a bad update without losing good data", async () => {
   const data = new Map([[HTT.progress, report], [HTT.ledger(HTT.baseline), csv], [HTT.ledger(sha), updated]]);
   const reads = [];

@@ -62,6 +62,63 @@ const HTT = (() => {
     return counts;
   }
 
+  // The December review located Lean code for these revised targets.
+  // These links identify candidates only. A different Book needs its own review.
+  const reviewedBook = "49aa15618acb953ee3f1f2df92f300e5260f7d8f";
+  const targets = {
+    "1.1.5.9": "HigherToposTheory/Chapter1/CoherentPosetHom.lean#L114",
+    "1.2.5.4": "HigherToposTheory/Chapter1/TopologicalEquivalenceCore.lean#L218",
+    "2.1.2.11": "HigherToposTheory/Chapter2/SectionHomotopies.lean#L65",
+    "2.4.7.10": "HigherToposTheory/Chapter2/ArrowBifibrations.lean#L597",
+    "3.1.3.5": "HigherToposTheory/Chapter3/CartesianEquivalenceCharacterization.lean#L48",
+    "3.2.5.3": "HigherToposTheory/Chapter3/MappingSimplexRelativeNerve.lean#L169",
+    "4.1.2.3": "HigherToposTheory/Chapter4/CofinalPushouts.lean#L270",
+    "4.3.1.2": "HigherToposTheory/Chapter4/RelativeColimitEquivalence.lean#L163",
+    "5.3.2.6": "HigherToposTheory/Chapter5/FilteredInitialFiber.lean#L190",
+    "5.4.1.8": "HigherToposTheory/Chapter5/LocallySmallFunctorQuasicategories.lean#L281",
+    "5.4.5.11": "HigherToposTheory/Chapter5/FilteredRestriction.lean#L321",
+    "5.4.7.10": "HigherToposTheory/Chapter5/AccessibleIntersections.lean#L1299",
+    "5.4.7.11": "HigherToposTheory/Chapter5/LimitClosedSectionCategories.lean#L994",
+    "5.5.2.1": "HigherToposTheory/Chapter5/PrintedOppositeYonedaRestriction.lean#L1699",
+    "5.5.4.3": "HigherToposTheory/Chapter5/SmallKanColimitEquivalences.lean#L438",
+    "5.5.4.4": "HigherToposTheory/Chapter5/SmallFilteredSubposetsOfSpaces.lean#L401",
+    "6.3.5.6": "HigherToposTheory/Chapter6/SliceClassifyingTopos.lean#L182",
+    "6.5.1.8": "HigherToposTheory/Chapter6/TruncatedHomotopyDetection.lean#L235",
+    "6.5.1.15": "HigherToposTheory/Chapter7/InfinityToposTruncationConnectivity.lean#L163",
+    "7.1.4.1": "HigherToposTheory/Chapter7/SimplicialPresheafCellularModel.lean#L1909",
+    "7.1.6.2": "HigherToposTheory/Chapter7/SmallProObjects.lean#L306",
+    "7.2.3.3": "HigherToposTheory/Chapter7/CompactMetricTowerRealization.lean#L1235",
+    "7.2.4.15": "HigherToposTheory/Chapter7/HeytingVanishing.lean#L3990",
+    "A.1.5.4": "HigherToposTheory/Chapter1/LinearCellTrees.lean#L91",
+    "A.2.9.10": "HigherToposTheory/Chapter1/ReedyLatchingEnlargement.lean#L217",
+    "A.2.9.14": "HigherToposTheory/Chapter1/ReedyStagePushout.lean#L208",
+    "A.2.9.15": "HigherToposTheory/Chapter1/ReedyStageExtensionEquivalence.lean#L3015",
+    "A.2.9.16": "HigherToposTheory/Chapter5/ReedyInfinityStageExtension.lean#L258",
+    "A.2.9.17": "HigherToposTheory/Chapter1/ReedyFactorizationNerve.lean#L282",
+    "A.2.9.19": "HigherToposTheory/Chapter1/ReedyModelStructure.lean#L2216",
+    "A.2.9.20": "HigherToposTheory/Chapter1/ReedySieveColimitComparison.lean#L509",
+    "A.2.9.23": "HigherToposTheory/Chapter1/ReedyModelQuillenEquivalencesComplete.lean#L101",
+    "A.2.9.26": "HigherToposTheory/Chapter1/ReedyCoendQuillenBifunctor.lean#L1139",
+    "A.3.2.20": "HigherToposTheory/Chapter3/EnrichedModel/ExcellentTransfer.lean#L161",
+    "A.3.5.8": "HigherToposTheory/Chapter3/EnrichedModel/FilteredLocalizationCrossRank.lean#L340",
+    "A.3.5.10": "HigherToposTheory/Chapter3/EnrichedModel/FilteredHomotopyColimitCrossRank.lean#L799",
+    "A.3.6.7": "HigherToposTheory/Chapter1/HomotopyColimitMultiplicationInvariance.lean#L337"
+  };
+
+  function scenarios({sha, after}) {
+    const counts = summarize(after.values());
+    const candidates = new Map(Object.entries(targets));
+    if (sha !== reviewedBook || [...candidates.keys()].some(id => after.get(id)?.status !== "refuted")) {
+      candidates.clear();
+    }
+    // The second scenario includes the first. Never add both to the baseline.
+    return {
+      candidates,
+      withCorrections: candidates.size ? counts.covered + candidates.size : null,
+      allResolved: counts.covered + counts.refuted
+    };
+  }
+
   function check(report, entries) {
     const counts = summarize(entries.values());
     for (const key of ["total", "proved", "reused", "covered", "refuted"]) {
@@ -97,6 +154,6 @@ const HTT = (() => {
     return {sha: report.sha, before, after};
   }
 
-  return {baseline, progress, ledger, readReport, parseLedger, summarize, check, compare, update};
+  return {baseline, progress, ledger, readReport, parseLedger, summarize, scenarios, check, compare, update};
 })();
 if (typeof module !== "undefined") module.exports = HTT;

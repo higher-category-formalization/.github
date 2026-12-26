@@ -29,6 +29,20 @@ main { padding: 0 0 8px; }
 .refuted { background: #ce7645; }
 .unfinished { background: #e3e8e6; }
 .info { background: #ecf4ef; padding: 12px 16px; border-radius: 8px; margin-top: 12px; font-size: 14px; line-height: 1.65; }
+.scenarios { margin-top: 18px; background: #fffcf6; border-color: #e5dbca; }
+.scenarios:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr 1.12fr; gap: 24px; }
+.scenarios h2 { font-size: 19px; }
+.scenarios p { font-size: 13px; color: var(--muted); margin-top: 5px; }
+.scenarios button { color: #145e78; text-decoration: underline; text-underline-offset: .2em; font: inherit; border: none; padding: 0; background: transparent; }
+.projection { color: var(--muted); font-size: 13px; }
+.projection strong { font-size: 23px; color: var(--copper); margin-right: 10px; }
+@media (min-width: 901px) {
+  .scenarios > div + div { border-left: 1px solid #e5dbca; padding-left: 24px; }
+}
+@media (max-width: 900px) {
+  .scenarios:not([hidden]) { grid-template-columns: 1fr; gap: 14px; }
+  .scenarios > div + div { border-top: 1px solid #e5dbca; padding-top: 12px; }
+}
 .actions { gap: 7px; }
 .controls { margin: 14px 0; }
 .controls input { flex: 1; min-width: 170px; }

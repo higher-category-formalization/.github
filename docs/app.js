@@ -30,6 +30,8 @@ const gained = r => covered(r.entry) && !covered(r.old);
 const refuted = r => r.old?.status !== "refuted" && r.entry.status === "refuted";
 const edited = r => r.old?.status !== r.entry.status || r.edits.length > 0;
 const revised = r => r.old?.status === r.entry.status && r.edits.length > 0;
+const allRefuted = r => r.entry.status === "refuted";
+const candidate = r => projections.candidates.has(r.entry.id);
 const filters = [
   ["All", () => true],
   ["Edited", edited],
@@ -37,10 +39,11 @@ const filters = [
   ["New refutations", refuted],
   ["Same status, edited", revised],
   ["Unfinished", r => ["planned", "blocked"].includes(r.entry.status)],
-  ["All refuted", r => r.entry.status === "refuted"]
+  ["All refuted", allRefuted],
+  ["Candidates", candidate]
 ];
 
-let snapshot, rows, filtered, offset = 0, mode = 0;
+let snapshot, projections, rows, filtered, offset = 0, mode = 0;
 const pageSize = 12;
 
 function make(tag, text = "", className = "") {
@@ -71,12 +74,40 @@ function bar(counts) {
   return node;
 }
 
+function showGroup(predicate) {
+  resetFilters();
+  mode = filters.findIndex(([, test]) => test === predicate);
+  search();
+  $("filters").children[mode].focus({preventScroll: true});
+  $("explore").scrollIntoView();
+}
+
+function drawScenarios(now) {
+  const {candidates, withCorrections, allResolved} = projections;
+  function show(id, count) {
+    if (count === null) {
+      $(id).textContent = "Awaiting review";
+      return;
+    }
+    const percent = (100 * count / now.total).toFixed(1) + "%";
+    $(id).replaceChildren(make("strong", percent), fmt(count) + " / " + fmt(now.total));
+  }
+  $("scenarios").hidden = now.refuted === 0;
+  $("candidateCase").hidden = !candidates.size;
+  $("noCandidates").hidden = !!candidates.size;
+  $("showCandidates").textContent = fmt(candidates.size) + " proposed corrections";
+  $("showRefuted").textContent = fmt(now.refuted) + " refuted entries";
+  show("withCorrections", withCorrections);
+  show("allResolved", allResolved);
+}
+
 function summary() {
   const before = HTT.summarize(snapshot.before.values());
   const now = HTT.summarize(snapshot.after.values());
   const percent = counts => (100 * counts.covered / counts.total).toFixed(1) + "%";
   $("percent").textContent = percent(now);
-  $("fraction").textContent = `${fmt(now.covered)} of ${fmt(now.total)} entries covered`;
+  $("fraction").textContent = `${fmt(now.covered)} of ${fmt(now.total)} proved or reused`;
+  drawScenarios(now);
   $("mainBars").replaceChildren();
   for (const [title, counts] of [["24 Dec", before], ["Current", now]]) {
     const row = make("div", "", "barrow");
@@ -149,6 +180,7 @@ function drawControls() {
   $("filters").replaceChildren();
   filters.forEach(([title, predicate], index) => {
     const button = make("button", title + " " + fmt(rows.filter(predicate).length));
+    button.hidden = predicate === candidate && !projections.candidates.size;
     button.onclick = () => { mode = index; search(); };
     $("filters").append(button);
   });
@@ -188,6 +220,10 @@ function detail(row) {
     if (old) div.append(link("24 Dec ledger", source(HTT.baseline, old)));
     const example = examples[entry.id]?.[1] || counterexamples[entry.id];
     if (example) div.append(link("Lean example · 26 Dec 2026", book + examplesAt + "/" + example));
+    if (candidate(row)) {
+      div.append(link("Proposed correction in Lean", book + snapshot.sha + "/" + projections.candidates.get(entry.id)));
+      div.append(make("p", "Check whether the declaration covers every disputed clause. This candidate adds no credit to reported coverage.", "hint"));
+    }
     if (entry.id === "6.5.1.15") {
       div.append(link("Integer degrees · 26 Dec 2026", book + examplesAt +
         "/HigherToposTheory/Chapter7/InfinityToposTruncationConnectivity.lean#L156-L170"));
@@ -241,6 +277,8 @@ function search(keepPage = false) {
 
 function display(next) {
   snapshot = next;
+  projections = HTT.scenarios(next);
+  if (filters[mode][1] === candidate && !projections.candidates.size) mode = 0;
   rows = HTT.compare(next.before, next.after);
   summary();
   drawControls();
@@ -284,6 +322,8 @@ async function refresh() {
 
 $("q").oninput = $("chap").onchange = $("kind").onchange = () => search();
 $("clear").onclick = () => { resetFilters(); search(); };
+$("showCandidates").onclick = () => showGroup(candidate);
+$("showRefuted").onclick = () => showGroup(allRefuted);
 $("prev").onclick = () => { offset -= pageSize; render(); };
 $("next").onclick = () => { offset += pageSize; render(); };
 $("baseline").href = file(HTT.baseline);

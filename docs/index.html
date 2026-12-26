@@ -28,7 +28,7 @@
   <div id="report" hidden>
     <div class="two">
       <section class="card">
-        <div class="split"><h2>Book coverage</h2><a id="revision" class="small"></a></div>
+        <div class="split"><h2>As-printed coverage</h2><a id="revision" class="small"></a></div>
         <div class="stat"><b id="percent"></b> <span id="fraction"></span></div>
         <div id="mainBars"></div>
         <div class="legend" id="legend"></div>
@@ -41,6 +41,23 @@
         <p class="hint">Select a chapter to see its entries. Each definition, theorem or other numbered item counts once.</p>
       </section>
     </div>
+    <section class="card scenarios" id="scenarios" aria-labelledby="scenarioHeading" hidden>
+      <div>
+        <h2 id="scenarioHeading">What if we count corrections?</h2>
+        <p>These projections leave reported coverage unchanged. Each numbered entry counts at most once.</p>
+      </div>
+      <div>
+        <h3>Formalization with corrections</h3>
+        <div class="projection" id="withCorrections"></div>
+        <p id="candidateCase">Assumes reviewers accept all <button id="showCandidates"></button> as fully formalized.</p>
+        <p id="noCandidates">This revision has no matching list of proposed corrections.</p>
+      </div>
+      <div>
+        <h3>Resolution progress</h3>
+        <div class="projection" id="allResolved"></div>
+        <p>Assumes all <button id="showRefuted"></button> have an accepted correction or a documented omission approved by a human maintainer.</p>
+      </div>
+    </section>
     <section class="block" id="explore">
       <h2>Explore the ledger</h2>
       <div class="actions" id="filters"></div>
