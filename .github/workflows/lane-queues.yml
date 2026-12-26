@@ -1,0 +1,55 @@
+name: Refresh public work queues
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lane-queues.yml', 'scripts/lane_queues.py', 'scripts/publish_report.sh']
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/lane-queues.yml'
+      - 'scripts/lane_queues.py'
+      - 'scripts/test_lane_queues.py'
+      - 'scripts/publish_report.sh'
+permissions:
+  contents: read
+concurrency:
+  group: work-queues-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts -p test_lane_queues.py
+      - if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/lane_queues.py
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: queues
+          path: report.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: collect
+    if: github.event_name != 'pull_request' && github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: queues
+      - run: bash scripts/publish_report.sh queues

@@ -4,6 +4,14 @@
 
 This search uses issue titles and labels. A match or a closed issue alone does not confirm a report. The [editorial guide](finding/README.md) supplies all evidence and credit. Rows marked *Auto* also appear in their respective reading guides.
 
+## Issues outside the guides
+
+| Issue | Topic | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4660) | Source correction | `[Lane B / HTT Book] HTT 6.3.5.21: Arrow-category deformation proof of Lemma 6.3.5.21 (resolving Hub #3665 proof erratum)` | — | — |
+| [Hub #4658](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4658) | Counterexample | `[Lane B / HTT Book] HTT 6.5.4.2: Literal printed transfinite-adjoined sheaf F on Q × [0, 1] for hypercomplete proper base change counterexample` | — | — |
+| [Hub #4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) | Source correction | `[RV source erratum] Identity subscripts in Example 3.1.11 of Homotopy coherent adjunctions (p. 822)` | — | — |
+
 ## Source texts
 
 <details>

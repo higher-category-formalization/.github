@@ -181,3 +181,14 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291) | Proposition F.5.5<br>2025-06-05 · pp. 566–567 | The mapping-cylinder comparison need not be a monomorphism, hence is not inner anodyne: Δ¹→Δ⁰ identifies two mixed simplices. Retain the categorical-equivalence conclusion; strict downstream lifting arguments need separate checking. | — | — |
+
+## Issues awaiting classification
+
+<details>
+<summary>Show issues excluded from the report count</summary>
+
+These issues need more context or cover several passages.
+
+- [Hub #4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) · `[RV source erratum] Identity subscripts in Example 3.1.11 of Homotopy coherent adjunctions (p. 822)`
+
+</details>
