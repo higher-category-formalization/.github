@@ -1,6 +1,6 @@
 # HCF work queues
 
-Checked **26 Dec 2026, 23:03 UTC** · Scheduled every three hours. Treat as stale after **27 Dec 2026, 05:03 UTC**.
+Checked **26 Dec 2026, 23:04 UTC** · Scheduled every three hours. Treat as stale after **27 Dec 2026, 05:04 UTC**.
 
 [Latest runs](https://github.com/higher-category-formalization/.github/actions/workflows/lane-queues.yml) · [Hub priorities](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#current-project-goals) · [Integration snapshot](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#work-queues)
 
