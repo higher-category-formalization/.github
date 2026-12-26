@@ -15,7 +15,7 @@ Each link covers the specific claim, example or passage in its evidence. A check
 - **Machine** links to a formal check, such as a Lean counterexample.
 - **Independent** links to a separate review or reproduction, which may use AI.
 - **Human** records a person's comparison with the cited edition. The outcome can be **supported**, **partial**, **disputed** or **inconclusive**. Support concerns the reported discrepancy, not every proposed repair.
-- **Checked by** is an optional public credit for a human source check. A dash means no evidence or public credit is recorded in that field.
+- **Checked by** is an optional public credit for a human source check. A dash means no evidence or public credit is recorded in that field. [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check).
 
 The [Findings overview](../FINDINGS.md#reading-the-checks) counts human checks recorded here against all HTT reports in the individual guide.
 
