@@ -2,6 +2,7 @@
 # Publish one generated Markdown file without checking out or running report data.
 set -euo pipefail
 case "$1" in
+  synthetic) branch=hcf-live-synthetic ;;
   books) branch=hcf-live-books ;;
   queues) branch=hcf-live-queues ;;
   *) echo 'Unknown report' >&2; exit 1 ;;

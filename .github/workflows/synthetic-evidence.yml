@@ -1,0 +1,60 @@
+name: Refresh Rzk and proof transfer evidence
+on:
+  # Bootstrap the link when the workflow itself lands. Data edits wait for the next slot.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/synthetic-evidence.yml']
+  schedule:
+    - cron: '53 */12 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/synthetic-evidence.yml'
+      - 'scripts/synthetic_evidence.py'
+      - 'scripts/test_synthetic_evidence.py'
+      - 'scripts/report_sources.py'
+      - 'scripts/publish_report.sh'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: synthetic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts
+      - if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/synthetic_evidence.py
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic
+          path: |
+            report.md
+            evidence.json
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: collect
+    if: github.event_name != 'pull_request' && github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: synthetic
+      - run: bash scripts/publish_report.sh synthetic

@@ -73,6 +73,8 @@ flowchart LR
 
 ## Other Projects
 
+[**Rzk and proof transfer**](https://github.com/higher-category-formalization/.github/blob/hcf-live-synthetic/README.md) · Typechecking at the Hub revisions, changes in the Lean core and bridge, and evidence for proof replay.
+
 [**Riehl–Verity and Cisinski progress**](https://github.com/higher-category-formalization/.github/blob/hcf-live-books/README.md) · Chapter coverage, changes since the previous Hub update and reports awaiting a human reading.
 
 | Project | Scope |
