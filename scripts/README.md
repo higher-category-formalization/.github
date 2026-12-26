@@ -24,7 +24,9 @@ Summary: The proof invokes 7.5.20, which also requires the lower-right object to
 
 The [editorial guide](../profile/finding/README.md) takes precedence by repository and issue number. Adding a row there replaces the automatic version and keeps the count at one. Subsequent edits to the issue update only its search listing. An automatic row can change or disappear when the underlying issue changes. Preserve a reviewed correction in the editorial guide. Direct edits to generated pages will be overwritten.
 
-To add a book, register its heading in `BOOKS`, label in `SOURCES`, identification rules in `source_reports.py` and section names in `destination`. For implementation sections use `CODE` and `IMPLEMENTATIONS`. Add the new output path to the [workflow](../.github/workflows/findings.yml), check the overview and run the tests. Frozen audit inputs and the PDF remain separate.
+Each book page groups reports by chapter or appendix, then by section. For example, 4.3.8 goes under **Chapter 4 → Section 4.3** and A.2.vi goes under **Appendix A → Section A.2**. Use the same two levels under the book title in the editorial guide. A section heading takes precedence over the first passage cited in a row. Automatic rows use the cited reference and share the table with any editorial reports in that section.
+
+To add a book, register its heading in `BOOKS`, label in `SOURCES`, identification rules in `source_reports.py` and, if it uses a different numbering scheme, its section rules in `book_path`. For implementation sections use `CODE` and `IMPLEMENTATIONS`. Add the new output path to the [workflow](../.github/workflows/findings.yml), check the overview and run the tests. Frozen audit inputs and the PDF remain separate.
 
 ## Recording a check
 

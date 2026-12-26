@@ -318,12 +318,21 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 #### Appendix A
 
+##### Section A.2
+
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4256](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4256)<br>Source correction | Prop. A.2.9; Ex. A.2.vi<br>2022-12-17 · pp. 397–398 | `A.2.9 / A.2.vi: free enriched categories need the copower-point condition for full faithfulness` | — | — |
+
+##### Section A.6
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4220](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4220)<br>Source correction | Def. A.6.1(i)<br>2022-12-17 · p. 408 | `Definition A.6.1(i): variance of the representable colimit weight` | — | — |
 
 #### Appendix C
+
+##### Section C.4
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
@@ -331,17 +340,23 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 #### Appendix D
 
+##### Section D.2
+
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4229](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4229)<br>Source correction | Def. D.2.13<br>2022-12-17 · p. 495 | `Definition D.2.13: the augmented fat-join cylinder quotient can omit endpoint labels` | — | — |
 
 #### Appendix E
 
+##### Section E.2
+
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4215](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4215)<br>Source correction | Lemma E.2.5 (proof)<br>2022-12-17 · p. 540 | `Lemma E.2.5: degree-zero matching condition in the coskeleton argument` | — | — |
 
 #### Appendix F
+
+##### Section F.1
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
@@ -354,53 +369,95 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 ### Denis-Charles Cisinski — Higher Categories and Homotopical Algebra
 
-#### Chapter 2 — Cisinski
+#### Chapter 2
+
+##### Section 2.1
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4233](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4233)<br>Source correction | Def. 2.1.2; Prop. 2.1.4(f,g)<br>2026-07-30 · pp. 29–30 | `Definition 2.1.2 and Proposition 2.1.4(f,g): existence of the final transfinite (co)limit` | — | — |
+
+##### Section 2.4
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>*Auto*<br>Source correction | 2.4.37–38<br>pp. 64–66 | `Cisinski 2.4.37–38: cardinality is not cofinality in the transfinite construction` | — | — |
 
-#### Chapter 3 — Cisinski
+#### Chapter 3
+
+##### Section 3.1
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4177](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4177)<br>Source correction | Cor. 3.1.7<br>2026-07-30 · p. 76 | `The base and second factor of the internal-Hom pullback are interchanged` | — | — |
+
+##### Section 3.4
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175)<br>Source correction | Prop. 3.4.5<br>2026-07-30 · p. 99 | `The left/right endpoint evaluations are interchanged` | — | — |
 
-#### Section 4.1 — Cisinski
+#### Chapter 4
+
+##### Section 4.1
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #1908](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1908)<br>Source correction | §4.1.12 and square (4.1.13.1)<br>2019-07-04 · p. 141 | `The section-space restriction arrows on p. 141 have reversed variance` | — | — |
 
-#### Section 4.3 — Cisinski
+##### Section 4.3
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4217](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4217)<br>Source correction | Cor. 4.3.8 (proof)<br>2026-07-30 · p. 150 | `Corollary 4.3.8: join-monoid unit and the counit direction in the slice argument` | — | — |
 
-#### Chapter 5 — Cisinski
+#### Chapter 5
+
+##### Section 5.4
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4260](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4260)<br>Source correction | §5.4.2<br>2026-07-30 · p. 218 | `Cisinski 5.4.2: injective arrow-fibration criterion needs covariant model fibrations` | — | — |
+
+##### Section 5.6
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4257](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4257)<br>Source correction | Lemma 5.6.11<br>2026-07-30 · p. 242 | `Lemma 5.6.11 reverses the anodyne polarities of the fat join` | — | — |
 
-#### Chapter 6 — Cisinski
+#### Chapter 6
+
+##### Section 6.2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4259](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4259)<br>Source correction | Prop. 6.2.19 (proof)<br>2026-07-30 · p. 284 | `Cisinski Proposition 6.2.19: second cone square need not be Cartesian` | — | — |
+
+##### Section 6.7
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4263](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4263)<br>Source correction | Lemma 6.7.5<br>2026-07-30 · p. 317 | `Cisinski Lemma 6.7.5: domain I must be U-small` | — | — |
 
-#### Chapter 7 — Cisinski
+#### Chapter 7
+
+##### Section 7.4
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267)<br>*Auto*<br>Source correction | 7.4.7–9<br>pp. 361–363 | `Cisinski 7.4.7–9: relative matching objects and finite-sieve induction` | — | — |
 | [Hub #4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269)<br>*Auto*<br>Source correction | 7.4.18–20<br>pp. 368–369 | `Cisinski 7.4.18–20: fibrant codomains and trivial matching fibrations` | — | — |
+
+##### Section 7.5
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270)<br>*Auto*<br>Source correction | 7.5.21<br>pp. 381–382 | `Cisinski 7.5.21: fibrant base y is needed for pullback invariance` | — | — |
+
+##### Section 7.7
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>*Auto*<br>Source correction | 7.7.10<br>p. 399 | `Cisinski 7.7.10: saturation must contain the original weak equivalences` | — | — |
 
 </details>
@@ -410,7 +467,9 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 ### Cisinski, Cnossen and Walde — Synthetic Category Theory, Vol. I
 
-#### Section 13.4 — Synthetic Category Theory
+#### Chapter 13
+
+##### Section 13.4
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |

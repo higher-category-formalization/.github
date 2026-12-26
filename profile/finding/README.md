@@ -344,24 +344,35 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 
 #### Chapter 2 — Cisinski
 
+##### Section 2.1 — Cisinski
+
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4233](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4233) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=45) | Def. 2.1.2; Prop. 2.1.4(f,g) | 29–30 | For the identity chain in ℕ all strict-prefix composites exist and lie in the left lifting class of the empty test set, but the final colimit does not exist. State closure when the final (co)limit exists, or require ambient existence. | — | — |
 
 #### Chapter 3 — Cisinski
 
+##### Section 3.1 — Cisinski
+
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4177](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4177) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=92) | Cor. 3.1.7 | 76 | Interchange base and second factor: the target is X^K ×_{Y^K} Y^L. The cartesian lifting adjunction gives the trivial fibration. | — | — |
+
+##### Section 3.4 — Cisinski
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=115) | Prop. 3.4.5 | 99 | Left fibrations require evaluation at vertex 0, right fibrations at vertex 1. The terminal vertex inclusion into Δ¹ misses the identity arrow in the incorrectly oriented comparison. | — | — |
 
-#### Section 4.1 — Cisinski
+#### Chapter 4 — Cisinski
+
+##### Section 4.1 — Cisinski
 
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#1908](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1908) | [Author’s PDF, 2019-07-04](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=157) | §4.1.12 and square (4.1.13.1) | 141 | Precomposition along F → F′ restricts sections over F′ to sections over F. The displayed arrows run backwards. | — | — |
 
-#### Section 4.3 — Cisinski
+##### Section 4.3 — Cisinski
 
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -369,21 +380,37 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 
 #### Chapter 5 — Cisinski
 
+##### Section 5.4 — Cisinski
+
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4260](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4260) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=234) | §5.4.2 | 218 | For general arrows use covariant model fibrations for the terminal and relative components, not merely left fibrations. The terminal-vertex inclusion over a point is left but not Kan. The left-fibration criterion applies between fibrant diagrams; if read only as necessary it is correct. | — | — |
+
+##### Section 5.6 — Cisinski
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4257](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4257) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=258) | Lemma 5.6.11 | 242 | Reverse the join-factor anodyne polarities: first right or second left. The two intervals glued at their common source map into a V-poset with incomparable endpoints, but cannot extend across the new endpoint edge. The corrected thin-join horn argument and fat/thin comparison preserve 5.6.12. | — | — |
 
 #### Chapter 6 — Cisinski
 
+##### Section 6.2 — Cisinski
+
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4259](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4259) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=300) | Prop. 6.2.19 (proof) | 284 | The second cone square is not Cartesian. For two discrete vertices and X=N[1], both cone tips at 1, the comparison is the diagonal N[1] → N([1]×[1]). Insert the relative slice pullback over X; the right-fibration criterion proves the needed comparison. The proposition stands; p′F has its limit in Y′. | — | — |
+
+##### Section 6.7 — Cisinski
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4263](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4263) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=333) | Lemma 6.7.5 | 317 | Require I U-small; a V-small discrete I on a non-U-small set with B=∗ has a constant point presheaf of non-U-small support. The proof needs S(I) U-small, already true in the main application. | — | — |
 
 ### Cisinski, Cnossen and Walde — Synthetic Category Theory, Vol. I
 
-#### Section 13.4 — Synthetic Category Theory
+#### Chapter 13 — Synthetic Category Theory
+
+##### Section 13.4 — Synthetic Category Theory
 
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -393,13 +420,50 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 
 Author-distributed PDF of December 17, 2022; the publisher edition is not checked here.
 
+#### Appendix A — Riehl–Verity
+
+##### Section A.2 — Riehl–Verity
+
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4256](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4256) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=411) | Prop. A.2.9; Ex. A.2.vi | 397–398 | Free enrichment is not always fully faithful: in Set×Set the unit on the C₂ hom-set is the diagonal C₂ → C₂×C₂. The canonical copower-point map must be bijective; the free/underlying adjunction remains valid. | — | — |
+
+##### Section A.6 — Riehl–Verity
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4220](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4220) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=422) | Def. A.6.1(i) | 408 | The colimit weight is covariant A(a,−), not A(−,a). Enriched Yoneda gives the corrected evaluation. | — | — |
+
+#### Appendix C — Riehl–Verity
+
+##### Section C.4 — Riehl–Verity
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4219](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4219) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=480) | Def. C.4.1(i) | 466 | For nonidentity inverse f:a→b the degree of the domain is greater than the degree of the codomain, not greater than itself. | — | — |
+
+#### Appendix D — Riehl–Verity
+
+##### Section D.2 — Riehl–Verity
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4229](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4229) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=509) | Def. D.2.13 | 495 | The raw cylinder quotient omits endpoint labels when an augmentation misses points. Δ[0] ⋄ Δ[−1] has one vertex although the raw cylinder is empty. Keep the pushout; include both endpoint-label summands. | — | — |
+
+#### Appendix E — Riehl–Verity
+
+##### Section E.2 — Riehl–Verity
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4215](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4215) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=554) | Lemma E.2.5 (proof) | 540 | A horizontal 0-coskeleton on D has isomorphic matching maps above degree zero, but D→∗ in degree zero; take non-Kan Δ¹. The actual discretization uses discrete Kan D and Reedy-fibrant X. The printed power needs n+1 factors. | — | — |
+
+#### Appendix F — Riehl–Verity
+
+##### Section F.1 — Riehl–Verity
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
 | [#4264](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4264) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=567) | Ex. F.1.i | 553 | A terminal-preserving map into a contractible Kan complex with a nondegenerate loop need not strictly lift that loop from a point. Require an isofibration for strict lifting, or permit natural isomorphism on the lower triangle while keeping the upper one strict. | — | — |
 
 ### Emily Riehl and Michael Shulman — A Type Theory for Synthetic ∞-Categories

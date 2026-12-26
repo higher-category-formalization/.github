@@ -136,6 +136,16 @@ class Entry:
     automatic: bool = False
 
 
+def book_path(passage):
+    """Use the first two levels of a book reference, including appendix exercises."""
+    match = source_reports.REF.search(passage)
+    if not match:
+        raise ValueError(f"Missing book section in {passage!r}")
+    chapter, section, *_ = match[1].split(".")
+    unit = "Chapter" if chapter.isdigit() else "Appendix"
+    return (f"{unit} {chapter}", f"Section {chapter}.{section}")
+
+
 def guide_rows(text):
     seen = set()
     headings = []
@@ -177,11 +187,12 @@ def guide_rows(text):
                         page = "p. " + page
                     elif re.fullmatch(r"\d+–\d+", page):
                         page = "pp. " + page
-                    if not subheads and slug == "riehl-verity":
-                        appendix = re.search(r"\b([A-F])\.\d+\.", passage)
-                        if appendix:
-                            subheads = [f"Appendix {appendix[1]}"]
                 location = f"{passage}<br>{edition} · {page}"
+            if slug in BOOKS.values():
+                # An explicit editorial section can cover multiple cited passages.
+                # Older tables have only a chapter heading or no heading at all.
+                section_title = subheads[-1] if subheads and subheads[-1].startswith("Section ") else None
+                subheads = book_path(section_title or location.partition("<br>")[0])
         else:
             raise ValueError(f"Choose a source or implementation for {issue}")
         yield Entry(slug, tuple(subheads), key, issue, location, report, checks, credit, outcome)
@@ -212,18 +223,8 @@ def heading_id(title):
 
 
 def destination(report):
-    """Use the existing guide's chapter/section names, including its stable anchors."""
-    chapter, _, rest = report.ref.partition(".")
-    section = rest.partition(".")[0]
-    if report.slug == "htt":
-        return ("Appendix A" if chapter == "A" else f"Chapter {chapter}", f"Section {chapter}.{section}")
-    if report.slug == "cisinski":
-        heading = f"Section 4.{section}" if chapter == "4" else f"Chapter {chapter}"
-        return (heading + " — Cisinski",)
-    if report.slug == "riehl-verity":
-        return (("Appendix " if chapter.isalpha() else "Chapter ") + chapter,)
-    if report.slug == "synthetic-category-theory":
-        return (f"Section {chapter}.{section} — Synthetic Category Theory",)
+    if report.slug in BOOKS.values():
+        return book_path(report.ref)
     if report.slug == "papers":
         return (report.location.split(" · ", 1)[0],)
     return ()
@@ -251,12 +252,19 @@ def catalog(guide, records):
     return entries, pending
 
 
-def section_order(path):
-    # Keep appendices after numbered chapters, including HTT's sections A.1–A.3.
-    first = path[0] if path else ""
-    if first.startswith("Appendix "):
-        return (1, first, path)
-    return (0, tuple(int(n) for n in re.findall(r"\d+", " ".join(path))))
+def ordered_groups(slug, groups):
+    """Use the same book order in the individual pages and the combined issue index."""
+    if slug not in BOOKS.values():
+        return groups
+
+    def section_order(path):
+        chapter, section = path[-1].removeprefix("Section ").split(".")
+        # Sort 2 before 10 in both numbered chapters and lettered appendices.
+        if chapter.isdigit():
+            return (0, int(chapter), int(section))
+        return (1, chapter, int(section))
+
+    return {path: groups[path] for path in sorted(groups, key=section_order)}
 
 
 def render_pages(text, entries, pending):
@@ -272,8 +280,7 @@ def render_pages(text, entries, pending):
     for slug, groups in pages.items():
         if not groups:
             raise ValueError(f"Missing guide section for {slug}")
-        if slug in BOOKS.values():
-            groups = dict(sorted(groups.items(), key=lambda pair: section_order(pair[0])))
+        groups = ordered_groups(slug, groups)
         author, _, title = titles[slug].rpartition(" — ")
         count = sum(len(entries) for entries in groups.values())
         automatic = sum(e.automatic for reports in groups.values() for e in reports)
@@ -425,7 +432,7 @@ def render_issues(records, entries):
                 continue
             lines.extend(["", "<details>", f"<summary>{label} · matching issues</summary>", ""])
             previous = ()
-            for path, entries in grouped[slug].items():
+            for path, entries in ordered_groups(slug, grouped[slug]).items():
                 for i, heading in enumerate(path):
                     if path[:i + 1] != previous[:i + 1]:
                         lines.extend(["#" * (i + 3) + " " + heading, ""])

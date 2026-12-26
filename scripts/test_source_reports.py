@@ -30,7 +30,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(slug, "cisinski")
         self.assertEqual(report.location, "7.5.21<br>pp. 381–382")
         self.assertEqual(report.text, "The statement assumes y′ fibrant. The proof also requires y fibrant.")
-        self.assertEqual(f.destination(report), ("Chapter 7 — Cisinski",))
+        self.assertEqual(f.destination(report), ("Chapter 7", "Section 7.5"))
 
     def test_numbered_ranges_include_full_printed_span_and_roman_exercises(self):
         cis = issue("Cisinski 7.4.7–9: relative matching objects",
@@ -41,7 +41,56 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(sr.extract(cis)[1].location, "7.4.7–9<br>pp. 361–363")
         report = sr.extract(rv)[1]
         self.assertEqual(report.location, "F.1.i<br>2025-06-05 · p. 553 (ledger)")
-        self.assertEqual(f.destination(report), ("Appendix F",))
+        self.assertEqual(f.destination(report), ("Appendix F", "Section F.1"))
+
+    def test_book_sections_are_nested_and_share_one_table_per_section(self):
+        pages = f.render_pages(self.guide, *f.catalog(self.guide, {}))
+        for slug in f.BOOKS.values():
+            with self.subTest(book=slug):
+                seen = set()
+                parent = section = None
+                for line in pages[slug].splitlines():
+                    if line.startswith("## "):
+                        self.assertRegex(line, r"^## (Chapter [0-9]+|Appendix [A-F])$")
+                        self.assertNotIn(line, seen)
+                        seen.add(line)
+                        parent, section = line.split()[-1], None
+                    elif line.startswith("### "):
+                        self.assertTrue(line.startswith(f"### Section {parent}."))
+                        self.assertNotIn(line, seen)
+                        seen.add(line)
+                        section = line
+                    elif line.startswith("| Issue |"):
+                        self.assertIsNotNone(section)
+                        self.assertNotIn(("table", section), seen)
+                        seen.add(("table", section))
+                self.assertTrue(seen)
+        self.assertIn("## Appendix A\n\n### Section A.2", pages["riehl-verity"])
+        self.assertIn("## Chapter 4\n\n### Section 4.1", pages["cisinski"])
+        self.assertIn("## Chapter 13\n\n### Section 13.4", pages["synthetic-category-theory"])
+
+    def test_automatic_reports_join_earlier_chapters_in_both_views(self):
+        records = {(f.HUB, n): issue("Cisinski editorial report") for n in (4233, 4175, 4260)}
+        records[f.HUB, 9001] = issue("Cisinski 3.4.5: interchange the evaluations")
+        records[f.HUB, 9002] = issue("Cisinski 7.4.9: check the matching map")
+        records[f.HUB, 9003] = issue("Cisinski 7.4.7: reverse the matching map")
+        entries, pending = f.catalog(self.guide, records)
+        page = f.render_pages(self.guide, entries, pending)["cisinski"]
+        index = f.render_issues(records, entries)
+        for view in [page, index]:
+            self.assertEqual(view.count(" Chapter 3\n"), 1)
+            self.assertEqual(view.count(" Section 3.4\n"), 1)
+            self.assertEqual(view.count(" Section 7.4\n"), 1)
+            positions = [view.index(label) for label in (" Section 3.4\n", "/issues/4175)",
+                         "/issues/9001)", " Chapter 5\n", " Chapter 7\n", " Section 7.4\n",
+                         "/issues/9002)", "/issues/9003)")]
+            self.assertEqual(positions, sorted(positions))
+
+    def test_numbered_chapters_precede_appendices_and_sections_sort_numerically(self):
+        refs = ["A.10.i", "B.1.1", "10.3.8", "A.2.9", "2.10.5", "2.3.5"]
+        groups = {f.destination(sr.Report("riehl-verity", ref, "", "")): ref for ref in refs}
+        self.assertEqual(list(f.ordered_groups("riehl-verity", groups).values()),
+                         ["2.3.5", "2.10.5", "10.3.8", "A.2.9", "A.10.i", "B.1.1"])
 
     def test_ledger_uses_exact_work_and_version(self):
         for source, page in (("RV", 111), ("Cisinski", 99)):
@@ -72,7 +121,7 @@ class ReportTests(unittest.TestCase):
         slug, report = sr.extract(item)
         self.assertEqual(slug, "synthetic-category-theory")
         self.assertEqual(report.location, "13.4.5<br>2026-12-10 · p. 415<br>2026-11-14 · p. 407")
-        self.assertEqual(f.destination(report), ("Section 13.4 — Synthetic Category Theory",))
+        self.assertEqual(f.destination(report), ("Chapter 13", "Section 13.4"))
         item["body"] = "Summary: The result needs a separate proof."
         self.assertIsNone(sr.extract(item)[1])
 

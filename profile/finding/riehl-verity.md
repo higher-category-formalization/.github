@@ -9,12 +9,21 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 ## Appendix A
 
+### Section A.2
+
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4256](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4256) | Prop. A.2.9; Ex. A.2.vi<br>2022-12-17 · pp. 397–398 | Free enrichment is not always fully faithful: in Set×Set the unit on the C₂ hom-set is the diagonal C₂ → C₂×C₂. The canonical copower-point map must be bijective; the free/underlying adjunction remains valid. | — | — |
+
+### Section A.6
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [#4220](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4220) | Def. A.6.1(i)<br>2022-12-17 · p. 408 | The colimit weight is covariant A(a,−), not A(−,a). Enriched Yoneda gives the corrected evaluation. | — | — |
 
 ## Appendix C
+
+### Section C.4
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
@@ -22,17 +31,23 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 ## Appendix D
 
+### Section D.2
+
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4229](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4229) | Def. D.2.13<br>2022-12-17 · p. 495 | The raw cylinder quotient omits endpoint labels when an augmentation misses points. Δ[0] ⋄ Δ[−1] has one vertex although the raw cylinder is empty. Keep the pushout; include both endpoint-label summands. | — | — |
 
 ## Appendix E
 
+### Section E.2
+
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4215](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4215) | Lemma E.2.5 (proof)<br>2022-12-17 · p. 540 | A horizontal 0-coskeleton on D has isomorphic matching maps above degree zero, but D→∗ in degree zero; take non-Kan Δ¹. The actual discretization uses discrete Kan D and Reedy-fibrant X. The printed power needs n+1 factors. | — | — |
 
 ## Appendix F
+
+### Section F.1
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |

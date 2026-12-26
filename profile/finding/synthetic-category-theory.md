@@ -5,7 +5,9 @@
 
 Cisinski, Cnossen and Walde · 1 preliminary report
 
-## Section 13.4 — Synthetic Category Theory
+## Chapter 13
+
+### Section 13.4
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
