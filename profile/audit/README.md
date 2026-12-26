@@ -23,7 +23,7 @@ For [#1805](https://github.com/higher-category-formalization/synthetic-and-analy
 
 Matches **0** · Partial **0** · Mismatch **0** · Inconclusive **0**
 
-[Fixed ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv) · Rows marked proved or reused, including definitions.
+[Read a passage first, then open its Lean declarations](BOOK.md) · [Fixed ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv) · Rows marked proved or reused, including definitions.
 
 | HTT | IAS edition, April 2017 | New reading | Prior evidence |
 | --- | --- | --- | --- |

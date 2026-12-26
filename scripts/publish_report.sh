@@ -5,6 +5,7 @@ case "$1" in
   synthetic) branch=hcf-live-synthetic ;;
   books) branch=hcf-live-books ;;
   queues) branch=hcf-live-queues ;;
+  reliability) branch=hcf-live-reliability ;;
   *) echo 'Unknown report' >&2; exit 1 ;;
 esac
 ref="refs/heads/$branch"

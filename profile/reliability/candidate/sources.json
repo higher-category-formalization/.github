@@ -1,0 +1,117 @@
+{
+  "book_evidence": {
+    "report": "https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4117#issuecomment-8082119689",
+    "tested_commit": "e558688541807349cf5d9ebdd004b109f829ab6d",
+    "tree": "57ceda3f3894648681a7944ec96c8875f6140e28"
+  },
+  "format": 1,
+  "profile": "7a0e71110be68b4331acb6ab28f611aa977341dc",
+  "snapshot": {
+    "book": {
+      "coverage": {
+        "complete": 1521,
+        "counts": {
+          "planned": 154,
+          "proved": 1461,
+          "refuted": 55,
+          "reused": 60
+        },
+        "rows": 1730
+      },
+      "lake_revisions": {
+        "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+        "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "lean-formalizations": "add9228c0df77a23adcc9653d123929c556bdde1",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      "lake_sources": {
+        "Cli": {
+          "subDir": null,
+          "url": "https://github.com/leanprover/lean4-cli"
+        },
+        "LeanSearchClient": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/LeanSearchClient"
+        },
+        "Qq": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/quote4"
+        },
+        "aesop": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/aesop"
+        },
+        "batteries": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/batteries"
+        },
+        "importGraph": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/import-graph"
+        },
+        "lean-formalizations": {
+          "subDir": null,
+          "url": "https://github.com/higher-category-formalization/lean-formalizations.git"
+        },
+        "mathlib": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/mathlib4"
+        },
+        "plausible": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/plausible"
+        },
+        "proofwidgets": {
+          "subDir": null,
+          "url": "https://github.com/leanprover-community/ProofWidgets4"
+        }
+      },
+      "ledger": "https://github.com/higher-category-formalization/higher-topos-theory/blob/49aa15618acb953ee3f1f2df92f300e5260f7d8f/docs/ledger.csv",
+      "sha256": {
+        "docs/ledger.csv": "8401b2e11b4d58c39491337eb58760639b0f6e9359dee5f1ada8c4f08b5eb362",
+        "lake-manifest.json": "52dca5ed8fa70d6098b444fa9465e33e4a2bb13cb8871868e3942071d918c972",
+        "lakefile.toml": "9940b51f45c60663f5af033de92ca10d525002b090455895307d502e2111aa2b",
+        "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "uses_hub_shared_revision": false
+    },
+    "citation": "https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/eabebfebe5e68bef1327ec5acece952abea1c391/CITATION.cff",
+    "hub": "eabebfebe5e68bef1327ec5acece952abea1c391",
+    "mounts": {
+      "directed-type-theory": {
+        "sha": "f003b1d560874d6623759042babd2cec0be2ade6",
+        "url": "https://github.com/higher-category-formalization/directed-type-theory/tree/f003b1d560874d6623759042babd2cec0be2ade6"
+      },
+      "higher-topos-theory": {
+        "sha": "49aa15618acb953ee3f1f2df92f300e5260f7d8f",
+        "url": "https://github.com/higher-category-formalization/higher-topos-theory/tree/49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+      },
+      "lean-formalizations": {
+        "sha": "cb938d4eec6b93948add3c814fcb505b30c26367",
+        "url": "https://github.com/higher-category-formalization/lean-formalizations/tree/cb938d4eec6b93948add3c814fcb505b30c26367"
+      },
+      "rzk-formalizations": {
+        "sha": "086b01d72e67686d3f582d55c7b1e2ebf345595a",
+        "url": "https://github.com/higher-category-formalization/rzk-formalizations/tree/086b01d72e67686d3f582d55c7b1e2ebf345595a"
+      },
+      "rzk-lean-core": {
+        "sha": "fa7d28b79f31a23447420e94fc87be6c8e03eab0",
+        "url": "https://github.com/higher-category-formalization/rzk-lean-core/tree/fa7d28b79f31a23447420e94fc87be6c8e03eab0"
+      },
+      "rzk-shott": {
+        "sha": "76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae",
+        "url": "https://github.com/higher-category-formalization/rzk-shott/tree/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae"
+      }
+    },
+    "references": "https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/eabebfebe5e68bef1327ec5acece952abea1c391/REFERENCES.bib",
+    "schema": 1,
+    "scope": "Source snapshot. Build, independent review and release status are not assessed."
+  }
+}

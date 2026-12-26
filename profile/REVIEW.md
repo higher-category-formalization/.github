@@ -2,7 +2,7 @@
 
 **One passage is enough. No Lean experience is required.** Can you tell whether a reported discrepancy is actually in the cited edition? Finding a mistake in our reading is just as useful as confirming it.
 
-[Choose a passage](#choose-a-passage) · [Copy a review](#copy-a-review) · [Credit and privacy](#credit-and-privacy) · [All reports](FINDINGS.md)
+[Choose a passage](#choose-a-passage) · [Copy a review](#copy-a-review) · [Ask an AI to record your check](#ask-an-ai-to-record-your-check) · [Credit and privacy](#credit-and-privacy) · [All reports](FINDINGS.md)
 
 Choose a passage below and read it before opening the issue. Checking the statement alone is useful. You can stop after one reply.
 
@@ -75,6 +75,36 @@ Optional public credit for this check (default: no additional credit):
 * **Inconclusive** — identify the missing information or the point at which you are uncertain.
 
 A useful [worked example](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1805#issuecomment-7892029952) distinguishes a printing issue from an error in our summary. Read the passage first if you intend to check it yourself. A problem in a proof can leave the proposition intact. A third-party transcription can also differ from the cited edition.
+
+## Ask an AI to record your check
+
+You can ask an assistant to prepare the GitHub comment and the update. Read the source yourself first. A maintainer can handle the GitHub steps if you have no write access. The same process works for other books and papers.
+
+For [Hub #781](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/781), the question is whether HTT Example 1.1.5.9 specifies finite chains. Give your own reason, even if you agree with the existing report. Replace the brackets before sending this to your assistant.
+
+```text
+I personally checked Hub #781 against HTT (IAS, April 9, 2017),
+Example 1.1.5.9, printed p. 23, on [date].
+My verdict on the discrepancy is [supported / partial / disputed / inconclusive].
+My reason in my own words is [what the text says and what follows].
+I checked [scope]. I did not check [limits].
+Prior involvement, reviews seen and AI help: [details or none].
+Credit for this check only: [no listing / I consent to listing @myhandle].
+
+Draft a "Human source check" comment using only my statements.
+Show it to me before posting. If I already posted, use [comment URL].
+After approval, post on the original issue and use the permalink
+to propose a Findings update for maintainer review.
+Keep previous evidence and count this report once.
+```
+
+**Already posted?** Send your assistant the comment link and your exact credit choice. If your comment lacks permission to display your handle, add that choice there or agree on it with a maintainer. GitHub shows the commenting account. For a private reading, use [private contact](#credit-and-privacy) first. An assistant posting on your behalf should identify its role.
+
+### What the update should contain
+
+1. Match the repository, issue, edition and precise claim. Follow the [editorial instructions](../scripts/README.md#recording-a-check). Use the approved public evidence link. A private prompt, an AI analysis or a vote alone cannot establish a human check.
+2. Preserve the existing **Checks** links. When a report already has a human verdict, keep one disposition for the report. For another agreeing reader who opts in, link their handle in **Checked by** to their own source check. Keep any prior credits. Without permission, omit the handle. Keep disagreements visible in the discussion for a maintainer to resolve.
+3. Edit the [editorial source](finding/README.md), regenerate the guides and run the tests. Ask a maintainer to review the PR and return its link. A second reading does not increase the number of reports checked. A review of a discrepancy does not endorse its repair or certify a Lean proof.
 
 ## Credit and privacy
 
