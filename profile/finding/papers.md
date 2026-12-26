@@ -3,9 +3,9 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check)
 
-5 preliminary reports
+6 preliminary reports
 
-[Jacob Lurie](#jacob-lurie--higher-algebra) · [Emily Riehl and Michael Shulman](#emily-riehl-and-michael-shulman--a-type-theory-for-synthetic--categories) · [Nima Rasekh](#nima-rasekh--yoneda-lemma-for-simplicial-spaces)
+[Jacob Lurie](#jacob-lurie--higher-algebra) · [Emily Riehl and Michael Shulman](#emily-riehl-and-michael-shulman--a-type-theory-for-synthetic--categories) · [Nima Rasekh](#nima-rasekh--yoneda-lemma-for-simplicial-spaces) · [Emily Riehl and Dominic Verity](#emily-riehl-and-dominic-verity--homotopy-coherent-adjunctions-and-the-formal-theory-of-monads)
 
 ## Jacob Lurie — Higher Algebra
 
@@ -26,3 +26,9 @@
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#1543](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1543) | Between Lemma 3.43 and Thm. 3.44<br>[arXiv:1711.03160v3](https://arxiv.org/pdf/1711.03160v3#page=31) · p. 31 | The undercategory fixes the source d₁ at x. Its projection returns the target d₀. | — | — |
+
+## Emily Riehl and Dominic Verity — Homotopy coherent adjunctions and the formal theory of monads
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) | Example 3.1.11<br>Advances in Mathematics 286 (2016) · p. 822 | The prose below the diagrams swaps the identity subscripts. For f : + → − and u : − → +, the [faces of the two edges](https://github.com/higher-category-formalization/lean-formalizations/blob/e168676425be2d7ebbcd9707a5e6ae4c94f5e9c4/RiehlVerity/InfinityCosmos/EnrichedWalkingAdjunctionTests.lean#L14-L65) give η : id₊ → uf and ε : fu → id₋, as in equation (3.3.3) on p. 827. | — | — |

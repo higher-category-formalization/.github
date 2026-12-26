@@ -2276,6 +2276,19 @@ to its target”. In the notation of Section 2.3(4), $s=d_1$ and
 $t=d_0$. Definition 3.41 fixes $s=x$, so the projection sends
 $(x\to y)$ to $y$. Using $s$ would give a constant map on objects.
 
+\entry{Riehl and Verity, Example 3.1.11}{\#4591}
+\emph{Homotopy coherent adjunctions and the formal theory of monads},
+Advances in Mathematics 286 (2016), p.~822.
+The prose below the two diagrams swaps the identity subscripts.
+For $f\colon +\to -$ and $u\colon -\to +$, the unit and counit have types
+\[
+  \eta\colon \id_{+}\Rightarrow uf,\qquad
+  \varepsilon\colon fu\Rightarrow \id_{-}.
+\]
+Indeed, the faces $d_1$ and $d_0$ of $(+,1,+)$ are $\id_{+}$ and $uf$,
+respectively. Those of $(-,1,-)$ are $fu$ and $\id_{-}$, in agreement
+with equation~(3.3.3) on p.~827.
+
 \newpage
 \section*{Appendix. Formalization checks}
 These examples record limits of stronger assertions or checks on code.

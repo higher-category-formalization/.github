@@ -810,6 +810,12 @@ Author-distributed PDFs of December 17, 2022 and June 5, 2025; each entry identi
 | --- | --- | --- | --- | --- | --- | --- |
 | [#1543](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1543) | [arXiv:1711.03160v3](https://arxiv.org/pdf/1711.03160v3#page=31) | Between Lemma 3.43 and Thm. 3.44 | 31 | The undercategory fixes the source d₁ at x. Its projection returns the target d₀. | — | — |
 
+### Emily Riehl and Dominic Verity — Homotopy coherent adjunctions and the formal theory of monads
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [#4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) | Advances in Mathematics 286 (2016) | Example 3.1.11 | 822 | The prose below the diagrams swaps the identity subscripts. For f : + → − and u : − → +, the [faces of the two edges](https://github.com/higher-category-formalization/lean-formalizations/blob/e168676425be2d7ebbcd9707a5e6ae4c94f5e9c4/RiehlVerity/InfinityCosmos/EnrichedWalkingAdjunctionTests.lean#L14-L65) give η : id₊ → uf and ε : fu → id₋, as in equation (3.3.3) on p. 827. | — | — |
+
 ## Formalization and implementation
 
 Short labels in the Code column link to the [declaration names and file paths](#code-references). Lean names omit the enclosing namespace.

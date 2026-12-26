@@ -10,7 +10,6 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #4660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4660) | Source correction | `[Lane B / HTT Book] HTT 6.3.5.21: Arrow-category deformation proof of Lemma 6.3.5.21 (resolving Hub #3665 proof erratum)` | — | — |
 | [Hub #4658](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4658) | Counterexample | `[Lane B / HTT Book] HTT 6.5.4.2: Literal printed transfinite-adjoined sheaf F on Q × [0, 1] for hypercomplete proper base change counterexample` | — | — |
-| [Hub #4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) | Source correction | `[RV source erratum] Identity subscripts in Example 3.1.11 of Homotopy coherent adjunctions (p. 822)` | — | — |
 
 ## Source texts
 
@@ -820,6 +819,12 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #1543](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1543)<br>Source correction | Between Lemma 3.43 and Thm. 3.44<br>[arXiv:1711.03160v3](https://arxiv.org/pdf/1711.03160v3#page=31) · p. 31 | `Clarify which endpoint the undercategory projection uses before Rasekh Theorem 3.44` | — | — |
+
+### Emily Riehl and Dominic Verity — Homotopy coherent adjunctions and the formal theory of monads
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591)<br>Source correction | Example 3.1.11<br>Advances in Mathematics 286 (2016) · p. 822 | `Identity subscripts in Example 3.1.11 of Homotopy coherent adjunctions (p. 822)` | — | — |
 
 </details>
 
