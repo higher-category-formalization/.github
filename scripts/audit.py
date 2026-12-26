@@ -126,7 +126,8 @@ def render(sample_text, review_text, prior_text):
         lines += ["", f"## {track}", "",
                   " · ".join(f"{key.capitalize()} **{counts[key]}**" for key in OUTCOMES[track]), ""]
         if track == "Book":
-            lines.extend([f"[Fixed ledger]({LEDGER_URL}) · Rows marked proved or reused, including definitions.",
+            lines.extend(["[Read a passage first, then open its Lean declarations](BOOK.md) · "
+                          f"[Fixed ledger]({LEDGER_URL}) · Rows marked proved or reused, including definitions.",
                           "", "| HTT | IAS edition, April 2017 | New reading | Prior evidence |"])
         else:
             lines.extend([f"[Fixed reading guide]({GUIDE_URL}) · Review the reported discrepancy in the cited edition. "
