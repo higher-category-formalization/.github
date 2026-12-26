@@ -7,6 +7,8 @@ on:
     paths:
       - 'scripts/findings_sync.py'
       - 'scripts/test_findings_sync.py'
+      - 'scripts/pr_wording.py'
+      - 'scripts/test_pr_wording.py'
       - 'scripts/htt_refutations.py'
       - '.github/workflows/findings-checks.yml'
 permissions:
@@ -42,5 +44,6 @@ jobs:
             report/README.md
             report/checks.json
             report/findings.pdf
+            report/status.patch
           if-no-files-found: error
           retention-days: 30

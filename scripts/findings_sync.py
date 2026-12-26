@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 
 import htt_refutations as h
+import pr_wording
 from findings import HUB
 
 ROOT = h.ROOT
@@ -155,6 +156,12 @@ def main():
     guides = {k: (path / (k + ".md")).read_text(encoding="utf-8") for k in GUIDES}
     summary, info = report(current, delta, (path / "findings.tex").read_text(encoding="utf-8"),
                            guides, rebuild(out))
+    wording, warnings = pr_wording.append_report(ROOT, head, out)
+    summary += wording
+    info["pr_wording"] = warnings
+    if warnings or info["unmatched"] or not info["pdf_text_matches"]:
+        print(f"::warning::{len(warnings)} PR wording flags, {len(info['unmatched'])} unmatched "
+              f"HTT references, PDF text matches = {info['pdf_text_matches']}. See the run summary.")
     (out / "checks.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "README.md").write_text(summary, encoding="utf-8")
 
