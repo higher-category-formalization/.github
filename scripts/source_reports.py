@@ -116,7 +116,7 @@ def identify(title, source):
     return None
 
 
-DIAGNOSIS = re.compile(r"\b(?:errors?|omits?|missing|requires?|needs?|fails?|incorrect|"
+DIAGNOSIS = re.compile(r"\b(?:errors?|omits?|missing|requires?|needs?|fails?|incompatible|incorrect|"
                        r"wrong|should|cannot|not|reversed|interchanged|instead|must|false|"
                        r"insufficient|misprint|gap|typo|discrepancy|corrected|confuses?)\b", re.I)
 META = re.compile(r"\b(?:verified|verification|approved|confirmed|independently checked|checked by|"
@@ -158,7 +158,9 @@ def summary(title, body, reference):
     subtitle = short.partition(":")[2] or short.partition(" — ")[2]
     if not subtitle and (DIAGNOSIS.search(short) or re.match(r"(?:Correct|Fix|Reverse|Swap|Use|Read|Cite) ", short)):
         subtitle = short
-    for candidate in (explicit, explanation, problem, repair, diagnosis(body), subtitle):
+    # A title can state the correction more clearly than an isolated example in the body.
+    fallback = (subtitle, diagnosis(body)) if DIAGNOSIS.search(subtitle) else (diagnosis(body), subtitle)
+    for candidate in (explicit, explanation, problem, repair, *fallback):
         text = " ".join(candidate.split()).removeprefix("- ")
         if len(text) < 12 or re.search(r"https?://|www\.|@|<[/!a-zA-Z]|\]\(|\bPDF\b", text, re.I):
             continue

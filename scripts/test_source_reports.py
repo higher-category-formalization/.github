@@ -14,7 +14,8 @@ class ReportTests(unittest.TestCase):
         # Offline fixtures, including two different books with a 3.4.5.
         tables = {"htt": {"2.1.2.11": 65, "A.3.2.20": 864},
                   "riehl-verity": {"F.1.i": 553, "3.4.5": 111},
-                  "cisinski": {"7.5.21": 381, "7.4.7": 361, "7.4.9": 362, "3.4.5": 99}}
+                  "cisinski": {"3.4.5": 99, "3.8.13": 129, "5.1.7": 189,
+                               "7.4.7": 361, "7.4.9": 362, "7.5.21": 381}}
         self.ledger = patch.object(sr, "ledger", side_effect=tables.__getitem__)
         self.ledger.start()
         self.addCleanup(self.ledger.stop)
@@ -31,6 +32,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.location, "7.5.21<br>pp. 381–382")
         self.assertEqual(report.text, "The statement assumes y′ fibrant. The proof also requires y fibrant.")
         self.assertEqual(f.destination(report), ("Chapter 7", "Section 7.5"))
+
+    def test_summary_prefers_the_discrepancy_to_a_verdict_or_an_isolated_example(self):
+        maps = issue("Cisinski 5.1.7: the cylinder maps do not agree at the corner",
+                     "## Reference\nTheorem 5.1.7, printed p. 189. The two restrictions are incompatible.\n\n"
+                     "## Correction\nThe theorem remains valid.")
+        self.assertEqual(sr.extract(maps)[1].text, "The two restrictions are incompatible.")
+        group = issue("Cisinski 3.8.13: opposite multiplication is hg, not h⁻¹g⁻¹",
+                      "## Reference\nRemark 3.8.13, printed pp. 129–130.\n\n"
+                      "In particular the operation fails associativity in this example.")
+        self.assertEqual(sr.extract(group)[1].text, "opposite multiplication is hg, not h⁻¹g⁻¹.")
+        group["body"] += "\n\n## Summary\nReverse the factors in the definition."
+        self.assertEqual(sr.extract(group)[1].text, "Reverse the factors in the definition.")
 
     def test_numbered_ranges_include_full_printed_span_and_roman_exercises(self):
         cis = issue("Cisinski 7.4.7–9: relative matching objects",

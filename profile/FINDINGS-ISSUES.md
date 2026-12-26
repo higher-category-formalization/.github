@@ -397,6 +397,18 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175)<br>Source correction | Prop. 3.4.5<br>2026-07-30 · p. 99 | `The left/right endpoint evaluations are interchanged` | — | — |
 
+##### Section 3.5
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4276](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4276)<br>*Auto*<br>Source correction | 3.5.9<br>p. 110 | `Cisinski 3.5.9: the last-prism invertible edge has indices {n,n+1}` | — | — |
+
+##### Section 3.8
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279)<br>*Auto*<br>Source correction | 3.8.13<br>pp. 129–130 | `Cisinski 3.8.13: opposite group multiplication is hg, not h⁻¹g⁻¹` | — | — |
+
 #### Chapter 4
 
 ##### Section 4.1
@@ -413,6 +425,12 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 #### Chapter 5
 
+##### Section 5.1
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>*Auto*<br>Source correction | 5.1.7<br>p. 189 | `Cisinski 5.1.7: the prescribed cylinder maps do not agree at the corner` | — | — |
+
 ##### Section 5.4
 
 | Issue | Passage | Report | Checks | Checked by |
@@ -424,6 +442,12 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4257](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4257)<br>Source correction | Lemma 5.6.11<br>2026-07-30 · p. 242 | `Lemma 5.6.11 reverses the anodyne polarities of the fat join` | — | — |
+
+##### Section 5.8
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4281)<br>*Auto*<br>Source correction | 5.8.1<br>pp. 249–250 | `Cisinski 5.8.1: the fat Hom classifier must retain the left-fibration variance` | — | — |
 
 #### Chapter 6
 

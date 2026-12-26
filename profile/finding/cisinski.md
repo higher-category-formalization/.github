@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks)
 
-Denis-Charles Cisinski · Printed pages, with edition dates where available · 14 preliminary reports (5 automatic)
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 18 preliminary reports (9 automatic)
 
 [Chapter 2](#chapter-2) · [Chapter 3](#chapter-3) · [Chapter 4](#chapter-4) · [Chapter 5](#chapter-5) · [Chapter 6](#chapter-6) · [Chapter 7](#chapter-7)
 
@@ -35,6 +35,18 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 1
 | --- | --- | --- | --- | --- |
 | [#4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | Prop. 3.4.5<br>2026-07-30 · p. 99 | Left fibrations require evaluation at vertex 0, right fibrations at vertex 1. The terminal vertex inclusion into Δ¹ misses the identity arrow in the incorrectly oriented comparison. | — | — |
 
+### Section 3.5
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4276](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4276)<br>*Auto* | 3.5.9<br>p. 110 | Use the edge Δ^{ {n,n+1} } and the composite a′∘c′&#95;n. This is the genuine final vertical edge, already contained in Δ¹×∂Δⁿ for n&#62;0, so the given hypothesis makes its image invertible. | — | — |
+
+### Section 3.8
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279)<br>*Auto* | 3.8.13<br>pp. 129–130 | opposite group multiplication is hg, not h⁻¹g⁻¹. | — | — |
+
 ## Chapter 4
 
 ### Section 4.1
@@ -51,6 +63,12 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 1
 
 ## Chapter 5
 
+### Section 5.1
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>*Auto* | 5.1.7<br>p. 189 | The construction of the map f on the two-cylinder subobject has incompatible restrictions. | — | — |
+
 ### Section 5.4
 
 | Issue | Passage | Report | Checks | Checked by |
@@ -62,6 +80,12 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 1
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4257](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4257) | Lemma 5.6.11<br>2026-07-30 · p. 242 | Reverse the join-factor anodyne polarities: first right or second left. The two intervals glued at their common source map into a V-poset with incomparable endpoints, but cannot extend across the new endpoint edge. The corrected thin-join horn argument and fat/thin comparison preserve 5.6.12. | — | — |
+
+### Section 5.8
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4281)<br>*Auto* | 5.8.1<br>pp. 249–250 | Choose σ&#95;A : S(A) → S• factoring through S(A) → S⋄(A) → S•, over Aᵒᵖ × A, without either external opposite. The canonical thin-to-fat map is the equivalence of left fibrations in 5.6.14. | — | — |
 
 ## Chapter 6
 
