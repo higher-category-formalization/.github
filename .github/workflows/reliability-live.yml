@@ -1,17 +1,9 @@
 name: Refresh HTT reliability comparison
 on:
+  # Bootstrap the link when the workflow itself lands. Data edits wait for the next slot.
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/reliability-live.yml'
-      - 'scripts/reliability_live.py'
-      - 'scripts/publish_report.sh'
-      - 'scripts/audit.py'
-      - 'scripts/definition_map.py'
-      - 'scripts/findings.py'
-      - 'scripts/source_reports.py'
-      - 'profile/finding/htt.md'
-      - 'profile/audit/**'
+    paths: ['.github/workflows/reliability-live.yml']
   schedule:
     - cron: '11 */6 * * *'
   workflow_dispatch:
