@@ -1,0 +1,49 @@
+name: Check Findings against HTT and rebuild the PDF
+on:
+  schedule:
+    - cron: '47 */12 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/findings_sync.py'
+      - 'scripts/test_findings_sync.py'
+      - 'scripts/pr_wording.py'
+      - 'scripts/test_pr_wording.py'
+      - 'scripts/htt_refutations.py'
+      - '.github/workflows/findings-checks.yml'
+permissions:
+  contents: read
+concurrency:
+  group: findings-checks-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts
+      - if: github.event_name != 'pull_request'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-pictures
+      - if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/findings_sync.py
+          cat report/README.md >> "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: findings-comparison
+          path: |
+            report/README.md
+            report/checks.json
+            report/findings.pdf
+            report/status.patch
+          if-no-files-found: error
+          retention-days: 30

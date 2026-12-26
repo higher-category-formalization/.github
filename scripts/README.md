@@ -84,3 +84,15 @@ Run from the repository root with Python 3.10+, curl and authenticated GitHub CL
     git diff -- profile/FINDINGS.md profile/FINDINGS-ISSUES.md profile/finding
 
 Empty, partial or truncated searches and failed ledger downloads abort publication. No AI service, reviewer assignment or PR permission is required.
+
+## Comparing Findings with the mounted Book
+
+The [editorial check](https://github.com/higher-category-formalization/.github/actions/workflows/findings-checks.yml) runs every twelve hours and on manual dispatch. Open a run summary for suggested rechecks. Download the artifact for the detailed JSON and rebuilt PDF. These outputs never overwrite the published notes or award verification credit.
+
+Run `python3 -B scripts/findings_sync.py` in a full profile checkout with an authenticated GitHub CLI, Git, pdfLaTeX and tikz-cd. The script fetches two exact Book commits as data in a temporary bare repository and writes to `report/`. It compares the two most recent Hub mounts and the current HTT guide with its previous version. The comparison windows are independent. It checks explicit Lean paths in notes, not transitive dependencies. A listed declaration can cover only a witness. Read the corresponding source and report before editing.
+
+The TeX check compares Hub issue numbers across the nine reading guides with the selective mathematical notes. The rebuilt PDF is available in the artifact for optional inspection.
+
+The same run checks present-tense PR descriptions against GitHub. It scans linked HCF PRs in the editorial source across all guides and references such as `Open Book PRs 12 and 13` in TeX, including line wraps. It reports merged and closed-without-merge references separately. A wording flag is a request to read the surrounding text. It does not verify mounting or detect arbitrary paraphrases.
+
+When every PR after an explicit TeX status prefix has merged, the artifact includes a suggested `status.patch`. Inspect it on the exact profile revision, run `git apply --check status.patch` and apply only appropriate edits. Rebuild the PDF, compare the guide and submit the result for review. Mixed groups, free prose, attribution and changes to the mathematical claim always need a reader.
