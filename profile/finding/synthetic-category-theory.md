@@ -5,9 +5,13 @@
 
 Cisinski, Cnossen and Walde · 1 preliminary report
 
-## Chapter 13
+<a id="chapter-13"></a>
 
-### Section 13.4
+## Chapter 13 — Kan extensions, categorical colimits, and descent
+
+<a id="section-134"></a>
+
+### Section 13.4 — Descent and Quillen’s Theorem B
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |

@@ -12,7 +12,7 @@ def issue(title, body="", **kw):
 class ReportTests(unittest.TestCase):
     def setUp(self):
         # Offline fixtures, including two different books with a 3.4.5.
-        tables = {"htt": {"2.1.2.11": 65, "A.3.2.20": 864},
+        tables = {"htt": {"2.0.0.1": 53, "2.1.2.11": 65, "A.3.2.20": 864},
                   "riehl-verity": {"F.1.i": 553, "3.4.5": 111},
                   "cisinski": {"3.4.5": 99, "3.8.13": 129, "5.1.7": 189,
                                "7.4.7": 361, "7.4.9": 362, "7.5.21": 381}}
@@ -56,31 +56,91 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report.location, "F.1.i<br>2025-06-05 · p. 553 (ledger)")
         self.assertEqual(f.destination(report), ("Appendix F", "Section F.1"))
 
+    def test_catalog_covers_all_numbered_units_and_sections(self):
+        counts = {"htt": (8, 29), "riehl-verity": (18, 83), "cisinski": (7, 52),
+                  "synthetic-category-theory": (22, 129)}
+        self.assertEqual(set(f.BOOK_TITLES), set(f.BOOKS.values()))
+        for slug, book in f.BOOK_TITLES.items():
+            titles = book["titles"]
+            chapters = {k for k in titles if "." not in k}
+            sections = set(titles) - chapters
+            self.assertEqual((len(chapters), len(sections)), counts[slug])
+            self.assertEqual({n.partition(".")[0] for n in sections}, chapters)
+            self.assertEqual([k for k, v in titles.items() if not v], ["A"] if slug == "htt" else [])
+            if slug in sr.LEDGERS:
+                self.assertEqual(book["edition"], sr.LEDGERS[slug][1])
+
     def test_book_sections_are_nested_and_share_one_table_per_section(self):
         pages = f.render_pages(self.guide, *f.catalog(self.guide, {}))
         for slug in f.BOOKS.values():
             with self.subTest(book=slug):
+                page = pages[slug]
                 seen = set()
                 parent = section = None
-                for line in pages[slug].splitlines():
-                    if line.startswith("## "):
-                        self.assertRegex(line, r"^## (Chapter [0-9]+|Appendix [A-F])$")
-                        self.assertNotIn(line, seen)
-                        seen.add(line)
-                        parent, section = line.split()[-1], None
-                    elif line.startswith("### "):
-                        self.assertTrue(line.startswith(f"### Section {parent}."))
-                        self.assertNotIn(line, seen)
-                        seen.add(line)
-                        section = line
+                for line in page.splitlines():
+                    if line.startswith(("## ", "### ")):
+                        level, label = line.split(" ", 1)
+                        heading, _, title = label.partition(" — ")
+                        number = heading.split()[-1]
+                        expected = f.BOOK_TITLES[slug]["titles"][number]
+                        self.assertEqual(title, expected or "")
+                        if title:
+                            self.assertEqual(page.count(f'<a id="{f.heading_id(heading)}"></a>'), 1)
+                        self.assertNotIn(number, seen)
+                        seen.add(number)
+                        if level == "##":
+                            self.assertRegex(heading, r"^(Chapter \d+|Appendix [A-F])$")
+                            parent, section = number, None
+                        else:
+                            self.assertTrue(heading.startswith(f"Section {parent}."))
+                            section = number
                     elif line.startswith("| Issue |"):
                         self.assertIsNotNone(section)
-                        self.assertNotIn(("table", section), seen)
-                        seen.add(("table", section))
+                        section = None
                 self.assertTrue(seen)
-        self.assertIn("## Appendix A\n\n### Section A.2", pages["riehl-verity"])
-        self.assertIn("## Chapter 4\n\n### Section 4.1", pages["cisinski"])
-        self.assertIn("## Chapter 13\n\n### Section 13.4", pages["synthetic-category-theory"])
+                self.assertEqual(page.count("### Section "), page.count("| Issue |"))
+        self.assertIn("### Section 4.1 — Cofinality", pages["htt"])
+        self.assertIn("### Section A.2 — Enriched Categories and Enriched Functors", pages["riehl-verity"])
+        self.assertIn("### Section 4.1 — Catégories fibrées en ∞-groupoïdes", pages["cisinski"])
+        self.assertIn("### Section 13.4 — Descent and Quillen’s Theorem B", pages["synthetic-category-theory"])
+
+    def test_introductory_items_belong_directly_to_the_chapter(self):
+        records = {(f.HUB, 9000): issue("HTT 2.0.0.1: an assumption is missing"),
+                   (f.HUB, 355): issue("HTT 2.1.2.11: fixed section")}
+        entries, pending = f.catalog(self.guide, records)
+        page = f.render_pages(self.guide, entries, pending)["htt"]
+        for view in (page, f.render_issues(records, entries)):
+            self.assertNotIn("Section 2.0", view)
+            self.assertLess(view.index("# Chapter 2 — Fibrations of Simplicial Sets"), view.index("/issues/9000)"))
+            self.assertLess(view.index("/issues/9000)"), view.index("# Section 2.1 — Left Fibrations"))
+
+    def test_issue_index_keeps_distinct_bookmarks_for_shared_numbers(self):
+        records = {(f.HUB, n): issue("Source erratum") for n in (355, 4233)}
+        entries, _ = f.catalog(self.guide, records)
+        index = f.render_issues(records, entries)
+        self.assertIn('<a id="section-21"></a>\n\n##### Section 2.1 — Left Fibrations', index)
+        self.assertIn('<a id="section-21-1"></a>\n\n##### Section 2.1 — Factorisation systems', index)
+
+    def test_first_report_in_a_section_and_renumbered_editions(self):
+        def example(date, ref="10.2.1"):
+            return issue(f"CCW Theorem {ref}: a hypothesis is missing",
+                         f"Source: {date}, printed p. 300.\nSummary: Add a smallness restriction.")
+        records = {(f.HUB, 9100): example("2026-11-14")}
+        entries, pending = f.catalog(self.guide, records)
+        page = f.render_pages(self.guide, entries, pending)["synthetic-category-theory"]
+        self.assertIn("## Chapter 10 — Natural numbers and simplices", page)
+        self.assertIn("### Section 10.2 — The natural numbers", page)
+        self.assertIn("[#9100]", page)
+        self.assertNotIn("### Section 10.1", page)
+        records[f.HUB, 9101] = example("2026-12-10")
+        records[f.HUB, 9102] = example("2026-11-14", "22.1.1")
+        entries, pending = f.catalog(self.guide, records)
+        page = f.render_pages(self.guide, entries, pending)["synthetic-category-theory"]
+        for view in (page, f.render_issues(records, entries)):
+            self.assertIn("Section 10.2 — The natural numbers (2026-11-14) / Posets (2026-12-10)", view)
+            self.assertNotIn("Chapter 22", view)
+        self.assertIn("Hub #9102", pending["synthetic-category-theory"][0])
+        self.assertEqual(sum(e.automatic for e in entries), 2)
 
     def test_automatic_reports_join_earlier_chapters_in_both_views(self):
         records = {(f.HUB, n): issue("Cisinski editorial report") for n in (4233, 4175, 4260)}
@@ -91,11 +151,11 @@ class ReportTests(unittest.TestCase):
         page = f.render_pages(self.guide, entries, pending)["cisinski"]
         index = f.render_issues(records, entries)
         for view in [page, index]:
-            self.assertEqual(view.count(" Chapter 3\n"), 1)
-            self.assertEqual(view.count(" Section 3.4\n"), 1)
-            self.assertEqual(view.count(" Section 7.4\n"), 1)
-            positions = [view.index(label) for label in (" Section 3.4\n", "/issues/4175)",
-                         "/issues/9001)", " Chapter 5\n", " Chapter 7\n", " Section 7.4\n",
+            self.assertEqual(view.count(" Chapter 3 — "), 1)
+            self.assertEqual(view.count(" Section 3.4 — "), 1)
+            self.assertEqual(view.count(" Section 7.4 — "), 1)
+            positions = [view.index(label) for label in (" Section 3.4 — ", "/issues/4175)",
+                         "/issues/9001)", " Chapter 5 — ", " Chapter 7 — ", " Section 7.4 — ",
                          "/issues/9002)", "/issues/9003)")]
             self.assertEqual(positions, sorted(positions))
 
@@ -228,7 +288,8 @@ class ReportTests(unittest.TestCase):
         self.assertIn("entire base", f.catalog(self.guide, records)[0][-1].report)
         item["body"] = "Summary: Replaced summary should never appear."
         row = f"| [#99999](https://github.com/{f.ORG}/{f.HUB}/issues/99999) | 2.1.2.11<br>IAS p. 65 | Editorial text. | — | — |"
-        edited = self.guide.replace("##### Section 2.1\n", "##### Section 2.1\n" + row + "\n", 1)
+        heading = "##### Section 2.1 — Left Fibrations\n"
+        edited = self.guide.replace(heading, heading + row + "\n", 1)
         updated, _ = f.catalog(edited, records)
         self.assertEqual([(e.report, e.automatic) for e in updated if e.key == key], [("Editorial text.", False)])
         self.assertEqual(f.catalog(self.guide, {})[0], original)

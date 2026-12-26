@@ -5,118 +5,169 @@
 
 Denis-Charles Cisinski · Printed pages, with edition dates where available · 18 preliminary reports (9 automatic)
 
-[Chapter 2](#chapter-2) · [Chapter 3](#chapter-3) · [Chapter 4](#chapter-4) · [Chapter 5](#chapter-5) · [Chapter 6](#chapter-6) · [Chapter 7](#chapter-7)
+- [Chapter 2 — Basic homotopical algebra](#chapter-2)
+- [Chapter 3 — The homotopy theory of ∞-categories](#chapter-3)
+- [Chapter 4 — Presheaves: externally](#chapter-4)
+- [Chapter 5 — Presheaves: internally](#chapter-5)
+- [Chapter 6 — Adjoints, limits and Kan extensions](#chapter-6)
+- [Chapter 7 — Homotopical algebra](#chapter-7)
 
-## Chapter 2
+<a id="chapter-2"></a>
 
-### Section 2.1
+## Chapter 2 — Basic homotopical algebra
+
+<a id="section-21"></a>
+
+### Section 2.1 — Factorisation systems
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4233](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4233) | Def. 2.1.2; Prop. 2.1.4(f,g)<br>2026-07-30 · pp. 29–30 | For the identity chain in ℕ all strict-prefix composites exist and lie in the left lifting class of the empty test set, but the final colimit does not exist. State closure when the final (co)limit exists, or require ambient existence. | — | — |
 
-### Section 2.4
+<a id="section-24"></a>
+
+### Section 2.4 — Model structures ex nihilo
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>*Auto* | 2.4.37–38<br>pp. 64–66 | The first lemma uses the cardinality of the indexing well-order, which does not control its cofinality. The next proof uses a union of α many subobjects of size strictly less than α, although part (a) only bounds unions indexed by fewer than α elements. | — | — |
 
-## Chapter 3
+<a id="chapter-3"></a>
 
-### Section 3.1
+## Chapter 3 — The homotopy theory of ∞-categories
+
+<a id="section-31"></a>
+
+### Section 3.1 — Kan fibrations and the Kan-Quillen model structure
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4177](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4177) | Cor. 3.1.7<br>2026-07-30 · p. 76 | Interchange base and second factor: the target is X^K ×_{Y^K} Y^L. The cartesian lifting adjunction gives the trivial fibration. | — | — |
 
-### Section 3.4
+<a id="section-34"></a>
+
+### Section 3.4 — Left or right fibrations, joins and slices
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | Prop. 3.4.5<br>2026-07-30 · p. 99 | Left fibrations require evaluation at vertex 0, right fibrations at vertex 1. The terminal vertex inclusion into Δ¹ misses the identity arrow in the incorrectly oriented comparison. | — | — |
 
-### Section 3.5
+<a id="section-35"></a>
+
+### Section 3.5 — Invertible natural transformations
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4276](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4276)<br>*Auto* | 3.5.9<br>p. 110 | Use the edge Δ^{ {n,n+1} } and the composite a′∘c′&#95;n. This is the genuine final vertical edge, already contained in Δ¹×∂Δⁿ for n&#62;0, so the given hypothesis makes its image invertible. | — | — |
 
-### Section 3.8
+<a id="section-38"></a>
+
+### Section 3.8 — Serre’s long exact sequence
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279)<br>*Auto* | 3.8.13<br>pp. 129–130 | opposite group multiplication is hg, not h⁻¹g⁻¹. | — | — |
 
-## Chapter 4
+<a id="chapter-4"></a>
 
-### Section 4.1
+## Chapter 4 — Presheaves: externally
+
+<a id="section-41"></a>
+
+### Section 4.1 — Catégories fibrées en ∞-groupoïdes
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#1908](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1908) | §4.1.12 and square (4.1.13.1)<br>2019-07-04 · p. 141 | Precomposition along F → F′ restricts sections over F′ to sections over F. The displayed arrows run backwards. | — | — |
 
-### Section 4.3
+<a id="section-43"></a>
+
+### Section 4.3 — Final objects
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4217](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4217) | Cor. 4.3.8 (proof)<br>2026-07-30 · p. 150 | The join-monoid unit is ∅ → Δ⁰. The map (X/x)/1_x → X/x is a counit, and its section repeats the final vertex by comultiplication. The corollary is unaffected. | — | — |
 
-## Chapter 5
+<a id="chapter-5"></a>
 
-### Section 5.1
+## Chapter 5 — Presheaves: internally
+
+<a id="section-51"></a>
+
+### Section 5.1 — Minimal fibrations
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>*Auto* | 5.1.7<br>p. 189 | The construction of the map f on the two-cylinder subobject has incompatible restrictions. | — | — |
 
-### Section 5.4
+<a id="section-54"></a>
+
+### Section 5.4 — Rectification of morphisms
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4260](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4260) | §5.4.2<br>2026-07-30 · p. 218 | For general arrows use covariant model fibrations for the terminal and relative components, not merely left fibrations. The terminal-vertex inclusion over a point is left but not Kan. The left-fibration criterion applies between fibrant diagrams; if read only as necessary it is correct. | — | — |
 
-### Section 5.6
+<a id="section-56"></a>
+
+### Section 5.6 — The twisted diagonal
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4257](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4257) | Lemma 5.6.11<br>2026-07-30 · p. 242 | Reverse the join-factor anodyne polarities: first right or second left. The two intervals glued at their common source map into a V-poset with incomparable endpoints, but cannot extend across the new endpoint edge. The corrected thin-join horn argument and fat/thin comparison preserve 5.6.12. | — | — |
 
-### Section 5.8
+<a id="section-58"></a>
+
+### Section 5.8 — The Yoneda Lemma
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4281)<br>*Auto* | 5.8.1<br>pp. 249–250 | Choose σ&#95;A : S(A) → S• factoring through S(A) → S⋄(A) → S•, over Aᵒᵖ × A, without either external opposite. The canonical thin-to-fat map is the equivalence of left fibrations in 5.6.14. | — | — |
 
-## Chapter 6
+<a id="chapter-6"></a>
 
-### Section 6.2
+## Chapter 6 — Adjoints, limits and Kan extensions
+
+<a id="section-62"></a>
+
+### Section 6.2 — Limits and colimits
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4259](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4259) | Prop. 6.2.19 (proof)<br>2026-07-30 · p. 284 | The second cone square is not Cartesian. For two discrete vertices and X=N[1], both cone tips at 1, the comparison is the diagonal N[1] → N([1]×[1]). Insert the relative slice pullback over X; the right-fibration criterion proves the needed comparison. The proposition stands; p′F has its limit in Y′. | — | — |
 
-### Section 6.7
+<a id="section-67"></a>
+
+### Section 6.7 — Duality
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4263](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4263) | Lemma 6.7.5<br>2026-07-30 · p. 317 | Require I U-small; a V-small discrete I on a non-U-small set with B=∗ has a constant point presheaf of non-U-small support. The proof needs S(I) U-small, already true in the main application. | — | — |
 
-## Chapter 7
+<a id="chapter-7"></a>
 
-### Section 7.4
+## Chapter 7 — Homotopical algebra
+
+<a id="section-74"></a>
+
+### Section 7.4 — Finite direct diagrams
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267)<br>*Auto* | 7.4.7–9<br>pp. 361–363 | The finite inverse-diagram results remain valid. There are two relative matching-object transcription errors and one issue in the induction. | — | — |
 | [#4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269)<br>*Auto* | 7.4.18–20<br>pp. 368–369 | The factorization statement needs the codomain diagram G to be Reedy fibrant, as the given definition of a Reedy fibration requires both diagrams to be Reedy fibrant. | — | — |
 
-### Section 7.5
+<a id="section-75"></a>
+
+### Section 7.5 — Derived functors
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270)<br>*Auto* | 7.5.21<br>pp. 381–382 | The statement assumes that the right vertical map is a fibration and the lower-left object y′ is fibrant. Its proof invokes 7.5.20, which also requires the lower-right object y to be fibrant. | — | — |
 
-### Section 7.7
+<a id="section-77"></a>
+
+### Section 7.7 — Homotopy completeness
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |

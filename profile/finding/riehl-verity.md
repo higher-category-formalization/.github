@@ -5,49 +5,75 @@
 
 Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 6 preliminary reports
 
-[Appendix A](#appendix-a) · [Appendix C](#appendix-c) · [Appendix D](#appendix-d) · [Appendix E](#appendix-e) · [Appendix F](#appendix-f)
+- [Appendix A — Basic Concepts of Enriched Category Theory](#appendix-a)
+- [Appendix C — Abstract Homotopy Theory](#appendix-c)
+- [Appendix D — The Combinatorics of (Marked) Simplicial Sets](#appendix-d)
+- [Appendix E — ∞-Cosmoi Found in Nature](#appendix-e)
+- [Appendix F — The Analytic Theory of Quasi-Categories](#appendix-f)
 
-## Appendix A
+<a id="appendix-a"></a>
 
-### Section A.2
+## Appendix A — Basic Concepts of Enriched Category Theory
+
+<a id="section-a2"></a>
+
+### Section A.2 — Enriched Categories and Enriched Functors
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4256](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4256) | Prop. A.2.9; Ex. A.2.vi<br>2022-12-17 · pp. 397–398 | Free enrichment is not always fully faithful: in Set×Set the unit on the C₂ hom-set is the diagonal C₂ → C₂×C₂. The canonical copower-point map must be bijective; the free/underlying adjunction remains valid. | — | — |
 
-### Section A.6
+<a id="section-a6"></a>
+
+### Section A.6 — Weighted Limits and Colimits
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4220](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4220) | Def. A.6.1(i)<br>2022-12-17 · p. 408 | The colimit weight is covariant A(a,−), not A(−,a). Enriched Yoneda gives the corrected evaluation. | — | — |
 
-## Appendix C
+<a id="appendix-c"></a>
 
-### Section C.4
+## Appendix C — Abstract Homotopy Theory
+
+<a id="section-c4"></a>
+
+### Section C.4 — Reedy Categories as Cell Complexes
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4219](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4219) | Def. C.4.1(i)<br>2022-12-17 · p. 466 | For nonidentity inverse f:a→b the degree of the domain is greater than the degree of the codomain, not greater than itself. | — | — |
 
-## Appendix D
+<a id="appendix-d"></a>
 
-### Section D.2
+## Appendix D — The Combinatorics of (Marked) Simplicial Sets
+
+<a id="section-d2"></a>
+
+### Section D.2 — The Join and Slice Constructions
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4229](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4229) | Def. D.2.13<br>2022-12-17 · p. 495 | The raw cylinder quotient omits endpoint labels when an augmentation misses points. Δ[0] ⋄ Δ[−1] has one vertex although the raw cylinder is empty. Keep the pushout; include both endpoint-label summands. | — | — |
 
-## Appendix E
+<a id="appendix-e"></a>
 
-### Section E.2
+## Appendix E — ∞-Cosmoi Found in Nature
+
+<a id="section-e2"></a>
+
+### Section E.2 — ∞-Cosmoi of (∞, 1)-Categories
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4215](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4215) | Lemma E.2.5 (proof)<br>2022-12-17 · p. 540 | A horizontal 0-coskeleton on D has isomorphic matching maps above degree zero, but D→∗ in degree zero; take non-Kan Δ¹. The actual discretization uses discrete Kan D and Reedy-fibrant X. The printed power needs n+1 factors. | — | — |
 
-## Appendix F
+<a id="appendix-f"></a>
 
-### Section F.1
+## Appendix F — The Analytic Theory of Quasi-Categories
+
+<a id="section-f1"></a>
+
+### Section F.1 — Initial and Terminal Elements
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |

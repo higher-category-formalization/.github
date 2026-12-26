@@ -26,7 +26,20 @@ The [editorial guide](../profile/finding/README.md) takes precedence by reposito
 
 Each book page groups reports by chapter or appendix, then by section. For example, 4.3.8 goes under **Chapter 4 → Section 4.3** and A.2.vi goes under **Appendix A → Section A.2**. Use the same two levels under the book title in the editorial guide. A section heading takes precedence over the first passage cited in a row. Automatic rows use the cited reference and share the table with any editorial reports in that section.
 
-To add a book, register its heading in `BOOKS`, label in `SOURCES`, identification rules in `source_reports.py` and, if it uses a different numbering scheme, its section rules in `book_path`. For implementation sections use `CODE` and `IMPLEMENTATIONS`. Add the new output path to the [workflow](../.github/workflows/findings.yml), check the overview and run the tests. Frozen audit inputs and the PDF remain separate.
+### Chapter and section titles
+
+[book_titles.json](book_titles.json) contains the numbered headings for the four reference editions, including sections without reports. A refresh looks up the work, number and cited edition locally. It creates a heading when the first report arrives, preserves links such as `#section-41` and leaves empty sections out of the page. If the section is missing from the cited table of contents, the automatic report stays in the issue index until the reference or catalog is corrected.
+
+| Work | Reference edition | Source for headings |
+| --- | --- | --- |
+| Higher Topos Theory | 2017-04-09 | IAS, pp. v–vi, [book record](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc43403cd19af649d796949ebb1c4121d042bc77/README.md) |
+| Elements of ∞-Category Theory | 2025-06-05 | pp. v–vii, [edition record](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/README.md#baseline-and-source-verification) |
+| Higher Categories and Homotopical Algebra | 2026-07-30 | pp. v–vi, [edition record](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/README.md#baseline-and-source-verification) |
+| Synthetic Category Theory, Vol. I | 2026-12-10 | pp. vi–x, [both editions cited in #1535](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1535) |
+
+Use the printed contents, including the original language and mathematical symbols. HTT gives its appendix no further title. Its items numbered 2.0.0.x, 3.0.0.x and 5.0.0.x precede the first sections of those chapters. The reference edition supplies the default titles. For another edition, record just the changes in `variants`, using `null` for an absent number. When two cited editions use different titles for one number, both appear with dates. Update the catalog and its coverage test together when a book changes.
+
+To add a book, register its heading in `BOOKS`, label in `SOURCES`, contents in `book_titles.json`, identification rules in `source_reports.py` and, if it uses a different numbering scheme, its section rules in `book_path`. For implementation sections use `CODE` and `IMPLEMENTATIONS`. Add the new output path to the [workflow](../.github/workflows/findings.yml), check the overview and run the tests. Frozen audit inputs and the PDF remain separate.
 
 ## Recording a check
 

@@ -118,6 +118,7 @@ BOOKS = {
     "Denis-Charles Cisinski — Higher Categories and Homotopical Algebra": "cisinski",
     "Cisinski, Cnossen and Walde — Synthetic Category Theory, Vol. I": "synthetic-category-theory",
 }
+BOOK_TITLES = json.loads(Path(__file__).with_name("book_titles.json").read_text(encoding="utf-8"))
 CODE = {"Lean (HTT Book)": "lean-htt", "Lean (Shared library)": "lean-shared",
         "Rzk and mRsk": "rzk-mrsk", "Lean–Rzk bridge": "lean-rzk-bridge"}
 
@@ -136,14 +137,50 @@ class Entry:
     automatic: bool = False
 
 
-def book_path(passage):
+def book_path(slug, passage):
     """Use the first two levels of a book reference, including appendix exercises."""
     match = source_reports.REF.search(passage)
     if not match:
         raise ValueError(f"Missing book section in {passage!r}")
     chapter, section, *_ = match[1].split(".")
     unit = "Chapter" if chapter.isdigit() else "Appendix"
-    return (f"{unit} {chapter}", f"Section {chapter}.{section}")
+    parent = f"{unit} {chapter}"
+    # HTT numbers introductory material before the first section as n.0.0.x.
+    if f"{chapter}.{section}" in BOOK_TITLES[slug].get("chapter_openings", ()):
+        return (parent,)
+    return (parent, f"Section {chapter}.{section}")
+
+
+def titles_for(slug, number, location):
+    """Use the cited editions, with the book's reference edition for undated rows."""
+    book = BOOK_TITLES[slug]
+    dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", location.partition("<br>")[2])
+    default = book["titles"].get(number)
+    return {date: book["variants"].get(date, {}).get(number, default)
+            for date in dates or [book["edition"]]}
+
+
+def book_headings(entries):
+    """Group by number first. Only distinguish editions when their titles differ."""
+    by_heading = {}
+    for entry in entries:
+        if entry.slug not in BOOK_TITLES:
+            continue
+        for heading in entry.path:
+            number = heading.split()[-1]
+            by_heading.setdefault((entry.slug, heading), {}).update(
+                titles_for(entry.slug, number, entry.location))
+    labels = {}
+    for key, versions in by_heading.items():
+        titles = set(versions.values())
+        if len(titles) == 1:
+            title = next(iter(titles))
+        else:
+            title = " / ".join(f"{name} ({date})" for date, name in sorted(versions.items()) if name)
+        # HTT calls its single appendix simply "Appendix".
+        if title:
+            labels[key] = f"{key[1]} — {title}"
+    return labels
 
 
 def guide_rows(text):
@@ -192,7 +229,7 @@ def guide_rows(text):
                 # An explicit editorial section can cover multiple cited passages.
                 # Older tables have only a chapter heading or no heading at all.
                 section_title = subheads[-1] if subheads and subheads[-1].startswith("Section ") else None
-                subheads = book_path(section_title or location.partition("<br>")[0])
+                subheads = book_path(slug, section_title or location.partition("<br>")[0])
         else:
             raise ValueError(f"Choose a source or implementation for {issue}")
         yield Entry(slug, tuple(subheads), key, issue, location, report, checks, credit, outcome)
@@ -222,9 +259,20 @@ def heading_id(title):
     return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
 
 
+def heading_lines(depth, heading, label, occurrences):
+    """Preserve number-only bookmarks, including duplicate numbers across books."""
+    anchor = heading_id(heading)
+    suffix = occurrences[anchor]
+    occurrences[anchor] += 1
+    if suffix:
+        anchor += f"-{suffix}"
+    alias = [f'<a id="{anchor}"></a>', ""] if label != heading else []
+    return [*alias, "#" * depth + " " + label, ""]
+
+
 def destination(report):
     if report.slug in BOOKS.values():
-        return book_path(report.ref)
+        return book_path(report.slug, report.ref)
     if report.slug == "papers":
         return (report.location.split(" · ", 1)[0],)
     return ()
@@ -241,9 +289,15 @@ def catalog(guide, records):
             continue
         slug, report = source_reports.extract(item)
         url = f"https://github.com/{ORG}/{repo}/issues/{number}"
+        path = destination(report) if report else ()
+        # Do not invent a title or assign a section absent from the cited edition.
+        if report and slug in BOOK_TITLES:
+            section = path[-1].split()[-1]
+            if not all(titles_for(slug, section, report.location).values()):
+                report = None
         if report:
             label = f"#{number}" if repo == HUB else f"{repo} #{number}"
-            entries.append(Entry(slug, destination(report), key, f"[{label}]({url})<br>*Auto*",
+            entries.append(Entry(slug, path, key, f"[{label}]({url})<br>*Auto*",
                                  report.location, report.text, "—", "—", None, automatic=True))
         elif slug:
             name = "Hub" if repo == HUB else repo
@@ -258,17 +312,18 @@ def ordered_groups(slug, groups):
         return groups
 
     def section_order(path):
-        chapter, section = path[-1].removeprefix("Section ").split(".")
+        chapter, _, section = path[-1].split()[-1].partition(".")
         # Sort 2 before 10 in both numbered chapters and lettered appendices.
         if chapter.isdigit():
-            return (0, int(chapter), int(section))
-        return (1, chapter, int(section))
+            return (0, int(chapter), int(section or 0))
+        return (1, chapter, int(section or 0))
 
     return {path: groups[path] for path in sorted(groups, key=section_order)}
 
 
 def render_pages(text, entries, pending):
     """Project the shared catalog into one Markdown file per reading route."""
+    headings = book_headings(entries)
     pages = {slug: {} for slug in (*SOURCES, *IMPLEMENTATIONS)}
     for entry in entries:
         pages[entry.slug].setdefault(entry.path, []).append(entry)
@@ -301,13 +356,18 @@ def render_pages(text, entries, pending):
             byline[-1] += f" ({automatic} automatic)"
         lines += [" · ".join(byline), ""]
         top = list(dict.fromkeys(path[0] for path in groups if path))
-        if len(top) > 1:
+        if len(top) > 1 and slug in BOOK_TITLES:
+            lines += [f"- [{headings.get((slug, h), h)}](#{heading_id(h)})" for h in top]
+            lines.append("")
+        elif len(top) > 1:
             lines += [" · ".join(f"[{h.partition(' — ')[0]}](#{heading_id(h)})" for h in top), ""]
+        occurrences = Counter()
         previous = ()
         for path, entries in groups.items():
             for i, heading in enumerate(path):
                 if path[:i + 1] != previous[:i + 1]:
-                    lines += ["#" * (i + 2) + " " + heading, ""]
+                    label = headings.get((slug, heading), heading)
+                    lines += heading_lines(i + 2, heading, label, occurrences)
             previous = path
             lines += table_header("Code" if slug in IMPLEMENTATIONS else "Passage")
             for e in entries:
@@ -399,6 +459,7 @@ def render_issues(records, entries):
     if not rows:
         raise RuntimeError("Refusing to replace the findings index with an empty result")
 
+    headings = book_headings(entries)
     grouped = {}
     titles = {slug: name for name, slug in {**BOOKS, **CODE}.items()}
     for e in entries:
@@ -423,6 +484,7 @@ def render_issues(records, entries):
         lines.extend(["", "## Issues outside the guides", "", *table_header("Topic")])
         for link, category, title in rows.values():
             lines.append(f"| {link} | {category} | `{safe_title(title, keep_tag=True)}` | — | — |")
+    occurrences = Counter()
     for section, pages in (("Source texts", SOURCES), ("Formalization and implementation", IMPLEMENTATIONS)):
         if not grouped.keys() & pages.keys():
             continue
@@ -435,7 +497,8 @@ def render_issues(records, entries):
             for path, entries in ordered_groups(slug, grouped[slug]).items():
                 for i, heading in enumerate(path):
                     if path[:i + 1] != previous[:i + 1]:
-                        lines.extend(["#" * (i + 3) + " " + heading, ""])
+                        label = headings.get((slug, heading), heading)
+                        lines.extend(heading_lines(i + 3, heading, label, occurrences))
                 previous = path
                 lines.extend(table_header("Code" if slug in IMPLEMENTATIONS else "Passage"))
                 lines.extend(entries)
