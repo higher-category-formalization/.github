@@ -5,6 +5,8 @@
 
 1 preliminary report
 
+## rzk-lean-core
+
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738) | C1Guard.relativeTest; C1ReedyLift.lifting<br>rzk-lean-core | Pointwise relative lifts need not assemble naturally over the walking parallel pair. The checked contributor handoff under [#1732](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1732) gives a global lifting-property criterion and marks-compatible subfunctors; repository adoption and independent review remain pending. | — | — |
+| [#3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738) | C1Guard.relativeTest; C1ReedyLift.lifting | Pointwise relative lifts need not assemble naturally over the walking parallel pair. The checked contributor handoff under [#1732](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1732) gives a global lifting-property criterion and marks-compatible subfunctors; repository adoption and independent review remain pending. | — | — |

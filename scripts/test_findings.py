@@ -1,6 +1,7 @@
 import json
 import unittest
 from unittest.mock import patch
+from dataclasses import replace
 
 import findings as f
 
@@ -98,6 +99,19 @@ class IndexTests(unittest.TestCase):
         self.assertIn("](htt.md#section-21)", pages["lean-htt"])
         self.assertIn("## Code references", pages["rzk-mrsk"])
         self.assertIn("[huber-valuation]:", pages["htt"])
+
+    def test_no_report_table_is_outside_a_category(self):
+        guide = f.GUIDE.read_text(encoding="utf-8")
+        entries, pending = f.catalog(guide, {})
+        pages = f.render_pages(guide, entries, pending)
+        for slug, page in pages.items():
+            depth = 3 if slug in f.BOOKS.values() else 2
+            for block in page.split("\n\n| Issue |")[:-1]:
+                self.assertTrue(block.splitlines()[-1].startswith("#" * depth + " "), slug)
+        self.assertIn("## rzk-shott\n\n| Issue |", pages["rzk-mrsk"])
+        self.assertIn("## rzk-lean-core\n\n| Issue |", pages["lean-rzk-bridge"])
+        with self.assertRaisesRegex(ValueError, "Missing report category"):
+            f.render_pages(guide, [replace(entries[0], path=("Chapter 1",)), *entries[1:]], pending)
 
     def test_issue_index_links_to_code_references_and_preserves_passages(self):
         numbers = [355, 4220, 4175, 1535, 1421, 722, 625, 689, 3738]

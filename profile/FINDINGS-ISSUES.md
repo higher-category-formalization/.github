@@ -667,14 +667,16 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 ### Lean (HTT Book)
 
+#### higher-topos-theory
+
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/722)<br>Counterexample | [Fixed section](finding/lean-htt.md#code-references)<br>higher-topos-theory | `Check the counterexample and fixed-section correction for HTT 2.1.2.11` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/82)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355#issuecomment-7629171951) | — |
-| [Hub #2065](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2065)<br>Counterexample | [Fiberwise test](finding/lean-htt.md#code-references)<br>higher-topos-theory | `Formalize a finite counterexample to the global Cartesian criterion (HTT 2.4.2.12)` | — | — |
-| [Hub #2348](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2348)<br>Counterexample | [Interval collapse](finding/lean-htt.md#code-references)<br>higher-topos-theory | `Identify the flat tensor and its terminal counterexample (HTT 3.1.4.5)` | — | — |
-| [Hub #2467](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2467)<br>Source correction | [Pushout map](finding/lean-htt.md#code-references)<br>higher-topos-theory | `Formalize pushout stability of cofinal maps (HTT 4.1.2.7) and pushout gluing of right anodyne maps (HTT 4.1.2.3)` | — | — |
-| [Hub #2089](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2089)<br>Counterexample | [Initial fiber](finding/lean-htt.md#code-references)<br>higher-topos-theory | `Adopt the corrected initial-fiber statement and counterexample for HTT 5.3.2.6` | — | — |
-| [Hub #3373](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3373)<br>Counterexample | [Square-zero cofibrancy](finding/lean-htt.md#code-references)<br>higher-topos-theory | `Verify the full four-axiom cofibrancy counterexample (HTT A.3.2.17)` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1204) | — |
+| [Hub #722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/722)<br>Counterexample | [Fixed section](finding/lean-htt.md#code-references) | `Check the counterexample and fixed-section correction for HTT 2.1.2.11` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/82)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355#issuecomment-7629171951) | — |
+| [Hub #2065](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2065)<br>Counterexample | [Fiberwise test](finding/lean-htt.md#code-references) | `Formalize a finite counterexample to the global Cartesian criterion (HTT 2.4.2.12)` | — | — |
+| [Hub #2348](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2348)<br>Counterexample | [Interval collapse](finding/lean-htt.md#code-references) | `Identify the flat tensor and its terminal counterexample (HTT 3.1.4.5)` | — | — |
+| [Hub #2467](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2467)<br>Source correction | [Pushout map](finding/lean-htt.md#code-references) | `Formalize pushout stability of cofinal maps (HTT 4.1.2.7) and pushout gluing of right anodyne maps (HTT 4.1.2.3)` | — | — |
+| [Hub #2089](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2089)<br>Counterexample | [Initial fiber](finding/lean-htt.md#code-references) | `Adopt the corrected initial-fiber statement and counterexample for HTT 5.3.2.6` | — | — |
+| [Hub #3373](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3373)<br>Counterexample | [Square-zero cofibrancy](finding/lean-htt.md#code-references) | `Verify the full four-axiom cofibrancy counterexample (HTT A.3.2.17)` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1204) | — |
 
 </details>
 
@@ -683,10 +685,12 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 ### Lean (Shared library)
 
+#### lean-formalizations
+
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/625)<br>Counterexample | [Cartesian triangle](finding/lean-shared.md#code-references)<br>lean-formalizations | `Formalize the arbitrary-base Cartesian triangle cancellation counterexample` | — | — |
-| [Hub #1955](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1955)<br>Counterexample | [Filtered fibration](finding/lean-shared.md#code-references)<br>lean-formalizations | `Filtered initial fibers of Cartesian fibrations and the Kan counterexample (HTT 5.3.2.6)` | — | — |
+| [Hub #625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/625)<br>Counterexample | [Cartesian triangle](finding/lean-shared.md#code-references) | `Formalize the arbitrary-base Cartesian triangle cancellation counterexample` | — | — |
+| [Hub #1955](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1955)<br>Counterexample | [Filtered fibration](finding/lean-shared.md#code-references) | `Filtered initial fibers of Cartesian fibrations and the Kan counterexample (HTT 5.3.2.6)` | — | — |
 
 </details>
 
@@ -695,10 +699,17 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 ### Rzk and mRsk
 
+#### rzk-lean-core
+
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/rzk-mrsk.md#code-references)<br>rzk-lean-core | `Check invariant conversion traces and replay the upstream variance counterexamples` | — | — |
-| [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` | — | — |
+| [Hub #689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689)<br>Rzk checker | [Conversion certificate](finding/rzk-mrsk.md#code-references) | `Check invariant conversion traces and replay the upstream variance counterexamples` | — | — |
+
+#### rzk-shott
+
+| Issue | Code | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833)<br>Source correction | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326) | `rzk-shott I-detects-discreteness (GWB Axiom 6) uses unpointed Equiv A (𝕀 → A), refuted by colim F^n L` | — | — |
 
 </details>
 
@@ -707,8 +718,10 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 ### Lean–Rzk bridge
 
+#### rzk-lean-core
+
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738)<br>Counterexample | C1Guard.relativeTest; C1ReedyLift.lifting<br>rzk-lean-core | `Land the indexed free-mark lifting criterion and parallel-pair counterexample` | — | — |
+| [Hub #3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738)<br>Counterexample | C1Guard.relativeTest; C1ReedyLift.lifting | `Land the indexed free-mark lifting criterion and parallel-pair counterexample` | — | — |
 
 </details>

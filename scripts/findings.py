@@ -137,23 +137,23 @@ class Entry:
     automatic: bool = False
 
 
-def book_path(slug, passage):
+def book_path(passage):
     """Use the first two levels of a book reference, including appendix exercises."""
     match = source_reports.REF.search(passage)
     if not match:
         raise ValueError(f"Missing book section in {passage!r}")
     chapter, section, *_ = match[1].split(".")
     unit = "Chapter" if chapter.isdigit() else "Appendix"
-    parent = f"{unit} {chapter}"
-    # HTT numbers introductory material before the first section as n.0.0.x.
-    if f"{chapter}.{section}" in BOOK_TITLES[slug].get("chapter_openings", ()):
-        return (parent,)
-    return (parent, f"Section {chapter}.{section}")
+    return (f"{unit} {chapter}", f"Section {chapter}.{section}")
 
 
 def titles_for(slug, number, location):
     """Use the cited editions, with the book's reference edition for undated rows."""
     book = BOOK_TITLES[slug]
+    # n.0 is a sorting key for introductory items, not a printed section.
+    if number in book.get("chapter_openings", ()):
+        chapter = number.partition(".")[0]
+        return {book["edition"]: f"Chapter introduction (before Section {chapter}.1)"}
     dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", location.partition("<br>")[2])
     default = book["titles"].get(number)
     return {date: book["variants"].get(date, {}).get(number, default)
@@ -178,8 +178,11 @@ def book_headings(entries):
         else:
             title = " / ".join(f"{name} ({date})" for date, name in sorted(versions.items()) if name)
         # HTT calls its single appendix simply "Appendix".
-        if title:
-            labels[key] = f"{key[1]} — {title}"
+        slug, heading = key
+        if heading.split()[-1] in BOOK_TITLES[slug].get("chapter_openings", ()):
+            labels[key] = title
+        elif title:
+            labels[key] = f"{heading} — {title}"
     return labels
 
 
@@ -206,7 +209,8 @@ def guide_rows(text):
         if section == "Formalization and implementation":
             slug = CODE[title]
             repo, code = details
-            location = f"{code}<br>{repo}"
+            subheads = [repo]
+            location = code
         elif section == "Source texts":
             slug = BOOKS.get(title, "papers")
             if slug == "htt":
@@ -229,7 +233,7 @@ def guide_rows(text):
                 # An explicit editorial section can cover multiple cited passages.
                 # Older tables have only a chapter heading or no heading at all.
                 section_title = subheads[-1] if subheads and subheads[-1].startswith("Section ") else None
-                subheads = book_path(slug, section_title or location.partition("<br>")[0])
+                subheads = book_path(section_title or location.partition("<br>")[0])
         else:
             raise ValueError(f"Choose a source or implementation for {issue}")
         yield Entry(slug, tuple(subheads), key, issue, location, report, checks, credit, outcome)
@@ -270,12 +274,13 @@ def heading_lines(depth, heading, label, occurrences):
     return [*alias, "#" * depth + " " + label, ""]
 
 
-def destination(report):
+def destination(report, repo=HUB):
     if report.slug in BOOKS.values():
-        return book_path(report.slug, report.ref)
+        return book_path(report.ref)
     if report.slug == "papers":
         return (report.location.split(" · ", 1)[0],)
-    return ()
+    # Issues opened on the Hub need not specify the target repository.
+    return ("Hub reports" if repo == HUB else repo,)
 
 
 def catalog(guide, records):
@@ -289,7 +294,7 @@ def catalog(guide, records):
             continue
         slug, report = source_reports.extract(item)
         url = f"https://github.com/{ORG}/{repo}/issues/{number}"
-        path = destination(report) if report else ()
+        path = destination(report, repo) if report else ()
         # Do not invent a title or assign a section absent from the cited edition.
         if report and slug in BOOK_TITLES:
             section = path[-1].split()[-1]
@@ -326,6 +331,9 @@ def render_pages(text, entries, pending):
     headings = book_headings(entries)
     pages = {slug: {} for slug in (*SOURCES, *IMPLEMENTATIONS)}
     for entry in entries:
+        depth = 2 if entry.slug in BOOKS.values() else 1
+        if len(entry.path) < depth or not all(entry.path):
+            raise ValueError(f"Missing report category for {entry.key}")
         pages[entry.slug].setdefault(entry.path, []).append(entry)
     titles = {slug: name for name, slug in {**BOOKS, **CODE}.items()}
     titles["papers"] = "Papers"

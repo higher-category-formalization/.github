@@ -5,10 +5,19 @@
 
 2 preliminary reports
 
+[rzk-lean-core](#rzk-lean-core) · [rzk-shott](#rzk-shott)
+
+## rzk-lean-core
+
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689) | [Conversion certificate](#code-references)<br>rzk-lean-core | Check conversion traces and replay variance counterexamples as checker regression tests. | — | — |
-| [#1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833) | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326)<br>rzk-shott | An arbitrary equivalence between A and its interval maps need not certify that the constant-map function is an equivalence. The report questions the encoding of GWB Axiom 6. | — | — |
+| [#689](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/689) | [Conversion certificate](#code-references) | Check conversion traces and replay variance counterexamples as checker regression tests. | — | — |
+
+## rzk-shott
+
+| Issue | Code | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#1833](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1833) | [`I-detects-discreteness`](https://github.com/higher-category-formalization/rzk-shott/blob/76c5b0cbd3e708e7d65eddeaaaee31a09c0332ae/src/simplicial-hott/07-discrete.rzk.md#L1318-L1326) | An arbitrary equivalence between A and its interval maps need not certify that the constant-map function is an equivalence. The report questions the encoding of GWB Axiom 6. | — | — |
 
 ## Code references
 

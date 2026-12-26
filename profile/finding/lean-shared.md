@@ -5,10 +5,12 @@
 
 2 preliminary reports
 
+## lean-formalizations
+
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/625) | [Cartesian triangle](#code-references)<br>lean-formalizations | Over an arbitrary simplicial base the second and composite edges can be Cartesian while the first fails to be Cartesian (HTT 2.4.1.7). | — | — |
-| [#1955](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1955) | [Filtered fibration](#code-references)<br>lean-formalizations | Separate filteredness from the Kan condition with an explicit initial fiber. See [HTT 5.3.2.6](htt.md#section-53). | — | — |
+| [#625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/625) | [Cartesian triangle](#code-references) | Over an arbitrary simplicial base the second and composite edges can be Cartesian while the first fails to be Cartesian (HTT 2.4.1.7). | — | — |
+| [#1955](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1955) | [Filtered fibration](#code-references) | Separate filteredness from the Kan condition with an explicit initial fiber. See [HTT 5.3.2.6](htt.md#section-53). | — | — |
 
 ## Code references
 

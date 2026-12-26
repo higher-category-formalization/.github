@@ -12,7 +12,8 @@ def issue(title, body="", **kw):
 class ReportTests(unittest.TestCase):
     def setUp(self):
         # Offline fixtures, including two different books with a 3.4.5.
-        tables = {"htt": {"2.0.0.1": 53, "2.1.2.11": 65, "A.3.2.20": 864},
+        tables = {"htt": {"2.0.0.1": 53, "2.1.2.11": 65, "3.0.0.1": 144, "5.0.0.1": 314,
+                          "A.3.2.20": 864},
                   "riehl-verity": {"F.1.i": 553, "3.4.5": 111},
                   "cisinski": {"3.4.5": 99, "3.8.13": 129, "5.1.7": 189,
                                "7.4.7": 361, "7.4.9": 362, "7.5.21": 381}}
@@ -104,15 +105,21 @@ class ReportTests(unittest.TestCase):
         self.assertIn("### Section 4.1 — Catégories fibrées en ∞-groupoïdes", pages["cisinski"])
         self.assertIn("### Section 13.4 — Descent and Quillen’s Theorem B", pages["synthetic-category-theory"])
 
-    def test_introductory_items_belong_directly_to_the_chapter(self):
-        records = {(f.HUB, 9000): issue("HTT 2.0.0.1: an assumption is missing"),
-                   (f.HUB, 355): issue("HTT 2.1.2.11: fixed section")}
+    def test_introductory_items_always_have_a_category_before_the_first_section(self):
+        records = {(f.HUB, 9000 + n): issue(f"HTT {n}.0.0.1: an assumption is missing")
+                   for n in (2, 3, 5)}
+        records[f.HUB, 355] = issue("HTT 2.1.2.11: fixed section")
         entries, pending = f.catalog(self.guide, records)
         page = f.render_pages(self.guide, entries, pending)["htt"]
-        for view in (page, f.render_issues(records, entries)):
-            self.assertNotIn("Section 2.0", view)
-            self.assertLess(view.index("# Chapter 2 — Fibrations of Simplicial Sets"), view.index("/issues/9000)"))
-            self.assertLess(view.index("/issues/9000)"), view.index("# Section 2.1 — Left Fibrations"))
+        index = f.render_issues(records, entries)
+        for view, level in ((page, "###"), (index, "#####")):
+            for n in (2, 3, 5):
+                self.assertNotIn(f"Section {n}.0", view)
+                intro = f"{level} Chapter introduction (before Section {n}.1)"
+                self.assertLess(view.index(f"# Chapter {n} — "), view.index(intro))
+                self.assertIn(intro + "\n\n| Issue |", view)
+                self.assertLess(view.index(intro), view.index(f"/issues/{9000 + n})"))
+            self.assertLess(view.index("/issues/9002)"), view.index("# Section 2.1 — Left Fibrations"))
 
     def test_issue_index_keeps_distinct_bookmarks_for_shared_numbers(self):
         records = {(f.HUB, n): issue("Source erratum") for n in (355, 4233)}
