@@ -1,0 +1,44 @@
+name: Publish verified HTT reader
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'scripts/build_htt_snapshot.cjs', '.github/workflows/htt-pages.yml']
+permissions:
+  contents: read
+concurrency:
+  group: htt-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: |
+          node --check docs/app.js
+          node --test scripts/test_htt_progress.cjs
+          python3 scripts/pack_htt_progress.py --check
+      - run: node scripts/build_htt_snapshot.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

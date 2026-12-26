@@ -6,7 +6,7 @@ For a local copy, [download the reader (ZIP)](https://github.com/higher-category
 
 Choose a chapter or filter by entry type, status or change since [24 December 2026](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv). Search by reference prefix, Lean declaration or note. Expand a row for the evidence and links to both ledger revisions.
 
-The reader follows the [Hub report](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean). When the Hub selects a new HTT revision, the reader fetches its ledger and checks the total, proved, reused, refuted and covered counts before updating. It checks on open, every ten minutes while visible and on return to an overdue tab. GitHub may cache the report for several minutes. A failed check leaves the last displayed revision on screen with a warning.
+GitHub Actions checks the [Hub report](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) twice an hour. Publication requires a valid ledger matching the Hub totals. If the build fails, Pages keeps the previous deployment. The reader shows the verification time in UTC and flags copies older than three hours. Search, chapter, item type, filter and page are stored in the URL fragment. Copy the URL to share your view.
 
 Only proved and reused entries count toward coverage. The [audit dashboard](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) tracks reviews of the mathematical statements separately.
 
@@ -29,13 +29,13 @@ The [26 December survey](https://github.com/higher-category-formalization/higher
 
 The text scan can miss a repair recorded only in source code, a differently worded note or a declaration with a common name. It can also misinterpret a note. Reviewers still need to check the exact claim, hypotheses, build and remaining clauses. The reader never approves a correction or an omission.
 
-The reader uses public, read-only requests to GitHub. On later revisions it reads the survey ledger and the selected commit's file tree. It fetches the inventory and individual Lean files only for potential new matches. If evidence retrieval fails, the correction estimate becomes unavailable while the ledger counts and resolution bound still update. The next refresh retries. Use **Refresh** to recheck evidence on the same revision.
+The publication job checks correction evidence separately. Missing evidence disables the correction estimate without blocking official coverage. Both readers load a single compressed snapshot on Pages, with a local fallback where browser storage is available. Refresh checks for a new publication without querying the GitHub API.
 
 ## Maintaining the reader
 
 The site runs directly from `docs/`. For GitHub Pages, select **Deploy from a branch**, **main** and **/docs** in the repository's Pages settings. Keep the organization profile's web link aligned with the published site URL.
 
-To change the reader, edit the HTML, CSS or JavaScript here and rebuild the download from the repository root. The ZIP contains the same reader with its assets inlined and the license. The archive includes pinned links to Lean examples and candidate corrections. It fetches the ledger at runtime.
+To change the reader, edit the HTML, CSS or JavaScript here and rebuild the download from the repository root. The ZIP contains the same reader with its assets inlined and the license. The archive includes pinned links to Lean examples and candidate corrections. It loads the same snapshot as the live page. Use a current browser with gzip DecompressionStream support.
 
 ```sh
 python3 scripts/pack_htt_progress.py
