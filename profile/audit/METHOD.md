@@ -1,6 +1,6 @@
 # How to review an HTT passage
 
-[Dashboard](README.md) · [Fixed sample](sample.csv) · [New decisions](reviews.csv) · [Earlier evidence](prior.csv)
+[Dashboard](README.md) · [Book prompts and Lean links](BOOK.md) · [Fixed sample](sample.csv) · [New decisions](reviews.csv) · [Earlier evidence](prior.csv)
 
 Choose a pending row. If possible, reconstruct the relevant definitions, hypotheses and conclusion from the cited edition before reading prior judgments. Record the source passage, maps, universe bounds and notion of equality. Note if you authored the item, contributed to the proof or saw an earlier review. This is an open pilot, with no claim of blinding.
 
