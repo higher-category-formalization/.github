@@ -28,3 +28,7 @@ No complete history of retractions, rejected suggestions or independent reviews 
 ## What to check next
 
 Start with [the definition map](DEFINITIONS.md). For example, an available definition of presentability still has a planned entry at this revision. Check the accessibility comparison before counting that passage as covered. Independently, use the [review guide proposal](https://github.com/higher-category-formalization/.github/pull/22) to compare one report with the cited edition. Please include disagreements.
+
+## Changes since the pilot
+
+The [rolling comparison](https://github.com/higher-category-formalization/.github/blob/hcf-live-reliability/README.md) checks the Book revision selected by the Hub, the current Findings guide and fresh sample readings every six hours. The [workflow runs](https://github.com/higher-category-formalization/.github/actions/workflows/reliability-live.yml) include a CSV of changed entries for 30 days. Check the timestamp and revisions before citing a result. This dated report retains its original sources.
