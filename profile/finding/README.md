@@ -1,12 +1,10 @@
 # Findings by source and implementation
 
-> **This is an index of reports, not a list of author-confirmed errata.**
-> Neither inclusion nor issue closure establishes that a correction has been accepted.
-> A Lean check is evidence for the exact test or counterexample it verifies.
+[Findings](../FINDINGS.md) · [日本語の案内](../FINDINGS.ja.md) · [Source texts](#source-texts) · [Implementation](#formalization-and-implementation) · [Mathematical notes (PDF)](findings.pdf)
 
-[Browse separate pages](../FINDINGS.md#reading-guides) · [Source texts](#source-texts) · [Formalization and implementation](#formalization-and-implementation) · [Unclassified](#unclassified) · [Mathematical notes (PDF)](findings.pdf) · [Automatic issue index](../FINDINGS.md)
+These reports are preliminary. A gap in a proof can leave the theorem intact. Some implementation examples illustrate a limitation the author already describes. Follow an issue number to read the argument or suggest a correction.
 
-This reading guide groups reports by the passage or code they concern. A problem in a proof can leave the theorem intact. Some implementation tasks illustrate a limitation the author already describes. Follow the issue number for the argument or to suggest a correction. This guide can include relevant passages documented in implementation issues that do not match the automatic title and label rules.
+An issue can close for several reasons. Closure alone does not mean that the author has accepted a correction.
 
 ## Reading the checks
 
@@ -17,7 +15,7 @@ Each link covers the specific claim, example or passage in its evidence. A check
 - **Human** records a person's comparison with the cited edition. The outcome can be **supported**, **partial**, **disputed** or **inconclusive**. Support concerns the reported discrepancy, not every proposed repair.
 - **Checked by** is an optional public credit for a human source check. A dash means no evidence or public credit is recorded in that field.
 
-The [automatic index](../FINDINGS.md) summarizes human checks of the HTT reports in this guide.
+The [Findings overview](../FINDINGS.md#reading-the-checks) summarizes human checks of the HTT reports in this guide.
 
 ## Source texts
 

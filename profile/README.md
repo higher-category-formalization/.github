@@ -21,13 +21,11 @@ The graph tracks numbered entries in the book. The two curves distinguish result
 
 ## Findings
 
-[**Findings from Formalization**](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md) collects preliminary reports about the literature and proof checkers. Follow the issue links for the arguments and any recorded checks.
+[**Findings from Formalization**](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md) · [日本語の案内](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.ja.md)
 
-- **Books** · [HTT](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/htt.md) · [Riehl–Verity](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/riehl-verity.md) · [Cisinski](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/cisinski.md) · [Synthetic Category Theory](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/synthetic-category-theory.md)
-- **[Papers](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/papers.md)** · [Mathematical notes (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf) · [Combined guide](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/README.md)
-- **Implementation** · [Lean (HTT)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/lean-htt.md) · [Lean (shared)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/lean-shared.md) · [Rzk and mRsk](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/rzk-mrsk.md) · [Lean–Rzk bridge](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/lean-rzk-bridge.md)
+Browse preliminary reports by book, paper or implementation. Each report links to the discussion and any recorded checks.
 
-[Check one HTT passage](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) or follow the [human review pilot](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md). A source check requires no Lean experience.
+[Check an HTT passage](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · [HTT audit dashboard](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) · [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
 
 ## Research Overview
 

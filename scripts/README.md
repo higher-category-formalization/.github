@@ -1,14 +1,14 @@
 # Findings index
 
-Edit the [combined guide](../profile/finding/README.md) once. GitHub Actions regenerates [FINDINGS.md](../profile/FINDINGS.md) and the nine linked pages after a guide or generator change on main, daily at 00:17 UTC, and on manual dispatch. It publishes only the generated files listed in the workflow. A concurrent main update rejects the push safely. Rerun the job to regenerate on the new head.
+Edit the [combined guide](../profile/finding/README.md) once. GitHub Actions regenerates the [English](../profile/FINDINGS.md) and [Japanese](../profile/FINDINGS.ja.md) overviews, the nine linked pages and the [issue index](../profile/FINDINGS-ISSUES.md) after a guide or generator change on main, daily at 00:17 UTC, and on manual dispatch. It publishes only the generated files listed in the workflow. A concurrent main update rejects the push safely. Rerun the job to regenerate on the new head.
 
-The generator searches public issues across the organization for the source:erratum label and title phrases in TOPICS. It includes open and closed reports, deduplicated by repository and issue number. Correct titles or labels on the underlying issues. Manual edits to the generated page will be overwritten.
+The generator searches public issues across the organization for the source:erratum label and title phrases in TOPICS. It includes open and closed reports, deduplicated by repository and issue number. Correct titles or labels on the underlying issues. Manual edits to generated pages will be overwritten.
 
 ## Pages by source
 
-The combined guide owns the report text, editions, evidence and credit. Each row belongs to one page. Books have their own pages, papers share one, and each implementation section has its own. The automatic search and the guide have different coverage. A title with an explicit book tag can appear on its page as a search match before the guide includes it. Search matches alone never create a check or increment a guide total.
+The combined guide owns the report text, editions, evidence and credit. Each row belongs to one page. Books have their own pages, papers share one, and each implementation section has its own. Both overviews count the same guide entries and link to the original English reports. The separate issue index includes automatic search results. A title explicitly identifying a book can also appear in a collapsed list at the end of its guide. A search match alone never creates a check or increases the report count.
 
-Keep the existing heading and table structure when adding rows. To give a new book its own page, register its exact heading in `BOOKS` and its label in `SOURCES`. For implementation sections use `CODE` and `IMPLEMENTATIONS`. Add the new output path to the [workflow](../.github/workflows/findings.yml), link it in the profile and run the tests. Regeneration uses the full guide, including issues outside the automatic search. Frozen audit inputs and the PDF are separate.
+Keep the existing heading and table structure when adding rows. To give a new book its own page, register its exact heading in `BOOKS` and its label in `SOURCES`. For implementation sections use `CODE` and `IMPLEMENTATIONS` and add the Japanese label in `overview`. Add the new output path to the [workflow](../.github/workflows/findings.yml), check both overviews and run the tests. Regeneration uses the full guide, including issues outside the automatic search. Frozen audit inputs and the PDF are separate.
 
 ## Recording a check
 
@@ -48,6 +48,6 @@ Run from the repository root with Python 3.10+ and authenticated GitHub CLI.
 
     python3 -m unittest discover -s scripts
     python3 scripts/findings.py
-    git diff -- profile/FINDINGS.md profile/finding
+    git diff -- profile/FINDINGS.md profile/FINDINGS.ja.md profile/FINDINGS-ISSUES.md profile/finding
 
 Empty, partial or truncated search results abort publication. No AI service, reviewer assignment or PR permission is required.
