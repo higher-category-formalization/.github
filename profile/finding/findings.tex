@@ -649,7 +649,23 @@ inclusion: testing against the two-point set forces the
 ambient colimit comparison to be an isomorphism. Require
 stability under equivalence so the intersection computes
 the homotopy pullback; .11 has a related repleteness issue.
-Open Book PR 1486 gives the corrected conditional version.
+Book PR 1486 gives the corrected conditional version.
+
+\entry{Proposition 5.4.7.11, pp.~452--453}{\#4252}
+\textbf{Missing repleteness.} In the ambient category of
+quasicategories take the full subcategory on objects isomorphic to
+$\operatorname{cosk}_0(A)$ for $|A|=2^{2^k}$, $k\geq0$.
+All its objects are contractible Kan complexes, hence final; every
+small diagram admits a limiting cone within this full subcategory
+and the inclusion preserves limits. Exponentiation by $\D^1$
+squares the vertex count, so the subcategory satisfies (b);
+fullness gives (c). For the constant coCartesian fibration
+$\operatorname{cosk}_0(2)\times\D^2\to\D^2$ take no marked edges.
+The section object is $\operatorname{cosk}_0(2^3)$, with eight
+vertices, not an allowed cardinality. It is equivalent to an
+allowed object but does not literally belong to the subcategory.
+Repleteness is the needed qualification, as in issue 3700.
+Book PR 2146 reports the formal refutation, still open at this check.
 
 \entry{Lemma 5.5.2.1, pp.~462--463}{\#3181}
 The printed composite uses $\Map(f,-)$. Take $S=\D^0$, $f=\varnothing$: the Yoneda vertex is $*$, so $\Map(\varnothing,*)\simeq *$, not $\varnothing$. The typed composite is
@@ -701,6 +717,21 @@ The source's opening description of $X$ assumes the presentation that the propos
 In the successor step the ambient $\mathcal X$ is $\kappa$-accessible, so $Y_\beta$ is a $\kappa$-filtered colimit of $\kappa$-compact objects. The next sentence genuinely uses $\kappa$-compactness of $A$ to factor its map into one stage. In $(**)$ use $S'$ rather than $S$ for the family giving the successor pushouts, as in the construction on p.~575. Well-order simultaneous cells if expressing each successor as a single pushout.
 On p.~574 with $i,j$ fixed, the colimit over $l\ge k$ of $q_{ij,l}$ recovers $q_{ij}$, not the full $q$, which was separately decomposed over $i,j$.
 
+\entry{Corollary 6.2.1.6, pp.~576--577}{\#4218}
+\textbf{Proof gap, not a false theorem.} Proposition 6.2.1.5
+uses universal colimits when showing that the subcategory of
+objects over which the chosen generators suffice is closed under
+colimits. The corollary assumes only presentability. Left exactness
+does follow from 6.2.1.1. Book PR 2048 supplied the accessibility
+argument with universal colimits as an extra premise; the mounted
+Book PR 2099 proves the printed conclusion without that premise.
+Choose an accessible localization of presheaves at a sufficiently
+large regular rank so the fully faithful right adjoint preserves
+pullbacks and filtered colimits at that rank. Universality at
+that rank suffices for small monomorphism generation and hence
+accessibility. The actual ledger row is proved; the original
+argument in 6.2.1.5 has not thereby acquired its missing premise.
+
 \entry{Construction 6.2.2.9, p.~580}{\#3163}
 The last arrow is $\rho_!$, so $\mathcal F^\dagger=\rho_!\pi_* e^*(\mathcal F)$. The middle functor $\pi_*$ lands in $\mathcal P(\operatorname{Cov}(\mathcal C))$, which is exactly the source of $\rho_!$. Book PR 1076 uses this typed composite.
 
@@ -728,8 +759,14 @@ $\mathcal X,\mathcal Y'$ keep their notation. The work unit
 against the source and is analogous to issue 3053. It is
 not a counterexample or an additional mathematical premise.
 
-\entry{Proposition 6.3.3.8; proof of 6.3.3.1, p.~609}{\#3638}
+\entry{Proposition 6.3.3.8; proof of 6.3.3.1, p.~609}{\#3638, \#4255}
 The proof invokes a presentable-fibration premise not stated. Over $[1]$ retain all objects and vertical maps of $[1]\times\mathcal S$, but only mixed arrows with inhabited target. Cartesian sections are equivalent to inhabited spaces: an allowed mixed Cartesian arrow is an equivalence on the coefficient, and every inhabited space has its identity bridge. There is no initial object, since the two constants into a discrete pair are distinct. Both evaluations of the point section are right geometric morphisms from the degenerate topos, yet the section category is not a topos. Even Cartesian with topos fibres is insufficient: the tower of spaces with propositional truncation transitions has limit the category of propositions, lacking disjoint coproducts. Require a topos fibration with geometric transitions. In the following proof of 6.3.3.1 the Cartesian base is $N(A)$, not $N(A)^{op}$. In the tower example the transition can be the actual split support functor on the Kan coherent nerve (empty versus inhabited, with section by the empty space and point). This checks the obstruction independently of a strict skeletal presentation. Full higher formal verification remains open.
+
+The corrected topos-fibration receiver is in open Book PR 2155;
+the open stacked PR 2167 uses the corrected Cartesian base to
+derive filtered limits and then small limits of right topoi.
+The proposed refutation of the printed .8 remains separate.
+No mounted coverage or new review is attributed to these drafts.
 
 \entry{Lemma 6.3.4.2, p.~610}{\#3333}
 The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
@@ -1017,6 +1054,16 @@ Alternatively Marde\v{s}i\'c's Theorem 1 (p.~285) retains compact Hausdorffness 
 
 \entry{Proposition 7.2.4.5(3), p.~743}{\#3659}
 Start the reverse inclusion with $b\in B$ outside all $B_\beta$. Since $U$ is open, $b\notin U$. The constructed neighbourhood $W$ misses $U$ and contains $b$, hence $b\notin B$, not the printed $b\in B$. This contradicts the starting assumption. The inductive frontier bound used below is $\dim B_\beta<\alpha$. Merged Book PR 953 uses the intended contradiction.
+
+\entry{Proposition 7.2.4.7, pp.~743--744}{\#4216}
+The forward induction needs $\dim_H(\partial U)<\alpha$,
+not merely $\leq\alpha$, by the recursive definition.
+For irreducible $X$, the finitely many irreducible components
+$Z$ of the proper closed boundary have rank
+$\operatorname{rk}(Z)<\operatorname{rk}(X)\leq\alpha$.
+Induction and the finite union comparison give a common bound
+strictly below $\alpha$ (empty boundary is the base case).
+This repairs the proof; the mounted theorem remains valid.
 
 \entry{Remark 7.2.4.11, p.~744}{\#3854}
 In the converse proof choose $K=\varnothing$ if $m\le k$,
@@ -1335,11 +1382,11 @@ These are tests of the printed axioms, not a claim that
 the printed Reedy classes actually give a model structure.
 Merged Book PR 1382 verifies the corrected model and coend
 bifunctor together and checks a finite counterexample.
-The related Remark A.2.9.23 (p.~845) is still partial on
-mounted main: its proof assumes existence of the Reedy model.
-Book PR 1958 proposes the full corrected comparison under
-trivial distinguished endomorphisms and the combinatorial
-refutation at printed scope; it remains open.
+The related Remark A.2.9.23 (p.~845) assumes existence of
+the Reedy model. Mounted Book PR 1958 proves the comparison
+under trivial distinguished endomorphisms and refutes the
+literal assertion even for the combinatorial model on sets.
+The mounted ledger marks A.2.9.23 refuted.
 The coend definition before A.2.9.26 requires small
 colimits, not small limits.
 
@@ -1357,10 +1404,16 @@ the weak-equivalence condition is on that mate.
 \entry{Before Definition A.3.2.1, p.~857}{\#3356}
 In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Merged Book PR 1641 is mounted with the derived right-lax interpretation and comparison to the strong construction for an all-cofibrant base.
 
-\entry{A.3.2.17 and A.3.2.20--21, pp.~863--864}{\#3253}
+\entry{A.3.2.17 and A.3.2.20--21, pp.~863--864}{\#3253, \#4222}
 The ordinary Cartesian coslice tests (A2) alone and fails (A4). Harpaz's square-zero tensor\footnote{\texttt{mathoverflow.net/a/243418}} gives the stronger example: put $\mathcal B=\{0,1\}/\mathrm{Set}$ and use $\mathrm{Set}\times\mathcal B$ with all maps weak, injections as cofibrations and surjections as fibrations. The tensor has set part $S\times T$ and coslice part $(S\cdot Y)\amalg_{\mathcal B}(T\cdot X)$, where dots denote copowers. It has a cofibrant unit $(1,0_{\mathcal B})$ and preserves colimits in each variable by adjunction. Splitting each set injection into its old labels and complement gives the mixed copower pushout-product condition. The object $(\varnothing,\{0,1\}\to1)$ is not cofibrant.
 
 The strong monoidal Quillen inclusion and projection between this model and sets with all maps weak exhibit the missing domain premise in A.3.2.20--21. Both intrinsic strict-inversion tests pass in the supplied enrichments. Neither the remark nor these transfer examples refute A.3.2.24 under the full applicable hypotheses, and tensoring here preserves all weak equivalences, unlike Hub issue 3356.
+
+Book PR 2069 now formally distinguishes the literal A5 domain
+(all objects cofibrant) from condition $(*)$ alone, which holds
+in this example. Its corrected transfer requires all objects
+of the target cofibrant; the mounted A.3.2.20 row is refuted.
+This is not a refutation of transfer of $(*)$ alone.
 
 \entry{Lemma A.3.2.26, pp.~865--866}{\#2949}
 The corner-fibrancy and vertical-fibration claims can fail when
@@ -1412,7 +1465,7 @@ Yonatan Harpaz's argument linked in the issue.
 The intended factorization is a projective cofibration followed by a projective trivial fibration. The latter is still an objectwise weak equivalence, as needed to control the target classes. At the one-object unit index in Kan--Quillen simplicial sets, the printed cofibration--cofibration pair cannot factor the fold $\D^0\amalg\D^0\to\D^0$ because it is not monic.
 
 \entry{Remark A.3.5.8, p.~894}{\#3109}
-Use integer-module enrichment with the trivial base model structure and two incomparable ranks. Give each identity object scalar endomorphisms and put the zero module off the diagonal. The map from the tensor unit $\mathbb Z$ into the zero module still classifies a zero morphism. A mark on it belongs to neither chart. The local attachments preserve the charts, but inverting the zero morphism globally forces both identities to be zero. Shared PR 868 checks this obstruction; connected support is a sufficient condition for the strict comparison in the separate Shared PR 869. This does not settle derived gluing.
+Use integer-module enrichment with the trivial base model structure and two incomparable ranks. Give each identity object scalar endomorphisms and put the zero module off the diagonal. The map from the tensor unit $\mathbb Z$ into the zero module still classifies a zero morphism. A mark on it belongs to neither chart. The local attachments preserve the charts, but inverting the zero morphism globally forces both identities to be zero. Shared PR 868 checks this obstruction; connected support is a sufficient condition for the strict comparison in the separate Shared PR 869. Book PR 2102 (mounted) computes the strict colimit by one copy of each mark for every connected component of its stage support. The literal row is refuted. This does not settle derived gluing.
 
 \entry{Proposition A.3.5.10, p.~895}{\#3176}
 The prose names $\mathcal C$, whereas the display and the proof name $\mathcal C[W^{-1}]$. Index by one rank, use the walking arrow in set enrichment, and mark its arrow. The homotopy colimit is the sole localized chart, with one isomorphism class; the unlocalized walking arrow has two. Shared PR 871 checks the terminal-stage comparison and the invariant in the localization. This identifies the intended target but does not establish the general derived comparison.
@@ -1507,6 +1560,50 @@ A separate proof route passes to the presentable underlying category. Product pr
 \entry{Lemma A.3.7.1, p.~908}{\#3069}
 The second pushout in the proof is $P=A\amalg_{A'}Y$, formed from $f:A'\to A$ and $u:A'\to Y$. Its leg equality gives the required factorization after fibrant replacement. The inclusion $Y\to P$ is a weak equivalence by left properness. Neither the first pushout nor the statement changes. The source correction is recorded in the review of the now integrated Book PR 1010.
 
+\section*{Cisinski, Higher Categories and Homotopical Algebra}
+Author-distributed July 30, 2026 PDF, printed pages unless noted.
+
+\entry{Definition 2.1.2; Proposition 2.1.4(f,g), pp.~29--30}{\#4233}
+Take the category $\mathbb N$ ordered by its usual order and the
+identity chain. Every nonempty strict prefix of a positive integer
+has a last object, so its colimit exists and its attachment belongs
+to the left lifting class of the empty test class. There is no cocone
+on the entire chain: a candidate apex $k$ receives no map from $k+1$.
+The dual gives the inverse-composite obstruction. Closure under
+transfinite composites must be conditional on the final colimit
+existing, or the ambient category must supply it. With the final
+colimit given, the usual compatible lift construction at the actual
+strict-prefix stages and the colimit universal property establish
+the corrected closure.
+
+\entry{Corollary 3.1.7, p.~76}{\#4177}
+For an anodyne $i:K\to L$ and Kan fibration $p:X\to Y$,
+the base and second factor of the printed target are interchanged.
+The correctly typed map is
+\[
+ X^L\longrightarrow X^K\times_{Y^K}Y^L .
+\]
+Restriction and postcomposition give its two components. For every
+monomorphism $j$ the lifting adjunction reduces the desired lift
+to that of the anodyne pushout-product of $i$ and $j$ against $p$.
+This is a general-base correction, not just the terminal-base case.
+
+\entry{Proposition 3.4.5, p.~99}{\#4175}
+The endpoint conditions are reversed. Write
+$E_j(p):X^{\D^1}\to X\times_{Y,\mathrm{ev}_j}Y^{\D^1}$.
+For a left fibration test $E_0$, for a right fibration test $E_1$.
+The inclusion of the target vertex in $\D^1$ is a left fibration;
+$E_1$ misses the pair consisting of that vertex and the identity
+edge of $\D^1$. Opposites give the right-fibration obstruction.
+The corrected implication from a left fibration is the
+pushout-product lifting argument. Conversely, for $k<n$ the
+order map $[1]\times[n]\to[n]$ given by $(0,j)\mapsto\min(k,j)$,
+$(1,j)\mapsto j$ and the top section exhibit the horn as an arrow
+retract of the time-zero endpoint pushout-product with the horn.
+The right case is dual. The existing Lean coface convention
+$\delta_0$ selects vertex 1, not vertex 0; do not confuse its
+index with the evaluation vertex.
+
 \entry{D.-C. Cisinski, Higher Categories and Homotopical Algebra}{\#1908}
 Author's PDF, July 4, 2019, p.~141, 4.1.13--14.
 The displayed $\Map_C(F,G)\to\Map_C(F',G)$ reverses restriction.
@@ -1521,6 +1618,78 @@ the corrected pullback in (4.1.13.1) is
 \]
 The lower arrow pairs a family over $C$ with the given map $F'\to C$.
 
+\entry{Corollary 4.3.8, p.~150}{\#4217}
+The join unit is the empty simplicial set, so the unit of the
+one-point monoid is $\varnothing\to\D^0$, not $\D^1$.
+For $R(X,x)=(X/x,1_x)$, the map $R^2(X,x)\to R(X,x)$
+is the counit, with section the comultiplication. The latter
+repeats the last vertex of a cone; the former deletes the
+penultimate vertex, yielding the identity by a simplicial identity.
+The section preserves the distinguished point, as required by
+4.3.7. No change to the corollary is needed.
+
+\entry{Section 5.4.2, p.~218}{\#4260}
+For general diagrams in the injective arrow model structure
+use the covariant model fibrations, both for the terminal
+component and for the relative comparison. The weaker left
+fibration conditions are necessary, and suffice between
+injectively fibrant diagrams. Over a point, map the identity
+arrow on $\D^0$ to the identity arrow on $\D^1$ by its terminal
+vertex inclusion. This is left fibrant as a map, and the
+relative comparison is an isomorphism, but the right horn in
+dimension one has no lift against the specified nonconstant edge.
+The covariant model structure over a point is Kan--Quillen.
+For the Quillen-pair step of 5.4.3, factor $\D^1\times i$ for
+a covariant trivial cofibration $i:K\to L$ through
+$(\D^1\times K)\cup_{\{1\}\times K}(\{1\}\times L)$.
+The first map is a pushout of the time-one inclusion of $i$;
+both it and the composite are trivial cofibrations, giving the
+relative trivial cofibration by two-out-of-three and monicity.
+This does not refute the claimed Quillen equivalence.
+
+\entry{Lemma 5.6.11, p.~242}{\#4257}
+Reverse the two anodyne polarities in the fat join:
+the first factor should be right anodyne or the second left.
+Take the source-vertex inclusion $\D^0\to\D^1$ and
+$\varnothing\to\D^0$. The domain is the pair of intervals with
+common source; map them to $a\to b$ and $a\to c$ in the nerve
+of the poset where $a<b,a<c$ and $b,c$ are incomparable.
+The fat join target contains an edge from $b$ to $c$, so
+no extension exists. Opposites give the other obstruction.
+For the corrected alternatives the thin-join horn indices
+are inner; saturation and the fat/thin comparison with
+gluing along monomorphisms imply the corrected formula.
+The intended twisted-diagonal result 5.6.12 is unaffected.
+
+\entry{Proposition 6.2.19, p.~284}{\#4259}
+The second displayed cone square is not in general Cartesian.
+Use $A=\D^0\amalg\D^0$, $X=N[1]$, $Y=*$, $X'=X$, $u=\id$,
+and a diagram with both values 1. The natural cone category is
+$N[1]$; the diagram slice is $N([1]\times[1])$. The diagonal
+misses both off-diagonal objects, even up to equivalence.
+With $S_X=(X^A)_{/uF}$ and $S_Y=(Y^A)_{/puF}$ use instead
+\[
+\begin{tikzcd}[column sep=large]
+ X/uF\arrow[r]\arrow[d] & S_X\arrow[d]\\
+ X\times_Y(Y/puF)\arrow[r]& X^A\times_{Y^A} S_Y .
+\end{tikzcd}
+\]
+The lower arrow takes a cone tip to its constant diagram.
+This is the actual pullback of the relative-slice right
+fibration; composing with the base change of $p$ gives the
+needed categorical fibration. The proposition stands; the
+premise about $p'F$ concerns a limit in $Y'$, not $Y$.
+
+\entry{Lemma 6.7.5, p.~317}{\#4263}
+The proof requires $I$ to be $U$-small. For discrete $I$ on a
+$V$-small set $T$ not $U$-small even up to bijection, take $B=*$.
+The constant point presheaf has support all of $T$, whereas a
+$U$-small colimit of representables has $U$-small support.
+Equivalently a cofinal functor into its discrete total category
+must hit every point. Require $I$ to be $U$-small so the
+twisted diagonal used in the proof is small. The main application
+has that hypothesis already.
+
 \entry{Cisinski, Cnossen and Walde, Synthetic Category Theory I}{\#1535}
 Theorem 13.4.5, December 10, 2026, p.~415 (November 14, p.~407).
 The phrase “has a left adjoint and thus commutes with colimits”
@@ -1531,6 +1700,90 @@ explains preservation of limits. For colimits evaluate at $a$:
  =\operatorname{colim}_j(u^*P_j)(a).
 \]
 This uses pointwise colimits in presheaf categories.
+
+\section*{Riehl and Verity, Elements of $\infty$-Category Theory}
+Author-distributed December 17, 2022 PDF, printed pages.
+The publisher edition has not been checked here.
+
+\entry{Proposition A.2.9 and Exercise A.2.vi, pp.~397--398}{\#4256}
+For the complete cocomplete Cartesian closed base
+$\mathcal V=\mathrm{Set}\times\mathrm{Set}$, the free enrichment
+of a one-object category with group $C_2$ has hom-object
+$(C_2,C_2)$, hence underlying hom-set $C_2\times C_2$.
+The unit is the diagonal, missing $(e,g)$ for $g\ne e$.
+An enriched endofunctor with identity in the first component
+and trivial homomorphism in the second is not free on any
+ordinary endofunctor. The counit at the free category has
+component homomorphisms given by the two projections, not
+isomorphisms. The adjunction itself remains valid. Full
+faithfulness of the left adjoint is equivalent to bijectivity of
+\[
+ S\longrightarrow\mathcal V(1,\coprod_S1)
+\]
+for all hom-sets $S$; necessity follows by taking an ordinary
+two-object category with $S$ arrows in one direction.
+This is a source-level example, not a Lean verification.
+
+\entry{Definition A.6.1(i), p.~408}{\#4220}
+The colimit weight is covariant $\mathcal A(a,-)$ rather than
+$\mathcal A(-,a)$. For the former, enriched Yoneda gives
+$\mathcal C(\operatorname{colim}_{\mathcal A(a,-)}G,x)
+\simeq \mathcal C(Ga,x)$ when $G$ is contravariant.
+For $\mathcal A=[1]$ and $a=0$ the printed weight, if covariant,
+would require a map from a singleton to the empty set.
+
+\entry{Definition C.4.1(i), p.~466}{\#4219}
+For a nonidentity inverse morphism $f:a\to b$, replace the
+second occurrence of domain by codomain:
+$\deg(a)>\deg(b)$. The printed repeated-domain inequality
+rules out even the inverse category $1\to 0$ with degrees $1,0$.
+
+\entry{Definition D.2.13, p.~495}{\#4229}
+The quotient of the raw cylinder misses endpoint labels.
+For augmented representables $X=\D[0]$, $Y=\D[-1]$ the cylinder
+in degree zero is empty while the displayed pushout has one
+vertex. Set $P=X_{-1}$ and $Q=Y_{-1}$. In nonnegative degree
+$n$ the pushout is
+\[
+ (X_n\times Q)\amalg
+ (X_n\times\operatorname{Surj}([n],[1])\times Y_n)
+ \amalg(P\times Y_n).
+\]
+The cylinder sends constant interval maps to endpoint summands
+by the respective augmentation maps; the surjections survive.
+In degree $-1$ the result is $P\times Q$.
+The raw-cylinder quotient suffices only when all its endpoint
+labels are hit (or the respective relevant summands are empty).
+The defining pushout and subsequent comparison are not refuted.
+
+\entry{Lemma E.2.5, p.~540}{\#4215}
+For a horizontal zero-coskeleton on $D$, matching maps in
+positive degree are isomorphisms, but degree zero is $D\to *$.
+Taking $D=\D^1=N[1]$ gives a non-Kan object (the outer
+two-horn with edges $0\to1$ and $\id_0$ has no filler).
+In the actual discretization proof $X_0$ is Kan by
+Reedy fibrancy, and the discrete vertex set $D$ is Kan.
+The relative matching maps of $X\to\operatorname{cosk}_0(X_0)$
+are the identity in degree zero and the original matching
+fibrations above it. Pullback preserves them; the Segal
+comparisons are pullbacks as well. The displayed power has
+$n+1$ factors, not $n$. The lemma is unchanged.
+
+\entry{Exercise F.1.i, p.~553}{\#4264}
+A terminal-preserving functor need not strictly lift the
+specified lower simplex. From $\D^0$ map to the 1-coskeleton
+of the reflexive graph on one vertex with the identity and
+a second loop. Every boundary extends, so this is a
+contractible Kan complex. The vertex preserves terminal
+objects; the nondegenerate loop has endpoints matching the
+image, but cannot have a strict lift from the point.
+For a strict lower triangle require an isofibration, as in
+F.1.2. Alternatively factor the functor as a trivial
+cofibration followed by an isofibration, lift in the intermediate
+quasicategory, then retract to the source using its fibrancy.
+This retains a strict upper triangle and an isomorphic lower
+triangle. This repairs the lifting assertion, not by making
+a new claim of formal verification.
 
 \section*{8. Directed arrows and their starting points}
 \entry{Riehl and Shulman, A Type Theory for Synthetic $\infty$-Categories}{\#1421}
