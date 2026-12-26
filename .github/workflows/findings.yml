@@ -6,6 +6,7 @@ on:
     paths:
       - profile/finding/README.md
       - scripts/findings.py
+      - scripts/finding_candidates.py
       - scripts/book_titles.json
       - scripts/source_reports.py
       - .github/workflows/findings.yml
@@ -14,9 +15,11 @@ on:
       - 'profile/finding/**'
       - 'profile/FINDINGS*.md'
       - scripts/findings.py
+      - scripts/finding_candidates.py
       - scripts/book_titles.json
       - scripts/source_reports.py
       - scripts/test_findings.py
+      - scripts/test_finding_candidates.py
       - scripts/test_finding_intake.py
       - scripts/test_source_reports.py
       - .github/workflows/findings.yml
