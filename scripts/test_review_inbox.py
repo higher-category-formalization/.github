@@ -108,3 +108,29 @@ class Triage(unittest.TestCase):
             url = pr if "is%3Apr" in path else URL
             return dict(total_count=1, incomplete_results=False, items=[{"html_url": url}])
         self.assertEqual(inbox.book_threads(fetch), {URL, pr})
+
+
+class AllGuideReview(unittest.TestCase):
+    def test_other_guide_and_consent_link(self):
+        extra = COMMENT+"5"
+        line = checked().replace(" | — |", f" | [Reader]({extra}) |")
+        rows = inbox.guide_rows("1 preliminary report\n" + line, slug="lean-rzk-bridge")
+        self.assertIn(extra, rows[URL].links)
+        result = inbox.render("a"*40, rows, [], (set(), {}, {}),
+                              [(URL, item(extra, "Human source check"))])
+        self.assertIn("lean-rzk-bridge.md", result)
+        self.assertIn("Possible replies to process (0)", result)
+        self.assertIn("**1 / 1**", result)
+        self.assertNotIn("Reader]", result)
+
+    def test_history_handles_extra_book_columns(self):
+        row = checked().replace("Prop. 2.4.1.8<br>IAS p. 118", "2026-07-30 | Prop. 1.2.3 | 118")
+        old = inbox.guide_rows(row, historical=True)[URL]
+        self.assertIn("2026-07-30 · p. 118", old.claim[0])
+        with self.assertRaises(ValueError):
+            inbox.guide_rows("2 preliminary reports\n"+LINE, slug="lean-htt")
+
+    def test_all_real_routes_are_read(self):
+        rows = inbox.all_guides()
+        self.assertEqual({r.slug for r in rows.values()},
+                         set(inbox.findings.SOURCES) | set(inbox.findings.IMPLEMENTATIONS))

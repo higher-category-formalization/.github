@@ -1,4 +1,4 @@
-name: Collect HTT replies for human review
+name: Collect Findings replies for human review
 on:
   schedule:
     - cron: '37 */12 * * *'

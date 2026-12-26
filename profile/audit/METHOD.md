@@ -44,7 +44,7 @@ This reproducible pilot measures review effort and tests the rubric. It cannot r
 
 ### Finding replies to review
 
-Open the latest successful [review inbox run](https://github.com/higher-category-formalization/.github/actions/workflows/review-inbox.yml) for the current guide and the two fixed samples. The summary highlights possible replies, disagreements and changes since a check was cited. Compare both versions before deciding whether a fresh reading would help. Some differences are corrections already made.
+Open the latest successful [review inbox run](https://github.com/higher-category-formalization/.github/actions/workflows/review-inbox.yml) for all nine Findings guides and the two fixed HTT samples. The inbox shows a separate human reading count for each guide. A comment already linked from **Checked by** is kept out of the new reply list. A second reading does not increase the number of reports checked. The summary highlights possible replies, disagreements and changes since a check was cited. Compare both versions before deciding whether a fresh reading would help. Some differences are corrections already made.
 
 Reply on the listed issue using the [Findings prompt](../REVIEW.md#copy-a-review). For a Book sample you can include `HCFBookCheck` and the sample ID in a public HCF issue or PR conversation to help maintainers find it. This marker is optional. Keep the evidence link with the decision.
 

@@ -34,17 +34,28 @@ class Row:
     evidence: str | None
     links: tuple
     line: int
+    slug: str = "htt"
 
 
-def guide_rows(text, historical=False):
+def guide_rows(text, historical=False, slug="htt"):
     result = {}
     for number, line in enumerate(text.splitlines(), 1):
         if not line.startswith("| ["):
             continue
         cells = line.strip("| ").split(" | ")
-        if historical and (len(cells) != 5 or "[Human · " not in cells[3]):
+        if historical and (len(cells) < 5 or "[Human · " not in cells[-2]):
             continue
-        issue, passage, summary, checks, credit = cells
+        if historical:
+            # In the editorial guide a source can span edition, passage and page cells.
+            issue, *where, summary, checks, credit = cells
+            if len(where) == 3:
+                edition, loc, page = where
+                edition = re.sub(r"^\[Author(?:’s)? PDF, ([0-9-]+)\]\([^)]+\)$", r"\1", edition)
+                passage = loc + "<br>" + findings.edition_pages(edition, page)
+            else:
+                passage = where[-1]
+        else:
+            issue, passage, summary, checks, credit = cells
         match = re.fullmatch(r"\[(?:[\w.-]+ )?#(\d+)\]\((https://[^)]+)\)(<br>\*Auto\*)?", issue)
         target = REPORT.fullmatch(match[2]) if match else None
         if not target or target[2] != "issues" or target[3] != match[1] or match[2] in result:
@@ -52,16 +63,27 @@ def guide_rows(text, historical=False):
         if match[3] and (checks, credit) != ("—", "—"):
             raise ValueError("Unexpected verification credit for an automatic row")
         outcome = findings.human_outcome(checks, credit)
-        links = tuple(re.findall(r"\]\((https://[^\s)]+)\)", checks))
+        links = tuple(re.findall(r"\]\((https://[^\s)]+)\)", checks + " " + credit))
         human = re.search(r"\[Human · \w+\]\((https://[^\s)]+)\)", checks)
         # Relative links are rewritten when the combined guide is split by book.
         wording = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", summary)
-        result[match[2]] = Row((passage, wording), outcome, human[1] if human else None, links, number)
+        result[match[2]] = Row((passage, wording), outcome, human[1] if human else None, links, number, slug)
     if not historical:
-        counts = re.findall(r"^Jacob Lurie · IAS edition of April 9, 2017 .*?· (\d+) preliminary reports?\b", text, re.M)
+        counts = re.findall(r"^(?:[^|\n]*? · )?(\d+) preliminary reports?\b", text, re.M)
         if counts != [str(len(result))] or not result:
-            raise ValueError("The HTT guide is missing reports")
+            raise ValueError(f"Missing reports in {slug}")
     return result
+
+
+def all_guides(root=ROOT):
+    rows = {}
+    for slug in (*findings.SOURCES, *findings.IMPLEMENTATIONS):
+        path = root / "profile/finding" / (slug + ".md")
+        page = guide_rows(path.read_text(encoding="utf-8"), slug=slug)
+        if rows.keys() & page.keys():
+            raise ValueError("Repeated issue across guides")
+        rows.update(page)
+    return rows
 
 
 def git(*args):
@@ -214,17 +236,17 @@ def render(sha, rows, versions, register, threads):
             if not REVIEW.search(body):
                 others.append((url, ref))
                 continue
-            reason = "Possible source reading"
+            reason = "Possible source reading · " + rows[url].slug
         else:
             continue
         todo.append((item["lastEditedAt"] or item["createdAt"], url, ref, reason))
 
-    lines = ["# HTT human review inbox", "",
+    lines = ["# Findings review inbox", "",
              f"Collected {datetime.now(timezone.utc):%d %b %Y, %H:%M UTC} · "
-             f"[Guide {sha[:7]}]({intro}/finding/htt.md) · [Reply format]({intro}/REVIEW.md) · "
+             f"[Guides {sha[:7]}]({intro}/FINDINGS.md) · [Reply format]({intro}/REVIEW.md) · "
              f"[Pilot rules]({intro}/audit/METHOD.md)", "",
              f"Read {n} public replies on {len(rows)} Findings issues. "
-             "Unlinked means the exact URL is absent from the current checks and both pilot registers. "
+             "Unlinked means the exact URL is absent from the current checks, credit links and both pilot registers. "
              "Check the passage, edition, scope, prior involvement and consent before recording a decision by PR. "
              "No names or comment text are copied here.", "",
              f"## Possible replies to process ({len(todo)})", "",
@@ -245,7 +267,7 @@ def render(sha, rows, versions, register, threads):
         if url in changes:
             rev, line = changes[url]
             reasons.append(f"[earlier wording]({PROFILE}/blob/{rev}/{GUIDE}#L{line}) and "
-                           f"[current wording]({intro}/finding/htt.md#L{row.line}) share the same check")
+                           f"[current wording]({intro}/finding/{row.slug}.md#L{row.line}) share the same check")
         if evidence.startswith(url + "#issuecomment-"):
             if evidence not in observed:
                 reasons.append("linked comment unavailable")
@@ -258,16 +280,25 @@ def render(sha, rows, versions, register, threads):
             reasons.append("check evidence outside this discussion manually")
         if reasons:
             follow.append(f"- {short(url)} · " + " · ".join(reasons))
+    groups = defaultdict(Counter)
+    for row in rows.values():
+        groups[row.slug][row.outcome] += 1
+    breakdown = []
+    for slug, label in {**findings.SOURCES, **findings.IMPLEMENTATIONS}.items():
+        if slug in groups:
+            total = sum(groups[slug].values())
+            breakdown.append(f"| [{label}]({intro}/finding/{slug}.md) | {total - groups[slug][None]} | {total} |")
     lines += ["", f"## Recorded checks to inspect ({len(follow)})", "",
               "A wording change can be a correction already made. The earlier link points to the first guide "
               "entry found with the same evidence. Historical decisions remain intact.", "",
               *(follow or ["No changed wording or open questions detected on linked checks."]),
-              "", "## Human readings recorded in the guide", "",
+              "", "## Human readings across the guides", "",
               f"**{len(rows)-counts[None]} / {len(rows)}** reports with a human reading · "
               + " · ".join(f"{k} {counts[k]}" for k in findings.OUTCOMES),
+              "", "| Guide | With a human reading | Reports |", "| --- | ---: | ---: |", *breakdown,
               "", f"<details><summary>Without a recorded human reading ({counts[None]})</summary>", "",
               " · ".join(short(url) for url, row in rows.items() if not row.outcome) or "None",
-              "", "</details>", "", "## Fresh readings of fixed pilot samples", "",
+              "", "</details>", "", "## Fresh readings of the fixed HTT pilot samples", "",
               f"[Register]({intro}/audit/README.md) · Earlier evidence cannot count toward a fresh sample decision."]
     for track in audit.TRACKS:
         remaining = sorted(key for t, key in sample if t == track and (t, key) not in fresh)
@@ -292,7 +323,7 @@ def main():
     sha = git("rev-parse", "HEAD").strip()
     if git("rev-parse", "--is-shallow-repository").strip() != "false":
         raise ValueError("Full editorial history required")
-    rows = guide_rows((ROOT / "profile/finding/htt.md").read_text(encoding="utf-8"))
+    rows = all_guides()
     result = render(sha, rows, history(), register_data(), discussions(set(rows) | book_threads()))
     Path("review-inbox.md").write_text(result, encoding="utf-8")
 
