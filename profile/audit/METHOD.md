@@ -48,4 +48,4 @@ Open the latest successful [review inbox run](https://github.com/higher-category
 
 Reply on the listed issue using the [Findings prompt](../REVIEW.md#copy-a-review). For a Book sample you can include `HCFBookCheck` and the sample ID in a public HCF issue or PR conversation to help maintainers find it. This marker is optional. Keep the evidence link with the decision.
 
-The read-only scan runs every six hours, on relevant main changes and on demand. The `review-inbox` artifact keeps links to other unrecorded replies for 30 days. Wording is only a search aid. Search indexing can lag. Check unmarked Book discussions and inline code reviews separately. A maintainer still verifies scope, records the outcome and checks permission for credit.
+The read-only scan runs every twelve hours and on demand. The `review-inbox` artifact keeps links to other unrecorded replies for 30 days. Wording is only a search aid. Search indexing can lag. Check unmarked Book discussions and inline code reviews separately. A maintainer still verifies scope, records the outcome and checks permission for credit.

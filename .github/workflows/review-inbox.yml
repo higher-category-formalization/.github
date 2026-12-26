@@ -1,18 +1,8 @@
 name: Collect HTT replies for human review
 on:
   schedule:
-    - cron: '37 */6 * * *'
+    - cron: '37 */12 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'profile/finding/htt.md'
-      - 'profile/finding/README.md'
-      - 'profile/audit/**'
-      - 'scripts/review_inbox.py'
-      - 'scripts/audit.py'
-      - 'scripts/findings.py'
-      - '.github/workflows/review-inbox.yml'
   pull_request:
     paths:
       - 'scripts/review_inbox.py'
