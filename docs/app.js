@@ -32,6 +32,9 @@ const edited = r => r.old?.status !== r.entry.status || r.edits.length > 0;
 const revised = r => r.old?.status === r.entry.status && r.edits.length > 0;
 const allRefuted = r => r.entry.status === "refuted";
 const candidate = r => projections.candidates.has(r.entry.id);
+const detected = r => projections.detected.has(r.entry.id);
+const pending = r => projections.pending.has(r.entry.id);
+const optionalFilter = test => [candidate, detected, pending].includes(test);
 const filters = [
   ["All", () => true],
   ["Edited", edited],
@@ -40,7 +43,9 @@ const filters = [
   ["Same status, edited", revised],
   ["Unfinished", r => ["planned", "blocked"].includes(r.entry.status)],
   ["All refuted", allRefuted],
-  ["Candidates", candidate]
+  ["Candidates", candidate],
+  ["Auto-detected", detected],
+  ["Needs review", pending]
 ];
 
 let snapshot, projections, rows, filtered, offset = 0, mode = 0;
@@ -86,7 +91,7 @@ function drawScenarios(now) {
   const {candidates, withCorrections, allResolved} = projections;
   function show(id, count) {
     if (count === null) {
-      $(id).textContent = "Awaiting review";
+      $(id).textContent = "Estimate unavailable";
       return;
     }
     const percent = (100 * count / now.total).toFixed(1) + "%";
@@ -95,8 +100,16 @@ function drawScenarios(now) {
   $("scenarios").hidden = now.refuted === 0;
   $("candidateCase").hidden = !candidates.size;
   $("noCandidates").hidden = !!candidates.size;
-  $("showCandidates").textContent = fmt(candidates.size) + " proposed corrections";
-  $("showRefuted").textContent = fmt(now.refuted) + " refuted entries";
+  $("noCandidates").textContent = projections.unavailable
+    ? "Could not check correction evidence. The next refresh will retry."
+    : "No matching correction evidence was found.";
+  $("triage").hidden = !projections.detected.size && !projections.pending.size;
+  $("showDetected").hidden = !projections.detected.size;
+  $("showPending").hidden = !projections.pending.size;
+  $("showDetected").textContent = fmt(projections.detected.size) + " auto-detected";
+  $("showPending").textContent = fmt(projections.pending.size) + " to review";
+  $("showCandidates").textContent = fmt(candidates.size) + (candidates.size === 1 ? " proposed correction" : " proposed corrections");
+  $("showRefuted").textContent = fmt(now.refuted) + (now.refuted === 1 ? " refuted entry" : " refuted entries");
   show("withCorrections", withCorrections);
   show("allResolved", allResolved);
 }
@@ -179,8 +192,9 @@ function drawControls() {
   options("kind", new Map([...kinds].sort().map(k => [k, k])));
   $("filters").replaceChildren();
   filters.forEach(([title, predicate], index) => {
-    const button = make("button", title + " " + fmt(rows.filter(predicate).length));
-    button.hidden = predicate === candidate && !projections.candidates.size;
+    const count = rows.filter(predicate).length;
+    const button = make("button", title + " " + fmt(count));
+    button.hidden = optionalFilter(predicate) && !count;
     button.onclick = () => { mode = index; search(); };
     $("filters").append(button);
   });
@@ -222,7 +236,11 @@ function detail(row) {
     if (example) div.append(link("Lean example · 26 Dec 2026", book + examplesAt + "/" + example));
     if (candidate(row)) {
       div.append(link("Proposed correction in Lean", book + snapshot.sha + "/" + projections.candidates.get(entry.id)));
-      div.append(make("p", "Check whether the declaration covers every disputed clause. This candidate adds no credit to reported coverage.", "hint"));
+      const origin = detected(row) ? "Auto-detected from the ledger and Lean source." : "Located in the 26 December survey.";
+      div.append(make("p", origin + " Check the scope of every disputed clause. This candidate adds no credit to reported coverage.", "hint"));
+    }
+    if (pending(row)) {
+      div.append(make("p", projections.pending.get(entry.id) + " Excluded from the correction estimate pending review.", "hint"));
     }
     if (entry.id === "6.5.1.15") {
       div.append(link("Integer degrees · 26 Dec 2026", book + examplesAt +
@@ -275,21 +293,21 @@ function search(keepPage = false) {
   render(expanded);
 }
 
-function display(next) {
+function display(next, estimate) {
   snapshot = next;
-  projections = HTT.scenarios(next);
-  if (filters[mode][1] === candidate && !projections.candidates.size) mode = 0;
+  projections = estimate;
   rows = HTT.compare(next.before, next.after);
+  if (optionalFilter(filters[mode][1]) && !rows.some(filters[mode][1])) mode = 0;
   summary();
   drawControls();
   search(true);
   $("report").hidden = false;
 }
 
-async function read(url) {
+async function read(url, signal = AbortSignal.timeout(30000)) {
   const result = await fetch(url, {
-    credentials: "omit", redirect: "error", signal: AbortSignal.timeout(30000),
-    cache: url === HTT.progress ? "no-store" : "default"
+    credentials: "omit", redirect: "error", signal,
+    cache: url === HTT.progress || url === Corrections.inventoryURL ? "no-store" : "default"
   });
   if (!result.ok) throw Error("GitHub returned HTTP " + result.status + ".");
   return result.text();
@@ -297,7 +315,7 @@ async function read(url) {
 
 const period = 10 * 60 * 1000;
 let lastAttempt = 0;
-async function refresh() {
+async function refresh(manual = false) {
   if ($("refresh").disabled) return;
   $("refresh").disabled = true;
   lastAttempt = Date.now();
@@ -306,7 +324,19 @@ async function refresh() {
   notice.textContent = "Checking the Hub report…";
   try {
     const next = await HTT.update(read, snapshot);
-    if (next !== snapshot) display(next);
+    if (next !== snapshot || projections.unavailable || manual) {
+      notice.textContent = "Matched Hub totals. Checking correction evidence…";
+      let estimate;
+      try {
+        const timeout = AbortSignal.timeout(30000);
+        estimate = await Corrections.project(next, url => read(url, timeout));
+      } catch {
+        // An optional evidence outage must never freeze the official counts
+        // or leave a previous estimate next to a new revision.
+        estimate = Corrections.scenario(next.after, {unavailable: true});
+      }
+      display(next, estimate);
+    }
     const time = new Date().toISOString().slice(0, 16).replace("T", " ");
     notice.textContent = `Matched Hub totals at ${time} UTC · Checks every 10 minutes`;
   } catch (error) {
@@ -324,10 +354,12 @@ $("q").oninput = $("chap").onchange = $("kind").onchange = () => search();
 $("clear").onclick = () => { resetFilters(); search(); };
 $("showCandidates").onclick = () => showGroup(candidate);
 $("showRefuted").onclick = () => showGroup(allRefuted);
+$("showDetected").onclick = () => showGroup(detected);
+$("showPending").onclick = () => showGroup(pending);
 $("prev").onclick = () => { offset -= pageSize; render(); };
 $("next").onclick = () => { offset += pageSize; render(); };
 $("baseline").href = file(HTT.baseline);
-$("refresh").onclick = refresh;
+$("refresh").onclick = () => refresh(true);
 $("refresh").hidden = false;
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, period);

@@ -18,7 +18,7 @@ def standalone():
     stylesheet = '<link rel="stylesheet" href="style.css">'
     assert html.count(stylesheet) == 1
     html = html.replace(stylesheet, f'<style>\n{source("style.css")}</style>')
-    for filename in ("ledger.js", "app.js"):
+    for filename in ("ledger.js", "corrections.js", "app.js"):
         tag = f'<script src="{filename}"></script>'
         js = source(filename)
         assert html.count(tag) == 1 and "</script" not in js.lower()

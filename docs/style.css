@@ -33,6 +33,7 @@ main { padding: 0 0 8px; }
 .scenarios:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr 1.12fr; gap: 24px; }
 .scenarios h2 { font-size: 19px; }
 .scenarios p { font-size: 13px; color: var(--muted); margin-top: 5px; }
+#triage:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .scenarios button { color: #145e78; text-decoration: underline; text-underline-offset: .2em; font: inherit; border: none; padding: 0; background: transparent; }
 .projection { color: var(--muted); font-size: 13px; }
 .projection strong { font-size: 23px; color: var(--copper); margin-right: 10px; }

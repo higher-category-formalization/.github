@@ -45,12 +45,13 @@
       <div>
         <h2 id="scenarioHeading">What if we count corrections?</h2>
         <p>These projections leave reported coverage unchanged. Each numbered entry counts at most once.</p>
+        <p id="triage"><button id="showDetected"></button> <button id="showPending"></button></p>
       </div>
       <div>
         <h3>Formalization with corrections</h3>
         <div class="projection" id="withCorrections"></div>
         <p id="candidateCase">Assumes reviewers accept all <button id="showCandidates"></button> as fully formalized.</p>
-        <p id="noCandidates">This revision has no matching list of proposed corrections.</p>
+        <p id="noCandidates"></p>
       </div>
       <div>
         <h3>Resolution progress</h3>
@@ -93,6 +94,7 @@
   <p class="small">This page checks the Hub when opened and every ten minutes while visible. The Hub selects a specific HTT commit, which may lag behind the book repository.</p>
 </footer>
 <script src="ledger.js"></script>
+<script src="corrections.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
