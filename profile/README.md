@@ -73,6 +73,8 @@ flowchart LR
 
 ## Other Projects
 
+[**Riehl–Verity and Cisinski progress**](https://github.com/higher-category-formalization/.github/blob/hcf-live-books/README.md) · Chapter coverage, changes since the previous Hub update and reports awaiting a human reading.
+
 | Project | Scope |
 | --- | --- |
 | [Riehl–Verity](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Lean formalization of *Elements of ∞-Category Theory* |

@@ -2,6 +2,7 @@
 # Publish one generated Markdown file without checking out or running report data.
 set -euo pipefail
 case "$1" in
+  books) branch=hcf-live-books ;;
   queues) branch=hcf-live-queues ;;
   *) echo 'Unknown report' >&2; exit 1 ;;
 esac
@@ -19,6 +20,10 @@ if [ -n "$current" ]; then
 fi
 blob=$(git hash-object -w report.md)
 tree=$(printf '100644 blob %s\tREADME.md\n' "$blob" | git mktree)
+if [ -n "$current" ] && [ "$(git rev-parse "$head^{tree}")" = "$tree" ]; then
+  echo "No report changes."
+  exit 0
+fi
 commit=$(git -c user.name='github-actions[bot]' \
   -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
   commit-tree "$tree" "${parent[@]}" -m "Refresh HCF $1 report")
