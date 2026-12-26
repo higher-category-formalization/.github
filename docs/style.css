@@ -123,3 +123,13 @@ footer p { margin: 10px 0; }
   #chap { max-width: 100%; width: 100%; }
   #kind { flex: 1; min-width: 0; }
 }
+
+#projectionPanel { margin-top: 16px; }
+#projectionPanel > summary { padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; font-weight: 600; }
+#explore { scroll-margin-top: 16px; }
+.line[aria-pressed="true"] { background: #def3ed; color: #104b49; }
+.sync { min-height: 44px; }
+@media (max-width: 600px) {
+  .controls input { flex-basis: 100%; }
+  .controls select { max-width: 100%; flex: 1; }
+}

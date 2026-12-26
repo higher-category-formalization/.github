@@ -21,7 +21,7 @@
 </header>
 <main>
   <div class="split sync">
-    <span role="status" id="sync">Loading the Hub report and both ledgers…</span>
+    <span role="status" id="sync">Loading verified progress…</span>
     <button id="refresh" hidden>Refresh</button>
   </div>
   <noscript>Enable JavaScript for the interactive table or open the Hub progress report above.</noscript>
@@ -41,7 +41,9 @@
         <p class="hint">Select a chapter to see its entries. Each definition, theorem or other numbered item counts once.</p>
       </section>
     </div>
-    <section class="card scenarios" id="scenarios" aria-labelledby="scenarioHeading" hidden>
+    <details id="projectionPanel">
+      <summary>Explore correction scenarios · estimates only</summary>
+      <section class="card scenarios" id="scenarios" aria-labelledby="scenarioHeading">
       <div>
         <h2 id="scenarioHeading">What if we count corrections?</h2>
         <p>These projections leave reported coverage unchanged. Each numbered entry counts at most once.</p>
@@ -59,6 +61,7 @@
         <p>Assumes all <button id="showRefuted"></button> have an accepted correction or a documented omission approved by a human maintainer.</p>
       </div>
     </section>
+    </details>
     <section class="block" id="explore">
       <h2>Explore the ledger</h2>
       <div class="actions" id="filters"></div>
@@ -91,10 +94,10 @@
     <a href="https://github.com/higher-category-formalization/higher-topos-theory">HTT repository</a>
   </div>
   <p class="small">Coverage counts proved and reused entries. Unfinished includes planned, partial and blocked work. Refuted means the ledger records a counterexample to at least one printed assertion. The table reports ledger status. It does not run Lean or certify that a statement matches the book.</p>
-  <p class="small">This page checks the Hub when opened and every ten minutes while visible. The Hub selects a specific HTT commit, which may lag behind the book repository.</p>
+  <p class="small">Updated from the Hub twice an hour. Refresh checks the latest published copy. The Hub selects a specific HTT commit, which may lag behind the book repository.</p>
 </footer>
 <script src="ledger.js"></script>
 <script src="corrections.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

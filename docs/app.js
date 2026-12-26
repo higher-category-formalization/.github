@@ -97,11 +97,11 @@ function drawScenarios(now) {
     const percent = (100 * count / now.total).toFixed(1) + "%";
     $(id).replaceChildren(make("strong", percent), fmt(count) + " / " + fmt(now.total));
   }
-  $("scenarios").hidden = now.refuted === 0;
+  $("projectionPanel").hidden = now.refuted === 0;
   $("candidateCase").hidden = !candidates.size;
   $("noCandidates").hidden = !!candidates.size;
   $("noCandidates").textContent = projections.unavailable
-    ? "Could not check correction evidence. The next refresh will retry."
+    ? "Could not check correction evidence. The next publication will retry."
     : "No matching correction evidence was found.";
   $("triage").hidden = !projections.detected.size && !projections.pending.size;
   $("showDetected").hidden = !projections.detected.size;
@@ -178,6 +178,7 @@ function drawControls() {
     choices.set(chapter, title);
     const c = HTT.summarize(entries);
     const button = make("button", "", "line");
+    button.dataset.chapter = chapter;
     button.append(make("strong", (appendix ? "App. " : "Ch. ") + chapter), bar(c),
       make("span", `${c.covered} / ${c.total}   ${(100 * c.covered / c.total).toFixed(1)}%`, "num"));
     button.onclick = () => {
@@ -263,6 +264,7 @@ function render(expanded = new Set()) {
     ? `${fmt(offset + 1)}–${fmt(end)} of ${fmt(filtered.length)} entries` : "No matching entries";
   $("prev").disabled = offset === 0;
   $("next").disabled = end === filtered.length;
+  saveView();
   $("list").replaceChildren();
   for (const row of filtered.slice(offset, end)) {
     const panel = detail(row);
@@ -294,61 +296,112 @@ function search(keepPage = false) {
 }
 
 function display(next, estimate) {
+  const initial = !snapshot;
   snapshot = next;
   projections = estimate;
   rows = HTT.compare(next.before, next.after);
   if (optionalFilter(filters[mode][1]) && !rows.some(filters[mode][1])) mode = 0;
   summary();
   drawControls();
+  if (initial) restoreView();
   search(true);
   $("report").hidden = false;
+  if (initial && location.hash.length > 1) $("explore").scrollIntoView();
 }
 
-async function read(url, signal = AbortSignal.timeout(30000)) {
-  const result = await fetch(url, {
-    credentials: "omit", redirect: "error", signal,
-    cache: url === HTT.progress || url === Corrections.inventoryURL ? "no-store" : "default"
-  });
-  if (!result.ok) throw Error("GitHub returned HTTP " + result.status + ".");
-  return result.text();
+const period = 30 * 60 * 1000;
+const dataURL = new URL("htt-v1.bin", location.protocol === "file:"
+  ? "https://higher-category-formalization.github.io/.github/" : location.href).href;
+let lastAttempt = 0, checked = "", cache;
+
+function saveView() {
+  const params = new URLSearchParams();
+  for (const id of ["q", "chap", "kind"]) if ($(id).value) params.set(id, $(id).value);
+  if (mode) params.set("filter", filters[mode][0]);
+  if (offset) params.set("page", offset / pageSize + 1);
+  const hash = params.size ? "#" + params : "";
+  if (location.hash !== hash) {
+    try { history.replaceState(null, "", location.href.split("#")[0] + hash); } catch {}
+  }
+  for (const button of $("chapters").children)
+    button.setAttribute("aria-pressed", button.dataset.chapter === $("chap").value);
 }
 
-const period = 10 * 60 * 1000;
-let lastAttempt = 0;
-async function refresh(manual = false) {
-  if ($("refresh").disabled) return;
-  $("refresh").disabled = true;
-  lastAttempt = Date.now();
-  const notice = $("sync");
-  notice.className = "";
-  notice.textContent = "Checking the Hub report…";
-  try {
-    const next = await HTT.update(read, snapshot);
-    if (next !== snapshot || projections.unavailable || manual) {
-      notice.textContent = "Matched Hub totals. Checking correction evidence…";
-      let estimate;
-      try {
-        const timeout = AbortSignal.timeout(30000);
-        estimate = await Corrections.project(next, url => read(url, timeout));
-      } catch {
-        // An optional evidence outage must never freeze the official counts
-        // or leave a previous estimate next to a new revision.
-        estimate = Corrections.scenario(next.after, {unavailable: true});
-      }
+function restoreView() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  for (const id of ["q", "chap", "kind"]) {
+    $(id).value = params.get(id) || "";
+    if ($(id).selectedIndex === -1) $(id).selectedIndex = 0;
+  }
+  mode = Math.max(0, filters.findIndex(([title]) => title === params.get("filter")));
+  if ($("filters").children[mode].hidden) mode = 0;
+  const page = Number(params.get("page"));
+  offset = Number.isInteger(page) && page > 0 && page <= rows.length ? (page - 1) * pageSize : 0;
+}
+
+function status(message, warning = false) {
+  $("sync").className = warning ? "warning" : "";
+  $("sync").textContent = message;
+}
+
+async function applyData(response, cached) {
+  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+  const data = await new Response(stream).json();
+  const {report, evidence} = data;
+  if (data.baseline !== HTT.baseline || !/^[a-f0-9]{40}$/.test(report.sha) ||
+      !Number.isFinite(Date.parse(data.checked)) || data.checked < checked) throw Error("Invalid snapshot");
+  if (checked !== data.checked) {
+    const next = {sha: report.sha, before: HTT.parseLedger(data.before), after: HTT.parseLedger(data.after)};
+    HTT.check(report, next.after);
+    const estimate = Corrections.scenario(next.after, evidence ? {
+      candidates: new Map(evidence.candidates), detected: new Set(evidence.detected),
+      pending: new Map(evidence.pending)
+    } : {unavailable: true});
+    if (!snapshot || snapshot.sha !== next.sha || projections.unavailable !== estimate.unavailable ||
+        JSON.stringify(evidence) !== snapshot.evidence) {
+      next.evidence = JSON.stringify(evidence);
       display(next, estimate);
     }
-    const time = new Date().toISOString().slice(0, 16).replace("T", " ");
-    notice.textContent = `Matched Hub totals at ${time} UTC · Checks every 10 minutes`;
-  } catch (error) {
-    const reason = error instanceof TypeError ? "Could not reach GitHub." : error.message;
-    notice.className = "warning";
-    const message = snapshot ? `Still showing HTT ${snapshot.sha.slice(0, 7)}.`
-      : "Open the Hub progress report above or retry.";
-    notice.textContent = `Update failed. ${reason} ${message}`;
+    checked = data.checked;
+  }
+  const stale = Date.now() - Date.parse(checked) > 3 * 60 * 60 * 1000;
+  status((cached ? "Saved copy · " : stale ? "Update overdue · " : "") +
+    "Hub verified " + checked.slice(0, 16).replace("T", " ") + " UTC", stale);
+}
+
+async function refresh() {
+  if ($("refresh").disabled) return;
+  $("refresh").disabled = true;
+  $("refresh").textContent = "Checking…";
+  lastAttempt = Date.now();
+  try {
+    const response = await fetch(dataURL, {cache: "no-cache", credentials: "omit", signal: AbortSignal.timeout(15000)});
+    if (!response.ok) throw Error("Snapshot unavailable");
+    const copy = cache && response.clone();
+    await applyData(response, false);
+    if (copy) await cache.put(dataURL, copy).catch(() => {});
+  } catch {
+    status(snapshot ? "Showing saved data from " + checked.slice(0, 16).replace("T", " ") +
+      " UTC · Update unavailable" : "Could not load progress. Retry or open the Hub report above.", true);
   } finally {
+    $("refresh").textContent = "Refresh";
     $("refresh").disabled = false;
   }
 }
+
+async function start() {
+  try {
+    cache = await caches.open("hcf-htt-v1");
+    const saved = await cache.match(dataURL);
+    if (saved) await applyData(saved, true);
+  } catch { /* Private browsing or a damaged copy must not block the network. */ }
+  $("refresh").hidden = false;
+  refresh();
+}
+
+window.addEventListener("hashchange", () => {
+  if (snapshot) { restoreView(); search(true); }
+});
 
 $("q").oninput = $("chap").onchange = $("kind").onchange = () => search();
 $("clear").onclick = () => { resetFilters(); search(); };
@@ -359,9 +412,8 @@ $("showPending").onclick = () => showGroup(pending);
 $("prev").onclick = () => { offset -= pageSize; render(); };
 $("next").onclick = () => { offset += pageSize; render(); };
 $("baseline").href = file(HTT.baseline);
-$("refresh").onclick = () => refresh(true);
-$("refresh").hidden = false;
-refresh();
+$("refresh").onclick = () => refresh();
+start();
 setInterval(() => { if (!document.hidden) refresh(); }, period);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && Date.now() - lastAttempt >= period) refresh();
