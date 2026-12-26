@@ -848,6 +848,18 @@ The supplied $f_*$ lands in $\mathcal P(\mathcal C)$ and the
 upper right of the comparison square has the former sheaf category.
 This is a proof notation correction.
 
+\entry{Remark 6.5.1.8, p.~661}{\#3753}
+\textbf{The endpoint $m=-2$.} For a morphism known to be
+$n$-truncated for some finite $n$, the test by vanishing of
+$\pi_k(f)$ for $k>m$ works for $m\geq -1$. The induction
+in Proposition~6.5.1.7 stops at $-1$. If the remark includes
+$m=-2$, consider the inclusion of one point into a discrete
+two-point space. This is a monomorphism and all the relative
+homotopy groups over the source are trivial, yet it misses
+a component. At $m=-2$ one must also require an effective
+epimorphism. Together these conditions give an equivalence
+under the same boundedness assumption.
+
 \entry{Remark 6.5.1.15, p.~662}{\#3645, \#3647}
 False at infinity: a nonhypercomplete topos $Y$ is a left exact localization of $\mathcal P(C)$, where infinity-connective maps are objectwise equivalences. Their images cannot give an infinity-connective nonequivalence in $Y$. Restrict to finite $n$; use the connective/truncated factorization of $G(f)$, not the printed $G(f_0)$. Merged Book PRs 1455 and 1462 confirm the finite-rank repair and the infinity obstruction, with nonhypercomplete example PR 1387.
 
@@ -970,6 +982,24 @@ each restricts to the terminal sheaf at $0$.
 
 \entry{Corollary 7.1.5.5, p.~708}{\#3673}
 The ambient union $A_v$ of refinement members need not restrict inside $U_v$: take the two-point discrete space $X=Y$ with singleton $U_v$ and every $W_y=X$, then refine by the single open $X$. Choose ambient $T_v$ restricting precisely to $U_v$ and use $A_v\cap T_v$. Every point of $U_v$ occurs in a contributing refinement member, so this restriction is exactly $U_v$. Shrinking preserves local finiteness; use the primed extended coordinates for normalization. Open Book PR 1441 uses this repair.
+
+\entry{Remark 7.1.6.2, p.~714}{\#3829}
+\textbf{Accessibility.} Under Definitions~5.3.4.5 and~5.4.2.5,
+a small $\infty$-category $C$ with finite limits also needs
+idempotent completeness for every functor $C\to\mathcal S$ to
+be accessible. For a counterexample, take the full subcategory
+$D$ of spaces whose total mod~$2$ cohomology has finite even
+dimension. It contains the empty space and is closed under
+pushouts by Mayer--Vietoris. It contains the two-point space
+but omits its retract, a point. Thus $C=D^{\mathrm{op}}$,
+small in the next universe, has finite limits and fails
+idempotent completeness.
+
+For every small $C$ a functor to spaces preserves the
+$\kappa$-filtered colimits that exist for sufficiently large
+regular $\kappa$. With finite limits in $C$, the characterization
+of left exact functors by membership in
+$\operatorname{Ind}(C^{\mathrm{op}})$ remains valid.
 
 \entry{Remark 7.1.6.5, p.~714}{\#3657}
 The unit yields $q_*q^*\to q_*p_*p^*q^*$. Because $\mathrm{Pro}(\mathcal S)$ is defined in the opposite functor category, the shape comparison is $\mathrm{Sh}(Y)\to\mathrm{Sh}(X)$, not its reverse. The final sentence already has that direction.
@@ -1154,11 +1184,11 @@ But $(\pi_*F)(\{g\})=F(W)$ contains the trivial torsor
 and $T$ in distinct components. For $m=1,k=0$ no nonempty
 deletion in $\{g\}$ has ambient closure of dimension $<1$.
 Thus the two-endpoint boundary does not lift on any cover.
-Require spectrality, i.e. pullbacks of compact opens are
-compact open. The mounted spectral-map proof is unaffected,
-as is 7.2.4.16. Book PR 1119 had only shown failure of the
-spectrality assumption; the stronger counterexample here
-is a paper argument, not a native Lean check.
+Book PR~2124 formalizes this counterexample in Lean, including
+the failure of strong $0$-connectivity after direct image.
+The corrected theorem retains the dimension-image bound and
+requires spectrality, so inverse images of compact opens are
+compact open. The proof of 7.2.4.16 is unaffected.
 
 \entry{Opening of Section 7.3, p.~749}{\#3578}
 The displayed comparison $q_*p'_*\simeq p_*q'_*$ has source
