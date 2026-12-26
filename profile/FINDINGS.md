@@ -419,3 +419,10 @@ and include the edition and page where relevant.
 | Issue | Code | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #3738](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3738)<br>Counterexample | C1Guard.relativeTest; C1ReedyLift.lifting<br>rzk-lean-core | `Land the indexed free-mark lifting criterion and parallel-pair counterexample` | — | — |
+
+## Unclassified
+
+| Issue | Topic | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269) | Source correction | `Cisinski 7.4.18–20: fibrant codomains and trivial matching fibrations` | — | — |
+| [Hub #4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267) | Source correction | `Cisinski 7.4.7–9: relative matching objects and finite-sieve induction` | — | — |
