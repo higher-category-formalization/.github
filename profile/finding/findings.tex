@@ -580,6 +580,22 @@ cell-like map. No enough-points assumption is needed in that direction.
 \end{itemize}
 The last observation is a reference repair, not a disproof of the proposition.
 
+\entry{Corollary 5.3.6.10, p.~416}{\#4161}
+\textbf{Size of the indexing shapes.} Work in a fixed universe.
+Take $\mathcal K=\varnothing$ and let $\mathcal K'$ consist of all
+filtered shapes in this universe. The nerve of the category of
+finite sets and injections has no free $\mathcal K'$-cocompletion
+there. Indeed, the diagram of finite subsets of a set $A$ tests
+a colimit of size $|A|$ in the category of injections below a
+larger cardinal bound with a terminal object adjoined. Choosing
+the bound above a whole family of distinct cardinalities forces
+more distinct vertices than any proposed completion has.
+Book PR~2178 formalizes the obstruction and the failure of the
+left adjoint. For general $\mathcal K\subseteq\mathcal K'$,
+Book PR~1995 proves the conclusion if one cardinal in the
+ambient universe bounds the number of simplices in each degree
+of every shape in $\mathcal K'$.
+
 \entry{Corollary 5.4.1.5, pp.~421--422}{\#3405}
 A discrete Kan complex on exactly $\kappa$ vertices is essentially small at a larger small regular cardinal, but its $\pi_0$ has size $\kappa$ and no model with fewer than $\kappa$ nondegenerate simplices can map onto those components. In (6) read essentially $\kappa$-small. The proof already invokes the fixed-cardinal criterion of Proposition 5.4.1.2.
 
@@ -760,13 +776,7 @@ against the source and is analogous to issue 3053. It is
 not a counterexample or an additional mathematical premise.
 
 \entry{Proposition 6.3.3.8; proof of 6.3.3.1, p.~609}{\#3638, \#4255}
-The proof invokes a presentable-fibration premise not stated. Over $[1]$ retain all objects and vertical maps of $[1]\times\mathcal S$, but only mixed arrows with inhabited target. Cartesian sections are equivalent to inhabited spaces: an allowed mixed Cartesian arrow is an equivalence on the coefficient, and every inhabited space has its identity bridge. There is no initial object, since the two constants into a discrete pair are distinct. Both evaluations of the point section are right geometric morphisms from the degenerate topos, yet the section category is not a topos. Even Cartesian with topos fibres is insufficient: the tower of spaces with propositional truncation transitions has limit the category of propositions, lacking disjoint coproducts. Require a topos fibration with geometric transitions. In the following proof of 6.3.3.1 the Cartesian base is $N(A)$, not $N(A)^{op}$. In the tower example the transition can be the actual split support functor on the Kan coherent nerve (empty versus inhabited, with section by the empty space and point). This checks the obstruction independently of a strict skeletal presentation. Full higher formal verification remains open.
-
-The corrected topos-fibration receiver is in open Book PR 2155;
-the open stacked PR 2167 uses the corrected Cartesian base to
-derive filtered limits and then small limits of right topoi.
-The proposed refutation of the printed .8 remains separate.
-No mounted coverage or new review is attributed to these drafts.
+The proof invokes a presentable-fibration premise not stated. Over $[1]$ retain all objects and vertical maps of $[1]\times\mathcal S$, but only mixed arrows with inhabited target. Cartesian sections are equivalent to inhabited spaces: an allowed mixed Cartesian arrow is an equivalence on the coefficient, and every inhabited space has its identity bridge. There is no initial object, since the two constants into a discrete pair are distinct. Both evaluations of the point section are right geometric morphisms from the degenerate topos, yet the section category is not a topos. Even Cartesian with topos fibres is insufficient: the tower of spaces with propositional truncation transitions has limit the category of propositions, lacking disjoint coproducts. Require a topos fibration with geometric transitions. In the following proof of 6.3.3.1 the Cartesian base is $N(A)$, not $N(A)^{op}$. In the tower example the transition can be the actual split support functor on the Kan coherent nerve (empty versus inhabited, with section by the empty space and point). This checks the obstruction independently of a strict skeletal presentation. The corrected topos-fibration receiver (Book PR 2155) and the literal refutation (Book PR 2176) are now mounted. These distinguish the unrestricted printed statement from the corrected topos-fibration case; PR 2167 addresses downstream limits over the corrected Cartesian base.
 
 \entry{Lemma 6.3.4.2, p.~610}{\#3333}
 The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
@@ -1034,9 +1044,15 @@ the augmentation module and invertibility of $x$. Thus
 $\Omega^\infty M$ is pointwise noncontractible but has
 contractible global sections, making it local for all maps
 between constant discrete presheaves. Ordinary inversion
-does not yield the trivial sheaf topos. These are literature
-and paper arguments, not native Lean refutations. Open Book
-PR 1616 checks a conditional universal property of the square.
+does not yield the trivial sheaf topos. The two counterexamples above
+remain literature and paper arguments.
+
+\textbf{What Lean proves.} Book PR~1616 establishes the comparison
+of geometric morphisms. Book PR~2205 proves that the square of
+sheaves and presheaves on $C$ and $N(hC)$ is a pullback in
+$\mathrm{RTop}$ for every small site. The separate proof of
+$1$-localicity for the two lower corners assumes finite limits
+in $hC$. The discrete tests concern geometric inverse images.
 
 \entry{Proposition 7.2.2.4(2), p.~725}{\#3184}
 The prose repeats $U(S)$. Use $U(S)\times U(S')$, since the two faces meet at a vertex whose value is terminal. For the nerve of the group of order two, take $[3]$ split into $\{0,1\}$ and $\{1,2,3\}$. Restriction to the two faces gives $2\cdot4=8$ choices; the repeated product only has $4$. Book PR 1011 uses the two distinct maps.
@@ -1434,7 +1450,7 @@ the weak-equivalence condition is on that mate.
 \entry{Before Definition A.3.2.1, p.~857}{\#3356}
 In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Merged Book PR 1641 is mounted with the derived right-lax interpretation and comparison to the strong construction for an all-cofibrant base.
 
-\entry{A.3.2.17 and A.3.2.20--21, pp.~863--864}{\#3253, \#4222}
+\entry{A.3.2.17 and A.3.2.20--21, pp.~863--864}{\#3253, \#4222, \#4308}
 The ordinary Cartesian coslice tests (A2) alone and fails (A4). Harpaz's square-zero tensor\footnote{\texttt{mathoverflow.net/a/243418}} gives the stronger example: put $\mathcal B=\{0,1\}/\mathrm{Set}$ and use $\mathrm{Set}\times\mathcal B$ with all maps weak, injections as cofibrations and surjections as fibrations. The tensor has set part $S\times T$ and coslice part $(S\cdot Y)\amalg_{\mathcal B}(T\cdot X)$, where dots denote copowers. It has a cofibrant unit $(1,0_{\mathcal B})$ and preserves colimits in each variable by adjunction. Splitting each set injection into its old labels and complement gives the mixed copower pushout-product condition. The object $(\varnothing,\{0,1\}\to1)$ is not cofibrant.
 
 The strong monoidal Quillen inclusion and projection between this model and sets with all maps weak exhibit the missing domain premise in A.3.2.20--21. Both intrinsic strict-inversion tests pass in the supplied enrichments. Neither the remark nor these transfer examples refute A.3.2.24 under the full applicable hypotheses, and tensoring here preserves all weak equivalences, unlike Hub issue 3356.
@@ -1444,6 +1460,13 @@ Book PR 2069 now formally distinguishes the literal A5 domain
 in this example. Its corrected transfer requires all objects
 of the target cofibrant; the mounted A.3.2.20 row is refuted.
 This is not a refutation of transfer of $(*)$ alone.
+
+Book PR 2195 (Hub mount 4490) checks the reverse direction:
+the projection to sets is a monoidal left Quillen equivalence.
+The source fails all-object cofibrancy, although the intrinsic
+inversion condition holds on both sides. Thus the missing
+domain condition is also necessary in the reverse transfer;
+this does not refute the intrinsic condition alone.
 
 \entry{Lemma A.3.2.26, pp.~865--866}{\#2949}
 The corner-fibrancy and vertical-fibration claims can fail when
@@ -1590,6 +1613,56 @@ A separate proof route passes to the presentable underlying category. Product pr
 \entry{Lemma A.3.7.1, p.~908}{\#3069}
 The second pushout in the proof is $P=A\amalg_{A'}Y$, formed from $f:A'\to A$ and $u:A'\to Y$. Its leg equality gives the required factorization after fibrant replacement. The inclusion $Y\to P$ is a weak equivalence by left properness. Neither the first pushout nor the statement changes. The source correction is recorded in the review of the now integrated Book PR 1010.
 
+\section*{Jacob Lurie, Higher Algebra}
+IAS edition, September 18, 2017, printed pages (same PDF pages).
+
+\entry{Cor. 2.3.1.7, p.~245}{\#4442}
+The unit of $\odot$ is $\{\langle1\rangle\}^{\flat}$, as in
+2.2.5.13(d), not $\{\langle0\rangle\}^{\flat}$. Indeed
+$\langle n\rangle\wedge\langle0\rangle=\langle0\rangle$.
+The printed factor lies wholly over $\langle0\rangle$; maps into
+any operad have contractible space of choices, so it represents
+the initial operad, with no colors. $\mathbb E_0^\otimes$ has a
+color. Replace every occurrence of $\langle0\rangle$ in the
+statement by $\langle1\rangle$.
+
+\entry{Rem. 2.4.3.6; Thm. 2.4.3.18, pp.~299, 302}{\#4440}
+\textbf{False strict lifting assertion.}
+Take $\mathcal C=\{a,b\}$ discrete, $\mathcal O^\otimes=N(\mathrm{Fin}_*)$,
+and replace the nullary object of $\mathrm{Fin}_*$ by two isomorphic
+copies to obtain $\mathcal D^\otimes$. Two algebra sections may
+choose distinct nullary objects. But $\mathcal C^{\amalg}$ has one
+object over $\langle0\rangle$, so restriction of a single algebra
+chooses the same nullary object for both $a,b$. Thus $\theta$ is
+not surjective on vertices and cannot be a trivial Kan fibration.
+
+For the approximation claim, take $\mathcal C=\D^1$. The active
+arrow $(0,1)\to(1)$ has heterogeneous input, not equivalent to any
+constant pair. It has no required inert-then-constant active
+factorization, so even weak approximation fails. For Kan
+$\mathcal C$ all input maps to the active output are equivalences.
+The proposed general repair is to state an equivalence of
+$\infty$-categories and use relative right Kan extension: restrict
+first to inert arrows, then to their singleton targets, where the
+slice categories $\mathcal C_{y_i/}$ have initial objects.
+This is a proof proposal; the general extension argument is
+not formally verified here.
+
+\entry{Prop. 7.3.2.6; Cor. 7.3.2.7, p.~1292}{\#4441}
+In 7.3.2.6, $p:\mathcal D\to\mathcal E$ and
+$q:\mathcal C\to\mathcal E$ are locally Cartesian.
+Both locally $p$-coCartesian references on p.~1292 should be
+locally $p$-Cartesian. The corollary uses the dual criterion, but
+a map of operads need only preserve inert arrows. Add preservation
+of $p$-coCartesian arrows (with the corollary's notation).
+For the section of $\mathrm{Vect}_k^\otimes\to N(\mathrm{Fin}_*)$
+given by the zero algebra, the singleton fiber functor selects
+$0$ and admits a right adjoint. However, maps out of the nullary
+input over $\langle0\rangle\to\langle1\rangle$ into $V$ form
+$\mathrm{Hom}_k(k,V)\cong V$, whereas relative adjunction to the
+projection would require a singleton. The additional premise
+holds in the indicated monoidal application.
+
 \section*{Cisinski, Higher Categories and Homotopical Algebra}
 Author-distributed July 30, 2026 PDF, printed pages unless noted.
 
@@ -1606,6 +1679,31 @@ colimit given, the usual compatible lift construction at the actual
 strict-prefix stages and the colimit universal property establish
 the corrected closure.
 
+\entry{Lemmas 2.4.32, 4.3.15; Thm. 4.3.11, pp.~62, 153}{\#4282}
+In 2.4.32 the attaching map on the endpoint face must be $ar$;
+the desired lift is recovered by evaluation at $\partial_0$,
+not $\partial_1$. In the lower corner the endpoint value is $bir$,
+not $b$. In 4.3.11 the invoked criterion is (v), not (vi).
+In 4.3.15 the map being extended is defined on
+$\mathrm{Sd}^i(\partial\D^n)$, not all of $\mathrm{Sd}^i(\D^n)$.
+These are local proof corrections, not counterexamples to the
+statements.
+
+\entry{Lemmas 2.4.37–38, pp.~64--66}{\#4273}
+A well-order of cardinality $\alpha$ need not have cofinality
+$\alpha$: even for infinite regular $\alpha$, the ordinal
+$\alpha+\omega$ has cofinality $\omega$. Include the redundant generator $\mathbb N\to\mathbb N\amalg\{*\}$
+with $\varnothing\to *$ for monomorphisms of sets.
+Then $L_1(X)=X\amalg\{*\}\amalg X^{\mathbb N}$.
+The point tagged by $\id_{\mathbb N}$ at stage one is not
+in any $L(V_e)$ for finite tails $V_e$ exhausting $\mathbb N$.
+This refutes (iii)(d); require cofinality at least $\kappa$. Use a sufficiently large regular
+cardinal for the generating domains, e.g. $\alpha=(2^\theta)^+$
+with $\theta$ bounding the given data, together with a closure
+chain of regular length $\kappa<\alpha$ for $\kappa$-presentable
+domains. The shorter closure chain repairs the cardinal estimate in
+2.4.38; that lemma is not refuted by the example.
+
 \entry{Corollary 3.1.7, p.~76}{\#4177}
 For an anodyne $i:K\to L$ and Kan fibration $p:X\to Y$,
 the base and second factor of the printed target are interchanged.
@@ -1617,6 +1715,14 @@ Restriction and postcomposition give its two components. For every
 monomorphism $j$ the lifting adjunction reduces the desired lift
 to that of the anodyne pushout-product of $i$ and $j$ against $p$.
 This is a general-base correction, not just the terminal-base case.
+
+\entry{Lemma 3.1.11, p.~77}{\#4487}
+In the uniqueness proof $j:A\to C$ has retraction $r:C\to A$,
+whereas $p:D\to B$ retracts $l:B\to D$. Therefore $pj$ is not
+generally defined. The intended equality is $rj=\id_A$,
+which gives $w=rjw=ru$ when $jw=u$. Shared PR 952 uses the
+typed equality and has an independent source-applicability
+review. No change of the lemma's statement is needed.
 
 \entry{Proposition 3.4.5, p.~99}{\#4175}
 The endpoint conditions are reversed. Write
@@ -1633,6 +1739,20 @@ retract of the time-zero endpoint pushout-product with the horn.
 The right case is dual. The existing Lean coface convention
 $\delta_0$ selects vertex 1, not vertex 0; do not confuse its
 index with the evaluation vertex.
+
+\entry{Thm. 3.5.9, p.~110}{\#4276}
+In the last prism the designated vertical edge is $\{n,n+1\}$,
+not $\{n-1,n\}$. Already for $n=1$ the latter does not denote
+the required edge of the horn. The endpoint composites should
+be $a'c'_n$ and $bc_n$ respectively. This corrects the horn
+argument without changing the proposition.
+
+\entry{Rem. 3.8.13, pp.~129--130}{\#4279}
+The opposite group has multiplication $(g,h)\mapsto hg$.
+The expression $h^{-1}g^{-1}$ is not a group law in general:
+in the additive cyclic group of order three it is $-h-g$, so
+zero does not act as a unit on a generator. Inversion gives an
+isomorphism $G\to G^{op}$, which can itself be the identity.
 
 \entry{D.-C. Cisinski, Higher Categories and Homotopical Algebra}{\#1908}
 Author's PDF, July 4, 2019, p.~141, 4.1.13--14.
@@ -1657,6 +1777,30 @@ repeats the last vertex of a cone; the former deletes the
 penultimate vertex, yielding the identity by a simplicial identity.
 The section preserves the distinguished point, as required by
 4.3.7. No change to the corollary is needed.
+
+\entry{Thm. 4.4.26, p.~164}{\#4284}
+Theorem 4.4.24 puts properness on $p$; its dual requires
+smoothness of $p$ in 4.4.26. With the author's convention,
+right fibrations are smooth (4.4.16). Let $B=\D^1$,
+$p:\D^0\to B$ select $1$, and $v:\D^0\to B$ select $0$.
+The latter is a right fibration; their pullback is empty.
+Take $X=\id_{\D^0}$ over the source of $p$. Its derived
+restriction then pushforward is empty. The right-anodyne
+inclusion at $1$ has right-fibration replacement $\id_B$,
+whose restriction at $0$ is a point. The comparison is thus
+$\varnothing\to *$, not an equivalence.
+The independently reported Shared scratch checks use the
+opposite naming convention for smoothness. They distinguish
+the two endpoint maps but must not be read as refuting the
+author's 4.4.16.
+
+\entry{Lemma 5.1.7, p.~189}{\#4278}
+Use coordinates $(s,t)$ with $H(t)$ at $s=0$, constant $x$
+at $t=0$, and $K(s)$ at $t=1$. The printed boundary values
+conflict at $(1,1)$ (and the moving parameter on $H$ is wrong).
+The corresponding opposite-prism extension, supplied by
+fibrancy, has the moving boundary $L(t)=G(1,t)$. One cannot
+prescribe this boundary to be constant in general.
 
 \entry{Section 5.4.2, p.~218}{\#4260}
 For general diagrams in the injective arrow model structure
@@ -1691,6 +1835,16 @@ are inner; saturation and the fat/thin comparison with
 gluing along monomorphisms imply the corrected formula.
 The intended twisted-diagonal result 5.6.12 is unaffected.
 
+\entry{Section 5.8.1, pp.~249--250}{\#4281}
+The classifier is $\mathrm{Hom}_A:A^{op}\times A\to\mathcal S$;
+retain the base and the comparison from the ordinary simplex
+category to its fat version. Reversing $A$ and then taking
+opposites is not the required comparison of left fibrations.
+At $(1,0)$ in $A=[1]$ the mapping space is empty, whereas the
+reversed mapping space is a point. Use the fat factorization
+over the fixed base (with the corresponding reversal of the
+slice blocks).
+
 \entry{Proposition 6.2.19, p.~284}{\#4259}
 The second displayed cone square is not in general Cartesian.
 Use $A=\D^0\amalg\D^0$, $X=N[1]$, $Y=*$, $X'=X$, $u=\id$,
@@ -1720,6 +1874,129 @@ must hit every point. Require $I$ to be $U$-small so the
 twisted diagonal used in the proof is small. The main application
 has that hypothesis already.
 
+\entry{Prop. 7.3.5(b), p.~345}{\#4286}
+For the strict fiber in the pushout construction, there is a
+central vertex $b$ with arms $a_e\to b$ and $a_e\to c_e$.
+There need not be an arrow $b\to c_e$ or $c_e\to b$; already
+the all-singleton diagram on $1\leftarrow0\to2$ has no
+claimed final vertex. Retract by sending $c_e$ to $a_e$,
+fixing the other vertices. The inclusion of the remaining
+star composed with the retraction has a natural transformation
+to the identity via $a_e\to c_e$. The star has a terminal
+vertex, so the strict fiber is weakly contractible as needed.
+
+\entry{Sections 7.4.7–9, pp.~361--363}{\#4267}
+For $F\to G$ the relative matching object is
+$\partial F\times_{\partial G}G$. The diagrams instead use
+$G\times_{\partial G}F$ where $G\times_{\partial G}\partial F$
+is required. On an inverse walking arrow take $F=G$ with
+$F(0)=*$, $F(1)=\{0,1\}$. The printed corner has four elements rather than the required
+two. Correct both diagrams in 7.4.9. The finite sieve
+induction also cannot infer $I=J$ merely from the emptiness
+of the attaching set (add an isolated object outside $J$).
+Choose a maximal missing object, a sink in the missing
+part, and induct by adding it.
+
+\entry{Sections 7.4.18–20, pp.~368--369}{\#4269}
+In 7.4.19 the target $G$ must be Reedy fibrant, and the
+component $\pi_i$ has source $H(i)$, not $F(i)$.
+In the category $[1]$ with only identities as fibrations and
+all arrows weak equivalences, only $1$ is fibrant; an
+arbitrary prescribed codomain cannot satisfy the asserted
+fibrant construction. For the trivial matching-fibration
+description in 7.4.18, keep the stipulated fibrant objects;
+restrict the relative matching arrows to trivial fibrations.
+Otherwise identities of nonfibrant objects create spurious
+objects in the category.
+
+\entry{Prop. 7.5.21, pp.~381--382}{\#4270}
+Let $P$ be the poset $0<a,b<c<1$ with $a,b$ incomparable.
+Take fibrations to be identities, arrows within the chain
+$\{0,b,1\}$, and $a\to c$. Let weak equivalences be the
+arrows preserving the value of $\chi:P\to[1]$, where
+$\chi(0)=0$ and all other values are $1$. The fibrant objects
+are $0,b,1$; their pullbacks and trivial pullbacks stay in
+the chain. Arrows into these objects factor as required
+(using a weak arrow into $1$ for $a,c$). Consider
+\[
+\begin{tikzcd}
+0\arrow[r]\arrow[d]&a\arrow[d,"p"]\\
+b\arrow[r,"v"']&c .
+\end{tikzcd}
+\]
+This is a pullback, $p$ is a fibration, and $p,v$ are weak
+equivalences. Yet the other two maps have noninvertible
+images under $\chi$, so neither becomes invertible after
+localization. Require $y$ as well as $y'$ fibrant; then the
+pullback invariance lemma used in the proof applies.
+
+\entry{Prop. 7.6.15, pp.~391--392}{\#4289}
+On finite-dimensional $\mathbb F_2$-vector spaces choose
+surjections as fibrations and maps between dimensions of
+equal parity as weak equivalences. Trivial fibrations have
+even-dimensional kernels, preserved by pullback. A map
+$V\to U$ factors via its graph into
+$V\oplus U\oplus\mathbb F_2^\epsilon$, where
+$\epsilon=\dim U\bmod 2$, then projection. This supplies
+the factorization axiom. The weak equivalences are not
+saturated: each zero endomorphism is weak, so the arrows
+$V\rightleftarrows0$ become equivalences. The natural
+transformation to the constant zero functor gives a
+contraction of the localization. Thus the functor from a
+point selecting zero is left exact and a derived equivalence.
+For $y_0=\mathbb F_2$ the two weak legs of (b) would force
+the dimension of $y_1$ both odd and even. Require saturation
+of the target weak equivalences (or formulate the relevant
+conditions using invertibility after localization).
+
+\entry{Cor. 7.6.18, pp.~395--396}{\#4288}
+The preceding theorem is on Reedy fibrant presheaves, hence
+diagrams indexed by $N(I)^{op}$. Insert the opposite throughout
+this corollary and its proof. A walking cospan and the
+five-element lattice $0<a,b<c<1$ with $a,b$ incomparable
+give respectively $\sum_x|\uparrow x|^2=48$ and
+$\sum_x|\downarrow x|^2=50$ diagrams; their cores are discrete. This is a domain error, not a refutation of the
+separate covariant middle localization comparison.
+
+\entry{Rem. 7.7.10, p.~399}{\#4271}
+In the intersection defining the new weak equivalences,
+require every class to contain $W_C\cup S$, not merely $S$.
+Take $C=[1]$, all maps cofibrations and weak equivalences,
+and $S=\varnothing$. The identity-only weak class qualifies
+in the printed intersection, but the identity from the
+original homotopical category to the new one then fails
+to preserve weak equivalences. For the subsequent universal
+property use homotopy cocontinuity, not continuity.
+
+\entry{Section 7.8.5, p.~402}{\#4298}
+For $F:A^{op}\to\mathrm{Set}$, the horizontal nerve maps in
+(7.8.5.2) have the variance already indicated by $F$ and
+$\widetilde F$; remove their superscript $op$, retaining
+the opposite on the vertical category-of-elements map.
+The colimit of representables in (7.8.5.3) is indexed by
+$N(A/F)$, not its opposite. For the representable at $1$
+of $[1]$, the opposite would require a map from the
+representable at $1$ to the one at $0$.
+
+\entry{Lemma 7.8.8, p.~404}{\#4297}
+In the proof it is $\rho=(\tau_X)_!j$ that must invert the
+contravariant weak equivalences. The pointwise discrete
+functor $j$ alone does not. At $X=\D^0$, the right-anodyne
+endpoint inclusion $\D^0\to\D^1$ gives discrete degree-zero
+values with one and two elements.
+
+\entry{Thm. 7.9.8, pp.~409--411}{\#4294}
+The free diagram at $i$, $i_!x$, depends contravariantly
+on $i$. For $I=[1]=C$ and $x=1$, the objects $0_!1$
+and $1_!1$ are the diagrams $(1\to1)$ and $(0\to1)$;
+there is no arrow from the former to the latter.
+Consequently the domain in (7.9.8.5) is
+$N(I^{op})\times L(C)$, as in the preceding paragraph.
+In the essential-surjectivity argument form the generating
+colimit first in the localized diagram category; then
+use the comparison on generators. The report is a proof
+correction, not a counterexample to the localization theorem.
+
 \entry{Cisinski, Cnossen and Walde, Synthetic Category Theory I}{\#1535}
 Theorem 13.4.5, December 10, 2026, p.~415 (November 14, p.~407).
 The phrase “has a left adjoint and thus commutes with colimits”
@@ -1732,8 +2009,7 @@ explains preservation of limits. For colimits evaluate at $a$:
 This uses pointwise colimits in presheaf categories.
 
 \section*{Riehl and Verity, Elements of $\infty$-Category Theory}
-Author-distributed December 17, 2022 PDF, printed pages.
-The publisher edition has not been checked here.
+Author-distributed December 17, 2022 and June 5, 2025 PDFs, printed pages. The new Appendix B--F reports below refer to the 2025 PDF; B.3.2 and B.3.9 also appear in the 2022 PDF. The publisher edition has not been checked here.
 
 \entry{Proposition A.2.9 and Exercise A.2.vi, pp.~397--398}{\#4256}
 For the complete cocomplete Cartesian closed base
@@ -1762,11 +2038,102 @@ $\mathcal C(\operatorname{colim}_{\mathcal A(a,-)}G,x)
 For $\mathcal A=[1]$ and $a=0$ the printed weight, if covariant,
 would require a map from a singleton to the empty set.
 
+\entry{Def. B.2.3, p.~426}{\#4394}
+The 2-cell $\alpha:f\Rightarrow g$ lies in $\mathcal C$.
+The following diagram applies both $F$ and $G$ to it;
+a cell of $\mathcal D$ cannot be used as their input.
+
+\entry{Equation (B.3.2), p.~427}{\#4424}
+For $f:b\to a$ left adjoint to $u:a\to b$, with
+$h:b\to z$ and $k:a\to z$, the typed second correspondence is
+\[
+ \gamma:hu\Rightarrow k
+ \quad\longleftrightarrow\quad
+ \delta:h\Rightarrow kf .
+\]
+It sends $\gamma$ to $(\gamma f)\circ(h\eta)$ and
+$\delta$ to $(k\epsilon)\circ(\delta u)$; the triangle
+identities prove these operations inverse. Simply swapping
+the declared sources of $h,k$ while retaining the printed
+formula does not repair the adjoint direction. Take $f$
+selecting $0$ in $[1]$ with right adjoint the projection;
+there is no transformation from the identity to the
+constant $0$ functor.
+
+\entry{Lemma B.3.9, pp.~429--430}{\#4397}
+For $\epsilon:\ell i\Rightarrow\id_a$, its inverse is
+$\epsilon^{-1}:\id_a\Rightarrow\ell i$, not the same
+direction as $\epsilon$. The diagram and the following
+paragraph already use the inverse in this direction.
+
+\entry{Prop. B.6.6(iii), p.~440}{\#4400}
+For each probe $z:x\to c$, the pair $(rz,\rho z)$ is the
+absolute right lifting of $gz$ through $f$. The final line
+of the proof must refer to this arbitrary $z$, not to
+$c$ as though it were a probe of every type.
+
+\entry{Def. C.1.19, p.~449}{\#4401}
+The tower of fibrations is a diagram of shape
+$\omega^{op}$, not $\omega$; its arrows go from higher
+to lower stages, as in Proposition C.1.15.
+
+\entry{Thm. C.3.16, pp.~464--465}{\#4303}
+A left Quillen functor preserving finite products need
+not send the cofibrant replacement of the source unit to
+a weak unit replacement in the target. On the chain
+$0<a<1$, give the source weak equivalences the identities
+and $a\to1$, cofibrations the identities and $0\to a$,
+and all maps as fibrations. This is a Cartesian closed
+model category: the two factorizations and lifting classes
+are the indicated ones, and the product is meet.
+The target is the discrete model structure on the same
+chain. The identity is strong Cartesian left Quillen,
+but sends $Q1=a\to1$ to a non-weak equivalence. The unit
+axiom for the target enriched over the source fails at
+the cofibrant object $1$. Add the weak unit condition
+$F(Q_{\mathcal V}1)\to1_{\mathcal W}$ (e.g. a cofibrant
+source unit).
+
+\entry{Exercise C.3.iv(ii), p.~465}{\#4296}
+With all maps weak in the base $\mathrm{Set}$, the map
+$\varnothing\to1$ is a trivial cofibration. In the discrete
+model structure on $\mathrm{Set}$ take the same map as
+a target cofibration. Their copower pushout-product is
+again $\varnothing\to1$, not a target weak equivalence.
+Thus the two-variable Quillen axiom fails. Ordinary
+set-enrichment of any locally small category with the
+specified (co)products is unaffected.
+
 \entry{Definition C.4.1(i), p.~466}{\#4219}
 For a nonidentity inverse morphism $f:a\to b$, replace the
 second occurrence of domain by codomain:
 $\deg(a)>\deg(b)$. The printed repeated-domain inequality
 rules out even the inverse category $1\to 0$ with degrees $1,0$.
+
+\entry{Thm. C.5.15, p.~478}{\#4295}
+For $F$ contravariant and $G$ covariant, the common
+domain of the two coend relation arrows over $a\to b$ is
+$F(b)\otimes G(a)$. The arrows land in
+$F(a)\otimes G(a)$ and $F(b)\otimes G(b)$.
+Over $[1]$, take $F(0)=G(1)=*$ and
+$F(1)=G(0)=\varnothing$ in sets. The printed relation
+summand for $0\to1$ is nonempty but the coequalizer
+target is empty, so neither asserted arrow can exist.
+
+\entry{Lemma C.5.19, pp.~479--480}{\#4305}
+All vertex inclusions $[0]\to[n]$ have the same unique
+retraction to $[0]$. Separate distinct vertices by a
+monotone map $[n]\to[1]$; applying it reduces a collision
+to equality of the two cofaces, excluded by
+unaugmentability. In the under-category of $A$, the
+first latching comparison is $X^0\amalg_A X^0\to X^1$.
+The cross-pullback of $\delta^0,\delta^1$ equals $A$:
+apply their common codegeneracy to obtain equal inputs,
+then use the equalizer premise. Their self-comparison
+pullback is not generally $A$. For $X^n=A\amalg[n]$
+with singleton $A$, the first comparison is the identity
+on a three-element set. The corrected proof concerns
+cross-pullbacks and leaves the lemma intact.
 
 \entry{Definition D.2.13, p.~495}{\#4229}
 The quotient of the raw cylinder misses endpoint labels.
@@ -1785,6 +2152,32 @@ In degree $-1$ the result is $P\times Q$.
 The raw-cylinder quotient suffices only when all its endpoint
 labels are hit (or the respective relevant summands are empty).
 The defining pushout and subsequent comparison are not refuted.
+
+\entry{Prop. D.2.16, pp.~496--498}{\#4285}
+With minimal markings in every positive degree, the
+marking check on edges alone is not sufficient.
+Let $F=\D[0]\diamond\D[1]$ and write cylinder vertices
+as triples. The degenerate triangle
+$z=[001,001,011]=s_0[001,011]$ and time simplex
+$\lambda=(0,1,1)$ are both marked. The displayed
+homotopy from the intermediate map to the identity sends
+$(z,\lambda)$ to $[000,001,011]$. Its inner time sequence
+is surjective, so the mixed quotient class is singleton
+and the three distinct triples make it nondegenerate.
+Hence this homotopy is not a marked map.
+
+In fact a marked homotopy between minimally marked
+objects has degenerate vertical edges. Its two marked
+mixed triangles on any edge then force equality of the
+two endpoint edge images with the diagonal image.
+Consequently a zigzag fixes the 1-skeleton. But the
+collapse identifies distinct mixed edges $[000,011]$
+and $[001,011]$. No section can yield a marked
+homotopy inverse under these markings. The ordinary
+simplicial homotopies with degenerate vertical edges,
+or markings trivial above degree one, suffice for
+categorical equivalence: they induce pointwise
+equivalences of functors into any quasi-category.
 
 \entry{Lemma E.2.5, p.~540}{\#4215}
 For a horizontal zero-coskeleton on $D$, matching maps in
@@ -1814,6 +2207,47 @@ quasicategory, then retract to the source using its fibrancy.
 This retains a strict upper triangle and an isomorphic lower
 triangle. This repairs the lifting assertion, not by making
 a new claim of formal verification.
+
+\entry{Lemma F.3.1, p.~556}{\#4398}
+The unit is $\eta:\id_B\Rightarrow uf$ for $f:B\to A$,
+$u:A\to B$. Its whiskered components $\eta u(a)$ lie
+in $B$, not $A$.
+
+\entry{Prop. F.4.1, pp.~558--559}{\#4403}
+The section in (F.4.4) does not restrict to the displayed
+upper horn map. For $n=1$ the edge $0\to2$ of
+$\Lambda^2[2]$ maps to the diagonal $(0,0)\to(1,1)$,
+outside the boundary of the square together with its
+top edge. Thus the asserted retract in the arrow
+category is not defined. One can instead use the
+relative Joyal slice trivial fibration and transpose
+absolute right lifting, then invoke (ii) and (v).
+The equivalence of the Cartesian conditions is not
+itself refuted.
+
+\entry{Lemma F.4.8(ii), p.~562}{\#4405}
+Part (ii) specifies a map on the final cylinder
+$Y\times\D^{\{n-1,n\}}$ inside the horn domain.
+For $n=1$, $X=\varnothing$, $Y=\D^0$, that horn is
+only one vertex and cannot contain the full interval.
+State (ii) for $n\ge2$ and handle the interval by (i);
+the proof also requires replacing the invalid retract
+discussed in issue 4403.
+
+\entry{Prop. F.5.5, pp.~566--567}{\#4291}
+\textbf{False inner-anodyne claim.}
+For $f:\D[1]\to\D[0]$, the mapping cylinder has two
+distinct mixed 1-simplices with the same initial source
+vertex, represented by the constant edge at $0$ and the
+identity edge of $\D[1]$ with mixed time sequence.
+The collage comparison sends them to the same edge;
+the pushout identifying the terminal face does not
+identify these mixed simplices. Thus $k$ is not monic
+and cannot be inner anodyne. Retain the weaker categorical
+equivalence (compare Kerodon, 5.2.4.5). Any subsequent
+argument requiring strict lifting along this comparison
+needs individual rechecking; no general downstream
+strict lifting is asserted here.
 
 \section*{8. Directed arrows and their starting points}
 \entry{Riehl and Shulman, A Type Theory for Synthetic $\infty$-Categories}{\#1421}

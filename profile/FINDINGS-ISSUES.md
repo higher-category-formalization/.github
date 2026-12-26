@@ -4,14 +4,6 @@
 
 This search uses issue titles and labels. A match or a closed issue alone does not confirm a report. The [editorial guide](finding/README.md) supplies all evidence and credit. Rows marked *Auto* also appear in their respective reading guides.
 
-## Issues outside the guides
-
-| Issue | Topic | Issue title | Checks | Checked by |
-| --- | --- | --- | --- | --- |
-| [Hub #4308](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4308) | Counterexample | `[Lane B / HTT Book] Formalize the square-zero reverse-transfer counterexample for the domain of A.3.2.21` | — | — |
-| [Hub #4295](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4295) | Source correction | `[Source erratum] Riehl–Verity C.5.15: variance in the coend coequalizer` | — | — |
-| [Hub #4282](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4282) | Source correction | `[Source errata] Cisinski 2.4.32, 4.3.11 and 4.3.15: three local proof corrections` | — | — |
-
 ## Source texts
 
 <details>
@@ -375,6 +367,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #3356](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3356)<br>Source correction | Before Def. A.3.2.1<br>IAS p. 857 | `The localization before A.3.2.1 need not be strong monoidal` | — | — |
 | [Hub #3253](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3253)<br>Source correction | Rem. A.3.2.17; A.3.2.20–21<br>IAS pp. 863–864 | `Source erratum for the all-cofibrancy inference in HTT A.3.2.17` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1204) | — |
 | [Hub #4222](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4222)<br>Source correction | Lemma A.3.2.20<br>IAS p. 864 | `Lemma A.3.2.20 needs every object of the target to be cofibrant` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/2069) | — |
+| [Hub #4308](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4308)<br>Counterexample | Rem. A.3.2.21<br>IAS p. 864 | `Formalize the square-zero reverse-transfer counterexample for the domain of A.3.2.21` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/2195) | — |
 | [Hub #2949](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2949)<br>Source correction | Lemma A.3.2.26<br>IAS pp. 865–866 | `Lemma A.3.2.26 can have nonfibrant mapping-space corners and nonfibrational vertical maps` | [Machine](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2944#issuecomment-7884152869)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2944#issuecomment-7884152869) | — |
 | [Hub #3361](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3361)<br>Source correction | Prop. A.3.3.8<br>IAS pp. 872–873 | `Keep the index functor direction fixed in Proposition A.3.3.8` | — | — |
 | [Hub #2868](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2868)<br>Source correction | Prop. A.3.3.9 (proof)<br>IAS pp. 873–874 | `Clarify the retract step in the proof of A.3.3.9` | — | — |
@@ -414,9 +407,46 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #4220](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4220)<br>Source correction | Def. A.6.1(i)<br>2022-12-17 · p. 408 | `Definition A.6.1(i): variance of the representable colimit weight` | — | — |
 
+<a id="appendix-b"></a>
+
+#### Appendix B — An Introduction to 2-Category Theory
+
+<a id="section-b2"></a>
+
+##### Section B.2 — The 3-Category of 2-Categories
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4394](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4394)<br>Source correction | Definition B.2.3<br>2025-06-05 · p. 426 | `Riehl–Verity B.2.3: the 2-cell in a modification belongs to the source category` | — | — |
+
+<a id="section-b3"></a>
+
+##### Section B.3 — Adjunctions and Mates
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4424](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4424)<br>Source correction | Equation (B.3.2)<br>[Author PDF, 2025-06-05](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/elements.pdf#page=441) · p. 427<br>[Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=441) · p. 427 | `Riehl–Verity (B.3.2): domain-side adjoint transpose` | — | — |
+| [Hub #4397](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4397)<br>Source correction | Lemma B.3.9<br>[Author PDF, 2025-06-05](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/elements.pdf#page=443) · pp. 429–430<br>[Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=443) · pp. 429–430 | `Riehl–Verity B.3.9: direction of the inverse counit` | — | — |
+
+<a id="section-b6"></a>
+
+##### Section B.6 — Representable Characterizations of 2-Categorical Notions
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4400](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4400)<br>Source correction | Proposition B.6.6(iii)<br>2025-06-05 · p. 440 | `Riehl–Verity B.6.6(iii): evaluate the lifting at the arbitrary probe z` | — | — |
+
 <a id="appendix-c"></a>
 
 #### Appendix C — Abstract Homotopy Theory
+
+<a id="section-c1"></a>
+
+##### Section C.1 — Abstract Homotopy Theory in a Category of Fibrant Objects
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4401](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4401)<br>Source correction | Definition C.1.19<br>2025-06-05 · p. 449 | `Riehl–Verity C.1.19: fibrant towers are indexed by ωᵒᵖ` | — | — |
 
 <a id="section-c3"></a>
 
@@ -424,8 +454,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4303](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4303)<br>*Auto*<br>Source correction | C.3.16<br>pp. 463–464 | `Riehl–Verity C.3.16: change of enrichment requires preservation of the weak unit replacement` | — | — |
-| [Hub #4296](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4296)<br>*Auto*<br>Source correction | C.3.iv(ii)<br>p. 465 | `Riehl–Verity C.3.iv(ii): the all-weak-equivalences model on Set does not enrich every model category` | — | — |
+| [Hub #4303](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4303)<br>Source correction | Theorem C.3.16<br>2025-06-05 · pp. 464–465 | `Riehl–Verity C.3.16: change of enrichment requires preservation of the weak unit replacement` | — | — |
+| [Hub #4296](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4296)<br>Source correction | Exercise C.3.iv(ii)<br>2025-06-05 · p. 465 | `Riehl–Verity C.3.iv(ii): the all-weak-equivalences model on Set does not enrich every model category` | — | — |
 
 <a id="section-c4"></a>
 
@@ -441,7 +471,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4305](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4305)<br>*Auto*<br>Source correction | C.5.19<br>pp. 479–480 | `Riehl–Verity C.5.19: vertex retractions and the first latching pullback` | — | — |
+| [Hub #4295](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4295)<br>Source correction | Theorem C.5.15<br>2025-06-05 · p. 478 | `Riehl–Verity C.5.15: variance in the coend coequalizer` | — | — |
+| [Hub #4305](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4305)<br>Source correction | Lemma C.5.19<br>2025-06-05 · pp. 479–480 | `Riehl–Verity C.5.19: vertex retractions and the first latching pullback` | — | — |
 
 <a id="appendix-d"></a>
 
@@ -454,7 +485,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4229](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4229)<br>Source correction | Def. D.2.13<br>2022-12-17 · p. 495 | `Definition D.2.13: the augmented fat-join cylinder quotient can omit endpoint labels` | — | — |
-| [Hub #4285](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4285)<br>*Auto*<br>Source correction | D.2.16<br>2025-06-05 · p. 496 (ledger) | `Riehl–Verity D.2.16: all-dimensional minimal markings obstruct the stated marked homotopy inverse` | — | — |
+| [Hub #4285](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4285)<br>Source correction | Proposition D.2.16<br>2025-06-05 · pp. 496–498 | `Riehl–Verity D.2.16: all-dimensional minimal markings obstruct the stated marked homotopy inverse` | — | — |
 
 <a id="appendix-e"></a>
 
@@ -480,13 +511,30 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #4264](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4264)<br>Source correction | Ex. F.1.i<br>2022-12-17 · p. 553 | `Riehl–Verity Exercise F.1.i: strict lower-right triangle requires an isofibration` | — | — |
 
+<a id="section-f3"></a>
+
+##### Section F.3 — Right Adjoint Right Inverse Adjunctions
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4398](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4398)<br>Source correction | Lemma F.3.1<br>2025-06-05 · p. 556 | `Riehl–Verity F.3.1: the unit components are isomorphisms in B, not A` | — | — |
+
+<a id="section-f4"></a>
+
+##### Section F.4 — Cartesian and Cocartesian Fibrations
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4403](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4403)<br>Source correction | Proposition F.4.1<br>2025-06-05 · pp. 558–559 | `Riehl–Verity F.4.1: the displayed retract (F.4.4) does not restrict to the horn domain` | — | — |
+| [Hub #4405](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4405)<br>Source correction | Lemma F.4.8(ii)<br>2025-06-05 · p. 562 | `Riehl–Verity F.4.8(ii): the prescribed final cylinder requires n ≥ 2` | — | — |
+
 <a id="section-f5"></a>
 
 ##### Section F.5 — Adjunctions
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291)<br>*Auto*<br>Source correction | F.5.5<br>pp. 566–567 | `Riehl–Verity F.5.5: the canonical mapping cylinder comparison need not be inner anodyne` | — | — |
+| [Hub #4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291)<br>Source correction | Proposition F.5.5<br>2025-06-05 · pp. 566–567 | `Riehl–Verity F.5.5: the canonical mapping cylinder comparison need not be inner anodyne` | — | — |
 
 </details>
 
@@ -513,7 +561,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>*Auto*<br>Source correction | 2.4.37–38<br>pp. 64–66 | `Cisinski 2.4.37–38: cardinality is not cofinality in the transfinite construction` | — | — |
+| [Hub #4282](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4282)<br>Source correction | Lemmas 2.4.32, 4.3.15; Theorem 4.3.11<br>2026-07-30 · 62, 153 | `Cisinski 2.4.32, 4.3.11 and 4.3.15: three local proof corrections` | — | — |
+| [Hub #4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>Source correction | Lemmas 2.4.37–38<br>2026-07-30 · pp. 64–66 | `Cisinski 2.4.37–38: cardinality is not cofinality in the transfinite construction` | — | — |
 
 <a id="chapter-3-1"></a>
 
@@ -526,6 +575,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4177](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4177)<br>Source correction | Cor. 3.1.7<br>2026-07-30 · p. 76 | `The base and second factor of the internal-Hom pullback are interchanged` | — | — |
+| [Hub #4487](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4487)<br>Source correction | Lemma 3.1.11<br>2026-07-30 · p. 77 | `Lemma 3.1.11: use the retraction r of j in the uniqueness proof` | [Independent](https://github.com/higher-category-formalization/lean-formalizations/pull/952#pullrequestreview-6514593214) | — |
 
 <a id="section-34"></a>
 
@@ -541,7 +591,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4276](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4276)<br>*Auto*<br>Source correction | 3.5.9<br>p. 110 | `Cisinski 3.5.9: the last-prism invertible edge has indices {n,n+1}` | — | — |
+| [Hub #4276](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4276)<br>Source correction | Theorem 3.5.9<br>2026-07-30 · p. 110 | `Cisinski 3.5.9: the last-prism invertible edge has indices {n,n+1}` | — | — |
 
 <a id="section-38"></a>
 
@@ -549,7 +599,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279)<br>*Auto*<br>Source correction | 3.8.13<br>pp. 129–130 | `Cisinski 3.8.13: opposite group multiplication is hg, not h⁻¹g⁻¹` | — | — |
+| [Hub #4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279)<br>Source correction | Remark 3.8.13<br>2026-07-30 · pp. 129–130 | `Cisinski 3.8.13: opposite group multiplication is hg, not h⁻¹g⁻¹` | — | — |
 
 <a id="chapter-4-1"></a>
 
@@ -577,7 +627,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4284](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4284)<br>*Auto*<br>Source correction | 4.4.26<br>p. 164 | `Cisinski 4.4.26: smoothness must be on p, not v` | — | — |
+| [Hub #4284](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4284)<br>Source correction | Theorem 4.4.26<br>2026-07-30 · p. 164 | `Cisinski 4.4.26: smoothness must be on p, not v` | — | — |
 
 <a id="chapter-5-1"></a>
 
@@ -589,7 +639,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>*Auto*<br>Source correction | 5.1.7<br>p. 189 | `Cisinski 5.1.7: the prescribed cylinder maps do not agree at the corner` | — | — |
+| [Hub #4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>Source correction | Lemma 5.1.7<br>2026-07-30 · p. 189 | `Cisinski 5.1.7: the prescribed cylinder maps do not agree at the corner` | — | — |
 
 <a id="section-54-1"></a>
 
@@ -613,7 +663,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4281)<br>*Auto*<br>Source correction | 5.8.1<br>pp. 249–250 | `Cisinski 5.8.1: the fat Hom classifier must retain the left-fibration variance` | — | — |
+| [Hub #4281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4281)<br>Source correction | Section 5.8.1<br>2026-07-30 · pp. 249–250 | `Cisinski 5.8.1: the fat Hom classifier must retain the left-fibration variance` | — | — |
 
 <a id="chapter-6-1"></a>
 
@@ -645,7 +695,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4286](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4286)<br>*Auto*<br>Source correction | 7.3.5(b)<br>p. 345 | `Cisinski 7.3.5(b): pushout fiber is a retract of a star with leaves, not a category with a final vertex` | — | — |
+| [Hub #4286](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4286)<br>Source correction | Proposition 7.3.5(b)<br>2026-07-30 · p. 345 | `Cisinski 7.3.5(b): pushout fiber is a retract of a star with leaves, not a category with a final vertex` | — | — |
 
 <a id="section-74"></a>
 
@@ -653,8 +703,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267)<br>*Auto*<br>Source correction | 7.4.7–9<br>pp. 361–363 | `Cisinski 7.4.7–9: relative matching objects and finite-sieve induction` | — | — |
-| [Hub #4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269)<br>*Auto*<br>Source correction | 7.4.18–20<br>pp. 368–369 | `Cisinski 7.4.18–20: fibrant codomains and trivial matching fibrations` | — | — |
+| [Hub #4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267)<br>Source correction | Sections 7.4.7–9<br>2026-07-30 · pp. 361–363 | `Cisinski 7.4.7–9: relative matching objects and finite-sieve induction` | — | — |
+| [Hub #4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269)<br>Source correction | Sections 7.4.18–20<br>2026-07-30 · pp. 368–369 | `Cisinski 7.4.18–20: fibrant codomains and trivial matching fibrations` | — | — |
 
 <a id="section-75"></a>
 
@@ -662,7 +712,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270)<br>*Auto*<br>Source correction | 7.5.21<br>pp. 381–382 | `Cisinski 7.5.21: fibrant base y is needed for pullback invariance` | — | — |
+| [Hub #4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270)<br>Source correction | Proposition 7.5.21<br>2026-07-30 · pp. 381–382 | `Cisinski 7.5.21: fibrant base y is needed for pullback invariance` | — | — |
 
 <a id="section-76"></a>
 
@@ -670,8 +720,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4289)<br>*Auto*<br>Source correction | 7.6.15(b)<br>pp. 391–392 | `Cisinski 7.6.15(b): necessity can fail without saturation of the target weak equivalences` | — | — |
-| [Hub #4288](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4288)<br>*Auto*<br>Source correction | 7.6.18<br>pp. 395–396 | `Cisinski 7.6.18: Reedy presheaf comparison requires N(I)ᵒᵖ` | — | — |
+| [Hub #4289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4289)<br>Source correction | Proposition 7.6.15<br>2026-07-30 · pp. 391–392 | `Cisinski 7.6.15(b): necessity can fail without saturation of the target weak equivalences` | — | — |
+| [Hub #4288](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4288)<br>Source correction | Corollary 7.6.18<br>2026-07-30 · pp. 395–396 | `Cisinski 7.6.18: Reedy presheaf comparison requires N(I)ᵒᵖ` | — | — |
 
 <a id="section-77"></a>
 
@@ -679,7 +729,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>*Auto*<br>Source correction | 7.7.10<br>p. 399 | `Cisinski 7.7.10: saturation must contain the original weak equivalences` | — | — |
+| [Hub #4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>Source correction | Remark 7.7.10<br>2026-07-30 · p. 399 | `Cisinski 7.7.10: saturation must contain the original weak equivalences` | — | — |
 
 <a id="section-78"></a>
 
@@ -687,8 +737,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4298)<br>*Auto*<br>Source correction | 7.8.5<br>p. 402 | `Cisinski 7.8.5: variance of the nerve comparison and category-of-elements colimit` | — | — |
-| [Hub #4297](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4297)<br>*Auto*<br>Source correction | 7.8.8<br>p. 404 | `Cisinski 7.8.8: ρ, not j, inverts weak equivalences` | — | — |
+| [Hub #4298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4298)<br>Source correction | Section 7.8.5<br>2026-07-30 · p. 402 | `Cisinski 7.8.5: variance of the nerve comparison and category-of-elements colimit` | — | — |
+| [Hub #4297](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4297)<br>Source correction | Lemma 7.8.8<br>2026-07-30 · p. 404 | `Cisinski 7.8.8: ρ, not j, inverts weak equivalences` | — | — |
 
 <a id="section-79"></a>
 
@@ -696,7 +746,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4294](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4294)<br>*Auto*<br>Source correction | 7.9.8<br>pp. 409–411 | `Cisinski 7.9.8: localized free-diagram generators are contravariant in I` | — | — |
+| [Hub #4294](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4294)<br>Source correction | Theorem 7.9.8<br>2026-07-30 · pp. 409–411 | `Cisinski 7.9.8: localized free-diagram generators are contravariant in I` | — | — |
 
 </details>
 
@@ -721,6 +771,14 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 <details>
 <summary>Papers · matching issues</summary>
+
+### Jacob Lurie — Higher Algebra
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4442](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4442)<br>Source correction | Corollary 2.3.1.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=245) · p. 245 | `Corollary 2.3.1.7: the unit is ⟨1⟩, not ⟨0⟩` | — | — |
+| [Hub #4440](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4440)<br>Source correction | Remark 2.4.3.6; Theorem 2.4.3.18<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=299) · 299, 302 | `Theorem 2.4.3.18 gives an equivalence, not a trivial Kan fibration; Remark 2.4.3.6 needs C to be a Kan complex` | — | — |
+| [Hub #4441](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4441)<br>Source correction | Proposition 7.3.2.6; Corollary 7.3.2.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1292) · p. 1292 | `Corollary 7.3.2.7 needs F to preserve coCartesian morphisms` | — | — |
 
 ### Emily Riehl and Michael Shulman — A Type Theory for Synthetic ∞-Categories
 

@@ -3,9 +3,10 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/rv.csv)
 
-Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 11 preliminary reports (5 automatic)
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 20 preliminary reports
 
 - [Appendix A — Basic Concepts of Enriched Category Theory](#appendix-a)
+- [Appendix B — An Introduction to 2-Category Theory](#appendix-b)
 - [Appendix C — Abstract Homotopy Theory](#appendix-c)
 - [Appendix D — The Combinatorics of (Marked) Simplicial Sets](#appendix-d)
 - [Appendix E — ∞-Cosmoi Found in Nature](#appendix-e)
@@ -31,9 +32,46 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | --- | --- | --- | --- | --- |
 | [#4220](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4220) | Def. A.6.1(i)<br>2022-12-17 · p. 408 | The colimit weight is covariant A(a,−), not A(−,a). Enriched Yoneda gives the corrected evaluation. | — | — |
 
+<a id="appendix-b"></a>
+
+## Appendix B — An Introduction to 2-Category Theory
+
+<a id="section-b2"></a>
+
+### Section B.2 — The 3-Category of 2-Categories
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4394](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4394) | Definition B.2.3<br>2025-06-05 · p. 426 | The 2-cell α belongs to C, not D: Fα and Gα are its images. | — | — |
+
+<a id="section-b3"></a>
+
+### Section B.3 — Adjunctions and Mates
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4424](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4424) | Equation (B.3.2)<br>[Author PDF, 2025-06-05](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/elements.pdf#page=441) · p. 427<br>[Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=441) · p. 427 | For f:b→a left adjoint to u:a→b, h:b→z and k:a→z, the domain-side transpose is hu⇒k ↔ h⇒kf; the printed composites are not typed. | — | — |
+| [#4397](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4397) | Lemma B.3.9<br>[Author PDF, 2025-06-05](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/elements.pdf#page=443) · pp. 429–430<br>[Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=443) · pp. 429–430 | The inverse counit has source id_a and target ℓi, as the following diagram and conclusion require. | — | — |
+
+<a id="section-b6"></a>
+
+### Section B.6 — Representable Characterizations of 2-Categorical Notions
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4400](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4400) | Proposition B.6.6(iii)<br>2025-06-05 · p. 440 | Evaluate the lifting at the arbitrary probe z:x→c, giving (rz,ρz) lifting gz rather than evaluation at c. | — | — |
+
 <a id="appendix-c"></a>
 
 ## Appendix C — Abstract Homotopy Theory
+
+<a id="section-c1"></a>
+
+### Section C.1 — Abstract Homotopy Theory in a Category of Fibrant Objects
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4401](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4401) | Definition C.1.19<br>2025-06-05 · p. 449 | A fibrant tower is indexed by ωᵒᵖ, not ω. | — | — |
 
 <a id="section-c3"></a>
 
@@ -41,8 +79,8 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4303](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4303)<br>*Auto* | C.3.16<br>pp. 463–464 | The hypothesis on the left Quillen functor between cartesian closed model categories requires preservation of finite products, but does not require that the cofibrant replacement of the source unit be sent to a weak equivalence to the target unit. | — | — |
-| [#4296](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4296)<br>*Auto* | C.3.iv(ii)<br>p. 465 | The source model on Set has all maps weak equivalences, monomorphisms cofibrations and epimorphisms fibrations. Part (ii) asserts that every model category is a Set-model category with this base model and the ordinary Set copower. | — | — |
+| [#4303](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4303) | Theorem C.3.16<br>2025-06-05 · pp. 464–465 | Change of enrichment also requires F(Q_V1)→1_W weakly invertible (e.g. cofibrant source unit). A three-element chain gives a strong Cartesian left Quillen functor failing the weak unit axiom. | — | — |
+| [#4296](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4296) | Exercise C.3.iv(ii)<br>2025-06-05 · p. 465 | The all-weak-equivalences model on Set cannot enrich every model category in the Quillen sense. For discrete Set, the pushout-product with ∅→1 can be noninvertible. Ordinary Set enrichment is unaffected. | — | — |
 
 <a id="section-c4"></a>
 
@@ -58,7 +96,8 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4305](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4305)<br>*Auto* | C.5.19<br>pp. 479–480 | Two local proof statements need correction; the latching monomorphism result is unchanged. | — | — |
+| [#4295](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4295) | Theorem C.5.15<br>2025-06-05 · p. 478 | For a→b the relation summand is F(b)⊗G(a), not F(a)⊗G(b); the printed summand can be nonempty with empty target. | — | — |
+| [#4305](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4305) | Lemma C.5.19<br>2025-06-05 · pp. 479–480 | All vertex inclusions have the same retraction. Separate vertices via [n]→[1]. In degree one use the cross-pullback of δ⁰ and δ¹, not the self-pullback of the latching comparison. | — | — |
 
 <a id="appendix-d"></a>
 
@@ -71,7 +110,7 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4229](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4229) | Def. D.2.13<br>2022-12-17 · p. 495 | The raw cylinder quotient omits endpoint labels when an augmentation misses points. Δ[0] ⋄ Δ[−1] has one vertex although the raw cylinder is empty. Keep the pushout; include both endpoint-label summands. | — | — |
-| [#4285](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4285)<br>*Auto* | D.2.16<br>2025-06-05 · p. 496 (ledger) | all-dimensional minimal markings obstruct the stated marked homotopy inverse. | — | — |
+| [#4285](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4285) | Proposition D.2.16<br>2025-06-05 · pp. 496–498 | With literal minimal markings in all positive degrees, a marked mixed triangle maps to a nondegenerate triangle. Such homotopies fix the 1-skeleton; fat-join collapse identifies two mixed edges. Ordinary homotopies with degenerate vertical edges suffice for categorical equivalence. | — | — |
 
 <a id="appendix-e"></a>
 
@@ -97,21 +136,27 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | --- | --- | --- | --- | --- |
 | [#4264](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4264) | Ex. F.1.i<br>2022-12-17 · p. 553 | A terminal-preserving map into a contractible Kan complex with a nondegenerate loop need not strictly lift that loop from a point. Require an isofibration for strict lifting, or permit natural isomorphism on the lower triangle while keeping the upper one strict. | — | — |
 
+<a id="section-f3"></a>
+
+### Section F.3 — Right Adjoint Right Inverse Adjunctions
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4398](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4398) | Lemma F.3.1<br>2025-06-05 · p. 556 | The unit components ua→ufu(a)=ua are isomorphisms in B, not A. | — | — |
+
+<a id="section-f4"></a>
+
+### Section F.4 — Cartesian and Cocartesian Fibrations
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4403](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4403) | Proposition F.4.1<br>2025-06-05 · pp. 558–559 | The section of the prism quotient does not restrict to the asserted horn domain: even the diagonal edge of the square is outside the boundary plus top. Use the relative slice lifting criterion instead; the printed theorem is not refuted. | — | — |
+| [#4405](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4405) | Lemma F.4.8(ii)<br>2025-06-05 · p. 562 | The prescribed final cylinder is included for n≥2, not n=1. The latter case is treated by (i); see also the retract defect in [#4403](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4403). | — | — |
+
 <a id="section-f5"></a>
 
 ### Section F.5 — Adjunctions
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291)<br>*Auto* | F.5.5<br>pp. 566–567 | the canonical mapping cylinder comparison need not be inner anodyne. | — | — |
-
-## Issues awaiting classification
-
-<details>
-<summary>Show issues excluded from the report count</summary>
-
-These issues need more context or cover several passages.
-
-- [Hub #4295](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4295) · `[Source erratum] Riehl–Verity C.5.15: variance in the coend coequalizer`
-
-</details>
+| [#4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291) | Proposition F.5.5<br>2025-06-05 · pp. 566–567 | The mapping-cylinder comparison need not be a monomorphism, hence is not inner anodyne: Δ¹→Δ⁰ identifies two mixed simplices. Retain the categorical-equivalence conclusion; strict downstream lifting arguments need separate checking. | — | — |
