@@ -681,7 +681,7 @@ The section object is $\operatorname{cosk}_0(2^3)$, with eight
 vertices, not an allowed cardinality. It is equivalent to an
 allowed object but does not literally belong to the subcategory.
 Repleteness is the needed qualification, as in issue 3700.
-Book PR 2146 reports the formal refutation, still open at this check.
+Book PR~2146 formalizes this counterexample.
 
 \entry{Lemma 5.5.2.1, pp.~462--463}{\#3181}
 The printed composite uses $\Map(f,-)$. Take $S=\D^0$, $f=\varnothing$: the Yoneda vertex is $*$, so $\Map(\varnothing,*)\simeq *$, not $\varnothing$. The typed composite is
@@ -761,7 +761,7 @@ Replace $X\times_T S\to X$ by $X\times_T S\to S$. For $X=T$ a discrete two-point
 For $u:\mathcal F'\to\mathcal F$ take $\mathcal F'\twoheadrightarrow\mathrm{Im}(u)\hookrightarrow\mathcal F$. The local $\pi_0$ witnesses push to the image, so prove the monic leg is an equivalence. The printed reverse image is not supplied by $u$. Both squares are already correct.
 
 \entry{Proposition 6.2.4.6(2), p.~599}{\#3174}
-For the pullback projections $u':Y'\to f(C)$ and $s:Y'\to Y$, the effective cover $u'':\coprod f(C_\alpha)\to Y'$ must land in $Y'$. This types the base refinement $u'u''\iota_\alpha$ and the lift $su''\iota_\alpha$. A cover into $Y$ alone need not lift to the pullback. The downstream note is separate from open Book PR 1098.
+For the pullback projections $u':Y'\to f(C)$ and $s:Y'\to Y$, the effective cover $u'':\coprod f(C_\alpha)\to Y'$ must land in $Y'$. This types the base refinement $u'u''\iota_\alpha$ and the lift $su''\iota_\alpha$. A cover into $Y$ alone need not lift to the pullback. The downstream note is separate from Book PR 1098.
 
 \entry{Proposition 6.3.2.2, pp.~603--604}{\#3947}
 \textbf{Typing correction.} In the printed square both
@@ -782,7 +782,7 @@ The proof invokes a presentable-fibration premise not stated. Over $[1]$ retain 
 The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
 
 \entry{Remark 6.3.4.10, p.~615}{\#3636}
-Taking adjoint mates reverses natural transformations. The proposed corepresenter of the core of $\mathrm{Fun}(C,\mathrm{Fun}_*(X,Y))$ is $\mathrm{Fun}(C^{op},X)$ rather than $\mathrm{Fun}(C,X)$. For the poset $V$ of two minima below one maximum, the ordinary functor posets $\mathrm{Fun}(V,V^{op})$ and $\mathrm{Fun}(V,V)$ have nine and eleven elements. This discriminates the evaluation-family models; the ordinary walking-cospan classification is separately checked. Higher evaluation classification and the mapping-space equivalence remain independent obligations. Open Book PRs 1414 and 1442 provide ingredients, not a proof of this report.
+Taking adjoint mates reverses natural transformations. The proposed corepresenter of the core of $\mathrm{Fun}(C,\mathrm{Fun}_*(X,Y))$ is $\mathrm{Fun}(C^{op},X)$ rather than $\mathrm{Fun}(C,X)$. For the poset $V$ of two minima below one maximum, the ordinary functor posets $\mathrm{Fun}(V,V^{op})$ and $\mathrm{Fun}(V,V)$ have nine and eleven elements. This discriminates the evaluation-family models; the ordinary walking-cospan classification is separately checked. Higher evaluation classification and the mapping-space equivalence remain independent obligations. Book PR~1414 provides related ingredients. Book PR~1829 superseded the closed proposal in PR~1442. The comparison above remains a separate question.
 
 \entry{Prop. 6.3.5.5 and Cor. 6.3.5.6, pp.~618, 620--621}{\#3571}
 \textbf{Strict versus homotopy fibre.} Let $\mathcal X=\mathcal S$,
@@ -822,7 +822,7 @@ In 6.3.5.18 precomposition with $(f^*)^{op}$ for
 $f^*:X\to Y$ goes from $\operatorname{Shv}_{\widehat{\mathcal S}}(Y)$
 to $\operatorname{Shv}_{\widehat{\mathcal S}}(X)$.
 The displayed square for the left adjoint has the correct
-direction. Open Book PR 1711 provides partial results and
+direction. Book PR 1711 provides partial results and
 conditional assemblies, not the unrestricted assertions.
 
 \entry{Lemma 6.3.5.21, pp.~628--629}{\#3665}
@@ -883,7 +883,7 @@ For finite $n$, reflect arrow objects into the $(n-1)$-truncated morphisms, usin
 Finality of the zero truncations in the slice uses $1$-connectivity, not $0$-connectivity. A two-point set over a point is $0$-connective but not terminal after zero truncation. The infinity-connectivity premise of the argument already suffices.
 
 \entry{Proposition 6.5.2.13, p.~670}{\#3667}
-Hypercompleteness of $Y$ implies that $f^*(u)$ is an equivalence in $Y$, not that $u$ is an equivalence in $X$. For a nonhypercomplete $X$ its hypercompletion inverts infinity-connective nonequivalences. Open Book PR 1390 uses the repaired image-morphism step.
+Hypercompleteness of $Y$ implies that $f^*(u)$ is an equivalence in $Y$, not that $u$ is an equivalence in $X$. For a nonhypercomplete $X$ its hypercompletion inverts infinity-connective nonequivalences. Book PR 1390 uses the repaired image-morphism step.
 
 \entry{Proposition 7.1.2.1, pp.~692--693}{\#3304}
 For $f:Y\to Z$ over $X$, postcomposition sends $\operatorname{Sing}_X(Y,U)$ to $\operatorname{Sing}_X(Z,U)$, independently of the restriction in the open $U$. At $X=U=*$ and $Y=\varnothing$, $Z=*$ there is not even a reverse map in degree zero. Both model tests and the relative adjunction use the forward map.
@@ -991,7 +991,7 @@ containing $0$ have empty interior of their intersection, but
 each restricts to the terminal sheaf at $0$.
 
 \entry{Corollary 7.1.5.5, p.~708}{\#3673}
-The ambient union $A_v$ of refinement members need not restrict inside $U_v$: take the two-point discrete space $X=Y$ with singleton $U_v$ and every $W_y=X$, then refine by the single open $X$. Choose ambient $T_v$ restricting precisely to $U_v$ and use $A_v\cap T_v$. Every point of $U_v$ occurs in a contributing refinement member, so this restriction is exactly $U_v$. Shrinking preserves local finiteness; use the primed extended coordinates for normalization. Open Book PR 1441 uses this repair.
+The ambient union $A_v$ of refinement members need not restrict inside $U_v$: take the two-point discrete space $X=Y$ with singleton $U_v$ and every $W_y=X$, then refine by the single open $X$. Choose ambient $T_v$ restricting precisely to $U_v$ and use $A_v\cap T_v$. Every point of $U_v$ occurs in a contributing refinement member, so this restriction is exactly $U_v$. Shrinking preserves local finiteness; use the primed extended coordinates for normalization. Book PR 1441 uses this repair.
 
 \entry{Remark 7.1.6.2, p.~714}{\#3829}
 \textbf{Accessibility.} Under Definitions~5.3.4.5 and~5.4.2.5,
@@ -1233,7 +1233,7 @@ geometric morphisms.
 Use the fully faithful right adjoint $\pi_*:X/U\to X$ to preserve and reflect subterminality. For $\mathrm{Set}\times\mathrm{Set}$ and $U=(1,\varnothing)$ the reflector is the second projection; it sends $(\{0,1\},1)$ to a terminal object without the input being subterminal. The inclusion sends $B$ to $(1,B)$. Merged Book PR 1175 uses the right adjoint.
 
 \entry{Lemma 7.3.3.5, p.~765}{\#3732}
-The simplicial union $K=(C^0\times D)\amalg_{C^0\times D^0}(C\times D^0)$ is not full: in finite sets, mixed maps $(2,1)\to(1,2)$ are absent even though both endpoints lie in it. Proposition 4.3.2.15 therefore does not apply directly. Haine--Ramzi--Steinebrunner, Fully faithful functors and pushouts of infinity-categories, Cor. 5.9, p.26, identifies the pushout of the full inclusions with its full hull $\bar K$. Apply the same result to the full inverse-image subcategories in each $C_{c/}\times D_{d/}$ to preserve the pointwise Kan extension test (not arbitrary pullback of equivalences). Apply the dual of 4.3.2.15 to the full hull and use the trivial restriction fibration along $K\to\bar K$. No theorem refutation; open Book PR 1513 gives a separate direct product argument.
+The simplicial union $K=(C^0\times D)\amalg_{C^0\times D^0}(C\times D^0)$ is not full: in finite sets, mixed maps $(2,1)\to(1,2)$ are absent even though both endpoints lie in it. Proposition 4.3.2.15 therefore does not apply directly. Haine--Ramzi--Steinebrunner, Fully faithful functors and pushouts of infinity-categories, Cor. 5.9, p.26, identifies the pushout of the full inclusions with its full hull $\bar K$. Apply the same result to the full inverse-image subcategories in each $C_{c/}\times D_{d/}$ to preserve the pointwise Kan extension test (not arbitrary pullback of equivalences). Apply the dual of 4.3.2.15 to the full hull and use the trivial restriction fibration along $K\to\bar K$. No theorem refutation; Book PR 1513 gives a separate direct product argument.
 
 \entry{Corollary 7.3.4.10, pp.~773--774}{\#3516}
 \textbf{Inherited hypothesis.} Restore locally compact Hausdorff
