@@ -371,7 +371,8 @@ def render_pages(text, entries, pending):
         author, _, title = titles[slug].rpartition(" — ")
         count = sum(len(entries) for entries in groups.values())
         automatic = sum(e.automatic for reports in groups.values() for e in reports)
-        nav = ["[All findings](../FINDINGS.md)", "[Reading the checks](../FINDINGS.md#reading-the-checks)"]
+        nav = ["[All findings](../FINDINGS.md)", "[Reading the checks](../FINDINGS.md#reading-the-checks)",
+               "[How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check)"]
         byline = [author] if author else []
         if slug == "htt":
             byline.append("IAS edition of April 9, 2017 (printed page numbers)")
@@ -460,7 +461,8 @@ def overview(entries):
         "- **Machine** links to a formal check of a specific proof, counterexample or test case.",
         "- **Independent** links to a separate review or reproduction, which may use AI.",
         "- **Human** means a reader compared the report with the cited edition. "
-        "Readers can choose to appear under **Checked by**.", "",
+        "Readers can choose to appear under **Checked by**. "
+        "[How to record your check, with an optional AI template](REVIEW.md#ask-an-ai-to-record-your-check).", "",
         f"Readers have checked **{checked} of {total} HTT reports** against the source"
         + (f" ({results})" if results else "")
         + ". These selected checks cannot establish an overall accuracy rate.", "",
