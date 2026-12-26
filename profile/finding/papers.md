@@ -3,9 +3,17 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks)
 
-2 preliminary reports
+5 preliminary reports
 
-[Emily Riehl and Michael Shulman](#emily-riehl-and-michael-shulman--a-type-theory-for-synthetic--categories) · [Nima Rasekh](#nima-rasekh--yoneda-lemma-for-simplicial-spaces)
+[Jacob Lurie](#jacob-lurie--higher-algebra) · [Emily Riehl and Michael Shulman](#emily-riehl-and-michael-shulman--a-type-theory-for-synthetic--categories) · [Nima Rasekh](#nima-rasekh--yoneda-lemma-for-simplicial-spaces)
+
+## Jacob Lurie — Higher Algebra
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4442](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4442) | Corollary 2.3.1.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=245) · p. 245 | Replace ⟨0⟩ by ⟨1⟩ throughout: the latter is the tensor unit. Smashing with ⟨0⟩ gives an operad with no colors, whereas E₀ has a color. | — | — |
+| [#4440](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4440) | Remark 2.4.3.6; Theorem 2.4.3.18<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=299) · 299, 302 | The restriction need not be vertex-surjective; replace trivial Kan fibration by equivalence (proposed general proof). The approximation argument for the remark requires C Kan; a heterogeneous active input in Δ¹ is a counterexample. | — | — |
+| [#4441](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4441) | Proposition 7.3.2.6; Corollary 7.3.2.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1292) · p. 1292 | Two Cartesian/coCartesian misprints in the proposition's proof. The corollary additionally requires F to preserve coCartesian arrows, not just inert arrows: the zero algebra in tensor vector spaces fails relative adjunction on nullary maps. | — | — |
 
 ## Emily Riehl and Michael Shulman — A Type Theory for Synthetic ∞-Categories
 

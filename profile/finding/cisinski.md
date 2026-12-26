@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/cisinski.csv)
 
-Denis-Charles Cisinski · Printed pages, with edition dates where available · 25 preliminary reports (16 automatic)
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 27 preliminary reports
 
 - [Chapter 2 — Basic homotopical algebra](#chapter-2)
 - [Chapter 3 — The homotopy theory of ∞-categories](#chapter-3)
@@ -30,7 +30,8 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>*Auto* | 2.4.37–38<br>pp. 64–66 | The first lemma uses the cardinality of the indexing well-order, which does not control its cofinality. The next proof uses a union of α many subobjects of size strictly less than α, although part (a) only bounds unions indexed by fewer than α elements. | — | — |
+| [#4282](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4282) | Lemmas 2.4.32, 4.3.15; Theorem 4.3.11<br>2026-07-30 · 62, 153 | Attach the {1}⊗L face using ar and evaluate at ∂₀; cite (v), not (vi), in 4.3.11; subdivide ∂Δⁿ rather than Δⁿ in 4.3.15. | — | — |
+| [#4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273) | Lemmas 2.4.37–38<br>2026-07-30 · pp. 64–66 | A well-order of cardinality α may have small cofinality. Require cofinality at least κ for κ-presentable generating domains in 2.4.37(iii)(d). Choose regular α>κ and use a κ-length closure chain in 2.4.38; the latter is a proof gap, not a refutation of its conclusion. | — | — |
 
 <a id="chapter-3"></a>
 
@@ -43,6 +44,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4177](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4177) | Cor. 3.1.7<br>2026-07-30 · p. 76 | Interchange base and second factor: the target is X^K ×_{Y^K} Y^L. The cartesian lifting adjunction gives the trivial fibration. | — | — |
+| [#4487](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4487) | Lemma 3.1.11<br>2026-07-30 · p. 77 | Use rj=id_A, not the ill-typed pj. The typed equality is independently reviewed in [Shared #952](https://github.com/higher-category-formalization/lean-formalizations/pull/952#pullrequestreview-6514593214). | [Independent](https://github.com/higher-category-formalization/lean-formalizations/pull/952#pullrequestreview-6514593214) | — |
 
 <a id="section-34"></a>
 
@@ -58,7 +60,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4276](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4276)<br>*Auto* | 3.5.9<br>p. 110 | Use the edge Δ^{ {n,n+1} } and the composite a′∘c′&#95;n. This is the genuine final vertical edge, already contained in Δ¹×∂Δⁿ for n&#62;0, so the given hypothesis makes its image invertible. | — | — |
+| [#4276](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4276) | Theorem 3.5.9<br>2026-07-30 · p. 110 | The last vertical edge is {n,n+1}, not {n−1,n}; the bottom composite uses the unprimed cₙ and b (top uses a′c′ₙ). | — | — |
 
 <a id="section-38"></a>
 
@@ -66,7 +68,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279)<br>*Auto* | 3.8.13<br>pp. 129–130 | opposite group multiplication is hg, not h⁻¹g⁻¹. | — | — |
+| [#4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279) | Remark 3.8.13<br>2026-07-30 · pp. 129–130 | Opposite multiplication is (g,h)↦hg rather than h⁻¹g⁻¹; inversion is the isomorphism to the opposite group, not its multiplication. The printed law fails even for C₃. | — | — |
 
 <a id="chapter-4"></a>
 
@@ -94,7 +96,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4284](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4284)<br>*Auto* | 4.4.26<br>p. 164 | Replace “v is smooth” by “p is smooth”. This is the dual of Theorem 4.4.24 for the same square, and matches the use in Corollary 4.4.27. | — | — |
+| [#4284](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4284) | Theorem 4.4.26<br>2026-07-30 · p. 164 | Require smoothness of p, not v, in the author's convention (right fibrations smooth). Over Δ¹ take endpoint 1 for p and 0 for v: the right-fibration base-change comparison is empty→point. [Shared convention check](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4284#issuecomment-8083014838) uses the opposite orientation; do not conflate the two. | — | — |
 
 <a id="chapter-5"></a>
 
@@ -106,7 +108,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>*Auto* | 5.1.7<br>p. 189 | The construction of the map f on the two-cylinder subobject has incompatible restrictions. | — | — |
+| [#4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278) | Lemma 5.1.7<br>2026-07-30 · p. 189 | The prescribed homotopies disagree at a corner. Use H(t) at s=0, x at t=0, K(s) at t=1, and the resulting moving boundary at s=1. | — | — |
 
 <a id="section-54"></a>
 
@@ -130,7 +132,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4281)<br>*Auto* | 5.8.1<br>pp. 249–250 | Choose σ&#95;A : S(A) → S• factoring through S(A) → S⋄(A) → S•, over Aᵒᵖ × A, without either external opposite. The canonical thin-to-fat map is the equivalence of left fibrations in 5.6.14. | — | — |
+| [#4281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4281) | Section 5.8.1<br>2026-07-30 · pp. 249–250 | Retain the left-fibration classifier on Aᵒᵖ×A, through the fat-simplex comparison S(A)→S⋄(A). Replacing it by S(Aᵒᵖ)ᵒᵖ reverses the relevant fiber; A=[1] distinguishes empty from point. | — | — |
 
 <a id="chapter-6"></a>
 
@@ -162,7 +164,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4286](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4286)<br>*Auto* | 7.3.5(b)<br>p. 345 | pushout fiber is a retract of a star with leaves, not a category with a final vertex. | — | — |
+| [#4286](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4286) | Proposition 7.3.5(b)<br>2026-07-30 · p. 345 | The strict fiber may lack a final object; it retracts onto the star after moving each extra leaf to its adjacent vertex. The retract and natural transformation give contractibility. | — | — |
 
 <a id="section-74"></a>
 
@@ -170,8 +172,8 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267)<br>*Auto* | 7.4.7–9<br>pp. 361–363 | The finite inverse-diagram results remain valid. There are two relative matching-object transcription errors and one issue in the induction. | — | — |
-| [#4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269)<br>*Auto* | 7.4.18–20<br>pp. 368–369 | The factorization statement needs the codomain diagram G to be Reedy fibrant, as the given definition of a Reedy fibration requires both diagrams to be Reedy fibrant. | — | — |
+| [#4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267) | Sections 7.4.7–9<br>2026-07-30 · pp. 361–363 | The canonical relative matching object is ∂F×_{∂G}G. The diagrams wrongly use G×_{∂G}F instead of G×_{∂G}∂F. In the finite sieve induction remove a maximal missing sink; S empty does not imply I=J. | — | — |
+| [#4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269) | Sections 7.4.18–20<br>2026-07-30 · pp. 368–369 | Use Reedy-fibrant G in 7.4.19; πᵢ has source H(i). For 7.4.18 retain the specified fibrant objects and restrict relative matching maps to trivial fibrations. | — | — |
 
 <a id="section-75"></a>
 
@@ -179,7 +181,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270)<br>*Auto* | 7.5.21<br>pp. 381–382 | The statement assumes that the right vertical map is a fibration and the lower-left object y′ is fibrant. Its proof invokes 7.5.20, which also requires the lower-right object y to be fibrant. | — | — |
+| [#4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270) | Proposition 7.5.21<br>2026-07-30 · pp. 381–382 | Both bases must be fibrant. A five-object poset with a nonfibrant upper-right base has p and v weak equivalences but neither other edge invertible after localization. | — | — |
 
 <a id="section-76"></a>
 
@@ -187,8 +189,8 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4289)<br>*Auto* | 7.6.15(b)<br>pp. 391–392 | The necessity of condition (b) requires the two indicated legs to belong to W in the target category of fibrant objects, not just become equivalences after localization. As printed, no saturation assumption is imposed. | — | — |
-| [#4288](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4288)<br>*Auto* | 7.6.18<br>pp. 395–396 | Replace every N(I) by N(I)ᵒᵖ in the comparison and its proof, keeping the original Reedy presheaf convention of 7.4.20 and 7.6.17 (or consistently change the stated indexing convention). | — | — |
+| [#4289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4289) | Proposition 7.6.15<br>2026-07-30 · pp. 391–392 | Necessity of (b) fails for nonsaturated target weak equivalences. Finite-dimensional F₂-vector spaces with parity weak equivalences localize to a point, but the square requires contradictory parity conditions. | — | — |
+| [#4288](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4288) | Corollary 7.6.18<br>2026-07-30 · pp. 395–396 | The Reedy presheaf indexing category is N(I)ᵒᵖ throughout. For a walking cospan and a five-element lattice 0<a,b<c<1 (a,b incomparable) the discrete diagram cores have 48 versus 50 elements; this does not refute the separate covariant comparison. | — | — |
 
 <a id="section-77"></a>
 
@@ -196,7 +198,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>*Auto* | 7.7.10<br>p. 399 | The construction of W&#95;S intersects classes W containing S which make the same category homotopy cocomplete, but omits the requirement that W contain the original weak equivalences of C. | — | — |
+| [#4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271) | Remark 7.7.10<br>2026-07-30 · p. 399 | Intersect classes containing both the original weak equivalences and S. With all arrows weak on [1] and S empty, the printed intersection is only the identities. The localization is homotopy cocontinuous. | — | — |
 
 <a id="section-78"></a>
 
@@ -204,8 +206,8 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4298)<br>*Auto* | 7.8.5<br>p. 402 | Two displayed opposites appear on the wrong side of the construction. | — | — |
-| [#4297](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4297)<br>*Auto* | 7.8.8<br>p. 404 | ρ, not j, inverts weak equivalences. | — | — |
+| [#4298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4298) | Section 7.8.5<br>2026-07-30 · p. 402 | Remove the extraneous opposites on the two horizontal nerve maps in (7.8.5.2) and on the category-of-elements colimit index in (7.8.5.3). | — | — |
+| [#4297](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4297) | Lemma 7.8.8<br>2026-07-30 · p. 404 | It is the composite ρ=(τ_X)!j, not j, that inverts contravariant weak equivalences; degree-zero evaluation of the right-anodyne endpoint inclusion distinguishes them. | — | — |
 
 <a id="section-79"></a>
 
@@ -213,15 +215,4 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4294](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4294)<br>*Auto* | 7.9.8<br>pp. 409–411 | Localization does not change C or its diagram category. | — | — |
-
-## Issues awaiting classification
-
-<details>
-<summary>Show issues excluded from the report count</summary>
-
-These issues need more context or cover several passages.
-
-- [Hub #4282](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4282) · `[Source errata] Cisinski 2.4.32, 4.3.11 and 4.3.15: three local proof corrections`
-
-</details>
+| [#4294](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4294) | Theorem 7.9.8<br>2026-07-30 · pp. 409–411 | The localized free-diagram generator domain is N(Iᵒᵖ)×L(C) and the generating colimit is initially formed in the localized diagram category. For I=[1] the required covariant arrow need not exist. | — | — |
