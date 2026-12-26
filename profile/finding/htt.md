@@ -413,6 +413,7 @@ These issues need more context or cover several passages.
 
 - [Hub #4658](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4658) · `[Lane B / HTT Book] HTT 6.5.4.2: Literal printed transfinite-adjoined sheaf F on Q × [0, 1] for hypercomplete proper base change counterexample`
 - [Hub #4660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4660) · `[Lane B / HTT Book] HTT 6.3.5.21: Arrow-category deformation proof of Lemma 6.3.5.21 (resolving Hub #3665 proof erratum)`
+- [Hub #4665](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4665) · `[Lane B / HTT Book] Formalize HTT (ZR3) / Prop. 7.3.6.10 valuation source-erratum (#4075)`
 
 </details>
 
