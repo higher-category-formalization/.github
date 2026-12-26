@@ -13,11 +13,11 @@ The Higher Category Formalization Project (HCF) has two research objectives.
 
 ### Higher Topos Theory in Lean
 
-The graph tracks numbered entries in the book. The two curves distinguish results proved in our Lean development from total coverage including results reused from existing libraries.
+Each numbered entry counts once, whether it is a definition or a theorem. The green curve counts entries proved in our Lean development. The blue curve adds reused results. Partial results and refuted claims count only toward the total. A separate [audit](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) asks whether the Lean statements match the book.
 
 [![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 
-[Current counts and chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) · [Lean code](https://github.com/higher-category-formalization/higher-topos-theory) · [Transparency and reliability report](https://github.com/higher-category-formalization/.github/blob/main/profile/reliability/README.md)
+[Chapter counts and exact ledger revision](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Live Book ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) · [Lean code](https://github.com/higher-category-formalization/higher-topos-theory) · [Reliability pilot · 24 Dec 2026](https://github.com/higher-category-formalization/.github/blob/main/profile/reliability/README.md)
 
 ## Findings
 
@@ -61,7 +61,7 @@ flowchart LR
     E --> F["Compare statements<br/>and specified maps"]
     C --> F
 
-    F --> G["Transferred theorem in Lean"]
+    F --> G["Goal<br/>Transferred theorem in Lean"]
 
     style B fill:#dbeafe,color:#111
     style C fill:#dcfce7,color:#111
@@ -70,6 +70,8 @@ flowchart LR
     style F fill:#ede9fe,color:#111
     style G fill:#fce7f3,color:#111
 ```
+
+**Example.** The [verification record for `S-is-rezk-II`](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/de47bc6c01c0f0eca9736d0808015cdb0adc0423/okf/generated/progress.md#rzk-verification-evidence) documents a successful Rzk typecheck. Lean replay, the model assumptions and the full transfer are still marked unknown at that revision. [See the current evidence](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#rzk-verification-evidence).
 
 ## Other Projects
 
@@ -89,6 +91,8 @@ flowchart LR
 We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/workflows/parallel-workflow.md).
 
 [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [AI Agent Instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#agent-instructions)
+
+When citing a formalization, include the source reference, declaration name and exact repository revision. See [citation and licensing](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#citation--licensing).
 
 ## Co-founders
 
