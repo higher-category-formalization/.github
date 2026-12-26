@@ -31,7 +31,7 @@ The **Checks** column links to the evidence for each claim. A dash means the fie
 - **Independent** links to a separate review or reproduction, which may use AI.
 - **Human** means a reader compared the report with the cited edition. Readers can choose to appear under **Checked by**.
 
-Readers have checked **32 of 152 HTT reports** against the source (32 supported). These selected checks cannot establish an overall accuracy rate.
+Readers have checked **34 of 152 HTT reports** against the source (34 supported). These selected checks cannot establish an overall accuracy rate.
 
 [Check an HTT passage](REVIEW.md) · [Review pilot](audit/README.md) · [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
 
