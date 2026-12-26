@@ -4,6 +4,7 @@ set -euo pipefail
 case "$1" in
   books) branch=hcf-live-books ;;
   queues) branch=hcf-live-queues ;;
+  reliability) branch=hcf-live-reliability ;;
   *) echo 'Unknown report' >&2; exit 1 ;;
 esac
 ref="refs/heads/$branch"

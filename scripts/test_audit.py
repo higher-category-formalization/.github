@@ -1,3 +1,4 @@
+import csv
 import unittest
 
 import audit as a
@@ -11,6 +12,17 @@ class PilotTest(unittest.TestCase):
         self.assertEqual(len(set(chosen)), 20)
         with self.assertRaises(ValueError):
             a.draw("Findings", keys[:-1] + [keys[0]])
+
+    def test_book_prompts_follow_the_frozen_draw(self):
+        with (a.ROOT / "sample.csv").open(encoding="utf-8", newline="") as f:
+            sample = [r for r in csv.DictReader(f) if r["track"] == "Book"]
+        prompts = (a.ROOT / "BOOK.md").read_text(encoding="utf-8").split("<details>")[1:]
+        self.assertEqual(len(prompts), len(sample))
+        for row, prompt in zip(sample, prompts):
+            line, kind, _, page = row["locator"].split()
+            self.assertIn(f"{kind} {row['id']} · IAS p. {page} ·", prompt)
+            self.assertIn(f"{a.LEDGER_URL}?plain=1#L{line})", prompt)
+            self.assertIn(".lean#L", prompt)
 
     def test_render_and_prior(self):
         sample = (a.ROOT / "sample.csv").read_text()

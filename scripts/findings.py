@@ -8,6 +8,7 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlencode
 
+import finding_candidates
 import source_reports
 
 ORG = "higher-category-formalization"
@@ -38,17 +39,18 @@ TOPICS = {
 }
 
 
-def search(query):
+def search(query, *, merged=False):
     """Fail closed on partial results, including GitHub's 1,000-result cap."""
     found = {}
+    kind = "is:pr is:merged" if merged else "is:issue"
     for page in range(1, 11):
-        params = urlencode(dict(q=f"org:{ORG} is:public is:issue {query}",
+        params = urlencode(dict(q=f"org:{ORG} is:public {kind} {query}",
                                 sort="created", order="asc", per_page=100, page=page))
         data = json.loads(subprocess.check_output(["gh", "api", "search/issues?" + params]))
         if data["incomplete_results"] or data["total_count"] > 1000:
             raise RuntimeError(f"Incomplete GitHub search for {query}")
         for item in data["items"]:
-            if "pull_request" in item:
+            if ("pull_request" in item) != merged:
                 continue
             prefix = f"https://api.github.com/repos/{ORG}/"
             repo = item["repository_url"].removeprefix(prefix)
@@ -65,6 +67,8 @@ def search(query):
 
 def collect():
     records = search('label:"source:erratum"')
+    records.update(search('label:"finding"'))
+    records.update(search('in:title "finding"'))
     for words in TOPICS.values():
         records.update(search("in:title " + " OR ".join(f'"{w}"' for w in words)))
     return records
@@ -75,6 +79,8 @@ def topic(repo, item):
     labels = {label["name"].lower() for label in item["labels"]}
     category = next((name for name, words in TOPICS.items()
                      if any(word in title for word in words)), None)
+    if "finding" in labels or source_reports.FINDING.search(title):
+        return "Finding"
     if category is None and "source:erratum" not in labels:
         return None  # GitHub search can also return approximate matches.
     if category == "Counterexample" and (
@@ -290,6 +296,8 @@ def destination(report, repo=HUB):
     if report.slug in BOOKS.values():
         return book_path(report.ref)
     if report.slug == "papers":
+        if report.location.startswith("HA · "):
+            return ("Jacob Lurie — Higher Algebra",)
         return (report.location.split(" · ", 1)[0],)
     # Issues opened on the Hub need not specify the target repository.
     return ("Hub reports" if repo == HUB else repo,)
@@ -304,7 +312,7 @@ def catalog(guide, records):
         repo, number = key
         if key in listed or key in TRANSCRIPT_ONLY or not topic(repo, item):
             continue
-        slug, report = source_reports.extract(item)
+        slug, report = source_reports.extract(item, repo)
         url = f"https://github.com/{ORG}/{repo}/issues/{number}"
         path = destination(report, repo) if report else ()
         # Do not invent a title or assign a section absent from the cited edition.
@@ -350,9 +358,14 @@ def ordered_groups(slug, groups):
     return {path: groups[path] for path in sorted(groups, key=section_order)}
 
 
-def render_pages(text, entries, pending):
+def render_pages(text, entries, pending, candidates=()):
     """Project the shared catalog into one Markdown file per reading route."""
     headings = book_headings(entries)
+    suggestions = {}
+    for slug, line in candidates:
+        if slug not in SOURCES and slug not in IMPLEMENTATIONS:
+            raise ValueError("Unknown destination")
+        suggestions.setdefault(slug, []).append(line)
     pages = {slug: {} for slug in (*SOURCES, *IMPLEMENTATIONS)}
     for entry in sorted(entries, key=passage_order):
         depth = 2 if entry.slug in BOOKS.values() else 1
@@ -371,7 +384,8 @@ def render_pages(text, entries, pending):
         author, _, title = titles[slug].rpartition(" — ")
         count = sum(len(entries) for entries in groups.values())
         automatic = sum(e.automatic for reports in groups.values() for e in reports)
-        nav = ["[All findings](../FINDINGS.md)", "[Reading the checks](../FINDINGS.md#reading-the-checks)"]
+        nav = ["[All findings](../FINDINGS.md)", "[Reading the checks](../FINDINGS.md#reading-the-checks)",
+               "[How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check)"]
         byline = [author] if author else []
         if slug == "htt":
             byline.append("IAS edition of April 9, 2017 (printed page numbers)")
@@ -414,6 +428,13 @@ def render_pages(text, entries, pending):
                       "<summary>Show issues excluded from the report count</summary>", "",
                       "These issues need more context or cover several passages.", "",
                       *pending[slug], "", "</details>", ""]
+        if slug in suggestions:
+            lines += ["## Evidence awaiting review", "", "<details>",
+                      f"<summary>Review candidates ({len(suggestions[slug])}) · excluded from counts</summary>", "",
+                      "Ledger links flag missing passage numbers. Declaration names and merged PR titles "
+                      "are search results and can overlap existing reports. A merged PR may still await "
+                      "integration. No check or credit is inferred.", "",
+                      *suggestions[slug], "", "</details>", ""]
         body = "\n".join(lines)
         refs = [s for s in references if s.split(":", 1)[0] in body]
         if refs:
@@ -460,7 +481,8 @@ def overview(entries):
         "- **Machine** links to a formal check of a specific proof, counterexample or test case.",
         "- **Independent** links to a separate review or reproduction, which may use AI.",
         "- **Human** means a reader compared the report with the cited edition. "
-        "Readers can choose to appear under **Checked by**.", "",
+        "Readers can choose to appear under **Checked by**. "
+        "[How to record your check, with an optional AI template](REVIEW.md#ask-an-ai-to-record-your-check).", "",
         f"Readers have checked **{checked} of {total} HTT reports** against the source"
         + (f" ({results})" if results else "")
         + ". These selected checks cannot establish an overall accuracy rate.", "",
@@ -540,7 +562,8 @@ if __name__ == "__main__":
     guide = GUIDE.read_text(encoding="utf-8")
     records = collect()
     entries, pending = catalog(guide, records)
-    pages = render_pages(guide, entries, pending)
+    leads = finding_candidates.candidates(entries, guide, search)
+    pages = render_pages(guide, entries, pending, leads)
     index = overview(entries)
     issues = render_issues(records, entries)
     for slug, page in pages.items():
