@@ -1,6 +1,8 @@
 # Interactive HTT progress
 
-[Download the reader (ZIP)](https://github.com/higher-category-formalization/.github/raw/refs/heads/main/docs/HTT-Progress.zip), extract it and open `HTT-Progress.html` in a current browser with an internet connection. You can keep the same file as the book progresses.
+**[Open the interactive table](https://higher-category-formalization.github.io/.github/)** in your browser.
+
+For a local copy, [download the reader (ZIP)](https://github.com/higher-category-formalization/.github/raw/refs/heads/main/docs/HTT-Progress.zip), extract it and open `HTT-Progress.html` in a current browser with an internet connection. You can keep the same file as the book progresses.
 
 Choose a chapter or filter by entry type, status or change since [24 December 2026](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv). Search by reference prefix, Lean declaration or note. Expand a row for the evidence and links to both ledger revisions.
 
