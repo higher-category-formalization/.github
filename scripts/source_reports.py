@@ -44,11 +44,19 @@ BOOK_NAMES = {
     "cisinski": r"Cisinski|Higher Categories and Homotopical Algebra",
     "synthetic-category-theory": r"CCW|Synthetic Category Theory|Cisinski[ ,–—-]+Cnossen[, &–—-]+(?:and )?Walde",
 }
+FINDING = re.compile(r"^\[(?:(?:implementation|formalization) )?finding\]", re.I)
+HA = re.compile(r"\b(?:Higher Algebra|HA)\b", re.I)
+REPOSITORY = {
+    "higher-topos-theory": "lean-htt",
+    "lean-formalizations": "lean-shared",
+    "rzk-shott": "rzk-mrsk",
+    "rzk-formalizations": "rzk-mrsk",
+}
 IMPLEMENTATION = {
     "lean-htt": r"Lean \(HTT Book\)|Lean HTT|HTT Book",
     "lean-shared": r"Lean \(Shared library\)|Lean shared|lean-formalizations",
-    "lean-rzk-bridge": r"Lean[-– ]Rzk bridge|Rzk[-– ]Lean bridge",
-    "rzk-mrsk": r"Rzk|mRsk|rzk-shott",
+    "lean-rzk-bridge": r"(?:Lean[-–— /↔]+Rzk|Rzk[-–— /↔]+Lean) bridge|rzk-lean-core/Bridge",
+    "rzk-mrsk": r"Rzk|mRsk|mRzk|rzk-shott|rzk-formalizations",
 }
 ARXIV = re.compile(r"\barXiv:\s*(\d{4}\.\d{4,5}v\d+)\b", re.I)
 REF = re.compile(r"(?<![\w.])([A-F1-9]\d?(?:\.\d{1,3}){1,3}(?:\.[ivxlcdm]+)?)"
@@ -105,6 +113,8 @@ def identify(title, source):
     for slug, pattern in BOOK_NAMES.items():
         if re.search(rf"\b(?:{pattern})\b", text, re.I):
             books.add(slug)
+    if HA.search(text):
+        return None if books or ARXIV.search(text) else "papers"
     if len(books) == 1:
         return books.pop()
     if not books and ARXIV.search(text):
@@ -298,16 +308,39 @@ class Report:
     text: str
 
 
-def extract(item):
+def implementation(title, body, repo):
+    """Require an unambiguous destination for a report about code."""
+    target = field(body, "Implementation")
+    text = target or title
+    if target in REPOSITORY:
+        return REPOSITORY[target]
+    # The core repository also hosts checker work. Its name alone is ambiguous.
+    text = re.sub(r"\brzk-lean-core\b(?!/Bridge)", "", text, flags=re.I)
+    matches = set()
+    for slug, pattern in IMPLEMENTATION.items():
+        text, count = re.subn(rf"\b(?:{pattern})(?!\w)", "", text, flags=re.I)
+        if count:
+            matches.add(slug)
+    if not matches and not target:
+        return REPOSITORY.get(repo)
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
+def extract(item, repo=None):
     """Return the destination and, only for sufficiently sourced issues, a row."""
     title = plain(item["title"])
     body = plain(item.get("body") or "")
     reference = source_text(body)
+    code = field(body, "Code|Declaration")
     slug = identify(title, reference)
+    if code and (field(body, "Implementation") or FINDING.search(title)
+                 or slug is None or slug in IMPLEMENTATION):
+        slug = implementation(title, body, repo)
     labels = {label["name"].lower() for label in item["labels"]}
     tagged = re.search(r"\bsource (?:errat(?:um|a)|correction|clarification|scope)\b", title, re.I)
     trusted = item.get("author_association") in ("MEMBER", "OWNER", "COLLABORATOR")
-    if (not slug or ("source:erratum" not in labels and not (trusted and tagged))
+    eligible = labels & {"finding", "source:erratum"} or (trusted and (tagged or FINDING.search(title)))
+    if (not slug or not eligible
             or item.get("state_reason") in ("not_planned", "duplicate")
             or labels & {"duplicate", "invalid", "wontfix"}
             or re.search(r"^\[Lane [A-Z]\b", title, re.I)):
@@ -316,7 +349,6 @@ def extract(item):
     if not text:
         return slug, None
     if slug in IMPLEMENTATION:
-        code = field(body, "Code|Declaration")
         if not re.fullmatch(r"[\w./'-]{2,120}", code):
             return slug, None
         return slug, Report(slug, code, literal(code), text)
@@ -334,6 +366,12 @@ def extract(item):
         clause = re.search(rf"(?<![\w.]){re.escape(first)}(\((?:[a-z]|[ivx]+|\d{{1,3}})\))", title)
         if clause:
             display += clause[1]
+    if slug == "papers" and HA.search(title + " " + reference):
+        # HA has a catalog, not a page ledger. Require an explicit source page.
+        label = page_label(slug, first, last, reference, body, title)
+        if not label or len(first.split(".")) != 4:
+            return slug, None
+        return slug, Report(slug, first, f"HA · {display}<br>{label}", text)
     if slug == "papers":
         ids = set(ARXIV.findall(title + " " + reference))
         # Papers cite article pages, including 'arXiv:...vN, pp. 40–41'.

@@ -65,6 +65,8 @@ def search(query):
 
 def collect():
     records = search('label:"source:erratum"')
+    records.update(search('label:"finding"'))
+    records.update(search('in:title "finding"'))
     for words in TOPICS.values():
         records.update(search("in:title " + " OR ".join(f'"{w}"' for w in words)))
     return records
@@ -75,6 +77,8 @@ def topic(repo, item):
     labels = {label["name"].lower() for label in item["labels"]}
     category = next((name for name, words in TOPICS.items()
                      if any(word in title for word in words)), None)
+    if "finding" in labels or source_reports.FINDING.search(title):
+        return "Finding"
     if category is None and "source:erratum" not in labels:
         return None  # GitHub search can also return approximate matches.
     if category == "Counterexample" and (
@@ -290,6 +294,8 @@ def destination(report, repo=HUB):
     if report.slug in BOOKS.values():
         return book_path(report.ref)
     if report.slug == "papers":
+        if report.location.startswith("HA · "):
+            return ("Jacob Lurie — Higher Algebra",)
         return (report.location.split(" · ", 1)[0],)
     # Issues opened on the Hub need not specify the target repository.
     return ("Hub reports" if repo == HUB else repo,)
@@ -304,7 +310,7 @@ def catalog(guide, records):
         repo, number = key
         if key in listed or key in TRANSCRIPT_ONLY or not topic(repo, item):
             continue
-        slug, report = source_reports.extract(item)
+        slug, report = source_reports.extract(item, repo)
         url = f"https://github.com/{ORG}/{repo}/issues/{number}"
         path = destination(report, repo) if report else ()
         # Do not invent a title or assign a section absent from the cited edition.
