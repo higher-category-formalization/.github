@@ -4,6 +4,8 @@
 
 This snapshot covers the HTT Book, a proposed revision of the Findings guide and the initial review samples. The three have different denominators. The linked revisions make this report reproducible as the live pages change.
 
+[What changed between 24 and 26 December?](CHANGES.md) Compare the Book ledgers entry by entry, including new counterexamples and revised evidence at unchanged status.
+
 ## What has been checked?
 
 | Question | Evidence at the stated revision | Limit |
