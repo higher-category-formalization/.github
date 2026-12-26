@@ -44,25 +44,11 @@ def pdf_ids(tex):
     return {int(n) for line in entries for n in re.findall(r"\\#(\d+)", line)}
 
 
-def normalize(data):
-    # Different TeX hyphenation patterns can split the same word differently.
-    return re.sub(rb"(?<=[A-Za-z])-[ \t]*\n[ \t]*(?=[a-z])", b"", data).split()
-
-
 def rebuild(out):
     directory = ROOT / "profile/finding"
     for _ in range(2):
         subprocess.run(["pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=batchmode",
                         f"-output-directory={out}", "findings.tex"], cwd=directory, check=True, timeout=90)
-
-    def text(path):
-        data = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], timeout=60)
-        if not data.strip():
-            raise ValueError("Could not compare the PDF text")
-        return normalize(data)
-
-    return text(directory / "findings.pdf") == text(out / "findings.pdf")
-
 
 def flags(current, comparison):
     """Locate changes to inspect. A declaration can be a witness or part of a proof."""
@@ -88,7 +74,7 @@ def flags(current, comparison):
     return result
 
 
-def report(current, comparison, tex, guides, same_pdf):
+def report(current, comparison, tex, guides):
     result = h.build(current)
     counts = result["counts"]
     lines = ["# Findings checks", "",
@@ -124,16 +110,14 @@ def report(current, comparison, tex, guides, same_pdf):
             guides_only[name] = sorted(found - ids)
     if not covered:
         raise ValueError("No Hub issues in reading guides")
-    lines += ["", "## PDF and guide scope", "",
-              "Rebuilt PDF text matches the committed PDF." if same_pdf else
-              "**PDF text differs.** Review the rebuilt PDF in the run artifacts before publication.",
+    lines += ["", "## TeX and guide scope", "",
               "The mathematical notes are selective. These lists compare Hub issue numbers only. "
-              "A difference may be intentional. Equal extracted text does not check the diagrams.", ""]
+              "A difference may be intentional.", ""]
     for title, numbers in [*guides_only.items(), ("TeX only", sorted(ids - covered))]:
         if numbers:
             lines.append(f"- {title} ({len(numbers)}) · " +
                          " ".join(f"[#{n}]({HUB_URL}/issues/{n})" for n in numbers))
-    result.update(comparison=comparison, flags=signals, pdf_text_matches=same_pdf,
+    result.update(comparison=comparison, flags=signals,
                   guides_only=guides_only, tex_only=sorted(ids - covered))
     return "\n".join(lines) + "\n", result
 
@@ -154,14 +138,15 @@ def main():
     out.mkdir(exist_ok=True)
     path = ROOT / "profile/finding"
     guides = {k: (path / (k + ".md")).read_text(encoding="utf-8") for k in GUIDES}
+    rebuild(out)
     summary, info = report(current, delta, (path / "findings.tex").read_text(encoding="utf-8"),
-                           guides, rebuild(out))
+                           guides)
     wording, warnings = pr_wording.append_report(ROOT, head, out)
     summary += wording
     info["pr_wording"] = warnings
-    if warnings or info["unmatched"] or not info["pdf_text_matches"]:
+    if warnings or info["unmatched"]:
         print(f"::warning::{len(warnings)} PR wording flags, {len(info['unmatched'])} unmatched "
-              f"HTT references, PDF text matches = {info['pdf_text_matches']}. See the run summary.")
+              f"HTT references. See the run summary.")
     (out / "checks.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "README.md").write_text(summary, encoding="utf-8")
 

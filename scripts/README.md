@@ -89,9 +89,9 @@ Empty, partial or truncated searches and failed ledger downloads abort publicati
 
 The [editorial check](https://github.com/higher-category-formalization/.github/actions/workflows/findings-checks.yml) runs every twelve hours and on manual dispatch. Open a run summary for suggested rechecks. Download the artifact for the detailed JSON and rebuilt PDF. These outputs never overwrite the published notes or award verification credit.
 
-Run `python3 -B scripts/findings_sync.py` in a full profile checkout with an authenticated GitHub CLI, Git, pdfLaTeX, tikz-cd and pdftotext. The script fetches two exact Book commits as data in a temporary bare repository and writes to `report/`. It compares the two most recent Hub mounts and the current HTT guide with its previous version. The comparison windows are independent. It checks explicit Lean paths in notes, not transitive dependencies. A listed declaration can cover only a witness. Read the corresponding source and report before editing.
+Run `python3 -B scripts/findings_sync.py` in a full profile checkout with an authenticated GitHub CLI, Git, pdfLaTeX and tikz-cd. The script fetches two exact Book commits as data in a temporary bare repository and writes to `report/`. It compares the two most recent Hub mounts and the current HTT guide with its previous version. The comparison windows are independent. It checks explicit Lean paths in notes, not transitive dependencies. A listed declaration can cover only a witness. Read the corresponding source and report before editing.
 
-The TeX check compares Hub issue numbers across the nine reading guides with the selective mathematical notes. It also compares extracted PDF text after whitespace and line-break normalization. Diagrams, wording and scope still require editorial review.
+The TeX check compares Hub issue numbers across the nine reading guides with the selective mathematical notes. The rebuilt PDF is available in the artifact for optional inspection.
 
 The same run checks present-tense PR descriptions against GitHub. It scans linked HCF PRs in the editorial source across all guides and references such as `Open Book PRs 12 and 13` in TeX, including line wraps. It reports merged and closed-without-merge references separately. A wording flag is a request to read the surrounding text. It does not verify mounting or detect arbitrary paraphrases.
 

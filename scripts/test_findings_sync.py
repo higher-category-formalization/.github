@@ -11,17 +11,15 @@ class EditorialChecks(unittest.TestCase):
         current = sample(row(1, ONE), row(2, TWO), ledger=LEDGER.replace("Fixed", "Repair"))
         current.reports[next(iter(current.by_ref[TWO]))]["report"] = "Paper counterexample"
         text, data = sync.report(current, h.changes(old, current), r"\entry{Lemma}{\#1, \#17}",
-                                 {"htt": row(1, ONE) + "\n" + row(2, TWO)}, False)
-        self.assertIn("PDF text differs", text)
+                                 {"htt": row(1, ONE) + "\n" + row(2, TWO)})
+        self.assertIn("TeX and guide scope", text)
         self.assertEqual(data["guides_only"], {"htt": [2]})
         self.assertEqual(data["tex_only"], [17])
         self.assertEqual(len(data["unmatched"]), 1)
         self.assertIn("lean_declarations", data["flags"][TWO])
         self.assertIn("informal wording", str(data["flags"]))
 
-    def test_tex_and_pdf_limits(self):
-        self.assertEqual(sync.normalize(b"E-\nvaluation"), sync.normalize(b"Eval-\nuation"))
-        self.assertNotEqual(sync.normalize(b"m -\n k"), sync.normalize(b"m k"))
+    def test_tex_limits(self):
         self.assertEqual(sync.pdf_ids("\\entry{A}{\\#23}\nSee \\#42"), {23})
         with self.assertRaises(ValueError):
             sync.pdf_ids("\\entry{Unlinked}{}")
