@@ -96,11 +96,13 @@ def render(sample_text, review_text, prior_text):
     prior = reviews(prior_text, sample)
     lines = [
         "# HTT audit dashboard", "",
-        "[How to review a passage](METHOD.md) · [Sample](sample.csv) · [New reviews](reviews.csv) · "
-        "[Prior evidence](prior.csv) · [Findings](../FINDINGS.md)", "",
+        "[Choose an HTT passage](../REVIEW.md#choose-a-passage) · [Method](METHOD.md) · [Sample](sample.csv) · [New reviews](reviews.csv) · "
+        "[Prior evidence](prior.csv) · [HTT guide](../finding/htt.md)", "",
         "The **Book** sample asks whether the Lean declarations capture the cited passage. "
         "The **Findings** sample asks whether the source supports a reported discrepancy. "
-        "Each row needs a fresh human reading for this pilot. Earlier checks are shown separately.", "",
+        "Each row needs a fresh human reading for this pilot. Earlier checks are shown separately. "
+        "The eligible counts refer to the [fixed editions used for sampling](METHOD.md#reproduce-the-draw). "
+        "Later additions to the ledger and reading guide do not change the sample.", "",
         "| Sample | Eligible | Selected | New readings | Pending | Prior records |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]

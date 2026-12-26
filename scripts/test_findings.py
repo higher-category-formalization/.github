@@ -43,6 +43,71 @@ class IndexTests(unittest.TestCase):
             self.assertIn(f"[{check}](", line)
         self.assertTrue(all(s.endswith("| — | — |") for s in result.splitlines() if s.startswith("| [other ")))
 
+    def test_guides_preserve_all_issue_and_credit_cells(self):
+        guide = f.GUIDE.read_text(encoding="utf-8")
+        pages = f.render_pages(guide)
+        self.assertEqual(set(pages), {*f.SOURCES, *f.IMPLEMENTATIONS})
+
+        def reports(text):
+            rows = (s.strip("| ").split(" | ") for s in text.splitlines() if s.startswith("| [#"))
+            return sorted((cells[0], cells[-2], cells[-1]) for cells in rows)
+        self.assertEqual(reports(guide), reports("\n".join(pages.values())))
+        for page in pages.values():
+            self.assertIn("#reading-the-checks", page)
+            self.assertTrue(all(s.count("|") == 6 for s in page.splitlines() if s.startswith("|")))
+        self.assertIn("[#1421]", pages["papers"])
+        self.assertIn("[#1535]", pages["synthetic-category-theory"])
+        self.assertIn("[#1908]", pages["cisinski"])
+        self.assertIn("[#4215]", pages["riehl-verity"])
+        self.assertIn("](lean-htt.md)", pages["htt"])
+        self.assertIn("](htt.md#section-21)", pages["lean-htt"])
+        self.assertIn("## Code references", pages["rzk-mrsk"])
+        self.assertIn("[huber-valuation]:", pages["htt"])
+
+    def test_search_links_to_source_and_implementation_pages(self):
+        numbers = [355, 4220, 4175, 1535, 1421, 722, 625, 689, 3738]
+        result = f.render({(f.HUB, n): item("Test", n) for n in numbers})
+        for slug in (*f.SOURCES, *f.IMPLEMENTATIONS):
+            self.assertIn(f"](finding/{slug}.md)", result)
+        for n in numbers:
+            self.assertEqual(result.count(f"[Hub #{n}]"), 1)
+        self.assertIn("Def. A.6.1(i)<br>2022-12-17 · p. 408", result)
+        self.assertIn("Prop. 3.4.5<br>2026-07-30 · p. 99", result)
+        for page in ("lean-htt", "lean-shared", "rzk-mrsk"):
+            self.assertIn(f"](finding/{page}.md#code-references)", result)
+        self.assertEqual(result.count("<details>"), len(numbers))
+        self.assertEqual(result.count("</details>"), len(numbers))
+
+    def test_new_matches_are_visible_and_do_not_receive_credit(self):
+        result = f.render({(f.HUB, 355): item("Test", 355),
+                           ("other", 355): item("[RV] New claim | </details>", 355)})
+        front = result.split("<details>", 1)[0]
+        self.assertIn("[RV] New claim ｜ ＜/details＞", front)
+        self.assertIn("| — | — |", front)
+        self.assertNotIn("[Human · ", front)
+
+    def test_search_hints_do_not_mix_works_or_duplicate_a_guide_entry(self):
+        data = {(f.HUB, 9001): item("[Source erratum] Cisinski 7.4.7: check", 9001),
+                (f.HUB, 9002): item("[RV] check | </details>", 9002),
+                (f.HUB, 9003): item("Cisinski, Cnossen and Walde", 9003),
+                (f.HUB, 4220): item("[RV] already included", 4220)}
+        guide = f.GUIDE.read_text(encoding="utf-8")
+        pages = f.render_pages(guide, data)
+        self.assertIn("Hub #9001", pages["cisinski"])
+        self.assertIn("check ｜ ＜/details＞", pages["riehl-verity"])
+        self.assertNotIn("Hub #9003", pages["cisinski"])
+        self.assertNotIn("already included", pages["riehl-verity"])
+        self.assertEqual(pages, f.render_pages(guide, dict(reversed(list(data.items())))))
+
+    def test_cross_page_duplicates_and_mislabelled_links_fail(self):
+        issue = f"[#8](https://github.com/{f.ORG}/{f.HUB}/issues/8)"
+        first = "## Source texts\n### First paper\n"
+        row = f"| {issue} | Edition | Test | 1 | Note | — | — |"
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            list(f.guide_rows(first + row + "\n### Second paper\n" + row))
+        with self.assertRaisesRegex(ValueError, "Invalid"):
+            list(f.guide_rows(first + row.replace("#8", "#9")))
+
     def test_only_documented_human_outcomes_count(self):
         self.assertIsNone(f.human_outcome("[Independent](https://example.org/review)", "—"))
         for outcome in f.OUTCOMES:

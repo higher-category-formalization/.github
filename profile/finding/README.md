@@ -4,7 +4,7 @@
 > Neither inclusion nor issue closure establishes that a correction has been accepted.
 > A Lean check is evidence for the exact test or counterexample it verifies.
 
-[Source texts](#source-texts) · [Formalization and implementation](#formalization-and-implementation) · [Unclassified](#unclassified) · [Mathematical notes (PDF)](findings.pdf) · [Automatic issue index](../FINDINGS.md)
+[Browse separate pages](../FINDINGS.md#reading-guides) · [Source texts](#source-texts) · [Formalization and implementation](#formalization-and-implementation) · [Unclassified](#unclassified) · [Mathematical notes (PDF)](findings.pdf) · [Automatic issue index](../FINDINGS.md)
 
 This reading guide groups reports by the passage or code they concern. A problem in a proof can leave the theorem intact. Some implementation tasks illustrate a limitation the author already describes. Follow the issue number for the argument or to suggest a correction. This guide can include relevant passages documented in implementation issues that do not match the automatic title and label rules.
 

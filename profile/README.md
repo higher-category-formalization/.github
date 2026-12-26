@@ -21,11 +21,13 @@ The graph tracks numbered entries in the book. The two curves distinguish result
 
 ## Findings
 
-[**HTT audit dashboard**](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) tracks two samples for human review, one on the fidelity of Lean statements and one on the evidence for reported discrepancies.
+[**Findings from Formalization**](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md) collects preliminary reports about the literature and proof checkers. Follow the issue links for the arguments and any recorded checks.
 
-Formalization can reveal missing hypotheses, ambiguities and possible errors in the mathematical literature. We also record unexpected behavior in proof checkers. These reports are preliminary. If you have checked a passage, please share the edition, page number and your observations on the linked issue.
+- **Books** · [HTT](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/htt.md) · [Riehl–Verity](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/riehl-verity.md) · [Cisinski](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/cisinski.md) · [Synthetic Category Theory](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/synthetic-category-theory.md)
+- **[Papers](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/papers.md)** · [Mathematical notes (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf) · [Combined guide](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/README.md)
+- **Implementation** · [Lean (HTT)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/lean-htt.md) · [Lean (shared)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/lean-shared.md) · [Rzk and mRsk](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/rzk-mrsk.md) · [Lean–Rzk bridge](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/lean-rzk-bridge.md)
 
-**[Findings from Formalization](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md)** · [Notes on Proposed Errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
+[Check one HTT passage](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) or follow the [human review pilot](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md). A source check requires no Lean experience.
 
 ## Research Overview
 
@@ -86,7 +88,7 @@ flowchart LR
 
 [**Help verify Higher Topos Theory**](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · Pick one passage by topic, check it against the source and share your reasoning. No Lean experience is required for a source check.
 
-We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/parallel-workflow.md).
+We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/workflows/parallel-workflow.md).
 
 [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [AI Agent Instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#agent-instructions)
 

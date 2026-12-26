@@ -27,17 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - run: python3 -m unittest discover -s scripts
-      - name: Generate the public issue list
+      - name: Generate the public issue list and reading guides
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/findings.py
-      - name: Publish only the generated page
+      - name: Publish only generated pages
         run: |
-          git add -- profile/FINDINGS.md
+          pages=(profile/FINDINGS.md profile/finding/{htt,riehl-verity,cisinski,synthetic-category-theory,papers,lean-htt,lean-shared,rzk-mrsk,lean-rzk-bridge}.md)
+          git add -- "${pages[@]}"
           git diff --cached --check
-          if git diff --cached --quiet -- profile/FINDINGS.md; then
+          if git diff --cached --quiet -- "${pages[@]}"; then
             echo "No changes."
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public findings index' -- profile/FINDINGS.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public findings index and reading guides' -- "${pages[@]}"
           git push origin HEAD:refs/heads/main
