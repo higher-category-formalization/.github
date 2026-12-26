@@ -318,7 +318,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #3854](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3854)<br>Source correction | Rem. 7.2.4.11<br>IAS p. 744 | `Split at the connectivity k, not the dimension n, in the proof of Remark 7.2.4.11` | — | — |
 | [Hub #3013](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3013)<br>Source correction | Lemma 7.2.4.12<br>IAS pp. 744–745 | `HTT Lemma 7.2.4.12 Heyting dimension bound should be ＜ m - k instead of ＜ m - 1 - k` | — | — |
 | [Hub #3857](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3857)<br>Source correction | Thm. 7.2.4.14 (proof)<br>IAS p. 747 | `The final gluing step must retain the whole prescribed open U` | — | — |
-| [Hub #3856](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3856)<br>Source correction | Cor. 7.2.4.15<br>IAS p. 747 | `Direct image along a merely continuous map need not preserve strong 0-connectivity` | — | — |
+| [Hub #3856](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3856)<br>Source correction | Cor. 7.2.4.15<br>IAS p. 747 | `Direct image along a merely continuous map need not preserve strong 0-connectivity` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/blob/49aa15618acb953ee3f1f2df92f300e5260f7d8f/HigherToposTheory/Chapter7/HeytingPushforwardCounterexample.lean#L3822)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/2124#issuecomment-8076223074) | — |
 
 <a id="section-73"></a>
 
