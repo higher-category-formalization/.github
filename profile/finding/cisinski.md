@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/cisinski.csv)
 
-Denis-Charles Cisinski · Printed pages, with edition dates where available · 22 preliminary reports (13 automatic)
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 25 preliminary reports (16 automatic)
 
 - [Chapter 2 — Basic homotopical algebra](#chapter-2)
 - [Chapter 3 — The homotopy theory of ∞-categories](#chapter-3)
@@ -197,6 +197,23 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>*Auto* | 7.7.10<br>p. 399 | The construction of W&#95;S intersects classes W containing S which make the same category homotopy cocomplete, but omits the requirement that W contain the original weak equivalences of C. | — | — |
+
+<a id="section-78"></a>
+
+### Section 7.8 — The homotopy hypothesis
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4298)<br>*Auto* | 7.8.5<br>p. 402 | Two displayed opposites appear on the wrong side of the construction. | — | — |
+| [#4297](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4297)<br>*Auto* | 7.8.8<br>p. 404 | ρ, not j, inverts weak equivalences. | — | — |
+
+<a id="section-79"></a>
+
+### Section 7.9 — Homotopy limits as limits
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4294](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4294)<br>*Auto* | 7.9.8<br>pp. 409–411 | Localization does not change C or its diagram category. | — | — |
 
 ## Issues awaiting classification
 

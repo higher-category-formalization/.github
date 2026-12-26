@@ -8,6 +8,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #4308](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4308) | Counterexample | `[Lane B / HTT Book] Formalize the square-zero reverse-transfer counterexample for the domain of A.3.2.21` | — | — |
+| [Hub #4295](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4295) | Source correction | `[Source erratum] Riehl–Verity C.5.15: variance in the coend coequalizer` | — | — |
 | [Hub #4282](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4282) | Source correction | `[Source errata] Cisinski 2.4.32, 4.3.11 and 4.3.15: three local proof corrections` | — | — |
 
 ## Source texts
@@ -416,6 +418,15 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 #### Appendix C — Abstract Homotopy Theory
 
+<a id="section-c3"></a>
+
+##### Section C.3 — Model Categories and Quillen Functors
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4303](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4303)<br>*Auto*<br>Source correction | C.3.16<br>pp. 463–464 | `Riehl–Verity C.3.16: change of enrichment requires preservation of the weak unit replacement` | — | — |
+| [Hub #4296](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4296)<br>*Auto*<br>Source correction | C.3.iv(ii)<br>p. 465 | `Riehl–Verity C.3.iv(ii): the all-weak-equivalences model on Set does not enrich every model category` | — | — |
+
 <a id="section-c4"></a>
 
 ##### Section C.4 — Reedy Categories as Cell Complexes
@@ -423,6 +434,14 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4219](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4219)<br>Source correction | Def. C.4.1(i)<br>2022-12-17 · p. 466 | `Definition C.4.1(i): codomain in the degree-decreasing condition` | — | — |
+
+<a id="section-c5"></a>
+
+##### Section C.5 — The Reedy Model Structure
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4305](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4305)<br>*Auto*<br>Source correction | C.5.19<br>pp. 479–480 | `Riehl–Verity C.5.19: vertex retractions and the first latching pullback` | — | — |
 
 <a id="appendix-d"></a>
 
@@ -460,6 +479,14 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4264](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4264)<br>Source correction | Ex. F.1.i<br>2022-12-17 · p. 553 | `Riehl–Verity Exercise F.1.i: strict lower-right triangle requires an isofibration` | — | — |
+
+<a id="section-f5"></a>
+
+##### Section F.5 — Adjunctions
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291)<br>*Auto*<br>Source correction | F.5.5<br>pp. 566–567 | `Riehl–Verity F.5.5: the canonical mapping cylinder comparison need not be inner anodyne` | — | — |
 
 </details>
 
@@ -653,6 +680,23 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>*Auto*<br>Source correction | 7.7.10<br>p. 399 | `Cisinski 7.7.10: saturation must contain the original weak equivalences` | — | — |
+
+<a id="section-78"></a>
+
+##### Section 7.8 — The homotopy hypothesis
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4298)<br>*Auto*<br>Source correction | 7.8.5<br>p. 402 | `Cisinski 7.8.5: variance of the nerve comparison and category-of-elements colimit` | — | — |
+| [Hub #4297](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4297)<br>*Auto*<br>Source correction | 7.8.8<br>p. 404 | `Cisinski 7.8.8: ρ, not j, inverts weak equivalences` | — | — |
+
+<a id="section-79"></a>
+
+##### Section 7.9 — Homotopy limits as limits
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4294](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4294)<br>*Auto*<br>Source correction | 7.9.8<br>pp. 409–411 | `Cisinski 7.9.8: localized free-diagram generators are contravariant in I` | — | — |
 
 </details>
 

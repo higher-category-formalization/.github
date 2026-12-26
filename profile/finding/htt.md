@@ -399,4 +399,15 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 152 prelim
 | [#3407](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3407) | Prop. A.3.6.15<br>IAS pp. 902–903 | The proof lacks an off-diagonal map W(a) → Y(b); the theorem is distinct from the ill-typed construction. Separately the reduction to a simplicial model must transport the derived multiplication condition, not the printed strict-product condition; see [#3974](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3974). | — | — |
 | [#3069](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3069) | Lemma A.3.7.1<br>IAS p. 908 | In the proof use the second pushout A ⨿_{A′} Y, not A′ ⨿_A Y. The original legs are A′ → A and A′ → Y. | — | — |
 
+## Issues awaiting classification
+
+<details>
+<summary>Show issues excluded from the report count</summary>
+
+These issues need more context or cover several passages.
+
+- [Hub #4308](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4308) · `[Lane B / HTT Book] Formalize the square-zero reverse-transfer counterexample for the domain of A.3.2.21`
+
+</details>
+
 [huber-valuation]: https://math.stanford.edu/~conrad/Perfseminar/refs/Huberformalrigid.pdf#page=31

@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/rv.csv)
 
-Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 7 preliminary reports (1 automatic)
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 11 preliminary reports (5 automatic)
 
 - [Appendix A — Basic Concepts of Enriched Category Theory](#appendix-a)
 - [Appendix C — Abstract Homotopy Theory](#appendix-c)
@@ -35,6 +35,15 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 ## Appendix C — Abstract Homotopy Theory
 
+<a id="section-c3"></a>
+
+### Section C.3 — Model Categories and Quillen Functors
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4303](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4303)<br>*Auto* | C.3.16<br>pp. 463–464 | The hypothesis on the left Quillen functor between cartesian closed model categories requires preservation of finite products, but does not require that the cofibrant replacement of the source unit be sent to a weak equivalence to the target unit. | — | — |
+| [#4296](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4296)<br>*Auto* | C.3.iv(ii)<br>p. 465 | The source model on Set has all maps weak equivalences, monomorphisms cofibrations and epimorphisms fibrations. Part (ii) asserts that every model category is a Set-model category with this base model and the ordinary Set copower. | — | — |
+
 <a id="section-c4"></a>
 
 ### Section C.4 — Reedy Categories as Cell Complexes
@@ -42,6 +51,14 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4219](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4219) | Def. C.4.1(i)<br>2022-12-17 · p. 466 | For nonidentity inverse f:a→b the degree of the domain is greater than the degree of the codomain, not greater than itself. | — | — |
+
+<a id="section-c5"></a>
+
+### Section C.5 — The Reedy Model Structure
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4305](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4305)<br>*Auto* | C.5.19<br>pp. 479–480 | Two local proof statements need correction; the latching monomorphism result is unchanged. | — | — |
 
 <a id="appendix-d"></a>
 
@@ -79,3 +96,22 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4264](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4264) | Ex. F.1.i<br>2022-12-17 · p. 553 | A terminal-preserving map into a contractible Kan complex with a nondegenerate loop need not strictly lift that loop from a point. Require an isofibration for strict lifting, or permit natural isomorphism on the lower triangle while keeping the upper one strict. | — | — |
+
+<a id="section-f5"></a>
+
+### Section F.5 — Adjunctions
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291)<br>*Auto* | F.5.5<br>pp. 566–567 | the canonical mapping cylinder comparison need not be inner anodyne. | — | — |
+
+## Issues awaiting classification
+
+<details>
+<summary>Show issues excluded from the report count</summary>
+
+These issues need more context or cover several passages.
+
+- [Hub #4295](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4295) · `[Source erratum] Riehl–Verity C.5.15: variance in the coend coequalizer`
+
+</details>

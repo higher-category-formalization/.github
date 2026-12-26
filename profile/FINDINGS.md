@@ -7,8 +7,8 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 | Books and papers | Authors | Reports |
 | --- | --- | ---: |
 | [Higher Topos Theory](finding/htt.md) | Jacob Lurie | 152 |
-| [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 7 |
-| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 22 |
+| [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 11 |
+| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 25 |
 | [Synthetic Category Theory, Vol. I](finding/synthetic-category-theory.md) | Cisinski, Cnossen and Walde | 1 |
 | [Papers](finding/papers.md) | Various authors | 2 |
 
