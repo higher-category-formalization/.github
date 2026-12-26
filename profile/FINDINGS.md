@@ -29,7 +29,7 @@ The **Checks** column links to evidence for the specific claim reviewed. A dash 
 
 - **Machine** links to a formal check of a specific proof, counterexample or test case.
 - **Independent** links to a separate review or reproduction, which may use AI.
-- **Human** means a reader compared the report with the cited edition. Readers can choose to appear under **Checked by**.
+- **Human** means a reader compared the report with the cited edition. Readers can choose to appear under **Checked by**. [How to record your check, with an optional AI template](REVIEW.md#ask-an-ai-to-record-your-check).
 
 Readers have checked **34 of 157 HTT reports** against the source (34 supported). These selected checks cannot establish an overall accuracy rate.
 
