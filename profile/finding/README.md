@@ -1,6 +1,6 @@
 # Findings by source and implementation
 
-[Findings](../FINDINGS.md) · [日本語の案内](../FINDINGS.ja.md) · [Source texts](#source-texts) · [Implementation](#formalization-and-implementation) · [Mathematical notes (PDF)](findings.pdf)
+[Findings](../FINDINGS.md) · [Source texts](#source-texts) · [Implementation](#formalization-and-implementation) · [Mathematical notes (PDF)](findings.pdf)
 
 These reports are preliminary. A gap in a proof can leave the theorem intact. Some implementation examples illustrate a limitation the author already describes. Follow an issue number to read the argument or suggest a correction.
 

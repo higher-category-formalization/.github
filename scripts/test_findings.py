@@ -32,38 +32,31 @@ class IndexTests(unittest.TestCase):
         self.assertIn("Assumptions", result)
         self.assertTrue(all(line.count("|") == 6 for line in result.splitlines() if line.startswith("|")))
 
-    def test_both_overviews_lead_to_the_same_guides_and_counts(self):
+    def test_overview_links_to_each_guide_with_its_report_count(self):
         guide = f.GUIDE.read_text(encoding="utf-8")
-        en, ja = f.overview(guide), f.overview(guide, japanese=True)
-        self.assertIn("[日本語](FINDINGS.ja.md)", en)
-        self.assertIn("[English](FINDINGS.md)", ja)
-        self.assertIn("preliminary reports", en)
-        self.assertIn("調査段階の報告", ja)
-        self.assertIn("https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf", en)
+        page = f.overview(guide)
+        self.assertIn("preliminary reports", page)
+        self.assertIn("https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf", page)
         entries = list(f.guide_rows(guide))
         total = sum(e.slug == "htt" for e in entries)
         checked = sum(e.slug == "htt" and e.outcome is not None for e in entries)
-        self.assertIn(f"{checked} of {total} HTT reports", en)
-        self.assertIn(f"{total}件のうち{checked}件", ja)
-        for page in (en, ja):
-            self.assertNotIn("Automatic issue search", page)
-            self.assertNotIn("/issues/", page)
-            self.assertIn("(FINDINGS-ISSUES.md)", page.splitlines()[-1])
-            for slug in (*f.SOURCES, *f.IMPLEMENTATIONS):
-                rows = [r for r in page.splitlines() if f"](finding/{slug}.md)" in r]
-                self.assertEqual(len(rows), 1)
-                self.assertEqual(int(rows[0].split("|")[-2]), sum(e.slug == slug for e in entries))
+        self.assertIn(f"{checked} of {total} HTT reports", page)
+        self.assertNotIn("Automatic issue search", page)
+        self.assertNotIn("/issues/", page)
+        self.assertIn("(FINDINGS-ISSUES.md)", page.splitlines()[-1])
+        for slug in (*f.SOURCES, *f.IMPLEMENTATIONS):
+            rows = [r for r in page.splitlines() if f"](finding/{slug}.md)" in r]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(int(rows[0].split("|")[-2]), sum(e.slug == slug for e in entries))
 
-    def test_overviews_reflect_changes_to_outcomes_in_both_languages(self):
+    def test_overview_reflects_changes_to_human_outcomes(self):
         guide = f.GUIDE.read_text(encoding="utf-8")
         row = next(line for line in guide.splitlines() if "[Human · " in line and "IAS p" in line)
-        for outcome, translation in (("partial", "一部を支持"), ("disputed", "異議あり"),
-                                     ("inconclusive", "判断保留"), ("supported", "指摘を支持")):
+        for outcome in f.OUTCOMES:
             checks = row.split(" | ")[-2]
             changed = row.replace(checks, f"[Human · {outcome}](https://example.org/read)")
             text = "## Source texts\n### Jacob Lurie — Higher Topos Theory\n" + changed
             self.assertIn(f"1 {outcome}", f.overview(text))
-            self.assertIn(f"「{translation}」1件", f.overview(text, japanese=True))
 
     def test_evidence_is_scoped_to_the_guide_issue(self):
         rows = {(f.HUB, 355): item("Source correction"), ("other", 355): item("Source correction"),
@@ -87,7 +80,7 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(reports(guide), reports("\n".join(pages.values())))
         for page in pages.values():
             self.assertIn("#reading-the-checks", page)
-            self.assertIn("../FINDINGS.ja.md", page)
+            self.assertIn("[All findings](../FINDINGS.md)", page)
             self.assertNotIn("Latest search matches", page)
             self.assertNotIn("#automatic-issue-search", page)
             self.assertNotIn("<details>", page)

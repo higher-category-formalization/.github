@@ -33,7 +33,7 @@ jobs:
         run: python3 scripts/findings.py
       - name: Publish only generated pages
         run: |
-          pages=(profile/FINDINGS.md profile/FINDINGS.ja.md profile/FINDINGS-ISSUES.md
+          pages=(profile/FINDINGS.md profile/FINDINGS-ISSUES.md
                  profile/finding/{htt,riehl-verity,cisinski,synthetic-category-theory,papers,lean-htt,lean-shared,rzk-mrsk,lean-rzk-bridge}.md)
           git add -- "${pages[@]}"
           git diff --cached --check

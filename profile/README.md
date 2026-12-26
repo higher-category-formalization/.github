@@ -21,7 +21,7 @@ The graph tracks numbered entries in the book. The two curves distinguish result
 
 ## Findings
 
-[**Findings from Formalization**](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md) · [日本語の案内](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.ja.md)
+[**Findings from Formalization**](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md)
 
 Browse preliminary reports by book, paper or implementation. Each report links to the discussion and any recorded checks.
 

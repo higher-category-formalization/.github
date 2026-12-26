@@ -1,6 +1,6 @@
 # Related GitHub issues
 
-[Findings](FINDINGS.md) · [日本語の案内](FINDINGS.ja.md) · [Source reports on GitHub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue%20label%3Asource%3Aerratum)
+[Findings](FINDINGS.md) · [Source reports on GitHub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue%20label%3Asource%3Aerratum)
 
 This search uses issue titles and labels. A match or a closed issue alone does not confirm a report. The [combined guide](finding/README.md) supplies evidence, credit and report counts.
 

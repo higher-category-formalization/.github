@@ -1,7 +1,5 @@
 # Findings from Formalization
 
-**English** · [日本語](FINDINGS.ja.md)
-
 These preliminary reports describe missing hypotheses, gaps in proofs and unexpected behavior in proof checkers. Follow an issue number to read the argument.
 
 <a id="reading-guides"></a><a id="source-texts"></a>
