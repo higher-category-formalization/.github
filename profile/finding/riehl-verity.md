@@ -3,14 +3,27 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/rv.csv)
 
-Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 20 preliminary reports
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 22 preliminary reports (2 automatic)
 
+- [Chapter 3 — Comma ∞-Categories](#chapter-3)
 - [Appendix A — Basic Concepts of Enriched Category Theory](#appendix-a)
 - [Appendix B — An Introduction to 2-Category Theory](#appendix-b)
 - [Appendix C — Abstract Homotopy Theory](#appendix-c)
 - [Appendix D — The Combinatorics of (Marked) Simplicial Sets](#appendix-d)
 - [Appendix E — ∞-Cosmoi Found in Nature](#appendix-e)
 - [Appendix F — The Analytic Theory of Quasi-Categories](#appendix-f)
+
+<a id="chapter-3"></a>
+
+## Chapter 3 — Comma ∞-Categories
+
+<a id="section-31"></a>
+
+### Section 3.1 — Smothering Functors
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524)<br>*Auto* | 3.1.i<br>p. 68 | if both failures are intended, explicitly say that the comparison is neither injective on objects nor faithful and replace the singular-complex hint by the coherent nerve of such a two-object simplicial category. | — | — |
 
 <a id="appendix-a"></a>
 
@@ -72,6 +85,14 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4401](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4401) | Definition C.1.19<br>2025-06-05 · p. 449 | A fibrant tower is indexed by ωᵒᵖ, not ω. | — | — |
+
+<a id="section-c2"></a>
+
+### Section C.2 — Lifting Properties, Weak Factorization Systems, and Leibniz Closure
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4516](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4516)<br>*Auto* | C.2.9(i)<br>p. 455 | The statement refers to “suitably composable bifunctors”; C.2.8 immediately before it allows arbitrary bifunctors valued in a category with pushouts. If “suitably” means only type-compatible composition, pushout preservation is missing. | — | — |
 
 <a id="section-c3"></a>
 

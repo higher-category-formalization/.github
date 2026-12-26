@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [Check an HTT passage](../REVIEW.md) · [Review pilot](../audit/README.md)
 
-Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 156 preliminary reports
+Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 157 preliminary reports (1 automatic)
 
 - [Chapter 1 — An Overview of Higher Category Theory](#chapter-1)
 - [Chapter 2 — Fibrations of Simplicial Sets](#chapter-2)
@@ -235,6 +235,7 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 156 prelim
 | [#3225](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3225) | Rem. 5.5.6.27<br>IAS p. 500 | The converse needs a Postnikov pretower, not just a highly connected pretower; the transition index is opposite. For the separate criterion (*) in Spaces, [bounded native receivers](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3225#issuecomment-8043729603) use eventual (n+1)-truncation equivalences and actual strict Kan-tower projection; arbitrary coherent-tower comparison remains open. | — | — |
 | [#3298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3298) | Cor. 5.5.7.3<br>IAS p. 502 | In (5), the ambient object in the retract criterion must be κ-compact. | — | — |
 | [#3300](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3300) | Cor. 5.5.7.4<br>IAS p. 502 | The ω-compactness claims in (3) and (5) can fail at n = −1; use κ-compactness in both. | — | — |
+| [#4504](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4504)<br>*Auto* | 5.5.7.10<br>IAS p. 504 | The proof assumes that &#36;&#92;mathcal C&#36; admits &#36;&#92;kappa&#36;-small colimits, but the final sentence attributes all small colimits to &#36;&#92;mathcal C&#36;. | — | — |
 | [#3252](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3252) | Lemma 5.5.9.7<br>IAS pp. 519, 524–525 | The support-and-β map in (i) need not be monic; the weak-equivalence statement has a separate, independently reviewed proof in [Book PR #1176](https://github.com/higher-category-formalization/higher-topos-theory/pull/1176). | — | — |
 | [#3291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3291) | Lemma 5.5.9.8<br>IAS p. 522 | The shifted successor square omits all-fresh tuples; it needs a separate attachment for them. | — | — |
 

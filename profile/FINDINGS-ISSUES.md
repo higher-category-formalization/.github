@@ -221,6 +221,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #3225](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3225)<br>Source correction | Rem. 5.5.6.27<br>IAS p. 500 | `HTT Remark 5.5.6.27 needs a Postnikov pretower in the converse` | — | — |
 | [Hub #3298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3298)<br>Source correction | Cor. 5.5.7.3<br>IAS p. 502 | `Use κ-compact in the retract criterion of Corollary 5.5.7.3(5)` | — | — |
 | [Hub #3300](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3300)<br>Source correction | Cor. 5.5.7.4<br>IAS p. 502 | `The ω-compactness claims in Corollary 5.5.7.4(3) and (5) fail for n = −1` | — | — |
+| [Hub #4504](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4504)<br>*Auto*<br>Source correction | 5.5.7.10<br>IAS p. 504 | `Proposition 5.5.7.10: the Ind-completion admits small colimits, not C` | — | — |
 | [Hub #3252](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3252)<br>Source correction | Lemma 5.5.9.7<br>IAS pp. 519, 524–525 | `Mixed support map in the proof of Lemma 5.5.9.7 need not be a monomorphism` | — | — |
 | [Hub #3291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3291)<br>Source correction | Lemma 5.5.9.8<br>IAS p. 522 | `The shifted square in the proof of Lemma 5.5.9.8 omits the empty old family` | — | — |
 
@@ -387,6 +388,18 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 ### Emily Riehl and Dominic Verity — Elements of ∞-Category Theory
 
+<a id="chapter-3-1"></a>
+
+#### Chapter 3 — Comma ∞-Categories
+
+<a id="section-31-1"></a>
+
+##### Section 3.1 — Smothering Functors
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524)<br>*Auto*<br>Source correction | 3.1.i<br>p. 68 | `Exercise 3.1.i: the singular-complex hint cannot witness nonfaithfulness` | — | — |
+
 <a id="appendix-a-1"></a>
 
 #### Appendix A — Basic Concepts of Enriched Category Theory
@@ -447,6 +460,14 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4401](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4401)<br>Source correction | Definition C.1.19<br>2025-06-05 · p. 449 | `Riehl–Verity C.1.19: fibrant towers are indexed by ωᵒᵖ` | — | — |
+
+<a id="section-c2"></a>
+
+##### Section C.2 — Lifting Properties, Weak Factorization Systems, and Leibniz Closure
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4516](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4516)<br>*Auto*<br>Source correction | C.2.9(i)<br>p. 455 | `RV C.2.9(i): make the pushout-preservation hypothesis explicit` | — | — |
 
 <a id="section-c3"></a>
 
@@ -564,11 +585,11 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #4282](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4282)<br>Source correction | Lemmas 2.4.32, 4.3.15; Theorem 4.3.11<br>2026-07-30 · 62, 153 | `Cisinski 2.4.32, 4.3.11 and 4.3.15: three local proof corrections` | — | — |
 | [Hub #4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>Source correction | Lemmas 2.4.37–38<br>2026-07-30 · pp. 64–66 | `Cisinski 2.4.37–38: cardinality is not cofinality in the transfinite construction` | — | — |
 
-<a id="chapter-3-1"></a>
+<a id="chapter-3-2"></a>
 
 #### Chapter 3 — The homotopy theory of ∞-categories
 
-<a id="section-31-1"></a>
+<a id="section-31-2"></a>
 
 ##### Section 3.1 — Kan fibrations and the Kan-Quillen model structure
 
