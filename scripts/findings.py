@@ -8,6 +8,7 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlencode
 
+import finding_candidates
 import source_reports
 
 ORG = "higher-category-formalization"
@@ -38,17 +39,18 @@ TOPICS = {
 }
 
 
-def search(query):
+def search(query, *, merged=False):
     """Fail closed on partial results, including GitHub's 1,000-result cap."""
     found = {}
+    kind = "is:pr is:merged" if merged else "is:issue"
     for page in range(1, 11):
-        params = urlencode(dict(q=f"org:{ORG} is:public is:issue {query}",
+        params = urlencode(dict(q=f"org:{ORG} is:public {kind} {query}",
                                 sort="created", order="asc", per_page=100, page=page))
         data = json.loads(subprocess.check_output(["gh", "api", "search/issues?" + params]))
         if data["incomplete_results"] or data["total_count"] > 1000:
             raise RuntimeError(f"Incomplete GitHub search for {query}")
         for item in data["items"]:
-            if "pull_request" in item:
+            if ("pull_request" in item) != merged:
                 continue
             prefix = f"https://api.github.com/repos/{ORG}/"
             repo = item["repository_url"].removeprefix(prefix)
@@ -356,9 +358,14 @@ def ordered_groups(slug, groups):
     return {path: groups[path] for path in sorted(groups, key=section_order)}
 
 
-def render_pages(text, entries, pending):
+def render_pages(text, entries, pending, candidates=()):
     """Project the shared catalog into one Markdown file per reading route."""
     headings = book_headings(entries)
+    suggestions = {}
+    for slug, line in candidates:
+        if slug not in SOURCES and slug not in IMPLEMENTATIONS:
+            raise ValueError("Unknown destination")
+        suggestions.setdefault(slug, []).append(line)
     pages = {slug: {} for slug in (*SOURCES, *IMPLEMENTATIONS)}
     for entry in sorted(entries, key=passage_order):
         depth = 2 if entry.slug in BOOKS.values() else 1
@@ -421,6 +428,13 @@ def render_pages(text, entries, pending):
                       "<summary>Show issues excluded from the report count</summary>", "",
                       "These issues need more context or cover several passages.", "",
                       *pending[slug], "", "</details>", ""]
+        if slug in suggestions:
+            lines += ["## Evidence awaiting review", "", "<details>",
+                      f"<summary>Review candidates ({len(suggestions[slug])}) · excluded from counts</summary>", "",
+                      "Ledger links flag missing passage numbers. Declaration names and merged PR titles "
+                      "are search results and can overlap existing reports. A merged PR may still await "
+                      "integration. No check or credit is inferred.", "",
+                      *suggestions[slug], "", "</details>", ""]
         body = "\n".join(lines)
         refs = [s for s in references if s.split(":", 1)[0] in body]
         if refs:
@@ -548,7 +562,8 @@ if __name__ == "__main__":
     guide = GUIDE.read_text(encoding="utf-8")
     records = collect()
     entries, pending = catalog(guide, records)
-    pages = render_pages(guide, entries, pending)
+    leads = finding_candidates.candidates(entries, guide, search)
+    pages = render_pages(guide, entries, pending, leads)
     index = overview(entries)
     issues = render_issues(records, entries)
     for slug, page in pages.items():
