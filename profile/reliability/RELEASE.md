@@ -2,6 +2,8 @@
 
 [Snapshot](README.md) · [Definition map](DEFINITIONS.md) · [Book build instructions](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/README.md#build)
 
+[Restore the 26 December source candidate](candidate/README.md) to inspect the later Book, its dependencies and the public Findings pages. The commands below reproduce the original 24 December pilot.
+
 ## Reproduce the published counts
 
 Run from this profile repository at the report revision with Python 3.10+ and Git. These commands use a fresh Book checkout. The report distinguishes proposed revisions from adopted changes. The commands fetch any missing profile revisions by commit ID.
