@@ -46,6 +46,14 @@ class ReportTests(unittest.TestCase):
         group["body"] += "\n\n## Summary\nReverse the factors in the definition."
         self.assertEqual(sr.extract(group)[1].text, "Reverse the factors in the definition.")
 
+    def test_preserve_a_clause_and_prefer_the_obstruction_to_a_proof_fragment(self):
+        item = issue("Cisinski 7.4.9(b): minimal markings obstruct the lifting argument",
+                     "Thus k does not preserve the marking.")
+        _, report = sr.extract(item)
+        self.assertEqual(report.location, "7.4.9(b)<br>2026-07-30 · p. 362 (ledger)")
+        self.assertEqual(report.text, "minimal markings obstruct the lifting argument.")
+        self.assertEqual(f.destination(report), ("Chapter 7", "Section 7.4"))
+
     def test_numbered_ranges_include_full_printed_span_and_roman_exercises(self):
         cis = issue("Cisinski 7.4.7–9: relative matching objects",
                     "Reference: printed pp. 361–363 (PDF p. 377).\n"
@@ -163,7 +171,7 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(view.count(" Section 7.4 — "), 1)
             positions = [view.index(label) for label in (" Section 3.4 — ", "/issues/4175)",
                          "/issues/9001)", " Chapter 5 — ", " Chapter 7 — ", " Section 7.4 — ",
-                         "/issues/9002)", "/issues/9003)")]
+                         "/issues/9003)", "/issues/9002)")]
             self.assertEqual(positions, sorted(positions))
 
     def test_numbered_chapters_precede_appendices_and_sections_sort_numerically(self):

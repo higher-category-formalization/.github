@@ -1,7 +1,7 @@
 import json
 import unittest
-from unittest.mock import patch
 from dataclasses import replace
+from unittest.mock import patch
 
 import findings as f
 
@@ -54,6 +54,13 @@ class IndexTests(unittest.TestCase):
             rows = [r for r in page.splitlines() if f"](finding/{slug}.md)" in r]
             self.assertEqual(len(rows), 1)
             self.assertEqual(int(rows[0].split("|")[-2]), sum(e.slug == slug for e in entries))
+
+    def test_parallel_editions_and_printed_pages_stay_paired(self):
+        entries = list(f.guide_rows(f.GUIDE.read_text(encoding="utf-8")))
+        row, = [e for e in entries if e.key == (f.HUB, 1535)]
+        self.assertIn("2026-12-10 · p. 415<br>2026-11-14 · p. 407", row.location)
+        with self.assertRaisesRegex(ValueError, "Ambiguous edition"):
+            f.edition_pages("2026-12-10 / 2026-11-14", "415")
 
     def test_overview_reflects_changes_to_human_outcomes(self):
         guide = f.GUIDE.read_text(encoding="utf-8")
@@ -142,6 +149,7 @@ class IndexTests(unittest.TestCase):
         guide = f.GUIDE.read_text(encoding="utf-8")
         pages = f.render_pages(guide, *f.catalog(guide, data))
         front, footer = pages["cisinski"].split("<details>")
+        self.assertIn("## Issues awaiting classification", front)
         self.assertNotIn("Hub #9001", front)
         self.assertIn("[#1908]", front)
         self.assertIn("Hub #9001", footer)

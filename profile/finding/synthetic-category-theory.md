@@ -15,4 +15,4 @@ Cisinski, Cnossen and Walde · 1 preliminary report
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#1535](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1535) | Thm. 13.4.5, (i) ⇒ (ii)<br>2026-12-10 / 2026-11-14 · 415 / 407 respectively | Presheaf restriction preserves colimits pointwise. Having a left adjoint explains preservation of limits. | — | — |
+| [#1535](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1535) | Thm. 13.4.5, (i) ⇒ (ii)<br>2026-12-10 · p. 415<br>2026-11-14 · p. 407 | Presheaf restriction preserves colimits pointwise. Having a left adjoint explains preservation of limits. | — | — |

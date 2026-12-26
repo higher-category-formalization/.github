@@ -2,7 +2,7 @@
 
 **One passage is enough. No Lean experience is required.** Can you tell whether a reported discrepancy is actually in the cited edition? Finding a mistake in our reading is just as useful as confirming it.
 
-[Choose a passage](#choose-a-passage) · [Copy a review](#copy-a-review) · [Credit and privacy](#credit-and-privacy) · [All reports](finding/README.md)
+[Choose a passage](#choose-a-passage) · [Copy a review](#copy-a-review) · [Credit and privacy](#credit-and-privacy) · [All reports](FINDINGS.md)
 
 Choose a passage below and read it before opening the issue. Checking the statement alone is useful. You can stop after one reply.
 

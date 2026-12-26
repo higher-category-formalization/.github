@@ -7,8 +7,8 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 | Books and papers | Authors | Reports |
 | --- | --- | ---: |
 | [Higher Topos Theory](finding/htt.md) | Jacob Lurie | 152 |
-| [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 6 |
-| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 18 |
+| [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 7 |
+| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 22 |
 | [Synthetic Category Theory, Vol. I](finding/synthetic-category-theory.md) | Cisinski, Cnossen and Walde | 1 |
 | [Papers](finding/papers.md) | Various authors | 2 |
 
@@ -25,7 +25,7 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 
 Rows marked *Auto* summarize a linked issue. They count as reports and carry no verification credit. A page marked *(ledger)* is the start of the numbered item. A proof may continue on later pages. The [editorial guide](finding/README.md) takes precedence when it covers the same issue.
 
-The **Checks** column links to the evidence for each claim. A dash means the field has no public record.
+The **Checks** column links to evidence for the specific claim reviewed. A dash means the field has no public record.
 
 - **Machine** links to a formal check of a specific proof, counterexample or test case.
 - **Independent** links to a separate review or reproduction, which may use AI.

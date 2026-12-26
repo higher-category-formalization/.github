@@ -116,7 +116,7 @@ def identify(title, source):
     return None
 
 
-DIAGNOSIS = re.compile(r"\b(?:errors?|omits?|missing|requires?|needs?|fails?|incompatible|incorrect|"
+DIAGNOSIS = re.compile(r"\b(?:errors?|omits?|missing|requires?|needs?|fails?|obstructs?|incompatible|incorrect|"
                        r"wrong|should|cannot|not|reversed|interchanged|instead|must|false|"
                        r"insufficient|misprint|gap|typo|discrepancy|corrected|confuses?)\b", re.I)
 META = re.compile(r"\b(?:verified|verification|approved|confirmed|independently checked|checked by|"
@@ -329,6 +329,11 @@ def extract(item):
         return slug, None
     first, last = ref
     display = first + ("–" + last.split(".")[-1] if last else "")
+    # The ledger locates the parent item. Keep an explicit clause in the displayed passage.
+    if not last:
+        clause = re.search(rf"(?<![\w.]){re.escape(first)}(\((?:[a-z]|[ivx]+|\d{{1,3}})\))", title)
+        if clause:
+            display += clause[1]
     if slug == "papers":
         ids = set(ARXIV.findall(title + " " + reference))
         # Papers cite article pages, including 'arXiv:...vN, pp. 40–41'.

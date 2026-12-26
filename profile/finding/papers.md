@@ -11,10 +11,10 @@
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#1421](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1421) | Prop. 8.13<br>[arXiv:1705.07442v5](https://arxiv.org/pdf/1705.07442v5#page=40) · 40–41 | Covariance at one point controls composites starting there. The converse needs every starting point. Theorem 9.1 uses only the forward implication. | — | — |
+| [#1421](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1421) | Prop. 8.13<br>[arXiv:1705.07442v5](https://arxiv.org/pdf/1705.07442v5#page=40) · pp. 40–41 | Covariance at one point controls composites starting there. The converse needs every starting point. Theorem 9.1 uses only the forward implication. | — | — |
 
 ## Nima Rasekh — Yoneda Lemma for Simplicial Spaces
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#1543](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1543) | Between Lemma 3.43 and Thm. 3.44<br>[arXiv:1711.03160v3](https://arxiv.org/pdf/1711.03160v3#page=31) · 31 | The undercategory fixes the source d₁ at x. Its projection returns the target d₀. | — | — |
+| [#1543](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1543) | Between Lemma 3.43 and Thm. 3.44<br>[arXiv:1711.03160v3](https://arxiv.org/pdf/1711.03160v3#page=31) · p. 31 | The undercategory fixes the source d₁ at x. Its projection returns the target d₀. | — | — |

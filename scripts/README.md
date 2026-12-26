@@ -24,7 +24,7 @@ Summary: The proof invokes 7.5.20, which also requires the lower-right object to
 
 The [editorial guide](../profile/finding/README.md) takes precedence by repository and issue number. Adding a row there replaces the automatic version and keeps the count at one. Subsequent edits to the issue update only its search listing. An automatic row can change or disappear when the underlying issue changes. Preserve a reviewed correction in the editorial guide. Direct edits to generated pages will be overwritten.
 
-Each book page groups reports by chapter or appendix, then by section. For example, 4.3.8 goes under **Chapter 4 → Section 4.3** and A.2.vi goes under **Appendix A → Section A.2**. Use the same two levels under the book title in the editorial guide. A section heading takes precedence over the first passage cited in a row. Automatic rows use the cited reference and share the table with any editorial reports in that section.
+Each book page groups reports by chapter or appendix, then by section. For example, 4.3.8 goes under **Chapter 4 → Section 4.3** and A.2.vi goes under **Appendix A → Section A.2**. Use the same two levels under the book title in the editorial guide. A section heading takes precedence over the first passage cited in a row. Automatic rows use the cited reference and share the table with any editorial reports in that section. Numbered statements follow the order in the book, with ties in editorial order. Roman-numbered exercises follow those statements.
 
 ### Chapter and section titles
 
