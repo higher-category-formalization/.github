@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>HTT progress in Lean · Higher Category Formalization</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <div class="top">
+      <a class="eyebrow" href="https://github.com/higher-category-formalization">HIGHER CATEGORY FORMALIZATION</a>
+      <a href="https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean">Hub progress report</a>
+    </div>
+    <h1>Higher Topos Theory in Lean</h1>
+    <p>Explore the book by chapter, find a Lean declaration or compare progress since 24 December 2026.</p>
+  </div>
+</header>
+<main>
+  <div class="split sync">
+    <span role="status" id="sync">Loading the Hub report and both ledgers…</span>
+    <button id="refresh" hidden>Refresh</button>
+  </div>
+  <noscript>Enable JavaScript for the interactive table or open the Hub progress report above.</noscript>
+  <div id="report" hidden>
+    <div class="two">
+      <section class="card">
+        <div class="split"><h2>Book coverage</h2><a id="revision" class="small"></a></div>
+        <div class="stat"><b id="percent"></b> <span id="fraction"></span></div>
+        <div id="mainBars"></div>
+        <div class="legend" id="legend"></div>
+        <p class="info" id="delta"></p>
+        <p class="hint" id="population"></p>
+      </section>
+      <section class="card">
+        <div class="split"><h2>Coverage by chapter</h2><small>Covered / total</small></div>
+        <div id="chapters"></div>
+        <p class="hint">Select a chapter to see its entries. Each definition, theorem or other numbered item counts once.</p>
+      </section>
+    </div>
+    <section class="block" id="explore">
+      <h2>Explore the ledger</h2>
+      <div class="actions" id="filters"></div>
+      <div class="controls">
+        <input type="search" id="q" aria-label="Search by reference, Lean name or note" placeholder="Search by reference, Lean name or note">
+        <select id="chap" aria-label="Chapter"><option value="">All chapters</option></select>
+        <select id="kind" aria-label="Item type"><option value="">All item types</option></select>
+        <button id="clear">Clear filters</button>
+      </div>
+      <p class="small">Expand a row to see the notes, declarations and sources. Reference numbers match by prefix. Changes compare the displayed ledger with the 24 December baseline.</p>
+      <div class="pager">
+        <span id="count" aria-live="polite"></span>
+        <div class="actions"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+    <section class="block">
+      <h2>Three examples to explore</h2>
+      <div class="actions" id="cases"></div>
+      <p class="hint">Compare a definition with a partial proof, an edit that preserved the status, and a counterexample at infinite degree. The example links point to the Lean code on 26 December 2026.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <hr>
+  <div class="proof">
+    <a id="baseline">Baseline ledger · 24 Dec 2026</a>
+    <a id="current" hidden>Displayed ledger</a>
+    <a href="https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md">Human review dashboard</a>
+    <a href="https://github.com/higher-category-formalization/higher-topos-theory">HTT repository</a>
+  </div>
+  <p class="small">Coverage counts proved and reused entries. Unfinished includes planned, partial and blocked work. Refuted means the ledger records a counterexample to at least one printed assertion. The table reports ledger status. It does not run Lean or certify that a statement matches the book.</p>
+  <p class="small">This page checks the Hub when opened and every ten minutes while visible. The Hub selects a specific HTT commit, which may lag behind the book repository.</p>
+</footer>
+<script src="ledger.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

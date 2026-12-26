@@ -17,6 +17,8 @@ The graph tracks numbered entries in the book. The two curves distinguish result
 
 [![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 
+**[Interactive HTT progress](https://github.com/higher-category-formalization/.github/blob/main/docs/README.md)** · [Download the reader (ZIP)](https://github.com/higher-category-formalization/.github/raw/refs/heads/main/docs/HTT-Progress.zip) to explore chapters, search Lean declarations and compare changes since 24 Dec 2026.
+
 [Current counts and chapter breakdown](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Source ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) · [Lean code](https://github.com/higher-category-formalization/higher-topos-theory) · [Transparency and reliability report](https://github.com/higher-category-formalization/.github/blob/main/profile/reliability/README.md)
 
 ## Findings

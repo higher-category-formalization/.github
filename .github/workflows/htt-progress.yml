@@ -1,0 +1,29 @@
+name: Check interactive HTT progress
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/pack_htt_progress.py'
+      - 'scripts/test_htt_progress.cjs'
+      - '.github/workflows/htt-progress.yml'
+      - 'LICENSE'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check the reader and the published Hub totals
+        run: |
+          node --check docs/app.js
+          CHECK_HTT_HUB=1 node --test scripts/test_htt_progress.cjs
+      - name: Check that the download matches the site
+        run: python3 scripts/pack_htt_progress.py --check
