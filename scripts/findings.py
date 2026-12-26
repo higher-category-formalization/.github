@@ -8,6 +8,8 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlencode
 
+import source_reports
+
 ORG = "higher-category-formalization"
 HUB = "synthetic-and-analytic-higher-categories"
 PAGE = Path(__file__).resolve().parents[1] / "profile/FINDINGS.md"
@@ -32,7 +34,7 @@ TOPICS = {
     "Counterexample": ("counterexample", "false as stated"),
     "Assumptions": ("missing hypothesis", "missing assumption", "missing hypotheses"),
     "Rzk checker": ("unsound", "soundness regression", "rzk regression", "rzk bug"),
-    "Source correction": ("erratum", "errata", "source correction"),
+    "Source correction": ("erratum", "errata", "source correction", "source clarification", "source scope"),
 }
 
 
@@ -131,6 +133,7 @@ class Entry:
     checks: str
     credit: str
     outcome: str | None
+    automatic: bool = False
 
 
 def guide_rows(text):
@@ -208,35 +211,59 @@ def heading_id(title):
     return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
 
 
-def pending_by_source(records, listed):
-    """Only explicit book tags can suggest a destination. They confer no review status."""
-    matches = {}
-    for repo, number in sorted(records, key=lambda k: (k[0], -k[1])):
-        if (repo, number) in listed or (repo, number) in TRANSCRIPT_ONLY:
+def destination(report):
+    """Use the existing guide's chapter/section names, including its stable anchors."""
+    chapter, _, rest = report.ref.partition(".")
+    section = rest.partition(".")[0]
+    if report.slug == "htt":
+        return ("Appendix A" if chapter == "A" else f"Chapter {chapter}", f"Section {chapter}.{section}")
+    if report.slug == "cisinski":
+        heading = f"Section 4.{section}" if chapter == "4" else f"Chapter {chapter}"
+        return (heading + " — Cisinski",)
+    if report.slug == "riehl-verity":
+        return (("Appendix " if chapter.isalpha() else "Chapter ") + chapter,)
+    if report.slug == "synthetic-category-theory":
+        return (f"Section {chapter}.{section} — Synthetic Category Theory",)
+    if report.slug == "papers":
+        return (report.location.split(" · ", 1)[0],)
+    return ()
+
+
+def catalog(guide, records):
+    """An editorial row always replaces the automatic row for the same repository and issue."""
+    entries = list(guide_rows(guide))
+    listed = {e.key for e in entries}
+    pending = {}
+    for key, item in sorted(records.items()):
+        repo, number = key
+        if key in listed or key in TRANSCRIPT_ONLY or not topic(repo, item):
             continue
-        item = records[repo, number]
-        if not topic(repo, item):
-            continue
-        title = item["title"]
-        lead = re.sub(r"^\[Source (?:erratum|scope|correction)\]\s*", "", title, flags=re.I)
-        hint = re.match(r"^\[?(HTT|RV|Riehl[–-]Verity|Cisinski)(?=\]|\s)", lead, re.I)
-        if hint:
-            tag = hint[1].lower()
-            slug = tag if tag in ("htt", "cisinski") else "riehl-verity"
+        slug, report = source_reports.extract(item)
+        url = f"https://github.com/{ORG}/{repo}/issues/{number}"
+        if report:
+            label = f"#{number}" if repo == HUB else f"{repo} #{number}"
+            entries.append(Entry(slug, destination(report), key, f"[{label}]({url})<br>*Auto*",
+                                 report.location, report.text, "—", "—", None, automatic=True))
+        elif slug:
             name = "Hub" if repo == HUB else repo
-            link = f"[{name} #{number}](https://github.com/{ORG}/{repo}/issues/{number})"
-            matches.setdefault(slug, []).append(f"- {link} · `{safe_title(title, keep_tag=True)}`")
-    return matches
+            title = safe_title(item["title"], keep_tag=True)
+            pending.setdefault(slug, []).append(f"- [{name} #{number}]({url}) · `{title}`")
+    return entries, pending
 
 
-def render_pages(text, records=None):
-    """Project the editorial guide into one Markdown file per reading route."""
+def section_order(path):
+    # Keep appendices after numbered chapters, including HTT's sections A.1–A.3.
+    first = path[0] if path else ""
+    if first.startswith("Appendix "):
+        return (1, first, path)
+    return (0, tuple(int(n) for n in re.findall(r"\d+", " ".join(path))))
+
+
+def render_pages(text, entries, pending):
+    """Project the shared catalog into one Markdown file per reading route."""
     pages = {slug: {} for slug in (*SOURCES, *IMPLEMENTATIONS)}
-    listed = set()
-    for entry in guide_rows(text):
-        listed.add(entry.key)
+    for entry in entries:
         pages[entry.slug].setdefault(entry.path, []).append(entry)
-    pending = pending_by_source(records or {}, listed)
     titles = {slug: name for name, slug in {**BOOKS, **CODE}.items()}
     titles["papers"] = "Papers"
     references = re.findall(r"^\[[^]]+\]: .+$", text, re.M)
@@ -245,8 +272,11 @@ def render_pages(text, records=None):
     for slug, groups in pages.items():
         if not groups:
             raise ValueError(f"Missing guide section for {slug}")
+        if slug in BOOKS.values():
+            groups = dict(sorted(groups.items(), key=lambda pair: section_order(pair[0])))
         author, _, title = titles[slug].rpartition(" — ")
         count = sum(len(entries) for entries in groups.values())
+        automatic = sum(e.automatic for reports in groups.values() for e in reports)
         lines = ["<!-- Generated by scripts/findings.py from profile/finding/README.md. -->",
                  f"# {title}", "",
                  "[All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks)", ""]
@@ -257,9 +287,11 @@ def render_pages(text, records=None):
             related = ["[Check an HTT passage](../REVIEW.md)", "[Review pilot](../audit/README.md)"]
         elif slug in ("riehl-verity", "cisinski"):
             ledger = "rv" if slug == "riehl-verity" else "cisinski"
-            byline.append("Page numbers refer to the edition shown in each row")
+            byline.append("Printed pages, with edition dates where available")
             related = [f"[Lean ledger](https://github.com/{ORG}/lean-formalizations/blob/main/docs/ledgers/{ledger}.csv)"]
         byline.append("1 preliminary report" if count == 1 else f"{count} preliminary reports")
+        if automatic:
+            byline[-1] += f" ({automatic} automatic)"
         lines += [" · ".join(byline), ""]
         top = list(dict.fromkeys(path[0] for path in groups if path))
         if len(top) > 1:
@@ -284,7 +316,7 @@ def render_pages(text, records=None):
             lines += [" · ".join(related), ""]
         if slug in pending:
             lines += ["<details>", "<summary>Related issues outside this guide</summary>", "",
-                      "These titles mention the book. They are excluded from the report count.",
+                      "These issues need more context before inclusion. They are excluded from the report count.",
                       "", *pending[slug], "", "</details>", ""]
         body = "\n".join(lines)
         refs = [s for s in references if s.split(":", 1)[0] in body]
@@ -294,9 +326,8 @@ def render_pages(text, records=None):
     return rendered
 
 
-def overview(guide):
-    """Count reports and human checks from the combined guide alone."""
-    entries = list(guide_rows(guide))
+def overview(entries):
+    """Count each report once. Only editorial entries carry evidence."""
     counts = Counter(e.slug for e in entries)
     human = Counter(e.outcome for e in entries if e.slug == "htt" and e.outcome)
     total, checked = counts["htt"], sum(human.values())
@@ -326,6 +357,9 @@ def overview(guide):
     results = " · ".join(f"{human[k]} {k}" for k in OUTCOMES if human[k])
     lines += [
         "", "## Reading the checks", "",
+        "Rows marked *Auto* summarize a linked issue. They count as reports and carry no verification credit. "
+        "A page marked *(ledger)* is the start of the numbered item. A proof may continue on later pages. "
+        "The [editorial guide](finding/README.md) takes precedence when it covers the same issue.", "",
         "The **Checks** column links to the evidence for each claim. A dash means the field has no public record.", "",
         "- **Machine** links to a formal check of a specific proof, counterexample or test case.",
         "- **Independent** links to a separate review or reproduction, which may use AI.",
@@ -337,12 +371,12 @@ def overview(guide):
         "[Check an HTT passage](REVIEW.md) · [Review pilot](audit/README.md) · "
         f"[Notes on proposed errata (PDF)](https://github.com/{ORG}/.github/blob/main/profile/finding/findings.pdf)", "",
         '<a id="automatic-issue-search"></a><a id="unclassified"></a>', "",
-        "[All reports on one page](finding/README.md) · [Related GitHub issues](FINDINGS-ISSUES.md)",
+        "[Related GitHub issues](FINDINGS-ISSUES.md)",
     ]
     return "\n".join(lines) + "\n"
 
 
-def render_issues(records, guide=None):
+def render_issues(records, entries):
     """Keep the title and label search separate from the reading guides."""
     rows = {}
     for repo, number in sorted(records, key=lambda k: (k[0], -k[1])):
@@ -360,10 +394,12 @@ def render_issues(records, guide=None):
 
     grouped = {}
     titles = {slug: name for name, slug in {**BOOKS, **CODE}.items()}
-    for e in guide_rows(GUIDE.read_text(encoding="utf-8") if guide is None else guide):
+    for e in entries:
         if e.key in rows:
             link, category, title = rows.pop(e.key)
             location = e.location.replace("](#", f"](finding/{e.slug}.md#")
+            if e.automatic:
+                link += "<br>*Auto*"
             row = f"| {link}<br>{category} | {location} | `{safe_title(title)}` | {e.checks} | {e.credit} |"
             path = e.path if e.slug == "papers" else (titles[e.slug], *e.path)
             grouped.setdefault(e.slug, {}).setdefault(path, []).append(row)
@@ -372,7 +408,8 @@ def render_issues(records, guide=None):
         "[Findings](FINDINGS.md) · "
         f"[Source reports on GitHub](https://github.com/{ORG}/{HUB}/issues?q=is%3Aissue%20label%3Asource%3Aerratum)", "",
         "This search uses issue titles and labels. A match or a closed issue alone does not confirm a report. "
-        "The [combined guide](finding/README.md) supplies evidence, credit and report counts.",
+        "The [editorial guide](finding/README.md) supplies all evidence and credit. "
+        "Rows marked *Auto* also appear in their respective reading guides.",
     ]
     if rows:
         # Preserve source tags such as [RV] here. Only a guide entry assigns evidence.
@@ -403,9 +440,10 @@ def render_issues(records, guide=None):
 if __name__ == "__main__":
     guide = GUIDE.read_text(encoding="utf-8")
     records = collect()
-    pages = render_pages(guide, records)
-    index = overview(guide)
-    issues = render_issues(records, guide)
+    entries, pending = catalog(guide, records)
+    pages = render_pages(guide, entries, pending)
+    index = overview(entries)
+    issues = render_issues(records, entries)
     for slug, page in pages.items():
         (GUIDE.parent / f"{slug}.md").write_bytes(page.encode("utf-8"))
     PAGE.write_bytes(index.encode("utf-8"))

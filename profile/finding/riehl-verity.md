@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks)
 
-Emily Riehl and Dominic Verity · Page numbers refer to the edition shown in each row · 6 preliminary reports
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 6 preliminary reports
 
 [Appendix A](#appendix-a) · [Appendix C](#appendix-c) · [Appendix D](#appendix-d) · [Appendix E](#appendix-e) · [Appendix F](#appendix-f)
 

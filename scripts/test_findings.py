@@ -10,19 +10,24 @@ def item(title, number=1):
                 repository_url=f"https://api.github.com/repos/{f.ORG}/{f.HUB}")
 
 
+def issue_index(records):
+    entries, _ = f.catalog(f.GUIDE.read_text(encoding="utf-8"), records)
+    return f.render_issues(records, entries)
+
+
 class IndexTests(unittest.TestCase):
     def test_transcript_only_reports_are_excluded_by_repository_and_number(self):
         rows = {(f.HUB, n): item("Source correction", n) for n in (312, 1037, 1499)}
         rows["another", 312] = item("Source correction", 312)
-        result = f.render_issues(rows)
+        result = issue_index(rows)
         self.assertNotIn(f"/{f.HUB}/issues/", result)
         self.assertIn("/another/issues/312", result)
 
     def test_idempotence_safety_and_disclaimer(self):
         rows = {(f.HUB, 625): item("Counterexample"), ("another", 625): item("Missing hypothesis"),
                 (f.HUB, 89): item("Rzk bug | `x`\n<!-- findings:end --> [bad](url)")}
-        result = f.render_issues(rows)
-        self.assertEqual(result, f.render_issues(dict(reversed(list(rows.items())))))
+        result = issue_index(rows)
+        self.assertEqual(result, issue_index(dict(reversed(list(rows.items())))))
         self.assertIn("titles and labels", result.split("| Issue")[0])
         self.assertIn("does not confirm a report", result.split("| Issue")[0])
         self.assertNotIn("Lean checked", result)
@@ -34,7 +39,7 @@ class IndexTests(unittest.TestCase):
 
     def test_overview_links_to_each_guide_with_its_report_count(self):
         guide = f.GUIDE.read_text(encoding="utf-8")
-        page = f.overview(guide)
+        page = f.overview(list(f.guide_rows(guide)))
         self.assertIn("preliminary reports", page)
         self.assertIn("https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf", page)
         entries = list(f.guide_rows(guide))
@@ -56,12 +61,12 @@ class IndexTests(unittest.TestCase):
             checks = row.split(" | ")[-2]
             changed = row.replace(checks, f"[Human · {outcome}](https://example.org/read)")
             text = "## Source texts\n### Jacob Lurie — Higher Topos Theory\n" + changed
-            self.assertIn(f"1 {outcome}", f.overview(text))
+            self.assertIn(f"1 {outcome}", f.overview(list(f.guide_rows(text))))
 
     def test_evidence_is_scoped_to_the_guide_issue(self):
         rows = {(f.HUB, 355): item("Source correction"), ("other", 355): item("Source correction"),
                 ("other", 77): item("HTT Lemma 2.1.2.10 source correction")}
-        result = f.render_issues(rows)
+        result = issue_index(rows)
         line = next(s for s in result.splitlines() if s.startswith("| [Hub #355]"))
         self.assertIn("IAS p. 65", line)
         self.assertNotIn("PDF", line)
@@ -71,7 +76,7 @@ class IndexTests(unittest.TestCase):
 
     def test_guides_preserve_all_issue_and_credit_cells(self):
         guide = f.GUIDE.read_text(encoding="utf-8")
-        pages = f.render_pages(guide)
+        pages = f.render_pages(guide, *f.catalog(guide, {}))
         self.assertEqual(set(pages), {*f.SOURCES, *f.IMPLEMENTATIONS})
 
         def reports(text):
@@ -96,7 +101,7 @@ class IndexTests(unittest.TestCase):
 
     def test_issue_index_links_to_code_references_and_preserves_passages(self):
         numbers = [355, 4220, 4175, 1535, 1421, 722, 625, 689, 3738]
-        result = f.render_issues({(f.HUB, n): item("Test", n) for n in numbers})
+        result = issue_index({(f.HUB, n): item("Test", n) for n in numbers})
         self.assertIn("[Findings](FINDINGS.md)", result)
         for n in numbers:
             self.assertEqual(result.count(f"[Hub #{n}]"), 1)
@@ -108,7 +113,7 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(result.count("</details>"), len(numbers))
 
     def test_new_matches_stay_in_the_issue_index_without_credit(self):
-        result = f.render_issues({(f.HUB, 355): item("Test", 355),
+        result = issue_index({(f.HUB, 355): item("Test", 355),
                                   ("other", 355): item("[RV] New claim | </details>", 355)})
         front = result.split("<details>", 1)[0]
         self.assertIn("[RV] New claim ｜ ＜/details＞", front)
@@ -121,7 +126,7 @@ class IndexTests(unittest.TestCase):
                 (f.HUB, 9003): item("Cisinski, Cnossen and Walde", 9003),
                 (f.HUB, 4220): item("[RV] already included", 4220)}
         guide = f.GUIDE.read_text(encoding="utf-8")
-        pages = f.render_pages(guide, data)
+        pages = f.render_pages(guide, *f.catalog(guide, data))
         front, footer = pages["cisinski"].split("<details>")
         self.assertNotIn("Hub #9001", front)
         self.assertIn("[#1908]", front)
@@ -131,7 +136,7 @@ class IndexTests(unittest.TestCase):
         self.assertIn("check ｜ ＜/details＞", pages["riehl-verity"])
         self.assertNotIn("Hub #9003", pages["cisinski"])
         self.assertNotIn("already included", pages["riehl-verity"])
-        self.assertEqual(pages, f.render_pages(guide, dict(reversed(list(data.items())))))
+        self.assertEqual(pages, f.render_pages(guide, *f.catalog(guide, dict(reversed(list(data.items()))))))
 
     def test_cross_page_duplicates_and_mislabelled_links_fail(self):
         issue = f"[#8](https://github.com/{f.ORG}/{f.HUB}/issues/8)"
@@ -156,7 +161,7 @@ class IndexTests(unittest.TestCase):
 
     def test_guardrails(self):
         with self.assertRaises(RuntimeError):
-            f.render_issues({})
+            issue_index({})
 
     @patch("findings.subprocess.check_output")
     def test_pagination_and_incomplete_search(self, call):

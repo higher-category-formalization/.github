@@ -8,7 +8,7 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 | --- | --- | ---: |
 | [Higher Topos Theory](finding/htt.md) | Jacob Lurie | 152 |
 | [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 6 |
-| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 9 |
+| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 14 |
 | [Synthetic Category Theory, Vol. I](finding/synthetic-category-theory.md) | Cisinski, Cnossen and Walde | 1 |
 | [Papers](finding/papers.md) | Various authors | 2 |
 
@@ -23,6 +23,8 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 
 ## Reading the checks
 
+Rows marked *Auto* summarize a linked issue. They count as reports and carry no verification credit. A page marked *(ledger)* is the start of the numbered item. A proof may continue on later pages. The [editorial guide](finding/README.md) takes precedence when it covers the same issue.
+
 The **Checks** column links to the evidence for each claim. A dash means the field has no public record.
 
 - **Machine** links to a formal check of a specific proof, counterexample or test case.
@@ -35,4 +37,4 @@ Readers have checked **32 of 152 HTT reports** against the source (32 supported)
 
 <a id="automatic-issue-search"></a><a id="unclassified"></a>
 
-[All reports on one page](finding/README.md) · [Related GitHub issues](FINDINGS-ISSUES.md)
+[Related GitHub issues](FINDINGS-ISSUES.md)

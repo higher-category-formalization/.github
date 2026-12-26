@@ -1,14 +1,30 @@
 # Findings index
 
-Edit the [combined guide](../profile/finding/README.md) once. GitHub Actions regenerates the [Findings overview](../profile/FINDINGS.md), the nine linked pages and the [issue index](../profile/FINDINGS-ISSUES.md) after a guide or generator change on main, daily at 00:17 UTC, and on manual dispatch. It publishes only the generated files listed in the workflow. A concurrent main update rejects the push safely. Rerun the job to regenerate on the new head.
+GitHub Actions rebuilds the [overview](../profile/FINDINGS.md), nine reading guides and [issue index](../profile/FINDINGS-ISSUES.md) daily at 00:17 UTC, on manual dispatch and after the editorial guide, generator or workflow changes on main. New issues in other repositories appear on the next refresh. The PR job runs offline tests with read-only access. Only the main job can publish the eleven named outputs.
 
-The generator searches public issues across the organization for the source:erratum label and title phrases in TOPICS. It includes open and closed reports, deduplicated by repository and issue number. Correct titles or labels on the underlying issues. Manual edits to generated pages will be overwritten.
+## Reporting a finding
 
-## Pages by source
+Use the Hub’s [source error convention](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/workflows/parallel-workflow.md) and the `source:erratum` label. Name a single work and passage. Existing reports can use their usual prose. For example, an issue about a missing hypothesis can use these fields.
 
-The combined guide owns the report text, editions, evidence and credit. Each row belongs to one page. Books have their own pages, papers share one, and each implementation section has its own. The overview counts the entries in each guide. The separate issue index includes automatic search results. A title explicitly identifying a book can also appear in a collapsed list at the end of its guide. A search match alone never creates a check or increases the report count.
+```text
+[Source erratum] Cisinski 7.5.21: pullback invariance
 
-Keep the existing heading and table structure when adding rows. To give a new book its own page, register its exact heading in `BOOKS` and its label in `SOURCES`. For implementation sections use `CODE` and `IMPLEMENTATIONS`. Add the new output path to the [workflow](../.github/workflows/findings.yml), check the overview and run the tests. Regeneration uses the full guide, including issues outside the automatic search. Frozen audit inputs and the PDF are separate.
+Reference: Cisinski, Higher Categories and Homotopical Algebra, Corollary 7.5.21.
+Printed pages: 381–382
+Summary: The proof invokes 7.5.20, which also requires the lower-right object to be fibrant.
+```
+
+- Public issues across the organization enter the search by label or title. A title-only match can enter a guide when a member, owner or collaborator explicitly tags a source erratum, correction, scope note or clarification. Lane assignments, dismissed issues and known transcript-only discrepancies do not become automatic reports.
+- The generator identifies HTT, Riehl–Verity (RV), Cisinski’s single-author book and *Synthetic Category Theory* (CCW) from titles and source citations. A versioned arXiv citation, passage and page can identify a paper. For an implementation report, name the implementation in the title and give a `Code:` or `Declaration:` field.
+- It selects a short excerpt from the summary, cited discrepancy, problem or repair. Older reports can use a diagnostic sentence or a descriptive subtitle. This is an extractive summary. Open the linked issue for context and later discussion.
+- Printed page spans in the report take priority. A proof can continue beyond its numbered heading. When pages are absent, an exact reference can supply a starting page marked **(ledger)** from the pinned [HTT](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc43403cd19af649d796949ebb1c4121d042bc77/docs/ledger.csv), [RV](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/rv.csv) or [Cisinski](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/cisinski.csv) ledger. The generator reads only the printed page column. It never downloads a PDF or follows an issue-supplied URL. Give explicit printed pages for CCW and other editions.
+- An automatic row appears in the relevant guide and the report count, marked *Auto*. The checks and public credit stay blank. Ambiguous or incomplete issues remain in the [issue index](../profile/FINDINGS-ISSUES.md). When a single destination is known, they also appear collapsed at the end of that guide. Correct the source issue to retry on the next refresh.
+
+## Editing a report
+
+The [editorial guide](../profile/finding/README.md) takes precedence by repository and issue number. Adding a row there replaces the automatic version and keeps the count at one. Subsequent edits to the issue update only its search listing. An automatic row can change or disappear when the underlying issue changes. Preserve a reviewed correction in the editorial guide. Direct edits to generated pages will be overwritten.
+
+To add a book, register its heading in `BOOKS`, label in `SOURCES`, identification rules in `source_reports.py` and section names in `destination`. For implementation sections use `CODE` and `IMPLEMENTATIONS`. Add the new output path to the [workflow](../.github/workflows/findings.yml), check the overview and run the tests. Frozen audit inputs and the PDF remain separate.
 
 ## Recording a check
 
@@ -22,11 +38,11 @@ The last two cells are **Checks** and **Checked by**. Start both with `—`. Rep
 
 Credit a human source reviewer in **Checked by** only with permission for the specific attribution. Leave the dash in place when credit is absent. Never infer checks or attribution from issue closure, the reporter, a merge, a label or a passing build.
 
-The HTT counts cover the entire reading guide, including entries outside the automatic search. They measure documented review coverage. They do not estimate the precision of AI reports or the correctness of the Lean library.
+The HTT report total includes automatic and editorial rows. Human checks come exclusively from the editorial guide. They measure documented review coverage. They do not estimate the precision of AI reports or the correctness of the Lean library.
 
 ## Sampling HTT reports
 
-For a separate audit, freeze the guide at a commit, define eligibility before reading outcomes and publish the selected IDs before review. To sample all HTT reports, include previously checked entries. For AI-specific precision, establish provenance first and limit the population to documented AI reports. Use a seed fixed independently of the outcomes. The following example draws 20 unique reports from the HTT guide using a reproducible random ordering.
+For a separate audit, freeze the guide at a commit, define eligibility before reading outcomes and publish the selected IDs before review. To sample the editorial HTT reports, include previously checked entries. To cover the public guide as well, freeze the automatic rows separately. For AI-specific precision, establish provenance first and limit the population to documented AI reports. Use a seed fixed independently of the outcomes. The following example draws 20 unique reports from the editorial HTT guide using a reproducible random ordering.
 
     git rev-parse HEAD
     python3 - <<'PY'
@@ -44,10 +60,10 @@ Keep difficult or inconclusive cases in the sample. Report the population, sampl
 
 ## Regeneration
 
-Run from the repository root with Python 3.10+ and authenticated GitHub CLI.
+Run from the repository root with Python 3.10+, curl and authenticated GitHub CLI.
 
     python3 -m unittest discover -s scripts
     python3 scripts/findings.py
     git diff -- profile/FINDINGS.md profile/FINDINGS-ISSUES.md profile/finding
 
-Empty, partial or truncated search results abort publication. No AI service, reviewer assignment or PR permission is required.
+Empty, partial or truncated searches and failed ledger downloads abort publication. No AI service, reviewer assignment or PR permission is required.

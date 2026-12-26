@@ -6,22 +6,44 @@ on:
     paths:
       - profile/finding/README.md
       - scripts/findings.py
+      - scripts/source_reports.py
+      - .github/workflows/findings.yml
+  pull_request:
+    paths:
+      - 'profile/finding/**'
+      - 'profile/FINDINGS*.md'
+      - scripts/findings.py
+      - scripts/source_reports.py
+      - scripts/test_findings.py
+      - scripts/test_source_reports.py
       - .github/workflows/findings.yml
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: read
+  contents: read
 
 concurrency:
-  group: findings-index
+  group: findings-index-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts
+
   refresh:
-    if: github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      issues: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

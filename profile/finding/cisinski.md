@@ -3,15 +3,16 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks)
 
-Denis-Charles Cisinski · Page numbers refer to the edition shown in each row · 9 preliminary reports
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 14 preliminary reports (5 automatic)
 
-[Chapter 2](#chapter-2--cisinski) · [Chapter 3](#chapter-3--cisinski) · [Section 4.1](#section-41--cisinski) · [Section 4.3](#section-43--cisinski) · [Chapter 5](#chapter-5--cisinski) · [Chapter 6](#chapter-6--cisinski)
+[Chapter 2](#chapter-2--cisinski) · [Chapter 3](#chapter-3--cisinski) · [Section 4.1](#section-41--cisinski) · [Section 4.3](#section-43--cisinski) · [Chapter 5](#chapter-5--cisinski) · [Chapter 6](#chapter-6--cisinski) · [Chapter 7](#chapter-7--cisinski)
 
 ## Chapter 2 — Cisinski
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4233](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4233) | Def. 2.1.2; Prop. 2.1.4(f,g)<br>2026-07-30 · pp. 29–30 | For the identity chain in ℕ all strict-prefix composites exist and lie in the left lifting class of the empty test set, but the final colimit does not exist. State closure when the final (co)limit exists, or require ambient existence. | — | — |
+| [#4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>*Auto* | 2.4.37–38<br>pp. 64–66 | The first lemma uses the cardinality of the indexing well-order, which does not control its cofinality. The next proof uses a union of α many subobjects of size strictly less than α, although part (a) only bounds unions indexed by fewer than α elements. | — | — |
 
 ## Chapter 3 — Cisinski
 
@@ -46,17 +47,13 @@ Denis-Charles Cisinski · Page numbers refer to the edition shown in each row ·
 | [#4259](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4259) | Prop. 6.2.19 (proof)<br>2026-07-30 · p. 284 | The second cone square is not Cartesian. For two discrete vertices and X=N[1], both cone tips at 1, the comparison is the diagonal N[1] → N([1]×[1]). Insert the relative slice pullback over X; the right-fibration criterion proves the needed comparison. The proposition stands; p′F has its limit in Y′. | — | — |
 | [#4263](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4263) | Lemma 6.7.5<br>2026-07-30 · p. 317 | Require I U-small; a V-small discrete I on a non-U-small set with B=∗ has a constant point presheaf of non-U-small support. The proof needs S(I) U-small, already true in the main application. | — | — |
 
+## Chapter 7 — Cisinski
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267)<br>*Auto* | 7.4.7–9<br>pp. 361–363 | The finite inverse-diagram results remain valid. There are two relative matching-object transcription errors and one issue in the induction. | — | — |
+| [#4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269)<br>*Auto* | 7.4.18–20<br>pp. 368–369 | The factorization statement needs the codomain diagram G to be Reedy fibrant, as the given definition of a Reedy fibration requires both diagrams to be Reedy fibrant. | — | — |
+| [#4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270)<br>*Auto* | 7.5.21<br>pp. 381–382 | The statement assumes that the right vertical map is a fibration and the lower-left object y′ is fibrant. Its proof invokes 7.5.20, which also requires the lower-right object y to be fibrant. | — | — |
+| [#4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>*Auto* | 7.7.10<br>p. 399 | The construction of W&#95;S intersects classes W containing S which make the same category homotopy cocomplete, but omits the requirement that W contain the original weak equivalences of C. | — | — |
+
 [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/cisinski.csv)
-
-<details>
-<summary>Related issues outside this guide</summary>
-
-These titles mention the book. They are excluded from the report count.
-
-- [Hub #4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273) · `[Source erratum] Cisinski 2.4.37–38: cardinality is not cofinality in the transfinite construction`
-- [Hub #4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271) · `[Source erratum] Cisinski 7.7.10: saturation must contain the original weak equivalences`
-- [Hub #4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270) · `[Source erratum] Cisinski 7.5.21: fibrant base y is needed for pullback invariance`
-- [Hub #4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269) · `[Source erratum] Cisinski 7.4.18–20: fibrant codomains and trivial matching fibrations`
-- [Hub #4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267) · `[Source erratum] Cisinski 7.4.7–9: relative matching objects and finite-sieve induction`
-
-</details>

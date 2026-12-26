@@ -2,6 +2,8 @@
 
 [Findings](../FINDINGS.md) · [Source texts](#source-texts) · [Implementation](#formalization-and-implementation) · [Mathematical notes (PDF)](findings.pdf)
 
+This page contains the editorial reports. The [individual guides](../FINDINGS.md) also include automatic summaries of new issues.
+
 These reports are preliminary. A gap in a proof can leave the theorem intact. Some implementation examples illustrate a limitation the author already describes. Follow an issue number to read the argument or suggest a correction.
 
 An issue can close for several reasons. Closure alone does not mean that the author has accepted a correction.
@@ -15,7 +17,7 @@ Each link covers the specific claim, example or passage in its evidence. A check
 - **Human** records a person's comparison with the cited edition. The outcome can be **supported**, **partial**, **disputed** or **inconclusive**. Support concerns the reported discrepancy, not every proposed repair.
 - **Checked by** is an optional public credit for a human source check. A dash means no evidence or public credit is recorded in that field.
 
-The [Findings overview](../FINDINGS.md#reading-the-checks) summarizes human checks of the HTT reports in this guide.
+The [Findings overview](../FINDINGS.md#reading-the-checks) counts human checks recorded here against all HTT reports in the individual guide.
 
 ## Source texts
 

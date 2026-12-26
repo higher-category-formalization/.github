@@ -2,17 +2,7 @@
 
 [Findings](FINDINGS.md) · [Source reports on GitHub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue%20label%3Asource%3Aerratum)
 
-This search uses issue titles and labels. A match or a closed issue alone does not confirm a report. The [combined guide](finding/README.md) supplies evidence, credit and report counts.
-
-## Issues outside the guides
-
-| Issue | Topic | Report | Checks | Checked by |
-| --- | --- | --- | --- | --- |
-| [Hub #4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273) | Source correction | `[Source erratum] Cisinski 2.4.37–38: cardinality is not cofinality in the transfinite construction` | — | — |
-| [Hub #4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271) | Source correction | `[Source erratum] Cisinski 7.7.10: saturation must contain the original weak equivalences` | — | — |
-| [Hub #4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270) | Source correction | `[Source erratum] Cisinski 7.5.21: fibrant base y is needed for pullback invariance` | — | — |
-| [Hub #4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269) | Source correction | `[Source erratum] Cisinski 7.4.18–20: fibrant codomains and trivial matching fibrations` | — | — |
-| [Hub #4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267) | Source correction | `[Source erratum] Cisinski 7.4.7–9: relative matching objects and finite-sieve induction` | — | — |
+This search uses issue titles and labels. A match or a closed issue alone does not confirm a report. The [editorial guide](finding/README.md) supplies all evidence and credit. Rows marked *Auto* also appear in their respective reading guides.
 
 ## Source texts
 
@@ -369,6 +359,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4233](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4233)<br>Source correction | Def. 2.1.2; Prop. 2.1.4(f,g)<br>2026-07-30 · pp. 29–30 | `Definition 2.1.2 and Proposition 2.1.4(f,g): existence of the final transfinite (co)limit` | — | — |
+| [Hub #4273](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4273)<br>*Auto*<br>Source correction | 2.4.37–38<br>pp. 64–66 | `Cisinski 2.4.37–38: cardinality is not cofinality in the transfinite construction` | — | — |
 
 #### Chapter 3 — Cisinski
 
@@ -402,6 +393,15 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #4259](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4259)<br>Source correction | Prop. 6.2.19 (proof)<br>2026-07-30 · p. 284 | `Cisinski Proposition 6.2.19: second cone square need not be Cartesian` | — | — |
 | [Hub #4263](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4263)<br>Source correction | Lemma 6.7.5<br>2026-07-30 · p. 317 | `Cisinski Lemma 6.7.5: domain I must be U-small` | — | — |
+
+#### Chapter 7 — Cisinski
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4267](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4267)<br>*Auto*<br>Source correction | 7.4.7–9<br>pp. 361–363 | `Cisinski 7.4.7–9: relative matching objects and finite-sieve induction` | — | — |
+| [Hub #4269](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4269)<br>*Auto*<br>Source correction | 7.4.18–20<br>pp. 368–369 | `Cisinski 7.4.18–20: fibrant codomains and trivial matching fibrations` | — | — |
+| [Hub #4270](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4270)<br>*Auto*<br>Source correction | 7.5.21<br>pp. 381–382 | `Cisinski 7.5.21: fibrant base y is needed for pullback invariance` | — | — |
+| [Hub #4271](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4271)<br>*Auto*<br>Source correction | 7.7.10<br>p. 399 | `Cisinski 7.7.10: saturation must contain the original weak equivalences` | — | — |
 
 </details>
 
