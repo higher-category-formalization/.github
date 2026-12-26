@@ -24,6 +24,6 @@
 
 Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
 
-- [Declaration · HomCofibrationObstruction.lean](https://github.com/higher-category-formalization/lean-formalizations/blob/c7e315afa4d6065b56d797e7cc2c6e0d3be89dc1/LeanFormalizations/Quasicategories/HomCofibrationObstruction.lean) · strict&#95;counterexample
+- [Declaration · HomCofibrationObstruction.lean](https://github.com/higher-category-formalization/lean-formalizations/blob/e168676425be2d7ebbcd9707a5e6ae4c94f5e9c4/LeanFormalizations/Quasicategories/HomCofibrationObstruction.lean) · strict&#95;counterexample
 
 </details>
