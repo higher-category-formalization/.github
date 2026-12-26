@@ -87,7 +87,7 @@ Empty, partial or truncated searches and failed ledger downloads abort publicati
 
 ## Comparing Findings with the mounted Book
 
-The [editorial check](https://github.com/higher-category-formalization/.github/actions/workflows/findings-checks.yml) runs every six hours, on relevant pushes to main and on manual dispatch. Open a run summary for suggested rechecks. Download the artifact for the detailed JSON and rebuilt PDF. These outputs never overwrite the published notes or award verification credit.
+The [editorial check](https://github.com/higher-category-formalization/.github/actions/workflows/findings-checks.yml) runs every twelve hours and on manual dispatch. Open a run summary for suggested rechecks. Download the artifact for the detailed JSON and rebuilt PDF. These outputs never overwrite the published notes or award verification credit.
 
 Run `python3 -B scripts/findings_sync.py` in a full profile checkout with an authenticated GitHub CLI, Git, pdfLaTeX, tikz-cd and pdftotext. The script fetches two exact Book commits as data in a temporary bare repository and writes to `report/`. It compares the two most recent Hub mounts and the current HTT guide with its previous version. The comparison windows are independent. It checks explicit Lean paths in notes, not transitive dependencies. A listed declaration can cover only a witness. Read the corresponding source and report before editing.
 

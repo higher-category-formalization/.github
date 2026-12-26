@@ -1,15 +1,8 @@
 name: Check Findings against HTT and the PDF
 on:
   schedule:
-    - cron: '47 */6 * * *'
+    - cron: '47 */12 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'profile/finding/**'
-      - 'scripts/findings_sync.py'
-      - 'scripts/htt_refutations.py'
-      - '.github/workflows/findings-checks.yml'
   pull_request:
     paths:
       - 'scripts/findings_sync.py'
