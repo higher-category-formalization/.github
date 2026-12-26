@@ -41,3 +41,11 @@ python3 -B -m unittest discover -s scripts
 ```
 
 This reproducible pilot measures review effort and tests the rubric. It cannot rule out rare faults. Estimating the precision of AI reports would require provenance and a separate population including rejected and withdrawn reports. High-impact definitions also deserve targeted inspection outside these samples.
+
+### Finding replies to review
+
+Open the latest successful [review inbox run](https://github.com/higher-category-formalization/.github/actions/workflows/review-inbox.yml) for the current guide and the two fixed samples. The summary highlights possible replies, disagreements and changes since a check was cited. Compare both versions before deciding whether a fresh reading would help. Some differences are corrections already made.
+
+Reply on the listed issue using the [Findings prompt](../REVIEW.md#copy-a-review). For a Book sample you can include `HCFBookCheck` and the sample ID in a public HCF issue or PR conversation to help maintainers find it. This marker is optional. Keep the evidence link with the decision.
+
+The read-only scan runs every six hours, on relevant main changes and on demand. The `review-inbox` artifact keeps links to other unrecorded replies for 30 days. Wording is only a search aid. Search indexing can lag. Check unmarked Book discussions and inline code reviews separately. A maintainer still verifies scope, records the outcome and checks permission for credit.

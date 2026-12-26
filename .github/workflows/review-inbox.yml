@@ -1,0 +1,53 @@
+name: Collect HTT replies for human review
+on:
+  schedule:
+    - cron: '37 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'profile/finding/htt.md'
+      - 'profile/finding/README.md'
+      - 'profile/audit/**'
+      - 'scripts/review_inbox.py'
+      - 'scripts/audit.py'
+      - 'scripts/findings.py'
+      - '.github/workflows/review-inbox.yml'
+  pull_request:
+    paths:
+      - 'scripts/review_inbox.py'
+      - 'scripts/test_review_inbox.py'
+      - 'scripts/audit.py'
+      - 'scripts/findings.py'
+      - '.github/workflows/review-inbox.yml'
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+concurrency:
+  group: review-inbox-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts
+      - if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/review_inbox.py
+          sed '/^<details><summary>Other unlinked replies/,$d' review-inbox.md >> "$GITHUB_STEP_SUMMARY"
+          echo "See the review-inbox artifact for other replies and collection limits." >> "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-inbox
+          path: review-inbox.md
+          if-no-files-found: error
+          retention-days: 30
