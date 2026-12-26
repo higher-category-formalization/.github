@@ -21,11 +21,11 @@ The graph tracks numbered entries in the book. The two curves distinguish result
 
 ## Findings
 
-[**HTT audit dashboard**](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) tracks two samples for human review, one on the fidelity of Lean statements and one on the evidence for reported discrepancies.
+[**Findings from Formalization**](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md)
 
-Formalization can reveal missing hypotheses, ambiguities and possible errors in the mathematical literature. We also record unexpected behavior in proof checkers. These reports are preliminary. If you have checked a passage, please share the edition, page number and your observations on the linked issue.
+Browse preliminary reports by book, paper or implementation. Each report links to the discussion and any recorded checks.
 
-**[Findings from Formalization](https://github.com/higher-category-formalization/.github/blob/main/profile/FINDINGS.md)** · [Notes on Proposed Errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
+[Check an HTT passage](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · [HTT audit dashboard](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) · [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
 
 ## Research Overview
 
@@ -86,7 +86,7 @@ flowchart LR
 
 [**Help verify Higher Topos Theory**](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · Pick one passage by topic, check it against the source and share your reasoning. No Lean experience is required for a source check.
 
-We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/parallel-workflow.md).
+We welcome help checking statements against the original literature, writing Lean proofs and independently reviewing formalizations. For a source correction, follow the issue linked from [Findings](#findings). For a formalization task, start with the [open issues](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues) and the [contribution workflow](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/workflows/parallel-workflow.md).
 
 [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme) · [AI Agent Instructions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#agent-instructions)
 

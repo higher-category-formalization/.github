@@ -2,19 +2,19 @@
 
 **One passage is enough. No Lean experience is required.** Can you tell whether a reported discrepancy is actually in the cited edition? Finding a mistake in our reading is just as useful as confirming it.
 
-[Choose a passage](#choose-a-passage) · [Copy a review](#copy-a-review) · [Credit and privacy](#credit-and-privacy) · [All reports](finding/README.md)
+[Choose a passage](#choose-a-passage) · [Copy a review](#copy-a-review) · [Credit and privacy](#credit-and-privacy) · [All reports](FINDINGS.md)
 
-Checking the statement alone is useful. Pick a coherent passage when it settles. There is no deadline or expectation to follow each change.
+Choose a passage below and read it before opening the issue. Checking the statement alone is useful. You can stop after one reply.
 
 ## A first check
 
 1. Open Jacob Lurie's [*Higher Topos Theory*, April 9, 2017](https://www.math.ias.edu/~lurie/papers/HTT.pdf) at **printed page 900**, Proposition A.3.6.10. Look at the last arrow of the displayed composite in (ii) ⇒ (i). Write down its source and target using the preceding evaluation map.
-2. Now read [Hub #3091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3091). Does the issue describe the printed formula correctly? Does the proposed change follow? Compare the [guide](finding/README.md) separately. A summary can introduce a new mistake.
+2. Now read [Hub #3091](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3091). Does the issue describe the printed formula correctly? Does the proposed change follow? Compare the [guide entry for A.3.6.10](finding/htt.md#section-a3) separately. A summary can introduce a new mistake.
 3. Comment on **that same issue** using the template below. You can review a closed issue if comments are open. If it is locked, [open a Hub issue](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/new) and link the original. No coding task, claim command or PR is required.
 
 ## Choose a passage
 
-These are the 20 reports in the [pilot selection](https://github.com/higher-category-formalization/.github/pull/21). You can also choose any [other report](finding/README.md). Only the selected IDs can contribute to the pilot. The level describes the suggested first task. The underlying argument may require more background.
+The [pilot dashboard](audit/README.md#findings) shows which of these 20 reports still need a fresh reading. The pilot uses a fixed sample. For a pilot reply, check the frozen summary linked from the dashboard as well as the issue. You can also choose any [other HTT report](finding/htt.md) outside the pilot. The level describes the suggested first task. The underlying argument may require more background.
 
 **Local checks** · Trace a map, symbol or citation. Start here if you know basic category theory.
 

@@ -6,38 +6,64 @@ on:
     paths:
       - profile/finding/README.md
       - scripts/findings.py
+      - scripts/book_titles.json
+      - scripts/source_reports.py
+      - .github/workflows/findings.yml
+  pull_request:
+    paths:
+      - 'profile/finding/**'
+      - 'profile/FINDINGS*.md'
+      - scripts/findings.py
+      - scripts/book_titles.json
+      - scripts/source_reports.py
+      - scripts/test_findings.py
+      - scripts/test_source_reports.py
       - .github/workflows/findings.yml
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: read
+  contents: read
 
 concurrency:
-  group: findings-index
+  group: findings-index-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts
+
   refresh:
-    if: github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.repository == 'higher-category-formalization/.github' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      issues: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - run: python3 -m unittest discover -s scripts
-      - name: Generate the public issue list
+      - name: Generate the public issue list and reading guides
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/findings.py
-      - name: Publish only the generated page
+      - name: Publish only generated pages
         run: |
-          git add -- profile/FINDINGS.md
+          pages=(profile/FINDINGS.md profile/FINDINGS-ISSUES.md
+                 profile/finding/{htt,riehl-verity,cisinski,synthetic-category-theory,papers,lean-htt,lean-shared,rzk-mrsk,lean-rzk-bridge}.md)
+          git add -- "${pages[@]}"
           git diff --cached --check
-          if git diff --cached --quiet -- profile/FINDINGS.md; then
+          if git diff --cached --quiet -- "${pages[@]}"; then
             echo "No changes."
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public findings index' -- profile/FINDINGS.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public findings index and reading guides' -- "${pages[@]}"
           git push origin HEAD:refs/heads/main
