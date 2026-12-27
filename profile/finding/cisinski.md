@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/cisinski.csv)
 
-Denis-Charles Cisinski · Printed pages, with edition dates where available · 27 preliminary reports
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 28 preliminary reports (1 automatic)
 
 - [Chapter 2 — Basic homotopical algebra](#chapter-2)
 - [Chapter 3 — The homotopy theory of ∞-categories](#chapter-3)
@@ -109,6 +109,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278) | Lemma 5.1.7<br>2026-07-30 · p. 189 | The prescribed homotopies disagree at a corner. Use H(t) at s=0, x at t=0, K(s) at t=1, and the resulting moving boundary at s=1. | — | — |
+| [#4712](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4712)<br>*Auto* | 5.1.9<br>p. 190 | intermediate object in boundary homotopy must be I ⊗ X. | — | — |
 
 <a id="section-54"></a>
 
@@ -216,3 +217,14 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4294](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4294) | Theorem 7.9.8<br>2026-07-30 · pp. 409–411 | The localized free-diagram generator domain is N(Iᵒᵖ)×L(C) and the generating colimit is initially formed in the localized diagram category. For I=[1] the required covariant arrow need not exist. | — | — |
+
+## Issues awaiting classification
+
+<details>
+<summary>Show issues excluded from the report count</summary>
+
+These issues need more context or cover several passages.
+
+- [Hub #4698](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4698) · `[Source erratum] Cisinski 3.4.19: the proof assumes S → T, not S → Y`
+
+</details>

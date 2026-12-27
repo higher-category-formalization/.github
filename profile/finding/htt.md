@@ -418,6 +418,12 @@ These issues need more context or cover several passages.
 - [Hub #4687](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4687) · `[Lane B / HTT Book] Formalize HTT Prop. 7.2.4.7 Alexandrov strict-inequality erratum witness (#4216)`
 - [Hub #4690](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4690) · `[Lane B / HTT Book] Check the two-vertex counterexample to the homotopy-Cartesian criterion in Remark 4.3.1.2`
 - [Hub #4692](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4692) · `[Lane B / HTT Book] Formalize HTT Counterexample 6.5.4.8: Hilbert-cube chart hypercover, compact-support vanishing, and Godement Borel-Moore counterexample (#3644)`
+- [Hub #4719](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4719) · `[Lane B / HTT Book] Prop 5.3.5.14 erratum (#3590): filtered-base counterexample to right exactness of Ind-object functors`
+- [Hub #4722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4722) · `[Lane B / HTT Book] §2.3.1 correspondence variance erratum (#3852): represented correspondence variance reversal and ∞-categorical mapping-space receiver`
+- [Hub #4729](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4729) · `[Lane B / HTT Book] Lemmas 7.3.3.4–7.3.3.5 erratum (#3732): non-fullness witness and cofinal-pushout repair`
+- [Hub #4737](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4737) · `[Lane B / HTT Book] Remark 7.3.1.17 erratum repair (#3240): corrected point-set proper-map converse`
+- [Hub #4741](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4741) · `[Lane B / HTT Book] Remark 5.5.6.27 erratum repair (#3225): corrected Postnikov-pretower converse and strict inverse Kan-tower receivers`
+- [Hub #4742](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4742) · `[Lane B / HTT Book] Remark A.1.2.6 erratum repair (#3427): sharp tensor-closure criterion, Boolean powerset characterization, and weighted enriched small-object factorization`
 
 </details>
 
