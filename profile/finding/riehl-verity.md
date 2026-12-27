@@ -3,9 +3,10 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/rv.csv)
 
-Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 22 preliminary reports
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 23 preliminary reports
 
 - [Chapter 3 — Comma ∞-Categories](#chapter-3)
+- [Chapter 10 — Change-of-Model Functors](#chapter-10)
 - [Appendix A — Basic Concepts of Enriched Category Theory](#appendix-a)
 - [Appendix B — An Introduction to 2-Category Theory](#appendix-b)
 - [Appendix C — Abstract Homotopy Theory](#appendix-c)
@@ -24,6 +25,18 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524) | Exercise 3.1.i; Lemma 3.1.1<br>2022-12-17 · 65, 68 | A total singular complex is Kan, and the comparison h(Q²) → (hQ)² is then fully faithful. The hint can witness noninjectivity on objects, but not nonfaithfulness. If both failures are intended, use the reported coherent nerve of a two-object simplicial category whose forward hom is the nerve of a two-object groupoid with hom sets F₂. The lemma remains valid; the simultaneous negative example is a mathematical argument, not a Lean result. | — | — |
+
+<a id="chapter-10"></a>
+
+## Chapter 10 — Change-of-Model Functors
+
+<a id="section-104"></a>
+
+### Section 10.4 — Inverse Cosmological Biequivalences
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#4714](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4714) | Definition 10.4.2<br>2022-12-17 · p. 315 | The lower-right unit coherence cell is the unit of G at x, not y: its boundaries are id of Gx and G(id of x). The pseudonaturality axiom is unchanged. | — | — |
 
 <a id="appendix-a"></a>
 
@@ -181,14 +194,3 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291) | Proposition F.5.5<br>2025-06-05 · pp. 566–567 | The mapping-cylinder comparison need not be a monomorphism, hence is not inner anodyne: Δ¹→Δ⁰ identifies two mixed simplices. Retain the categorical-equivalence conclusion; strict downstream lifting arguments need separate checking. | — | — |
-
-## Issues awaiting classification
-
-<details>
-<summary>Show issues excluded from the report count</summary>
-
-These issues need more context or cover several passages.
-
-- [Hub #4714](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4714) · `[Source erratum] Riehl–Verity 10.4.2: unit coherence at x uses the unit at x`
-
-</details>

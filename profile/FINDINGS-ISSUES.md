@@ -19,8 +19,6 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #4729](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4729) | Source correction | `[Lane B / HTT Book] Lemmas 7.3.3.4–7.3.3.5 erratum (#3732): non-fullness witness and cofinal-pushout repair` | — | — |
 | [Hub #4722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4722) | Source correction | `[Lane B / HTT Book] §2.3.1 correspondence variance erratum (#3852): represented correspondence variance reversal and ∞-categorical mapping-space receiver` | — | — |
 | [Hub #4719](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4719) | Counterexample | `[Lane B / HTT Book] Prop 5.3.5.14 erratum (#3590): filtered-base counterexample to right exactness of Ind-object functors` | — | — |
-| [Hub #4714](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4714) | Source correction | `[Source erratum] Riehl–Verity 10.4.2: unit coherence at x uses the unit at x` | — | — |
-| [Hub #4698](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4698) | Source correction | `[Source erratum] Cisinski 3.4.19: the proof assumes S → T, not S → Y` | — | — |
 | [Hub #4692](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4692) | Counterexample | `[Lane B / HTT Book] Formalize HTT Counterexample 6.5.4.8: Hilbert-cube chart hypercover, compact-support vanishing, and Godement Borel-Moore counterexample (#3644)` | — | — |
 | [Hub #4690](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4690) | Counterexample | `[Lane B / HTT Book] Check the two-vertex counterexample to the homotopy-Cartesian criterion in Remark 4.3.1.2` | — | — |
 | [Hub #4687](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4687) | Source correction | `[Lane B / HTT Book] Formalize HTT Prop. 7.2.4.7 Alexandrov strict-inequality erratum witness (#4216)` | — | — |
@@ -197,7 +195,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #3585](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3585)<br>Source correction | Lemma 5.2.5.3(3)<br>IAS p. 356 | `Lemma 5.2.5.3(3) — missing diagram factor K in two proof maps` | — | — |
-| [Hub #3581](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581)<br>Source correction | Rem. 5.2.6.4<br>IAS pp. 362–363 | `Remark 5.2.6.4 — reversed vertical arrows in five adjunction diagrams` | — | — |
+| [Hub #3581](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581)<br>Source correction | Rem. 5.2.6.4<br>IAS pp. 362–363 | `Remark 5.2.6.4 — reversed vertical arrows in five adjunction diagrams` | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581#issuecomment-8120049374) | — |
 | [Hub #3062](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3062)<br>Source correction | Lemma 5.2.6.7<br>IAS p. 364 | `Yoneda target in the proof of Lemma 5.2.6.7` | — | — |
 | [Hub #2959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959)<br>Source correction | Prop. 5.2.8.17 (proof)<br>IAS p. 378 | `Swap the factor subscript in Proposition 5.2.8.17` | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959#issuecomment-7892039502) | — |
 
@@ -389,7 +387,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938)<br>Source correction | Prop. A.3.1.10<br>IAS pp. 854–856 | `Reverse the tensor mate in Proposition A.3.1.10` | — | — |
+| [Hub #2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938)<br>Source correction | Rem. A.3.1.9; Prop. A.3.1.10<br>IAS pp. 854–856 | `Reverse the tensor mate in Proposition A.3.1.10` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/2265)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938#issuecomment-8114691375) | — |
 | [Hub #3356](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3356)<br>Source correction | Before Def. A.3.2.1<br>IAS p. 857 | `The localization before A.3.2.1 need not be strong monoidal` | — | — |
 | [Hub #3253](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3253)<br>Source correction | Rem. A.3.2.17; A.3.2.20–21<br>IAS pp. 863–864 | `Source erratum for the all-cofibrancy inference in HTT A.3.2.17` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1204) | — |
 | [Hub #4222](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4222)<br>Source correction | Lemma A.3.2.20<br>IAS p. 864 | `Lemma A.3.2.20 needs every object of the target to be cofibrant` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/2069) | — |
@@ -424,6 +422,18 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524)<br>Source correction | Exercise 3.1.i; Lemma 3.1.1<br>2022-12-17 · 65, 68 | `Exercise 3.1.i: the singular-complex hint cannot witness nonfaithfulness` | — | — |
+
+<a id="chapter-10"></a>
+
+#### Chapter 10 — Change-of-Model Functors
+
+<a id="section-104"></a>
+
+##### Section 10.4 — Inverse Cosmological Biequivalences
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4714](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4714)<br>Source correction | Definition 10.4.2<br>2022-12-17 · p. 315 | `Riehl–Verity 10.4.2: unit coherence at x uses the unit at x` | — | — |
 
 <a id="appendix-a-1"></a>
 
@@ -630,6 +640,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175)<br>Source correction | Prop. 3.4.5<br>2026-07-30 · p. 99 | `The left/right endpoint evaluations are interchanged` | — | — |
+| [Hub #4698](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4698)<br>Source correction | Theorem 3.4.19<br>2026-07-30 · pp. 104–105 | `Cisinski 3.4.19: the proof assumes S → T, not S → Y` | — | — |
 
 <a id="section-35"></a>
 
@@ -686,7 +697,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>Source correction | Lemma 5.1.7<br>2026-07-30 · p. 189 | `Cisinski 5.1.7: the prescribed cylinder maps do not agree at the corner` | — | — |
-| [Hub #4712](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4712)<br>*Auto*<br>Source correction | 5.1.9<br>p. 190 | `Cisinski 5.1.9: intermediate object in boundary homotopy must be I ⊗ X` | — | — |
+| [Hub #4712](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4712)<br>Source correction | Lemma 5.1.9<br>2026-07-30 · pp. 190–191 | `Cisinski 5.1.9: intermediate object in boundary homotopy must be I ⊗ X` | [Machine](https://github.com/higher-category-formalization/lean-formalizations/blob/94f30183f25de6be662cb5df57ca37b8d4095e5f/LeanFormalizations/CategoryTheory/EilenbergZilberMinimalRigidity.lean#L147-L151) | — |
 
 <a id="section-54-1"></a>
 

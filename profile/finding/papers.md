@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check)
 
-6 preliminary reports
+7 preliminary reports
 
 [Jacob Lurie](#jacob-lurie--higher-algebra) · [Emily Riehl and Dominic Verity](#emily-riehl-and-dominic-verity--homotopy-coherent-adjunctions-and-the-formal-theory-of-monads) · [Emily Riehl and Michael Shulman](#emily-riehl-and-michael-shulman--a-type-theory-for-synthetic--categories) · [Nima Rasekh](#nima-rasekh--yoneda-lemma-for-simplicial-spaces)
 
@@ -20,6 +20,7 @@
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) | Example 3.1.11; eq. (3.3.3)<br>[Adv. Math. 286 (2016), author-hosted PDF](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/adjunctions.pdf#page=21) · 822, 827 | The identities are interchanged: f:+→− and u:−→+ give η:id₊⇒uf and ε:fu⇒id₋, as in (3.3.3). [Shared #1094](https://github.com/higher-category-formalization/lean-formalizations/pull/1094) checks the corresponding faces on the actual enriched homs and is mounted by [Hub #4593](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/4593). This is not a proof of the full coherent adjunction. | [Machine](https://github.com/higher-category-formalization/lean-formalizations/pull/1094)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4589#issuecomment-8100457002) | — |
+| [#4748](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4748) | Observations 4.4.1, 4.4.14<br>[Adv. Math. 286 (2016), author-hosted PDF](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/adjunctions.pdf#page=46) · 847–848, 854 | The arbitrary-parameter icon bijection requires a nonempty connected parameter or a fixed object function. For a point source and two-object discrete target, two parameter points give two functors versus four maps into the global icon; the empty parameter gives two versus one. Degreewise standard-simplex comparison and the coproduct-of-homs description are unaffected. Shared PR 1161 is a reviewed candidate, not mounted. | [Machine](https://github.com/higher-category-formalization/lean-formalizations/pull/1161)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4748#issuecomment-8113488884) | — |
 
 ## Emily Riehl and Michael Shulman — A Type Theory for Synthetic ∞-Categories
 
