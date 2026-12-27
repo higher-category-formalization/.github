@@ -259,6 +259,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #3344](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3344)<br>Source correction | Prop. 6.1.5.3<br>IAS p. 565 | `Correct the opening hypothesis of Proposition 6.1.5.3` | — | — |
+| [Hub #4226](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4226)<br>*Auto*<br>Source correction | 6.1.6.7<br>IAS pp. 568–569 | `Proposition 6.1.6.7: pullback stability of κ-compact objects is justified only at ranks sharply above κ′` | — | — |
 
 <a id="section-62"></a>
 

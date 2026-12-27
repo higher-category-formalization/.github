@@ -256,10 +256,10 @@ over $S$, hence a map to $\D^1\times_S Y$ over $\D^1$.
 The canonical map is $M^{\mathrm{op}}(\phi)\to N_f(I)$ over $\D^n$: restrict a simplex and transport it to the value at the last vertex of the restriction. Each strict vertex fiber is identified with the corresponding diagram value. For the vertex-zero inclusion $\D^0\to\D^1$, the comparison is $\Lambda^2_1\hookrightarrow\D^2$ with base labels $(0,1,1)$. The only reverse map over the base collapses the fiber over $1$. Book PR 786 implements the corrected map and fiber isomorphisms, not the literal direction.
 
 \entry{Remark 3.2.5.10(3), pp.~197--198}{\#3639}
-False strict identification: for $P=[2]$ and $p=2$ there are four chains ending at 2. In straightening along the counit to the ordinary category, the chains $\{0,2\}$ and $\{0,1,2\}$ agree because the two paths from 2 to 0 have the same composite. The value has at most three vertices, so is not isomorphic to the chain nerve. A reported native check of the forgetful comparison onto $N([n])^{op}$ gives a degreewise splitting; it does not identify the entire straightening value. With the identity of the coherent realization instead, the chain model survives. The minimum map factors through the quotient; the dimension-at-most-one calculation in 3.2.5.17 is unaffected. Merged Book PR 1451 checks the non-isomorphism.
+False strict identification: for $P=[2]$ and $p=2$ there are four chains ending at 2. In straightening along the counit to the ordinary category, the chains $\{0,2\}$ and $\{0,1,2\}$ agree because the two paths from 2 to 0 have the same composite. The value has exactly three vertices, so it cannot be isomorphic to the chain nerve. With the identity of the coherent realization instead, the chain model survives. The minimum map factors through the quotient; the dimension-at-most-one calculation in 3.2.5.17 is unaffected. Merged Book PR 1451 checks the non-isomorphism.
 
-A source-level finite-ordinal refinement of the same quotient
-uses reversed labels and normalized flags with cut $m$,
+Book PR~2446 formalizes the quotient for finite linear orders.
+It uses reversed labels and normalized flags with cut $m$,
 nested sets $B_i\subseteq[m,n]\cup\{t\}$ containing $m,t$,
 $B_0=\{m,t\}$ and maxima $a_i=\max(B_i-\{t\})$.
 The actual map forgets to $(a_i)_i$. Its simplicial section
@@ -271,8 +271,8 @@ is over the base and constant at every vertex, so after any
 base change it induces pointwise equivalences on functors into
 quasicategories. Hence the comparison is universally a
 categorical equivalence in this finite-ordinal case, despite
-a failed Kan horn on $[2]$. This is a paper calculation,
-not a native comparison in arbitrary posets.
+a failed Kan horn on $[2]$. The argument uses a linear order
+and leaves the case of arbitrary posets open.
 
 \entry{Remark 3.2.5.14, pp.~199--200}{\#3349}
 The marked base-change square must have $(\mathrm{Set}_{\D}^{+})_{/N(C)}$ as its lower-right corner. The left adjoint in Remark 3.2.5.13 already has this domain; an ordinary category $C$ does not itself supply the simplicial base. The unmarked diagram in Remark 3.2.5.8 agrees.
@@ -388,16 +388,20 @@ In the statement (1) is the model homotopy-colimit condition and (2) is the cohe
 \entry{4.2.4.4 and A.3.4.14, pp.~258, 890}{\#3400}
 This concerns both Proposition 4.2.4.4 and Corollary A.3.4.14. In Rezk's simplicial folk model on small categories use $C=BC_2$ and the full subcategory of thin groupoids with two components of different cardinalities. The coherent action can swap the components of a groupoid with one object in one component and two in the other. A strict action on any object in the chunk cannot do so: an automorphism would have to biject the two object sets. Equivariant equivalence preserves the induced component action. Thus the strict diagram localization can miss a coherent diagram.
 
-The original argument needs strict representatives whose values stay in the chunk. Saturation under isomorphism in the coefficient homotopy category suffices, including the ambient case. Cofibrant indexing is a separate sufficient case. The Lean checkpoint cited in the issue treats corrected hypotheses, not the printed generality. This identifies a restriction on applying Proposition 4.2.4.4, not a counterexample to Theorem 4.2.4.1. A later Lean checkpoint verifies the finite component-permutation obstruction. The enriched chunk factorizations and coherent-nerve comparison in the full counterexample remain separate paper arguments.
+The original argument needs strict representatives whose values stay in the chunk. Saturation under isomorphism in the coefficient homotopy category suffices, including the ambient case. Cofibrant indexing is a separate sufficient case. Book PR~1435 checks the restriction and evaluation obstructions.
+For A.3.4.14, Book PR~2461 proves that the folk model category
+is combinatorial and simplicially enriched, verifies the diagram
+chunk and proves that the evaluation map at a point fails to be
+bijective. This concerns strictification inside the chosen chunk.
+Theorem 4.2.4.1 is unaffected.
 
 The independent component-map calculation for the thin groupoid
 with unequal component sizes gives lifting against all simplicial
 monomorphisms from the nerve of endofunctors and natural
 isomorphisms to the nerve of discrete component functions.
 A representative of the transposition need not itself be a
-strict involution. Book draft 1435 reports the full coherent-nerve
-and Bergner construction; the independent bounded checks
-do not substitute for review of that draft.
+strict involution. The earlier independent checks cover only
+the claims examined there.
 
 \entry{Remark 4.2.4.5, p.~258}{\#3965}
 \textbf{Projective versus injective chunks.}
@@ -568,8 +572,8 @@ actual category of elements of $P(-)^2$ has
 $(a,(f,g))$ and $(a,(g,f))$ with no common target:
 at $c$ only $(\id_c,\id_c)$ is available and at $t$ there
 are no elements. Thus $P^{op}$ is not right exact (5.3.2.5).
-This stronger counterexample is paper-level and does not alter
-the proved correction using Yoneda.
+Book PR~2419 formalizes this stronger example. The result
+on colimits uses the Yoneda embedding and stands.
 
 \entry{Definition 5.3.6.5 and later misprints}{\#3536}
 \textbf{Notation and references.} In Definition 5.3.6.5 (p.~415)
@@ -613,6 +617,9 @@ of every shape in $\mathcal K'$.
 
 \entry{Corollary 5.4.1.5, pp.~421--422}{\#3405}
 A discrete Kan complex on exactly $\kappa$ vertices is essentially small at a larger small regular cardinal, but its $\pi_0$ has size $\kappa$ and no model with fewer than $\kappa$ nondegenerate simplices can map onto those components. In (6) read essentially $\kappa$-small. The proof already invokes the fixed-cardinal criterion of Proposition 5.4.1.2.
+Book PR~2441 proves the corrected six-way equivalence for
+uncountable regular $\kappa$ and gives a connected example
+as well, the classifying space of a free group on $\kappa$ generators.
 
 \entry{Example 5.4.1.8, p.~423}{\#3398}
 Take $D=\D^0$ and $C$ discrete with too many objects for the chosen smallness universe. Evaluation identifies $\operatorname{Fun}(D,C)$ with $C$, locally but not essentially small. Replace the opening conclusion by local smallness. For a small model of $D$, the vertices appearing in any small family of transformation diagrams lie in an essentially small full subcategory of $C$. The printed proof and the final presheaf application use this local conclusion.
@@ -733,9 +740,10 @@ In the ordinary slice of sets the least strongly saturated class containing surj
 \entry{Remark 5.5.6.27, p.~500}{\#3225}
 In spaces put $A=\{0,1\}\times BC_2$ at the apex and every positive stage, with identity tail maps. Put $\{0,1\}$ at stage zero and send both components to $1$ along every map into it. The tail is coinitial and eventually constant, and the stages have the intended truncation ranks, but the apex map to stage zero is not a truncation. A Postnikov pretower, as actually used in the proof, makes $X(k)\to X(n)$ a truncation for $k\ge n$. Combine this with the eventual equivalence after applying $\tau_{\le n}$. Use the opposite index for the decreasing transitions.
 
-For the separate criterion $(*)$ in Spaces, a reported
-bounded native assembly uses actual inverse towers of Kan
-complexes with Kan-fibration transitions. Eventual equivalence
+Book PR~2430 proves the corrected converse. For the separate
+criterion $(*)$ in Spaces, it treats strict inverse towers of
+Kan complexes with Kan-fibration transitions, including
+injectively fibrant inverse sequences. Eventual equivalence
 of the supplied $(n+1)$-truncations gives RLP against the
 finite boundary maps in the required degrees; cofinal tail
 restriction and inverse-limit lifting give the RLP for the
@@ -832,7 +840,22 @@ The proof invokes a presentable-fibration premise not stated. Over $[1]$ retain 
 The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
 
 \entry{Remark 6.3.4.10, p.~615}{\#3636}
-Taking adjoint mates reverses natural transformations. The proposed corepresenter of the core of $\mathrm{Fun}(C,\mathrm{Fun}_*(X,Y))$ is $\mathrm{Fun}(C^{op},X)$ rather than $\mathrm{Fun}(C,X)$. For the poset $V$ of two minima below one maximum, the ordinary functor posets $\mathrm{Fun}(V,V^{op})$ and $\mathrm{Fun}(V,V)$ have nine and eleven elements. This discriminates the evaluation-family models; the ordinary walking-cospan classification is separately checked. Higher evaluation classification and the mapping-space equivalence remain independent obligations. Book PR~1414 provides related ingredients. Book PR~1829 superseded the closed proposal in PR~1442. The comparison above remains a separate question.
+Taking adjoint mates reverses natural transformations.
+Let $C$ be the nerve of the poset $V$ with two minima below
+one maximum. Set $X$ equal to the $\infty$-category of spaces
+and $Y=\mathrm{Fun}(C,X)$. The printed corepresenter
+$\mathrm{Fun}(C,X)$ gives eleven components in
+$\Map_{\mathrm{RTop}}(\mathrm{Fun}(C,X),Y)$, while
+$\Map_{\widehat{\mathrm{Cat}}_\infty}(C,\theta_X(Y))$ has nine.
+These counts come from monotone maps $V\to V$ and
+$V\to V^{op}$, respectively.
+
+Book PR~2369 proves this discrepancy for the mapping spaces.
+For a small $\infty$-category $C$ and an $\infty$-topos $X$,
+it proves that $\mathrm{Fun}(C^{op},X)$ corepresents
+$e_C\circ\theta_X$ and that $\theta_X$ preserves small limits.
+Book PR~1414 provides earlier ingredients. Book PR~1829
+superseded the closed proposal in PR~1442.
 
 \entry{Prop. 6.3.5.5 and Cor. 6.3.5.6, pp.~618, 620--621}{\#3571}
 \textbf{Strict versus homotopy fibre.} Let $\mathcal X=\mathcal S$,
@@ -1214,9 +1237,9 @@ by 7.2.4.5. In the finite poset $a<g$, $b<g$ with isolated
 $d$, use upper opens $U=\{a,g,d\}$, $V_\alpha=\{b,g,d\}$,
 $K=\{g\}$. Then $V'=\{d\}$ and the printed right hand side
 is $\{g,d\}$, not $U$. The corrected deletion is $\{b\}$.
-The example satisfies the required numerical bound at $k=-1$.
-The mounted proof uses the corrected subtraction; this is
-not a counterexample to the vanishing theorem.
+Book PR~2450 verifies this example with the required bound
+at $k=-1$. The proof of the vanishing theorem uses the
+corrected subtraction.
 
 \entry{Corollary 7.2.4.15, p.~747}{\#3856}
 \textbf{Missing spectrality.} Put $B=[0,\omega_1]$,
@@ -1529,10 +1552,9 @@ $K\to\mathrm{Sd}(K)$ sends the generating edge to a
 degeneracy and factors through a point, so cannot be a
 weak equivalence. The corrected mate
 $\mathrm{Sd}(K)\to K$ is a weak equivalence.
-This pointwise obstruction is independent reviewer evidence,
-not an additional mounted theorem. It fails the printed
-comparison premise of A.3.1.10, so does not refute the
-conditional biconditional.
+Book PR~2469 formalizes this independent pointwise
+obstruction. The example fails the printed comparison premise
+of A.3.1.10, leaving its conditional biconditional open.
 
 \entry{Before Definition A.3.2.1, p.~857}{\#3356}
 In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Merged Book PR 1641 is mounted with the derived right-lax interpretation and comparison to the strong construction for an all-cofibrant base.
