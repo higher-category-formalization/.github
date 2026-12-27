@@ -197,7 +197,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#3585](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3585) | Lemma 5.2.5.3(3)<br>IAS p. 356 | Restore K in the product domain and in id_K×diag. [Book PR #847](https://github.com/higher-category-formalization/higher-topos-theory/pull/847) uses the corrected restriction. | — | — |
-| [#3581](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581) | Rem. 5.2.6.4<br>IAS pp. 362–363 | Reverse eleven vertical arrows across five diagrams; leave the horizontal arrows unchanged. | — | — |
+| [#3581](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581) | Rem. 5.2.6.4<br>IAS pp. 362–363 | Reverse eleven vertical arrows across five diagrams; leave the horizontal arrows unchanged. A separate Dold–Kan example on K(F₂,2)² shows that agreement on the 1-skeleton cannot determine an arbitrary pairing comparison. It does not disprove the comparison induced by an actual section; the specified mixed-unit coherence remains to be established. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581#issuecomment-8120049374) | — |
 | [#3062](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3062) | Lemma 5.2.6.7<br>IAS p. 364 | The functor extended along j_C is j_C′ ∘ f, as the displayed Kan-extension equation already indicates. | — | — |
 | [#2959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959) | Prop. 5.2.8.17 (proof)<br>IAS p. 378 | Invertibility of sᵣ(f), not sₗ(f), detects membership in the left class. Correct the sentence after the degenerate triangle and the criterion (*). | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959#issuecomment-7892039502) | — |
 
@@ -399,7 +399,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938) | Prop. A.3.1.10<br>IAS pp. 854–856 | The proposed correction reverses the displayed tensor comparison so its direction matches the hom-set computation used in the proof. | — | — |
+| [#2938](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938) | Rem. A.3.1.9; Prop. A.3.1.10<br>IAS pp. 854–856 | The enriched action of G yields the mate F(S⊗X)→S⊗FX, not its reverse. Mounted [Book #2265](https://github.com/higher-category-formalization/higher-topos-theory/pull/2265) refutes the printed enrichment construction and literal natural reverse mate using Pos and Sd⊣Ex; A.3.1.9 is refuted, A.3.1.10 remains planned. An independent one-edge-circle example rules out even a pointwise reverse weak equivalence. It fails the printed premise and does not refute the conditional biconditional. | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/2265)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2938#issuecomment-8114691375) | — |
 | [#3356](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3356) | Before Def. A.3.2.1<br>IAS p. 857 | A cofibrant unit does not make the arbitrary underived localization strong monoidal. Derived right-lax localization is used in [Book #1641](https://github.com/higher-category-formalization/higher-topos-theory/pull/1641), with comparison to the strong construction when all objects are cofibrant; merged and mounted. | — | — |
 | [#3253](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3253) | Rem. A.3.2.17; A.3.2.20–21<br>IAS pp. 863–864 | Even A1–A4 together do not force all objects cofibrant; separate the literal A5 domain from the intrinsic inversion test. [Harpaz’s construction](https://mathoverflow.net/a/243418). [Mounted Lean counterpart](#lean-htt-book). | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1204) | — |
 | [#4222](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4222) | Lemma A.3.2.20<br>IAS p. 864 | Same square-zero example as [#3253](#section-a3). A5 as defined requires all objects cofibrant. The monoidal left Quillen inclusion from sets into the square-zero model does not ensure this. [Book #2069](https://github.com/higher-category-formalization/higher-topos-theory/pull/2069) mounted; literal row refuted, intrinsic inversion condition alone not refuted. | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/2069) | — |
@@ -468,6 +468,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=115) | Prop. 3.4.5 | 99 | Left fibrations require evaluation at vertex 0, right fibrations at vertex 1. The terminal vertex inclusion into Δ¹ misses the identity arrow in the incorrectly oriented comparison. | — | — |
+| [#4698](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4698) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=120) | Theorem 3.4.19 | 104–105 | The proof should start with the monomorphism S→T, not S→Y. For Δ¹⊂Δ² over the point, the constant square into N[1] has a filler but S→Y is not monic. The statement already has the correct inclusion; the existing relative overcategory criterion uses it. | — | — |
 
 <a id="section-35--cisinski"></a>
 
@@ -524,6 +525,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=205) | Lemma 5.1.7 | 189 | The prescribed homotopies disagree at a corner. Use H(t) at s=0, x at t=0, K(s) at t=1, and the resulting moving boundary at s=1. | — | — |
+| [#4712](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4712) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=206) | Lemma 5.1.9 | 190–191 | In the boundary composite use I⊗X, not I⊗a, because z:∂a→X and h:I⊗X→X. The terminal section in the union must be y, not x (the [earlier endpoint note](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4618) already records this). The mounted proof uses both corrections. | [Machine](https://github.com/higher-category-formalization/lean-formalizations/blob/94f30183f25de6be662cb5df57ca37b8d4095e5f/LeanFormalizations/CategoryTheory/EilenbergZilberMinimalRigidity.lean#L147-L151) | — |
 
 <a id="section-54--cisinski"></a>
 
@@ -661,6 +663,18 @@ Author-distributed PDFs of December 17, 2022 and June 5, 2025; each entry identi
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=82) | Exercise 3.1.i; Lemma 3.1.1 | 65, 68 | A total singular complex is Kan, and the comparison h(Q²) → (hQ)² is then fully faithful. The hint can witness noninjectivity on objects, but not nonfaithfulness. If both failures are intended, use the reported coherent nerve of a two-object simplicial category whose forward hom is the nerve of a two-object groupoid with hom sets F₂. The lemma remains valid; the simultaneous negative example is a mathematical argument, not a Lean result. | — | — |
+
+<a id="chapter-10--riehlverity"></a>
+
+#### Chapter 10 — Change-of-Model Functors
+
+<a id="section-104--riehlverity"></a>
+
+##### Section 10.4 — Inverse Cosmological Biequivalences
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [#4714](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4714) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=329) | Definition 10.4.2 | 315 | The lower-right unit coherence cell is the unit of G at x, not y: its boundaries are id of Gx and G(id of x). The pseudonaturality axiom is unchanged. | — | — |
 
 <a id="appendix-a--riehlverity"></a>
 
@@ -824,6 +838,7 @@ Author-distributed PDFs of December 17, 2022 and June 5, 2025; each entry identi
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) | [Adv. Math. 286 (2016), author-hosted PDF](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/adjunctions.pdf#page=21) | Example 3.1.11; eq. (3.3.3) | 822, 827 | The identities are interchanged: f:+→− and u:−→+ give η:id₊⇒uf and ε:fu⇒id₋, as in (3.3.3). [Shared #1094](https://github.com/higher-category-formalization/lean-formalizations/pull/1094) checks the corresponding faces on the actual enriched homs and is mounted by [Hub #4593](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/4593). This is not a proof of the full coherent adjunction. | [Machine](https://github.com/higher-category-formalization/lean-formalizations/pull/1094)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4589#issuecomment-8100457002) | — |
+| [#4748](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4748) | [Adv. Math. 286 (2016), author-hosted PDF](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/adjunctions.pdf#page=46) | Observations 4.4.1, 4.4.14 | 847–848, 854 | The arbitrary-parameter icon bijection requires a nonempty connected parameter or a fixed object function. For a point source and two-object discrete target, two parameter points give two functors versus four maps into the global icon; the empty parameter gives two versus one. Degreewise standard-simplex comparison and the coproduct-of-homs description are unaffected. Shared PR 1161 is a reviewed candidate, not mounted. | [Machine](https://github.com/higher-category-formalization/lean-formalizations/pull/1161)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4748#issuecomment-8113488884) | — |
 
 ### Emily Riehl and Michael Shulman — A Type Theory for Synthetic ∞-Categories
 

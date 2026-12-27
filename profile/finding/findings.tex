@@ -469,6 +469,21 @@ For $\bar g:K\times\Delta^1\to D$, the product diagram is $h(k,s,t)=(\bar g(k,s)
 \entry{Remark 5.2.6.4, pp.~362--363}{\#3581}
 With $f:D\to D'$ left adjoint to $g:D'\to D$, the first three vertical comparisons (postcompose with $g$, precompose by $\id_C\times f^{op}$, and opposite of precomposition by $f$) must run upward. So do the next two pairs $(g,G)$ and $(g,G^0)$. The two pairs $(f,F^0)$ and $(f,\mathcal P(f))$ run downward. Keep all horizontal arrows. A pointwise mate is $h\mapsto g(h)\eta_d$ with inverse $k\mapsto\epsilon_{d'} f(k)$; this alone is not a coherent family proof.
 
+A separate reported test puts $W=K(\mathbb F_2,2)^2$,
+with the swap $\tau$, and acts on parameterized maps by
+\[
+ T(u)(x,t)=u(x,t)-u(0,t)+\tau u(0,t).
+\]
+This involution fixes the entire 1-skeleton of the
+right-adjoint functor category since $W$ is trivial through
+degree one; translations followed by evaluation at zero
+distinguish $\tau$ from the identity on $\pi_2 W$.
+Consequently agreement on the 1-skeleton is insufficient to
+identify an arbitrary pairing equivalence. This is external
+reviewer evidence, not a failure of the actual section
+comparison theorem. The comparison using the prescribed
+mixed units still requires coherent evidence.
+
 \entry{Lemma 5.2.6.7, p.~364}{\#3062}
 Both proof descriptions of the functor being extended should use $j_{\mathcal C'} f$. Here $f$ lands in $\mathcal C'$, the composite $H G$ has domain $\mathcal P(\mathcal C')$, and the equation $Fj_{\mathcal C}\simeq j_{\mathcal C'}f$ already has the correct types.
 
@@ -1462,7 +1477,7 @@ The mounted ledger marks A.2.9.23 refuted.
 The coend definition before A.2.9.26 requires small
 colimits, not small limits.
 
-\entry{Proposition A.3.1.10, pp.~854--856}{\#2938}
+\entry{Remark A.3.1.9; Proposition A.3.1.10, pp.~854--856}{\#2938}
 With only the right adjoint $G$ enriched, its action on mapping
 objects followed by the unit at $X$ induces a natural map
 $\operatorname{Hom}_{\mathcal D}(S\otimes FX,Y)
@@ -1472,6 +1487,29 @@ mate $F(S\otimes X)\to S\otimes FX$. Reverse the printed
 comparison in the construction and the proposition. This is
 the direction used by precomposition in the forward proof;
 the weak-equivalence condition is on that mate.
+
+\textbf{Refutation of the printed comparison.}
+The first displayed forward hom-object map on p.~854 would
+require an enriched action of $F$, which is not given.
+Mounted Book PR 2265 checks a Pos-enriched obstruction and
+the simplicial adjunction $\mathrm{Sd}\dashv\mathrm{Ex}$:
+the literal natural reverse tensor mate is not available.
+The ledger marks A.3.1.9 refuted and A.3.1.10 planned,
+retaining the corrected-variance results.
+
+An independent stronger example uses $X=\D^0$ and
+$K=\D^1/\partial\D^1$. The vertices of $\mathrm{Sd}(K)$
+are the identified endpoints and the barycenter;
+its two nondegenerate edges go from the former to the latter.
+Thus it has no nondegenerate loops. Every map
+$K\to\mathrm{Sd}(K)$ sends the generating edge to a
+degeneracy and factors through a point, so cannot be a
+weak equivalence. The corrected mate
+$\mathrm{Sd}(K)\to K$ is a weak equivalence.
+This pointwise obstruction is independent reviewer evidence,
+not an additional mounted theorem. It fails the printed
+comparison premise of A.3.1.10, so does not refute the
+conditional biconditional.
 
 \entry{Before Definition A.3.2.1, p.~857}{\#3356}
 In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Merged Book PR 1641 is mounted with the derived right-lax interpretation and comparison to the strong construction for an all-cofibrant base.
@@ -1769,6 +1807,17 @@ The right case is dual. The existing Lean coface convention
 $\delta_0$ selects vertex 1, not vertex 0; do not confuse its
 index with the evaluation vertex.
 
+\entry{Theorem 3.4.19, pp.~104--105}{\#4698}
+The opening of the proof introduces a monomorphism $S\to Y$.
+The theorem instead assumes a shape inclusion $S\to T$.
+Take $S=\D^1\subset\D^2=T$, $X=N[1]$, $Y=\D^0$,
+and $p:X\to Y$. The constant upper map at vertex $0$ and
+the unique lower map admit a constant filler; the distinguished
+edge is an identity. But $S\to Y$ collapses two vertices.
+The join lifting argument uses $S\to T$ as in the statement.
+The current relative-overcategory criterion uses that inclusion;
+the complete theorem remains planned.
+
 \entry{Thm. 3.5.9, p.~110}{\#4276}
 In the last prism the designated vertical edge is $\{n,n+1\}$,
 not $\{n-1,n\}$. Already for $n=1$ the latter does not denote
@@ -1830,6 +1879,22 @@ conflict at $(1,1)$ (and the moving parameter on $H$ is wrong).
 The corresponding opposite-prism extension, supplied by
 fibrancy, has the moving boundary $L(t)=G(1,t)$. One cannot
 prescribe this boundary to be constant in general.
+
+\entry{Lemma 5.1.9, pp.~190--191}{\#4712}
+\textbf{Typing and variable errors.}
+For $z:\partial a\to X$ and $h:I\otimes X\to X$, the
+boundary homotopy must factor as
+\[
+ I\otimes\partial a\xrightarrow{1_I\otimes z}
+ I\otimes X\xrightarrow{h}X .
+\]
+The printed middle object is $I\otimes a$.
+For $a=\D^1$ and $I=\D^1$, $X=\D^0$, its two
+possible middle objects have four and two vertices, respectively.
+Use the terminal section $y$ in the endpoint-union map
+$\varphi=(h(1_I\otimes z),y)$: $x=k_0$ is only introduced
+after choosing the filler $k$. Both corrections are already used
+by the mounted proof of minimal rigidity; no new coverage is claimed.
 
 \entry{Section 5.4.2, p.~218}{\#4260}
 For general diagrams in the injective arrow model structure
@@ -2079,6 +2144,14 @@ Lean implementation. If the exercise merely negates the
 conjunction of the two properties, the singular-complex hint
 suffices for noninjectivity; its wording should clarify the intended
 reading. Lemma 3.1.1 is unaffected.
+
+\entry{Definition 10.4.2, p.~315 (2022 PDF)}{\#4714}
+\textbf{Typographical error.}
+The lower-right cell of the unit-coherence pasting is labelled
+$\iota_y$. Its source is $\id_{Gx}$ and target $G(\id_x)$.
+It must be $\iota_x^G$, matching $\iota_x^F$ in the
+other pasting. The pseudonaturality condition concerns a single
+object $x$, and the intended axiom is unchanged.
 
 \entry{Proposition A.2.9 and Exercise A.2.vi, pp.~397--398}{\#4256}
 For the complete cocomplete Cartesian closed base
@@ -2362,6 +2435,27 @@ The face computations in the actual enriched homs are checked
 in Shared PR 1094, independently reviewed for that scope and
 mounted by Hub PR 4593. That check does not prove the atomic
 decomposition, filtration, or the full coherent adjunction.
+
+\entry{Observations 4.4.1 and 4.4.14, pp.~847--848, 854}{\#4748}
+\textbf{Missing parameter hypothesis.}
+The power $\mathcal L^X$ exponentiates the hom-spaces
+but retains the objects of $\mathcal L$.
+A functor $\mathcal K\to\mathcal L^X$ has one object
+function. A map $X\to\operatorname{icon}(\mathcal K,\mathcal L)$
+may choose a different object function on every component,
+since icons connect only functors with the same object function.
+
+Take $\mathcal K$ terminal and $\mathcal L$ discrete on two
+objects. At the discrete two-point $X$ there are two functors
+but four simplicial maps; at $X=\varnothing$ there are two
+functors but only one map. For nonempty connected $X$ each
+map has a single label, and the tensor--hom adjunction gives
+the corresponding functor with that object function.
+For arbitrary $X$, keep the chosen function and restrict to
+maps labelled everywhere by it. Shared PR 1161 checks the
+exact comparison and sharpness but is not yet mounted.
+The degreewise argument on standard simplices is unaffected;
+the coproduct-of-homs description in 4.4.14 is not refuted.
 
 \newpage
 \section*{8. Directed arrows and their starting points}
