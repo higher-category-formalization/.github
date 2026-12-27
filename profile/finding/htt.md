@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Check an HTT passage](../REVIEW.md) · [Review pilot](../audit/README.md)
 
-Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 157 preliminary reports
+Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 158 preliminary reports (1 automatic)
 
 - [Chapter 1 — An Overview of Higher Category Theory](#chapter-1)
 - [Chapter 2 — Fibrations of Simplicial Sets](#chapter-2)
@@ -250,6 +250,7 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 157 prelim
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#3344](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3344) | Prop. 6.1.5.3<br>IAS p. 565 | Open the proof with Giraud conditions (i)–(iv), not a pre-existing ∞-topos. | — | — |
+| [#4226](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4226)<br>*Auto* | 6.1.6.7<br>IAS pp. 568–569 | The last step does not follow for an arbitrary such κ. | — | — |
 
 <a id="section-62"></a>
 
@@ -439,8 +440,8 @@ These issues need more context or cover several passages.
 
 Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
 
-- [Ledger · 5.4.7.12](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/docs/ledger.csv?plain=1#L847) · IAS p. 453 · `refuted` with no matching report number
-- [Ledger · 5.4.7.14](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/docs/ledger.csv?plain=1#L849) · IAS p. 453 · `refuted` with no matching report number
+- [Ledger · 5.4.7.12](https://github.com/higher-category-formalization/higher-topos-theory/blob/8e34bba90997acf82bc18dd50e42fedbad927d4d/docs/ledger.csv?plain=1#L847) · IAS p. 453 · `refuted` with no matching report number
+- [Ledger · 5.4.7.14](https://github.com/higher-category-formalization/higher-topos-theory/blob/8e34bba90997acf82bc18dd50e42fedbad927d4d/docs/ledger.csv?plain=1#L849) · IAS p. 453 · `refuted` with no matching report number
 
 </details>
 
