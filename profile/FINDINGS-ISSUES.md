@@ -8,10 +8,13 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #4692](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4692) | Counterexample | `[Lane B / HTT Book] Formalize HTT Counterexample 6.5.4.8: Hilbert-cube chart hypercover, compact-support vanishing, and Godement Borel-Moore counterexample (#3644)` | — | — |
+| [Hub #4690](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4690) | Counterexample | `[Lane B / HTT Book] Check the two-vertex counterexample to the homotopy-Cartesian criterion in Remark 4.3.1.2` | — | — |
+| [Hub #4687](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4687) | Source correction | `[Lane B / HTT Book] Formalize HTT Prop. 7.2.4.7 Alexandrov strict-inequality erratum witness (#4216)` | — | — |
+| [Hub #4681](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4681) | Source correction | `[Lane B / HTT Book] Formalize HTT Prop. 5.5.7.10 proof-text erratum witness (#4504)` | — | — |
 | [Hub #4665](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4665) | Source correction | `[Lane B / HTT Book] Formalize HTT (ZR3) / Prop. 7.3.6.10 valuation source-erratum (#4075)` | — | — |
 | [Hub #4660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4660) | Source correction | `[Lane B / HTT Book] HTT 6.3.5.21: Arrow-category deformation proof of Lemma 6.3.5.21 (resolving Hub #3665 proof erratum)` | — | — |
 | [Hub #4658](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4658) | Counterexample | `[Lane B / HTT Book] HTT 6.5.4.2: Literal printed transfinite-adjoined sheaf F on Q × [0, 1] for hypercomplete proper base change counterexample` | — | — |
-| [Hub #4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) | Source correction | `[RV source erratum] Identity subscripts in Example 3.1.11 of Homotopy coherent adjunctions (p. 822)` | — | — |
 
 ## Source texts
 
@@ -230,7 +233,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #3225](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3225)<br>Source correction | Rem. 5.5.6.27<br>IAS p. 500 | `HTT Remark 5.5.6.27 needs a Postnikov pretower in the converse` | — | — |
 | [Hub #3298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3298)<br>Source correction | Cor. 5.5.7.3<br>IAS p. 502 | `Use κ-compact in the retract criterion of Corollary 5.5.7.3(5)` | — | — |
 | [Hub #3300](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3300)<br>Source correction | Cor. 5.5.7.4<br>IAS p. 502 | `The ω-compactness claims in Corollary 5.5.7.4(3) and (5) fail for n = −1` | — | — |
-| [Hub #4504](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4504)<br>*Auto*<br>Source correction | 5.5.7.10<br>IAS p. 504 | `Proposition 5.5.7.10: the Ind-completion admits small colimits, not C` | — | — |
+| [Hub #4504](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4504)<br>Source correction | Prop. 5.5.7.10 (proof)<br>IAS p. 504<br>arXiv v4 p. 407 | `Proposition 5.5.7.10: the Ind-completion admits small colimits, not C` | — | — |
 | [Hub #3252](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3252)<br>Source correction | Lemma 5.5.9.7<br>IAS pp. 519, 524–525 | `Mixed support map in the proof of Lemma 5.5.9.7 need not be a monomorphism` | — | — |
 | [Hub #3291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3291)<br>Source correction | Lemma 5.5.9.8<br>IAS p. 522 | `The shifted square in the proof of Lemma 5.5.9.8 omits the empty old family` | — | — |
 
@@ -343,7 +346,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #3668](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3668)<br>Source correction | Cor. 7.3.4.11<br>IAS p. 775 | `Compact/open restriction labels in proof of Corollary 7.3.4.11` | — | — |
 | [Hub #3130](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3130)<br>Source correction | Lemma 7.3.5.1 and Thm. 7.3.5.2<br>IAS pp. 777–778 | `HTT 7.3.5.1–7.3.5.2 display the compact-open restriction arrows in reverse` | — | — |
 | [Hub #3322](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3322)<br>Source correction | Lemma 7.3.5.1 and 7.3.5.2<br>IAS pp. 777–778 | `Reverse arrows in condition (2) of Lemma 7.3.5.1 and Theorem 7.3.5.2` | — | — |
-| [Hub #4075](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4075)<br>Source correction | (ZR3) before Prop. 7.3.6.10<br>IAS p. 784 | `(ZR3) before 7.3.6.10 needs the raw power-bounded valuation condition` | — | — |
+| [Hub #4075](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4075)<br>Source correction | (ZR3) before Prop. 7.3.6.10<br>IAS p. 784 | `(ZR3) before 7.3.6.10 needs the raw power-bounded valuation condition` | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4665#issuecomment-8107187686) | — |
 
 #### Appendix A
 
@@ -407,7 +410,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524)<br>*Auto*<br>Source correction | 3.1.i<br>p. 68 | `Exercise 3.1.i: the singular-complex hint cannot witness nonfaithfulness` | — | — |
+| [Hub #4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524)<br>Source correction | Exercise 3.1.i; Lemma 3.1.1<br>2022-12-17 · 65, 68 | `Exercise 3.1.i: the singular-complex hint cannot witness nonfaithfulness` | — | — |
 
 <a id="appendix-a-1"></a>
 
@@ -476,7 +479,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #4516](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4516)<br>*Auto*<br>Source correction | C.2.9(i)<br>p. 455 | `RV C.2.9(i): make the pushout-preservation hypothesis explicit` | — | — |
+| [Hub #4516](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4516)<br>Source correction | Proposition C.2.9(i)<br>2022-12-17 · pp. 455–456 | `RV C.2.9(i): make the pushout-preservation hypothesis explicit` | — | — |
 
 <a id="section-c3"></a>
 
@@ -809,6 +812,12 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #4442](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4442)<br>Source correction | Corollary 2.3.1.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=245) · p. 245 | `Corollary 2.3.1.7: the unit is ⟨1⟩, not ⟨0⟩` | — | — |
 | [Hub #4440](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4440)<br>Source correction | Remark 2.4.3.6; Theorem 2.4.3.18<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=299) · 299, 302 | `Theorem 2.4.3.18 gives an equivalence, not a trivial Kan fibration; Remark 2.4.3.6 needs C to be a Kan complex` | — | — |
 | [Hub #4441](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4441)<br>Source correction | Proposition 7.3.2.6; Corollary 7.3.2.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1292) · p. 1292 | `Corollary 7.3.2.7 needs F to preserve coCartesian morphisms` | — | — |
+
+### Emily Riehl and Dominic Verity — Homotopy coherent adjunctions and the formal theory of monads
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591)<br>Source correction | Example 3.1.11; eq. (3.3.3)<br>[Adv. Math. 286 (2016), author-hosted PDF](https://raw.githubusercontent.com/emilyriehl/emilyriehl.github.io/6465dc10f67e79a6025fd2508d0a6a3b32c830a2/files/adjunctions.pdf#page=21) · 822, 827 | `Identity subscripts in Example 3.1.11 of Homotopy coherent adjunctions (p. 822)` | [Machine](https://github.com/higher-category-formalization/lean-formalizations/pull/1094)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4589#issuecomment-8100457002) | — |
 
 ### Emily Riehl and Michael Shulman — A Type Theory for Synthetic ∞-Categories
 

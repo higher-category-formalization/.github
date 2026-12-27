@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/rv.csv)
 
-Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 22 preliminary reports (2 automatic)
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 22 preliminary reports
 
 - [Chapter 3 — Comma ∞-Categories](#chapter-3)
 - [Appendix A — Basic Concepts of Enriched Category Theory](#appendix-a)
@@ -23,7 +23,7 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524)<br>*Auto* | 3.1.i<br>p. 68 | if both failures are intended, explicitly say that the comparison is neither injective on objects nor faithful and replace the singular-complex hint by the coherent nerve of such a two-object simplicial category. | — | — |
+| [#4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524) | Exercise 3.1.i; Lemma 3.1.1<br>2022-12-17 · 65, 68 | A total singular complex is Kan, and the comparison h(Q²) → (hQ)² is then fully faithful. The hint can witness noninjectivity on objects, but not nonfaithfulness. If both failures are intended, use the reported coherent nerve of a two-object simplicial category whose forward hom is the nerve of a two-object groupoid with hom sets F₂. The lemma remains valid; the simultaneous negative example is a mathematical argument, not a Lean result. | — | — |
 
 <a id="appendix-a"></a>
 
@@ -92,7 +92,7 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#4516](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4516)<br>*Auto* | C.2.9(i)<br>p. 455 | The statement refers to “suitably composable bifunctors”; C.2.8 immediately before it allows arbitrary bifunctors valued in a category with pushouts. If “suitably” means only type-compatible composition, pushout preservation is missing. | — | — |
+| [#4516](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4516) | Proposition C.2.9(i)<br>2022-12-17 · pp. 455–456 | Type-compatible bifunctors alone do not suffice: with finite sets and the squared-variable products described in the report, the two iterated Leibniz arrows have domain sizes 9 and 7 and target size 16. Require the outer functors to preserve the relevant inner pushouts; separate cocontinuity suffices. If this is included in the intended scope of “suitably composable”, the intended theorem is unchanged. | — | — |
 
 <a id="section-c3"></a>
 
@@ -181,14 +181,3 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4291](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4291) | Proposition F.5.5<br>2025-06-05 · pp. 566–567 | The mapping-cylinder comparison need not be a monomorphism, hence is not inner anodyne: Δ¹→Δ⁰ identifies two mixed simplices. Retain the categorical-equivalence conclusion; strict downstream lifting arguments need separate checking. | — | — |
-
-## Issues awaiting classification
-
-<details>
-<summary>Show issues excluded from the report count</summary>
-
-These issues need more context or cover several passages.
-
-- [Hub #4591](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4591) · `[RV source erratum] Identity subscripts in Example 3.1.11 of Homotopy coherent adjunctions (p. 822)`
-
-</details>
