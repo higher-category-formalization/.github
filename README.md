@@ -1,8 +1,8 @@
 # HTT reliability updates
 
-Checked 26 Dec 2026, 23:04 UTC · [Hub 18503e2](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/18503e2717feb6a251a727ac274c808960fcc80e/okf/generated/progress.md) · [Book 4d9f02a](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/docs/ledger.csv) · [Guide bcf1e56](https://github.com/higher-category-formalization/.github/blob/bcf1e56700116732007887871c7bf40fd4e82acc/profile/finding/htt.md)
+Checked 27 Dec 2026, 05:30 UTC · [Hub b89a9ba](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/b89a9baf7a40bc81e6bacc3002bdaddca6f1c6b3/okf/generated/progress.md) · [Book 4d9f02a](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/docs/ledger.csv) · [Guide 7db06e0](https://github.com/higher-category-formalization/.github/blob/7db06e0fa77790a60e5e35d647c9c8054d1843da/profile/finding/htt.md)
 
-[24 December report](https://github.com/higher-category-formalization/.github/blob/bcf1e56700116732007887871c7bf40fd4e82acc/profile/reliability/README.md) · [Latest runs and full change lists](https://github.com/higher-category-formalization/.github/actions/workflows/reliability-live.yml)
+[24 December report](https://github.com/higher-category-formalization/.github/blob/7db06e0fa77790a60e5e35d647c9c8054d1843da/profile/reliability/README.md) · [Latest runs and full change lists](https://github.com/higher-category-formalization/.github/actions/workflows/reliability-live.yml)
 
 ## Book
 
@@ -24,16 +24,16 @@ All 1,730 references remain in the denominator. Coverage counts proved and reuse
 | Reports | Pilot | Current | Change |
 | --- | ---: | ---: | ---: |
 | Reports | 146 | 157 | +11 |
-| Any check | 37 | 49 | +12 |
+| Any check | 37 | 50 | +13 |
 | Machine | 6 | 16 | +10 |
-| Independent | 3 | 12 | +9 |
+| Independent | 3 | 13 | +10 |
 | Human | 32 | 34 | +2 |
 | Supported | 32 | 34 | +2 |
 | Partial | 0 | 0 | +0 |
 | Disputed | 0 | 0 | +0 |
 | Inconclusive | 0 | 0 | +0 |
 
-[Fresh readings of the fixed samples](https://github.com/higher-category-formalization/.github/blob/bcf1e56700116732007887871c7bf40fd4e82acc/profile/audit/README.md) · Book 0/20 · Findings 0/20. Earlier evidence is separate.
+[Fresh readings of the fixed samples](https://github.com/higher-category-formalization/.github/blob/7db06e0fa77790a60e5e35d647c9c8054d1843da/profile/audit/README.md) · Book 0/20 · Findings 0/20. Earlier evidence is separate.
 
 ## Selected definitions
 
