@@ -29,18 +29,19 @@
 ## Evidence awaiting review
 
 <details>
-<summary>Review candidates (9) · excluded from counts</summary>
+<summary>Review candidates (10) · excluded from counts</summary>
 
 Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
 
-- [Declaration · SimplicialHomotopyColimitRealization.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter1/SimplicialHomotopyColimitRealization.lean) · counterexample&#95;not&#95;isIso&#95;gamma (+4)
-- [Declaration · JoyalNotRightProper.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter2/JoyalNotRightProper.lean) · joyalModelCategory&#95;rightProperness&#95;counterexample
-- [Declaration · ExcellentTransfer.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter3/EnrichedModel/ExcellentTransfer.lean) · counterexample&#95;cofibrations&#95;eq (+2)
-- [Declaration · FilteredLocalizationCrossRank.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter3/EnrichedModel/FilteredLocalizationCrossRank.lean) · refute&#95;remark&#95;A&#95;3&#95;5&#95;8&#95;moduleCat
-- [Declaration · PrintedOppositeYonedaRestriction.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter5/PrintedOppositeYonedaRestriction.lean) · printedOppositeYoneda&#95;corepresented&#95;counterexample
-- [Declaration · SmallKanColimitEquivalencesEquality.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter5/SmallKanColimitEquivalencesEquality.lean) · equality&#95;counterexample
-- [Declaration · CartesianSectionsPrintedCounterexample.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter6/CartesianSectionsPrintedCounterexample.lean) · exists&#95;counterexample&#95;printed&#95;proposition&#95;6&#95;3&#95;3&#95;8 (+1)
-- [Declaration · HypercompleteProperBaseChangeCounterexample.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter6/HypercompleteProperBaseChangeCounterexample.lean) · isLimitDiagram&#95;counterexample&#95;eval
-- [Declaration · HeytingDimension.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/4d9f02a3e067a81d4ee297dd304b4a8c05ef37fe/HigherToposTheory/Chapter7/HeytingDimension.lean) · sierpinskiTwo&#95;heytingDim&#95;counterexample
+- [Declaration · SimplicialHomotopyColimitRealization.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter1/SimplicialHomotopyColimitRealization.lean) · counterexample&#95;not&#95;isIso&#95;gamma (+4)
+- [Declaration · JoyalNotRightProper.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter2/JoyalNotRightProper.lean) · joyalModelCategory&#95;rightProperness&#95;counterexample
+- [Declaration · ExcellentTransfer.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter3/EnrichedModel/ExcellentTransfer.lean) · counterexample&#95;cofibrations&#95;eq (+2)
+- [Declaration · FilteredLocalizationCrossRank.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter3/EnrichedModel/FilteredLocalizationCrossRank.lean) · refute&#95;remark&#95;A&#95;3&#95;5&#95;8&#95;moduleCat
+- [Declaration · PrintedOppositeYonedaRestriction.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter5/PrintedOppositeYonedaRestriction.lean) · printedOppositeYoneda&#95;corepresented&#95;counterexample
+- [Declaration · SmallKanColimitEquivalencesEquality.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter5/SmallKanColimitEquivalencesEquality.lean) · equality&#95;counterexample
+- [Declaration · CartesianSectionsPrintedCounterexample.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter6/CartesianSectionsPrintedCounterexample.lean) · exists&#95;counterexample&#95;printed&#95;proposition&#95;6&#95;3&#95;3&#95;8 (+1)
+- [Declaration · EtaleBaseChangeComparison.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter6/EtaleBaseChangeComparison.lean) · refute&#95;printed&#95;b&#95;implies&#95;c&#95;arrow (+1)
+- [Declaration · HypercompleteProperBaseChangeCounterexample.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter6/HypercompleteProperBaseChangeCounterexample.lean) · isLimitDiagram&#95;counterexample&#95;eval
+- [Declaration · HeytingDimension.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/HigherToposTheory/Chapter7/HeytingDimension.lean) · sierpinskiTwo&#95;heytingDim&#95;counterexample
 
 </details>

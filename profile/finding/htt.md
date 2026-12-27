@@ -424,6 +424,23 @@ These issues need more context or cover several passages.
 - [Hub #4737](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4737) · `[Lane B / HTT Book] Remark 7.3.1.17 erratum repair (#3240): corrected point-set proper-map converse`
 - [Hub #4741](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4741) · `[Lane B / HTT Book] Remark 5.5.6.27 erratum repair (#3225): corrected Postnikov-pretower converse and strict inverse Kan-tower receivers`
 - [Hub #4742](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4742) · `[Lane B / HTT Book] Remark A.1.2.6 erratum repair (#3427): sharp tensor-closure criterion, Boolean powerset characterization, and weighted enriched small-object factorization`
+- [Hub #4772](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4772) · `[Lane B / HTT Book] Remark 3.2.5.3 erratum repair (#3384): Relative nerve to mapping simplex comparison`
+- [Hub #4773](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4773) · `[Lane B / HTT Book] Corollary 5.5.7.4 erratum repair (#3300): κ-compactly generated truncation and ω-compactness obstructions`
+- [Hub #4779](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4779) · `[Lane B / HTT Book] Cor 5.4.1.5 erratum repair (#3405): Fixed-kappa 6-way equivalence and counterexamples`
+- [Hub #4791](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4791) · `[Lane B / HTT Book] Cor A.3.4.14 erratum repair (#3400): exact (†) criterion, saturated & cofibrant repairs, and FolkCat/closureChunk IsDiagramChunk discharge`
+- [Hub #4798](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4798) · `[Lane B / HTT Book] Thm 7.2.4.14 proof erratum (#3857): 4-point Heyting poset refutation and corrected gluing step`
+
+</details>
+
+## Evidence awaiting review
+
+<details>
+<summary>Review candidates (2) · excluded from counts</summary>
+
+Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
+
+- [Ledger · 5.4.7.12](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/docs/ledger.csv?plain=1#L847) · IAS p. 453 · `refuted` with no matching report number
+- [Ledger · 5.4.7.14](https://github.com/higher-category-formalization/higher-topos-theory/blob/216d3e0c7a702096b411429ecd0a5c5a79e688af/docs/ledger.csv?plain=1#L849) · IAS p. 453 · `refuted` with no matching report number
 
 </details>
 
