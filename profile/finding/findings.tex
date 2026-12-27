@@ -720,6 +720,25 @@ For (5) take the nerve of a category of many-sorted sets with sorts $X_n,Y$ and 
 
 For (3) instead give $Y$ an involution and a specified element when all $X_n$ are inhabited. In filtered ambient colimits the newly required element can be added in a free two-element orbit, without introducing fixed points. The object with only one fixed $Y$-point is therefore compact, since its represented functor takes fixed points. Its support is not compact among subterminal supports: the join of the finite supports in the $X_n$ sorts must add $Y$. At the given regular cardinal the proof of 5.5.7.3 yields the corrected $\kappa$-compact versions.
 
+\entry{Proposition 5.5.7.10, p.~504}{\#4504}
+\textbf{Proof-text correction.}
+The last sentence attributes all small colimits to $\mathcal C$
+rather than $\operatorname{Ind}_{\kappa}(\mathcal C)$. For
+$\kappa=\omega$, the nerve of a small skeleton of finite sets
+admits finite colimits, but has no countable coproduct $Q$ of
+singletons: $\mathrm{Hom}(Q,\{0,1\})$ would be in bijection with
+$\{0,1\}^{\mathbb N}$, impossible for finite $Q$.
+Under the stated hypotheses on $\mathcal C$, Theorem 5.5.1.1
+instead makes $\operatorname{Ind}_{\kappa}(\mathcal C)$
+presentable. Its $\kappa$-compact objects are closed under
+$\kappa$-small colimits (Corollary 5.3.4.15), and by
+Lemma 5.4.2.4 these form the idempotent completion of
+$\mathcal C$. The proposition is unaffected.
+The existing Book proof takes colimits in the Ind-completion;
+Book PR 2302 proposes a further explicit witness (not yet
+integrated at this check). The same proof wording occurs in
+arXiv:math/0608040v4, p.~407.
+
 \entry{Lemma 5.5.9.7, pp.~519, 524--525}{\#3252}
 On finite sets take $F(A)$ to be the nerve of the codiscrete groupoid on $A\amalg\{*\}$. With output $\{0,1\}$, the two operations from a single one-point factor and a label edge from its point to $*$ give different restricted classes with identical support. Evaluating at ordinary first vertices (and recording undefined otherwise) is invariant under the restricted balancing relations. In the full envelope append the empty factor with a constant $*$ label. Both operations then have empty domain and their $\beta$-images coincide. Thus the strict pullback is not identified with the support image by (i). The separate replacement proof independently reviewed in Book PR 1176 works directly with strict pullbacks; the example does not disprove the weak equivalence.
 
@@ -849,6 +868,8 @@ source-level repair conditional on the coherent
 section/slice/pushout identifications in the proof; it does
 not supply the general transition in 6.3.5.18 or the whole
 lemma.
+
+Book PR 2278 proposes the arbitrary-quasicategory arrow-category deformation and corrected comparison. Its independent review requests the missing nondegenerate witness for the printed conditions; the global LTop and sheaf clauses remain open.
 
 \entry{Lemma 6.4.5.6, pp.~655--656}{\#3577}
 In the last sentence read
@@ -1111,6 +1132,8 @@ Induction and the finite union comparison give a common bound
 strictly below $\alpha$ (empty boundary is the base case).
 This repairs the proof; the mounted theorem remains valid.
 
+Book PR 2318 proposes the explicit finite Alexandrov-chain witness. The PR was open at this check; the mounted proof's strict rank bound is unchanged.
+
 \entry{Remark 7.2.4.11, p.~744}{\#3854}
 In the converse proof choose $K=\varnothing$ if $m\le k$,
 using local $k$-connectivity, and $K=U$ otherwise: then
@@ -1294,7 +1317,10 @@ source-level counterexample to the raw point description
 without that bound, not to Proposition 7.3.6.10 for the
 actual Zariski--Riemann space.
 
+Book PR 2286 has an independent source review for the bounded-valuation correction and the Gauss-fiber calculation. It remains open at this check, and the global comparison of Proposition 7.3.6.10 is not proved there.
+
 \section*{HTT, Appendix A}
+
 \entry{Remark A.1.2.6, p.~791}{\#3427}
 \textbf{Enriched factorization.} Take the self-enriched Boolean lattice
 $V=\{0<1\}^2$, with meet as tensor and implication as internal Hom.
@@ -2012,7 +2038,47 @@ explains preservation of limits. For colimits evaluate at $a$:
 This uses pointwise colimits in presheaf categories.
 
 \section*{Riehl and Verity, Elements of $\infty$-Category Theory}
-Author-distributed December 17, 2022 and June 5, 2025 PDFs, printed pages. The new Appendix B--F reports below refer to the 2025 PDF; B.3.2 and B.3.9 also appear in the 2022 PDF. The publisher edition has not been checked here.
+Author-distributed December 17, 2022 and June 5, 2025 PDFs, printed pages. Exercise 3.1.i and C.2.9(i) here refer to the 2022 PDF; B.3.2 and B.3.9 occur in both PDFs. The edition for each report is specified in the editorial guide. The publisher edition has not been checked here.
+
+\entry{Exercise 3.1.i, p.~68; Lemma 3.1.1, p.~65}{\#4524}
+\textbf{Ambiguous formulation.} Write
+$c_Q:\mathrm h(Q^{\Delta[1]})\to\operatorname{Arr}(\mathrm h Q)$.
+For a Kan complex $K$, evaluation at $0$ on $K^{\Delta[1]}$
+is a homotopy equivalence of Kan complexes, by the constant-path section and
+the contraction of the interval. Since $\mathrm h K$ is a
+groupoid, domain evaluation on its arrow category is also an
+equivalence: a map between domains determines the other side
+of a commutative square by conjugation with the two arrows.
+The comparison commutes with these evaluations, and therefore
+$c_K$ is fully faithful. A total singular complex consequently
+cannot witness failure of faithfulness, though distinct paths
+representing the same homotopy class witness failure of
+injectivity on objects.
+
+For a simultaneous example, let $G$ be the two-object
+groupoid with each hom-set $\mathbb F_2$, composition addition.
+Take the coherent nerve of the simplicial category with objects
+$s,t$, point endomorphism spaces, empty reverse hom, and forward
+hom $N(G)$. These hom-spaces are Kan. The distinct forward
+edges $f,g:s\to t$ have the same class. For a mixed triangle,
+label the corresponding path inclusion by its element of
+$\mathbb F_2$; pure triangles have label zero.
+A tetrahedron imposes the identity
+\[
+ a_{ijk}+a_{ijl}+a_{ikl}+a_{jkl}=0.
+\]
+Two squares from $f$ to itself with identity endpoint components,
+diagonal $f$, and triangular labels $(0,0)$ and $(1,0)$ exist.
+Both induce the same identity square in the homotopy category.
+Their square-boundary sums differ. A homotopy between them with
+a degenerate side in the arrow quasicategory would give a
+triangular prism; summing the three tetrahedral identities cancels
+internal faces and forces equal boundary sums, a contradiction.
+This is the proposed mathematical replacement, not a verified
+Lean implementation. If the exercise merely negates the
+conjunction of the two properties, the singular-complex hint
+suffices for noninjectivity; its wording should clarify the intended
+reading. Lemma 3.1.1 is unaffected.
 
 \entry{Proposition A.2.9 and Exercise A.2.vi, pp.~397--398}{\#4256}
 For the complete cocomplete Cartesian closed base
@@ -2079,6 +2145,32 @@ $c$ as though it were a probe of every type.
 The tower of fibrations is a diagram of shape
 $\omega^{op}$, not $\omega$; its arrows go from higher
 to lower stages, as in Proposition C.1.15.
+
+\entry{Proposition C.2.9(i), pp.~455--456}{\#4516}
+\textbf{Hypothesis clarification.}
+The structural isomorphism of bifunctors alone does not
+guarantee that the two Leibniz products associate.
+In finite sets, using Cartesian products on the right, set
+\[
+ X*T=X\times T^2,\quad Y\otimes Z=Y\times Z,\qquad
+ X\times'Y=X\times Y^2,\quad W\mathbin{\square}Z=W\times Z^2.
+\]
+Rearranging tuples gives $X*(Y\otimes Z)\cong
+(X\times'Y)\mathbin{\square}Z$. Let $f:\varnothing\to1$
+and let $g,h:1\hookrightarrow2$ include zero.
+The domain of $g\widehat{\otimes}h$ is the union of two
+coordinate axes in a four-point set, of size $3$.
+The domain and codomain of $f\widehat{*}(g\widehat{\otimes}h)$
+have sizes $3^2=9$ and $4^2=16$. But $f\widehat{\times'}g$
+has sizes $1$ and $4$, so its Leibniz product with $h$
+under $\square$ has domain size $4+4-1=7$ and target size
+$16$. Thus there is no isomorphism of the arrows.
+Require the outer functors to preserve the relevant inner
+pushouts at the endpoints, so both iterated domains expand
+to the colimit of the same punctured cube. Separate
+cocontinuity is sufficient. If the printed qualification
+suitably composable includes this condition, the intended
+theorem is not refuted.
 
 \entry{Thm. C.3.16, pp.~464--465}{\#4303}
 A left Quillen functor preserving finite products need
@@ -2252,6 +2344,26 @@ argument requiring strict lifting along this comparison
 needs individual rechecking; no general downstream
 strict lifting is asserted here.
 
+\section*{Riehl and Verity, Homotopy coherent adjunctions and the formal theory of monads}
+Advances in Mathematics 286 (2016), pp.~802--888.
+
+\entry{Example 3.1.11, p.~822; equation (3.3.3), p.~827}{\#4591}
+\textbf{Typographical error.} The identity subscripts in the
+sentence describing the atomic $1$-arrows are interchanged.
+The whiskering rules give $f:+\to-$ and $u:-\to+$;
+thus $uf$ is an endomorphism of $+$, and $fu$ of $-$.
+The typed arrows are
+\[
+ \eta:\id_+\Rightarrow uf,\qquad
+ \epsilon:fu\Rightarrow\id_-.
+\]
+The later formula (3.3.3) explicitly has these signs.
+The face computations in the actual enriched homs are checked
+in Shared PR 1094, independently reviewed for that scope and
+mounted by Hub PR 4593. That check does not prove the atomic
+decomposition, filtration, or the full coherent adjunction.
+
+\newpage
 \section*{8. Directed arrows and their starting points}
 \entry{Riehl and Shulman, A Type Theory for Synthetic $\infty$-Categories}{\#1421}
 arXiv:1705.07442v5, Proposition 8.13, pp.~40--41.
@@ -2279,7 +2391,6 @@ to its target”. In the notation of Section 2.3(4), $s=d_1$ and
 $t=d_0$. Definition 3.41 fixes $s=x$, so the projection sends
 $(x\to y)$ to $y$. Using $s$ would give a constant map on objects.
 
-\newpage
 \section*{Appendix. Formalization checks}
 These examples record limits of stronger assertions or checks on code.
 They do not constitute additional corrections to the cited books.
