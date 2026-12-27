@@ -8,6 +8,12 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #4742](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4742) | Source correction | `[Lane B / HTT Book] Remark A.1.2.6 erratum repair (#3427): sharp tensor-closure criterion, Boolean powerset characterization, and weighted enriched small-object factorization` | — | — |
+| [Hub #4741](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4741) | Source correction | `[Lane B / HTT Book] Remark 5.5.6.27 erratum repair (#3225): corrected Postnikov-pretower converse and strict inverse Kan-tower receivers` | — | — |
+| [Hub #4737](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4737) | Source correction | `[Lane B / HTT Book] Remark 7.3.1.17 erratum repair (#3240): corrected point-set proper-map converse` | — | — |
+| [Hub #4729](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4729) | Source correction | `[Lane B / HTT Book] Lemmas 7.3.3.4–7.3.3.5 erratum (#3732): non-fullness witness and cofinal-pushout repair` | — | — |
+| [Hub #4722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4722) | Source correction | `[Lane B / HTT Book] §2.3.1 correspondence variance erratum (#3852): represented correspondence variance reversal and ∞-categorical mapping-space receiver` | — | — |
+| [Hub #4719](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4719) | Counterexample | `[Lane B / HTT Book] Prop 5.3.5.14 erratum (#3590): filtered-base counterexample to right exactness of Ind-object functors` | — | — |
 | [Hub #4692](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4692) | Counterexample | `[Lane B / HTT Book] Formalize HTT Counterexample 6.5.4.8: Hilbert-cube chart hypercover, compact-support vanishing, and Godement Borel-Moore counterexample (#3644)` | — | — |
 | [Hub #4690](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4690) | Counterexample | `[Lane B / HTT Book] Check the two-vertex counterexample to the homotopy-Cartesian criterion in Remark 4.3.1.2` | — | — |
 | [Hub #4687](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4687) | Source correction | `[Lane B / HTT Book] Formalize HTT Prop. 7.2.4.7 Alexandrov strict-inequality erratum witness (#4216)` | — | — |
@@ -686,6 +692,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4278](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4278)<br>Source correction | Lemma 5.1.7<br>2026-07-30 · p. 189 | `Cisinski 5.1.7: the prescribed cylinder maps do not agree at the corner` | — | — |
+| [Hub #4712](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4712)<br>*Auto*<br>Source correction | 5.1.9<br>p. 190 | `Cisinski 5.1.9: intermediate object in boundary homotopy must be I ⊗ X` | — | — |
 
 <a id="section-54-1"></a>
 
