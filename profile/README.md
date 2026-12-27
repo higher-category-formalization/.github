@@ -115,3 +115,4 @@ When citing a formalization, include the source reference, declaration name and 
   - Website: <https://hirym.com>
   - GitHub: <https://github.com/kotonagusi>
   - ORCID: <https://orcid.org/0009-0000-0567-5793>
+  - Contact: `hirayama.ryoji.k8@s.mail.nagoya-u.ac.jp`
