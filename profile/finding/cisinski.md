@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/cisinski.csv)
 
-Denis-Charles Cisinski · Printed pages, with edition dates where available · 27 preliminary reports
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 28 preliminary reports
 
 - [Chapter 2 — Basic homotopical algebra](#chapter-2)
 - [Chapter 3 — The homotopy theory of ∞-categories](#chapter-3)
@@ -53,6 +53,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | Prop. 3.4.5<br>2026-07-30 · p. 99 | Left fibrations require evaluation at vertex 0, right fibrations at vertex 1. The terminal vertex inclusion into Δ¹ misses the identity arrow in the incorrectly oriented comparison. | — | — |
+| [#4698](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4698) | Theorem 3.4.19 (proof)<br>2026-07-30 · pp. 104–105 | The opening of the proof should use the monomorphism S → T from the statement. For a face Δ¹ ↪ Δ² over Y = Δ⁰, the map S → Y identifies both vertices. The theorem needs no extra hypothesis. | — | — |
 
 <a id="section-35"></a>
 

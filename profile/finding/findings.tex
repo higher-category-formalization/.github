@@ -1769,6 +1769,15 @@ The right case is dual. The existing Lean coface convention
 $\delta_0$ selects vertex 1, not vertex 0; do not confuse its
 index with the evaluation vertex.
 
+\entry{Theorem 3.4.19, pp.~104--105}{\#4698}
+The opening of the proof on p.~105 should use the monomorphism
+$S\to T$ from the statement on p.~104. To see the distinction,
+take a face $S=\D^1\hookrightarrow T=\D^2$ and the terminal inner
+fibration $N([1])\to Y=\D^0$. Constant maps at vertex $0$ in
+$N([1])$ send the distinguished edge to an identity and give a
+filler. Yet $S\to Y$ identifies the two vertices of $S$.
+Only the reference to the monomorphism needs correction.
+
 \entry{Thm. 3.5.9, p.~110}{\#4276}
 In the last prism the designated vertical edge is $\{n,n+1\}$,
 not $\{n-1,n\}$. Already for $n=1$ the latter does not denote
@@ -2079,6 +2088,12 @@ Lean implementation. If the exercise merely negates the
 conjunction of the two properties, the singular-complex hint
 suffices for noninjectivity; its wording should clarify the intended
 reading. Lemma 3.1.1 is unaffected.
+
+\entry{Definition 10.4.2, p.~315 (2022 PDF)}{\#4714}
+In the unit-coherence diagram at $x$, the lower-right cell has type
+$\id_{Gx}\Rightarrow G(\id_x)$. Its label should therefore be
+$\iota^G_x$ in place of $\iota_y$. The unit on the left is
+$\iota^F_x$ at the same object. The axiom is unchanged.
 
 \entry{Proposition A.2.9 and Exercise A.2.vi, pp.~397--398}{\#4256}
 For the complete cocomplete Cartesian closed base

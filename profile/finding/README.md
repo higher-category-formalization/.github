@@ -468,6 +468,7 @@ Use the GitHub issue number as the report ID and the original proposition, lemma
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=115) | Prop. 3.4.5 | 99 | Left fibrations require evaluation at vertex 0, right fibrations at vertex 1. The terminal vertex inclusion into Δ¹ misses the identity arrow in the incorrectly oriented comparison. | — | — |
+| [#4698](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4698) | [Author PDF, 2026-07-30](https://cisinski.app.uni-regensburg.de/CatLR.pdf#page=121) | Theorem 3.4.19 (proof) | 104–105 | The opening of the proof should use the monomorphism S → T from the statement. For a face Δ¹ ↪ Δ² over Y = Δ⁰, the map S → Y identifies both vertices. The theorem needs no extra hypothesis. | — | — |
 
 <a id="section-35--cisinski"></a>
 
@@ -661,6 +662,18 @@ Author-distributed PDFs of December 17, 2022 and June 5, 2025; each entry identi
 | Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [#4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=82) | Exercise 3.1.i; Lemma 3.1.1 | 65, 68 | A total singular complex is Kan, and the comparison h(Q²) → (hQ)² is then fully faithful. The hint can witness noninjectivity on objects, but not nonfaithfulness. If both failures are intended, use the reported coherent nerve of a two-object simplicial category whose forward hom is the nerve of a two-object groupoid with hom sets F₂. The lemma remains valid; the simultaneous negative example is a mathematical argument, not a Lean result. | — | — |
+
+<a id="chapter-10--riehlverity"></a>
+
+#### Chapter 10 — Change-of-Model Functors
+
+<a id="section-104--riehlverity"></a>
+
+##### Section 10.4 — Inverse Cosmological Biequivalences
+
+| Issue | Edition | Passage | Page or lines | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [#4714](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4714) | [Author PDF, 2022-12-17](https://elements-book.github.io/elements.pdf#page=329) | Definition 10.4.2 (unit coherence) | 315 | The lower-right cell in the unit diagram at x is the unit of G at x, from id(Gx) to G(idₓ). Change its label from ιᵧ to ιₓ. The axiom is unchanged. | — | — |
 
 <a id="appendix-a--riehlverity"></a>
 

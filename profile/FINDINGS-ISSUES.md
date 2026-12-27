@@ -412,6 +412,18 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #4524](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4524)<br>Source correction | Exercise 3.1.i; Lemma 3.1.1<br>2022-12-17 · 65, 68 | `Exercise 3.1.i: the singular-complex hint cannot witness nonfaithfulness` | — | — |
 
+<a id="chapter-10"></a>
+
+#### Chapter 10 — Change-of-Model Functors
+
+<a id="section-104"></a>
+
+##### Section 10.4 — Inverse Cosmological Biequivalences
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #4714](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4714)<br>Source correction | Definition 10.4.2 (unit coherence)<br>2022-12-17 · p. 315 | `Riehl–Verity 10.4.2: unit coherence at x uses the unit at x` | — | — |
+
 <a id="appendix-a-1"></a>
 
 #### Appendix A — Basic Concepts of Enriched Category Theory
@@ -617,6 +629,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #4175](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4175)<br>Source correction | Prop. 3.4.5<br>2026-07-30 · p. 99 | `The left/right endpoint evaluations are interchanged` | — | — |
+| [Hub #4698](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4698)<br>Source correction | Theorem 3.4.19 (proof)<br>2026-07-30 · pp. 104–105 | `Cisinski 3.4.19: the proof assumes S → T, not S → Y` | — | — |
 
 <a id="section-35"></a>
 
