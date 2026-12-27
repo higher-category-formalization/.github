@@ -309,8 +309,8 @@ under the original hypothesis, strict naturality, and agreement
 with the common-cylinder comparison. The mounted ledger
 explicitly records this correction.
 
-A source-only refinement rules out any strictly natural simplicial
-map for the uncorrected third arrow. Start with $\D^1$ and
+Book PR~2305 rules out a strictly natural family of simplicial
+maps for the uncorrected third arrow over all quasicategory triples. Start with $\D^1$ and
 construct a Kan complex $V$ with a $C_2$-action by attaching
 horn fillers in free pairs at each stage, leaving the old interval
 fixed. The horn inclusions are monic; the new complementary
@@ -327,10 +327,10 @@ interval given by $\D^1\subset V$ (the short edge is the
 composite). Its left-mapping simplex has $d_0=0$, $d_1=1$.
 The corresponding edge of $Q^1$ runs from the $d_1$ endpoint
 to the $d_0$ endpoint. Equivariance would give a fixed edge
-$1\to0$ in $V$, impossible. This paper argument does not
-exclude individual non-natural maps or homotopy-coherent
-comparisons; it does not refute the natural isomorphism in
-the homotopy category or add a native proof claim.
+$1\to0$ in $V$, impossible. The obstruction concerns strict
+naturality. It leaves individual maps, homotopy-coherent
+comparisons and the natural isomorphism in the homotopy
+category untouched.
 
 \entry{Corollary 4.1.2.3, p.~229}{\#2467, \#2567}
 The assumption that “$u$ and $v$ are monomorphisms” does not ensure
@@ -682,7 +682,7 @@ stability under equivalence so the intersection computes
 the homotopy pullback; .11 has a related repleteness issue.
 Book PR 1486 gives the corrected conditional version.
 
-\entry{Proposition 5.4.7.11, pp.~452--453}{\#4252}
+\entry{Proposition 5.4.7.11 and Remarks 5.4.7.12, 5.4.7.14, pp.~452--453}{\#4252}
 \textbf{Missing repleteness.} In the ambient category of
 quasicategories take the full subcategory on objects isomorphic to
 $\operatorname{cosk}_0(A)$ for $|A|=2^{2^k}$, $k\geq0$.
@@ -697,6 +697,23 @@ vertices, not an allowed cardinality. It is equivalent to an
 allowed object but does not literally belong to the subcategory.
 Repleteness is the needed qualification, as in issue 3700.
 Book PR~2146 formalizes this counterexample.
+
+\textbf{Remark 5.4.7.12.} Over $\D^0$, the functor with value
+$\operatorname{cosk}_0(2)$ classifies the coCartesian fibration
+$\operatorname{cosk}_0(8)\to\D^0$ because the two contractible
+Kan complexes are equivalent. The functor factors through the
+subcategory, yet the actual fibre has eight vertices. Thus
+hypothesis (ii) fails (Book PR~2248).
+
+\textbf{Remark 5.4.7.14.} The same projection over $\D^2$ as
+in 5.4.7.11 is also Cartesian. With no marked edges the section
+object is unchanged, so the dual conclusion fails for the same
+reason (Book PR~2257). The corrected classifier criterion
+assumes repleteness. For 5.4.7.11 and 5.4.7.14 the Lean proofs
+also assume closure under strict
+products, pullbacks along categorical fibrations and limits of
+towers of categorical fibrations. Deriving these hypotheses
+from (a) has not been formalized.
 
 \entry{Lemma 5.5.2.1, pp.~462--463}{\#3181}
 The printed composite uses $\Map(f,-)$. Take $S=\D^0$, $f=\varnothing$: the Yoneda vertex is $*$, so $\Map(\varnothing,*)\simeq *$, not $\varnothing$. The typed composite is
@@ -749,9 +766,8 @@ presentable. Its $\kappa$-compact objects are closed under
 $\kappa$-small colimits (Corollary 5.3.4.15), and by
 Lemma 5.4.2.4 these form the idempotent completion of
 $\mathcal C$. The proposition is unaffected.
-The existing Book proof takes colimits in the Ind-completion;
-Book PR 2302 proposes a further explicit witness (not yet
-integrated at this check). The same proof wording occurs in
+The existing Book proof takes colimits in the Ind-completion.
+Book PR~2302 supplies an explicit witness. The same proof wording occurs in
 arXiv:math/0608040v4, p.~407.
 
 \entry{Lemma 5.5.9.7, pp.~519, 524--525}{\#3252}
@@ -884,7 +900,11 @@ section/slice/pushout identifications in the proof; it does
 not supply the general transition in 6.3.5.18 or the whole
 lemma.
 
-Book PR 2278 proposes the arbitrary-quasicategory arrow-category deformation and corrected comparison. Its independent review requests the missing nondegenerate witness for the printed conditions; the global LTop and sheaf clauses remain open.
+Book PR~2278 proves the corrected arrow-category comparison.
+For $\D^1$ with all arrows allowed, target evaluation satisfies
+printed (b) but fails printed (c) and (d). The review asks for
+a witness in the original \'etale setting. The global LTop and
+sheaf clauses remain open.
 
 \entry{Lemma 6.4.5.6, pp.~655--656}{\#3577}
 In the last sentence read
@@ -1147,7 +1167,8 @@ Induction and the finite union comparison give a common bound
 strictly below $\alpha$ (empty boundary is the base case).
 This repairs the proof; the mounted theorem remains valid.
 
-Book PR 2318 proposes the explicit finite Alexandrov-chain witness. The PR was open at this check; the mounted proof's strict rank bound is unchanged.
+Book PR~2318 supplies the finite Alexandrov-chain witness.
+The proof retains the strict rank bound.
 
 \entry{Remark 7.2.4.11, p.~744}{\#3854}
 In the converse proof choose $K=\varnothing$ if $m\le k$,
@@ -1332,7 +1353,9 @@ source-level counterexample to the raw point description
 without that bound, not to Proposition 7.3.6.10 for the
 actual Zariski--Riemann space.
 
-Book PR 2286 has an independent source review for the bounded-valuation correction and the Gauss-fiber calculation. It remains open at this check, and the global comparison of Proposition 7.3.6.10 is not proved there.
+Book PR~2286 includes the independently reviewed bounded-valuation
+correction and Gauss-fiber calculation. The global comparison of
+Proposition 7.3.6.10 remains open.
 
 \section*{HTT, Appendix A}
 
@@ -2452,8 +2475,8 @@ functors but only one map. For nonempty connected $X$ each
 map has a single label, and the tensor--hom adjunction gives
 the corresponding functor with that object function.
 For arbitrary $X$, keep the chosen function and restrict to
-maps labelled everywhere by it. Shared PR 1161 checks the
-exact comparison and sharpness but is not yet mounted.
+maps labelled everywhere by it. Shared PR~1161 checks the
+exact comparison and sharpness and is included in the Hub.
 The degreewise argument on standard simplices is unaffected;
 the coproduct-of-homs description in 4.4.14 is not refuted.
 

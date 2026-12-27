@@ -230,7 +230,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #3053](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3053)<br>Source correction | Props. 5.4.6.6 and 5.5.3.12<br>IAS pp. 447, 469 | `Domain of the projection tests in Propositions 5.4.6.6 and 5.5.3.12` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759#issuecomment-7999350889)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759#issuecomment-8060070413) | — |
 | [Hub #3339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3339)<br>Source correction | Lemma 5.4.7.5<br>IAS p. 450 | `Use F(D) in the forward proof of Lemma 5.4.7.5` | — | — |
 | [Hub #3700](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3700)<br>Source correction | Prop. 5.4.7.10<br>IAS p. 452 | `Stability under equivalence in Proposition 5.4.7.10` | — | — |
-| [Hub #4252](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4252)<br>Counterexample | Prop. 5.4.7.11<br>IAS pp. 452–453 | `Printed HTT 5.4.7.11 fails for non-replete subcategories (counterexample)` | — | — |
+| [Hub #4252](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4252)<br>Counterexample | Prop. 5.4.7.11 and Remarks 5.4.7.12, 5.4.7.14<br>IAS pp. 452–453 | `Printed HTT 5.4.7.11 fails for non-replete subcategories (counterexample)` | — | — |
 
 <a id="section-55"></a>
 

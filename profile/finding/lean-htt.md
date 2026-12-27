@@ -29,7 +29,7 @@
 ## Evidence awaiting review
 
 <details>
-<summary>Review candidates (10) · excluded from counts</summary>
+<summary>Review candidates (9) · excluded from counts</summary>
 
 Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
 
@@ -40,7 +40,6 @@ Ledger links flag missing passage numbers. Declaration names and merged PR title
 - [Declaration · PrintedOppositeYonedaRestriction.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/HigherToposTheory/Chapter5/PrintedOppositeYonedaRestriction.lean) · printedOppositeYoneda&#95;corepresented&#95;counterexample
 - [Declaration · SmallKanColimitEquivalencesEquality.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/HigherToposTheory/Chapter5/SmallKanColimitEquivalencesEquality.lean) · equality&#95;counterexample
 - [Declaration · CartesianSectionsPrintedCounterexample.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/HigherToposTheory/Chapter6/CartesianSectionsPrintedCounterexample.lean) · exists&#95;counterexample&#95;printed&#95;proposition&#95;6&#95;3&#95;3&#95;8 (+1)
-- [Declaration · EtaleBaseChangeComparison.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/HigherToposTheory/Chapter6/EtaleBaseChangeComparison.lean) · refute&#95;printed&#95;b&#95;implies&#95;c&#95;arrow (+1)
 - [Declaration · HypercompleteProperBaseChangeCounterexample.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/HigherToposTheory/Chapter6/HypercompleteProperBaseChangeCounterexample.lean) · isLimitDiagram&#95;counterexample&#95;eval
 - [Declaration · HeytingDimension.lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/b796a3e00251b97ff9a7bd0acb0d1705190ab941/HigherToposTheory/Chapter7/HeytingDimension.lean) · sierpinskiTwo&#95;heytingDim&#95;counterexample
 
