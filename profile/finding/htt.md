@@ -441,8 +441,8 @@ These issues need more context or cover several passages.
 
 Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
 
-- [Ledger · 5.4.7.12](https://github.com/higher-category-formalization/higher-topos-theory/blob/3758c342b7a57b0163fe249608eb233c480373a1/docs/ledger.csv?plain=1#L847) · IAS p. 453 · `refuted` with no matching report number
-- [Ledger · 5.4.7.14](https://github.com/higher-category-formalization/higher-topos-theory/blob/3758c342b7a57b0163fe249608eb233c480373a1/docs/ledger.csv?plain=1#L849) · IAS p. 453 · `refuted` with no matching report number
+- [Ledger · 5.4.7.12](https://github.com/higher-category-formalization/higher-topos-theory/blob/43d9eb0eca26c4ff94c0de3b5a28954c3028141e/docs/ledger.csv?plain=1#L847) · IAS p. 453 · `refuted` with no matching report number
+- [Ledger · 5.4.7.14](https://github.com/higher-category-formalization/higher-topos-theory/blob/43d9eb0eca26c4ff94c0de3b5a28954c3028141e/docs/ledger.csv?plain=1#L849) · IAS p. 453 · `refuted` with no matching report number
 
 </details>
 
