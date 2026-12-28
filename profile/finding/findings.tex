@@ -1799,6 +1799,100 @@ The second pushout in the proof is $P=A\amalg_{A'}Y$, formed from $f:A'\to A$ an
 \section*{Jacob Lurie, Higher Algebra}
 IAS edition, September 18, 2017, printed pages (same PDF pages).
 
+\entry{Remark 1.1.1.7, p.~19}{\#5055}
+\textbf{False assertion on the unrestricted target.}
+Let $\mathcal E$ consist of cofiber squares and let
+$\theta:\mathcal E\to\operatorname{Fun}(\D^1,\mathcal C)$
+restrict to their top edge. The printed Kan-fibration assertion for
+arbitrary pointed $\mathcal C$ would force every arrow to admit a
+cofiber: in the arrow category there is an arrow from $\id_0$ to any
+$f$, and $\id_0$ has a cofiber. Lifting that arrow gives a cofiber of $f$.
+For the nerve of the full category of even-dimensional
+finite-dimensional vector spaces, the cokernel of a rank-one map
+$k^2\to k^2$ would represent the functor $V\mapsto\operatorname{Hom}(k,V)$
+on even-dimensional spaces; comparison on $k^2$ (and its scalar
+endomorphisms) forces a one-dimensional cokernel, which is absent.
+Instead restrict the target to the full subcategory of arrows having
+cofibers. Here the two Kan-extension restriction maps give the trivial
+Kan fibration. The conclusion when every cofiber exists is unaffected.
+HA PR \#20 records the corrected statement, not its final proof.
+
+\entry{Lemma 1.1.3.3, p.~30}{\#5094}
+\textbf{Missing hypothesis.} The empty full subcategory of the terminal
+stable $\infty$-category satisfies closure under cofibers and
+translations vacuously, but it contains no zero object. Add nonemptiness.
+For an object $X$ in the subcategory, the cofiber of $\id_X$ gives zero.
+Closure under fibers then follows from translation and cofiber closure.
+The corrected statement is recorded in HA PR \#48.
+
+\entry{Proposition 1.2.2.7, pp.~49--51}{\#5188}
+\textbf{Incorrect indices in the proof.} The differential has bidegree
+$(-r,r-1)$, so on p.~50 in the dual argument its incoming source is
+$E_r^{p+r,q-r+1}$, not $E_r^{p+r,q+r-1}$.
+The proposition and the definition of boundaries already use the
+correct index. On p.~51 the proof calls
+$E_r^{p,q}\to\pi_{p+q}X(p-1,p+r)$ a monomorphism.
+By Construction 1.2.2.6 the image is a subobject of
+$\pi_{p+q}X(p-1,p+r-1)$; the further transition to the larger interval
+need not be injective. Use the defining image and the corresponding
+factorization through $X(p-1,p-1)\simeq0$. These are corrections to
+the proof, not a refutation of the spectral sequence. HA PR \#87
+records the two index corrections.
+
+\entry{Example 1.2.3.27; Prop. 1.2.3.28, pp.~64--65}{\#5170}
+\textbf{Ambiguous uniqueness and a proof error.} The objectwise
+formula $\mathbb Z^n\otimes A\simeq A^n$ does not by itself specify
+the lattice tensor functor. In finite-dimensional complex vector
+spaces, conjugating the second input gives isomorphic object values
+but changes the action of scalar $i$ at the rank-one lattice to $-i$.
+A natural isomorphism would commute with these scalar maps, hence
+would be zero. Specify a natural identification
+$\mathbb Z\otimes A\simeq A$; additivity then determines the functor
+and the comparison by biproducts.
+
+For 1.2.3.28, p.~65, the printed projection to the truncation retaining
+degrees $j\leq k$ is not generally a chain map. For $X_1=X_0=\mathbb Z$
+and $d_1=\id$, the projection to degree zero has
+$\pi_0d_1=\id$ but $d'_1\pi_1=0$. Instead use the brutal
+subcomplex $X_{\leq k}\hookrightarrow X$ and reverse the vertical
+arrows in the comparison. The sequence
+\[
+ 0\to X_{\leq k-1}\to X_{\leq k}\to X_k[k]\to0
+\]
+is degreewise split. Dold--Kan, the multi-additive functor, totalization
+and normalization preserve the needed split comparisons; induction
+and the long exact sequence reduce to the one-degree objects, and
+the truncations agree in the finite degree range as $k$ grows.
+The quasi-isomorphism statement itself is unchanged. HA PR \#81
+states the scoped results; the proof-level correction is separate.
+
+\entry{Remark 1.3.2.5, p.~89}{\#5160}
+\textbf{False equivalence.} The HTT definition cited here requires the
+corepresented functor to spaces to preserve geometric realizations,
+rather than colimits in sets. For $P$ in an abelian category, the
+simplicial bar construction on the additive group object $P$ has
+terms $P^{\oplus n}$ and colimit zero (its degree-zero object is zero).
+Applying $\operatorname{Hom}(P,-)$ gives the nerve of the additive
+group $\operatorname{End}(P)$. Its realization is
+$B\operatorname{End}(P)$, not contractible if $P\ne0$, since
+$\id_P\ne0$. Thus only zero objects satisfy the space-valued
+HTT criterion, whereas $\mathbb Z$ is classically projective in
+abelian groups. The set-valued criterion is correct: a simplicial
+colimit in an ordinary category is the coequalizer of the two face
+maps, and preservation of such colimits by the additive Hom functor
+is equivalent to projectivity (use a simplicial presentation of a
+cokernel for the converse). HA PR \#77 records the corrected claim.
+
+\entry{Proposition 2.1.2.5, p.~179}{\#5082}
+\textbf{Typographical error in proof (3).} The chosen
+$p$-coCartesian lift $\overline\gamma$ of $\gamma\in S_L$ is printed
+as belonging to $\overline S_R$. It belongs to $\overline S_L$ by
+definition. In the identity fibration of $N([1])$, with all arrows
+left and equivalences right, the lift of the nonidentity edge cannot
+be in the right class. The subsequent lifting of the triangle gives
+the intended factorization; the proposition itself is unchanged.
+HA PR \#38 states the proposition.
+
 \entry{Cor. 2.3.1.7, p.~245}{\#4442}
 The unit of $\odot$ is $\{\langle1\rangle\}^{\flat}$, as in
 2.2.5.13(d), not $\{\langle0\rangle\}^{\flat}$. Indeed
