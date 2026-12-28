@@ -1883,6 +1883,13 @@ maps, and preservation of such colimits by the additive Hom functor
 is equivalent to projectivity (use a simplicial presentation of a
 cokernel for the converse). HA PR \#77 records the corrected claim.
 
+\entry{Remark 1.3.3.6, p.~98}{\#5219}
+\textbf{Reference in the proof.} In the proof of
+$(\mathrm{ii})\Rightarrow(\mathrm{i})$, the last term lies in
+$\mathcal C_{\leq -n}$ by (ii), which says that $F$ carries the
+heart into the heart. Citing (i) would assume the left $t$-exactness
+being proved. The three conditions are unchanged.
+
 \entry{Proposition 2.1.2.5, p.~179}{\#5082}
 \textbf{Typographical error in proof (3).} The chosen
 $p$-coCartesian lift $\overline\gamma$ of $\gamma\in S_L$ is printed
@@ -1892,6 +1899,17 @@ left and equivalences right, the lift of the nonidentity edge cannot
 be in the right class. The subsequent lifting of the triangle gives
 the intended factorization; the proposition itself is unchanged.
 HA PR \#38 states the proposition.
+
+\entry{Proposition 2.2.1.9(2), pp.~196--199}{\#5204}
+\textbf{Base of the fibration.} The proof and the Lean statement
+restrict $p$ to a map $\mathcal D^\otimes\to\mathcal O^\otimes$.
+The printed target is $N(\mathrm{Fin}_*)$. In the reported example,
+take $p$ to be the identity of the trivial $\infty$-operad and all
+fiber localizations to be identities. Then
+$\mathcal D^\otimes=\mathcal O^\otimes$. The active fold
+$\langle 2\rangle\to\langle 1\rangle$ has no lift, so the map to
+$N(\mathrm{Fin}_*)$ cannot be a coCartesian fibration. The integration
+record covers only the statement.
 
 \entry{Cor. 2.3.1.7, p.~245}{\#4442}
 The unit of $\odot$ is $\{\langle1\rangle\}^{\flat}$, as in
