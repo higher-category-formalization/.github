@@ -24,7 +24,7 @@
 
 Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
 
-- [Declaration · HomCofibrationObstruction.lean](https://github.com/higher-category-formalization/lean-formalizations/blob/a8c63dd2ddf7b9901f2baab4fd5093efa1cc1acd/LeanFormalizations/Quasicategories/HomCofibrationObstruction.lean) · strict&#95;counterexample
-- [Declaration · InvertibleMates.lean](https://github.com/higher-category-formalization/lean-formalizations/blob/a8c63dd2ddf7b9901f2baab4fd5093efa1cc1acd/RiehlVerity/InfinityCosmos/InvertibleMates.lean) · identity&#95;counterexample
+- [Declaration · HomCofibrationObstruction.lean](https://github.com/higher-category-formalization/lean-formalizations/blob/b95a0b17b70592a83df15df574b71c3ebfcf5473/LeanFormalizations/Quasicategories/HomCofibrationObstruction.lean) · strict&#95;counterexample
+- [Declaration · InvertibleMates.lean](https://github.com/higher-category-formalization/lean-formalizations/blob/b95a0b17b70592a83df15df574b71c3ebfcf5473/RiehlVerity/InfinityCosmos/InvertibleMates.lean) · identity&#95;counterexample
 
 </details>
