@@ -8,6 +8,14 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #4986](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4986) | Source correction | `[Source corrections] Preview corrected and printed coverage on the organization profile and website` | — | — |
+| [Hub #4985](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4985) | Source correction | `[Source corrections] Validate correction records and coverage arithmetic in CI` | — | — |
+| [Hub #4984](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4984) | Source correction | `[Source corrections] Route unresolved repairs and affected consumers to existing work` | — | — |
+| [Hub #4983](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4983) | Source correction | `[Source corrections] Independently review correction classifications and coverage eligibility` | — | — |
+| [Hub #4982](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4982) | Source correction | `[Source corrections] Classify correction impact and resolution by source clause` | — | — |
+| [Hub #4981](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4981) | Source correction | `[Source corrections] Inventory refutations and existing repair evidence across active sources` | — | — |
+| [Hub #4980](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4980) | Source correction | `[Source corrections] Define the shared correction register and schema` | — | — |
+| [Hub #4978](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4978) | Source correction | `Classify source corrections and verify mathematical coverage across projects` | — | — |
 | [Hub #4798](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4798) | Source correction | `[Lane B / HTT Book] Thm 7.2.4.14 proof erratum (#3857): 4-point Heyting poset refutation and corrected gluing step` | — | — |
 | [Hub #4791](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4791) | Source correction | `[Lane B / HTT Book] Cor A.3.4.14 erratum repair (#3400): exact (†) criterion, saturated & cofibrant repairs, and FolkCat/closureChunk IsDiagramChunk discharge` | — | — |
 | [Hub #4779](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4779) | Counterexample | `[Lane B / HTT Book] Cor 5.4.1.5 erratum repair (#3405): Fixed-kappa 6-way equivalence and counterexamples` | — | — |
@@ -259,7 +267,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #3344](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3344)<br>Source correction | Prop. 6.1.5.3<br>IAS p. 565 | `Correct the opening hypothesis of Proposition 6.1.5.3` | — | — |
-| [Hub #4226](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4226)<br>*Auto*<br>Source correction | 6.1.6.7<br>IAS pp. 568–569 | `Proposition 6.1.6.7: pullback stability of κ-compact objects is justified only at ranks sharply above κ′` | — | — |
+| [Hub #4226](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4226)<br>Source correction | Prop. 6.1.6.7 (proof)<br>IAS pp. 568–570 | `Proposition 6.1.6.7: pullback stability of κ-compact objects is justified only at ranks sharply above κ′` | [Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/2156#issuecomment-8079579510) | — |
 
 <a id="section-62"></a>
 
@@ -280,7 +288,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #3638](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3638)<br>Source correction | Prop. 6.3.3.8; proof of 6.3.3.1<br>IAS p. 609 | `Audit missing fibration hypothesis in 6.3.3.8 and base variance in proof of 6.3.3.1` | — | — |
+| [Hub #3638](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3638)<br>Source correction | Prop. 6.3.3.8; proof of 6.3.3.1<br>IAS pp. 604, 609 | `Audit missing fibration hypothesis in 6.3.3.8 and base variance in proof of 6.3.3.1` | — | — |
 | [Hub #4255](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4255)<br>Source correction | Prop. 6.3.3.8; Thm. 6.3.3.1 (proof)<br>IAS p. 609 | `Implement corrected 6.3.3.8, then 6.3.3.1 and 6.3.4.7 (route from #3638)` | — | — |
 | [Hub #3333](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3333)<br>Source correction | Lemma 6.3.4.2<br>IAS p. 610 | `Correct the codomain in Lemma 6.3.4.2(2)` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1869)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/1869#issuecomment-8060735846) | — |
 | [Hub #3636](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3636)<br>Source correction | Rem. 6.3.4.10<br>IAS p. 615 | `Audit variance in the functor-topos corepresentability formula (HTT 6.3.4.10)` | — | — |

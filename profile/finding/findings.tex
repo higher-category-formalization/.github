@@ -286,6 +286,16 @@ For coCartesian $X\to S$, the printed rule classifies $X_s^{op}$ by $f(s)$, sinc
 \entry{Corollary 3.3.3.2, p.~216}{\#3661}
 Cartesian sections compute $\lim p^{op}$ in $\mathrm{Cat}_\infty$, equivalently $\mathrm{colim}\,p$ in its opposite, not the printed limit of $p$. Extend on the right cone by a colimit. Over $[1]$ let $p(0)=*$, $p(1)$ be a discrete pair and the arrow opposite to collapse; the two Cartesian sections correspond to the colimit, while the literal limit selects $*$. The proof concerns categories, not merely spaces. Merged Book PR 1473 is mounted and establishes the corrected variance.
 
+An external follow-up distinguishes the question of equality
+of limit and colimit values for all diagrams from the variance
+correction. The reported sharp criterion is a zero object in
+the idempotent completion of the nonempty indexing category,
+equivalently contractibility of each slice section space.
+Representables and a retract of the terminal presheaf detect
+necessity; $K(\mathbb Z,n)$ for $n\ge2$ shows why an ordinary
+terminal homotopy category is insufficient. This is not a
+mounted result and does not change the corrected variance.
+
 \entry{Remark 4.1.1.6, p.~225}{\#4115}
 \textbf{Variance of the mapping-space comparison.}
 Put $H=\operatorname{Hom}_{\mathfrak C[D]}(x,y)$,
@@ -388,20 +398,22 @@ In the statement (1) is the model homotopy-colimit condition and (2) is the cohe
 \entry{4.2.4.4 and A.3.4.14, pp.~258, 890}{\#3400}
 This concerns both Proposition 4.2.4.4 and Corollary A.3.4.14. In Rezk's simplicial folk model on small categories use $C=BC_2$ and the full subcategory of thin groupoids with two components of different cardinalities. The coherent action can swap the components of a groupoid with one object in one component and two in the other. A strict action on any object in the chunk cannot do so: an automorphism would have to biject the two object sets. Equivariant equivalence preserves the induced component action. Thus the strict diagram localization can miss a coherent diagram.
 
-The original argument needs strict representatives whose values stay in the chunk. Saturation under isomorphism in the coefficient homotopy category suffices, including the ambient case. Cofibrant indexing is a separate sufficient case. Book PR~1435 checks the restriction and evaluation obstructions.
-For A.3.4.14, Book PR~2461 proves that the folk model category
-is combinatorial and simplicially enriched, verifies the diagram
-chunk and proves that the evaluation map at a point fails to be
-bijective. This concerns strictification inside the chosen chunk.
-Theorem 4.2.4.1 is unaffected.
+The original argument needs strict representatives whose values stay in the chunk. Saturation under isomorphism in the coefficient homotopy category suffices, including the ambient case. Cofibrant indexing is a separate sufficient case. The Lean checkpoint cited in the issue treats corrected hypotheses, not the printed generality. This identifies a restriction on applying Proposition 4.2.4.4, not a counterexample to Theorem 4.2.4.1. A later Lean checkpoint verifies the finite component-permutation obstruction. In the earlier checkpoint the enriched chunk factorizations and coherent-nerve comparison were separate paper arguments.
 
 The independent component-map calculation for the thin groupoid
 with unequal component sizes gives lifting against all simplicial
 monomorphisms from the nerve of endofunctors and natural
 isomorphisms to the nerve of discrete component functions.
 A representative of the transposition need not itself be a
-strict involution. The earlier independent checks cover only
-the claims examined there.
+strict involution. Book PR 1435 is merged and mounted; its independent review left
+the actual chunk and combinatoriality ingredients separate.
+The later independently reviewed and mounted Book PR 2461
+discharges them for the actual FolkCat example and gives the
+equivalence of bijectivity for all targets, surjectivity on
+objects up to equivalence, and existence of strict diagram
+representatives. It proves the saturated and cofibrant-index
+repairs and checks the counterexample to A.3.4.14. This is not
+a new proof of unrestricted 4.2.4.4.
 
 \entry{Remark 4.2.4.5, p.~258}{\#3965}
 \textbf{Projective versus injective chunks.}
@@ -447,6 +459,12 @@ projective cofibrant and injective fibrant replacements.
 The latter is a sufficient additional hypothesis; the
 unrestricted printed row remains planned. This is separate
 from the strictification obstruction of issue 3400.
+
+The maintainer's subsequent reading takes the mixed comparison
+as primary with the printed projective chunk definition fixed.
+The injective-only and both-replacement readings are recorded as
+distinct alternatives, not assertions about the author's intent.
+Book PR 2294 remains open; the source case remains planned.
 
 \entry{Remark 4.3.1.2, p.~261}{\#3120}
 The second paragraph uses Proposition 2.1.2.1 for $\mathcal D\to\D^0$, requiring $\mathcal D$ to be an $\infty$-category. Take $f=\id_{\Lambda^2_1}$ and the cone on the empty diagram at $0$. The slice projection has no lift of $1\to2$ starting at $0\to1$: there is no triangle on $0,1,2$. Thus the left-fibration claim can fail. The first paragraph's equivalence criterion for $f$-colimits does not need the added assumption.
@@ -774,8 +792,9 @@ presentable. Its $\kappa$-compact objects are closed under
 $\kappa$-small colimits (Corollary 5.3.4.15), and by
 Lemma 5.4.2.4 these form the idempotent completion of
 $\mathcal C$. The proposition is unaffected.
-The existing Book proof takes colimits in the Ind-completion.
-Book PR~2302 supplies an explicit witness. The same proof wording occurs in
+The existing Book proof takes colimits in the Ind-completion;
+Book PR 2302 supplies the explicit finite and general rank
+witnesses; it is independently reviewed and mounted. The same proof wording occurs in
 arXiv:math/0608040v4, p.~407.
 
 \entry{Lemma 5.5.9.7, pp.~519, 524--525}{\#3252}
@@ -786,6 +805,46 @@ In the one-object unit simplicial category attach $\partial\D^1\hookrightarrow\D
 
 \entry{Proposition 6.1.5.3, p.~565}{\#3344}
 The source's opening description of $X$ assumes the presentation that the proposition is proving. Retain the four Giraud hypotheses of the statement. The proof uses presentability and compact finite limits to choose the site, the Ind reflection to construct the localization, and 6.1.5.2 to obtain left exactness.
+
+\entry{Proposition 6.1.6.7, pp.~568--570}{\#4226}
+\textbf{Proof gap in the rank argument.}
+The two compactness and continuity tests of the proof do not
+ensure that arbitrary $\kappa$-compact cospans have
+$\kappa$-compact pullbacks. Consider the reported separated
+set-presheaf category on a poset with top $T$, middle elements
+$U_f$ indexed by $f:\mathbb N\to I$, and bottom elements
+$P_{n,i}$ below $U_f$ exactly when $i=f(n)$.
+Separation means joint injectivity of the restrictions at each
+middle element. The reflector identifies sections at the middle
+elements with the same restrictions; this preserves pullbacks over
+a separated base and hence gives universal colimits.
+Put $|I|=\lambda=\beth_\omega$, $\kappa=\lambda^+$,
+and use the initial ranks $\aleph_1,\aleph_2$.
+The $\aleph_2$-compact objects are retracts of small colimits of
+representables supported on fewer than $\aleph_2$ letters.
+Outside this support the restrictions from the top are bijective;
+a common support for a small cospan gives a pullback presentation
+of size below $\kappa$, since $2^{\aleph_0}<\lambda$.
+Filtered colimits at rank $\aleph_2$ are pointwise.
+Thus the two printed rank tests hold in this example.
+
+Glue two copies of $yT$ along the coproduct of the
+$\lambda$ bottom representables in the separated category.
+The resulting object is $\kappa$-compact, but the pullback of
+the two copies has all middle and bottom elements and no top.
+As $\lambda^{\aleph_0}>\lambda$, a $\kappa$-filtered chain of
+proper subobjects can exhaust it while omitting a marked middle
+element at every stage. Its identity cannot factor at one stage.
+This gives a non-$\kappa$-compact pullback at the selected rank.
+The externally checked example concerns the inference, not
+the proposition; closure at a sufficiently larger rank for
+this fixed site is not excluded.
+
+Book PR 2156 proves the original conclusion for all sufficiently
+large regular ranks by testing retracts of stages in a filtered
+Cartesian diagram, avoiding this compact-pullback inference.
+That proof is independently reviewed and mounted. The external
+counterexample itself is not mounted.
 
 \entry{Proposition 6.2.1.2, pp.~573--575}{\#3353}
 In the successor step the ambient $\mathcal X$ is $\kappa$-accessible, so $Y_\beta$ is a $\kappa$-filtered colimit of $\kappa$-compact objects. The next sentence genuinely uses $\kappa$-compactness of $A$ to factor its map into one stage. In $(**)$ use $S'$ rather than $S$ for the family giving the successor pushouts, as in the construction on p.~575. Well-order simultaneous cells if expressing each successor as a single pushout.
@@ -833,8 +892,21 @@ $\mathcal X,\mathcal Y'$ keep their notation. The work unit
 against the source and is analogous to issue 3053. It is
 not a counterexample or an additional mathematical premise.
 
-\entry{Proposition 6.3.3.8; proof of 6.3.3.1, p.~609}{\#3638, \#4255}
+\entry{Proposition 6.3.3.8; proof of 6.3.3.1, pp.~604, 609}{\#3638, \#4255}
 The proof invokes a presentable-fibration premise not stated. Over $[1]$ retain all objects and vertical maps of $[1]\times\mathcal S$, but only mixed arrows with inhabited target. Cartesian sections are equivalent to inhabited spaces: an allowed mixed Cartesian arrow is an equivalence on the coefficient, and every inhabited space has its identity bridge. There is no initial object, since the two constants into a discrete pair are distinct. Both evaluations of the point section are right geometric morphisms from the degenerate topos, yet the section category is not a topos. Even Cartesian with topos fibres is insufficient: the tower of spaces with propositional truncation transitions has limit the category of propositions, lacking disjoint coproducts. Require a topos fibration with geometric transitions. In the following proof of 6.3.3.1 the Cartesian base is $N(A)$, not $N(A)^{op}$. In the tower example the transition can be the actual split support functor on the Kan coherent nerve (empty versus inhabited, with section by the empty space and point). This checks the obstruction independently of a strict skeletal presentation. The corrected topos-fibration receiver (Book PR 2155) and the literal refutation (Book PR 2176) are now mounted. These distinguish the unrestricted printed statement from the corrected topos-fibration case; PR 2167 addresses downstream limits over the corrected Cartesian base.
+
+A separate reported example uses the base $S=(1\leftarrow
+0\to2)$ and a genuine topos fibration classified on
+$S^{op}$ by two binary-product right adjoints from
+$\mathcal S^2$ to $\mathcal S$. Cartesian sections have four
+space coordinates and an equivalence between their products.
+The ten subterminal objects are bit strings $ab\mid cd$
+with $a\wedge b=c\wedge d$. The join of $10\mid00$ and
+$01\mid00$ is top; $00\mid10$ meets each in bottom.
+Distributivity fails. As correctly stated on p.~604, the needed filtered
+index is $S^{op}$, not $S$. This is a reported paper example
+with external checks of the finite lattice, not a mounted
+formalization of the full higher example.
 
 \entry{Lemma 6.3.4.2, p.~610}{\#3333}
 The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
@@ -923,11 +995,11 @@ section/slice/pushout identifications in the proof; it does
 not supply the general transition in 6.3.5.18 or the whole
 lemma.
 
-Book PR~2278 proves the corrected arrow-category comparison.
-For $\D^1$ with all arrows allowed, target evaluation satisfies
-printed (b) but fails printed (c) and (d). The review asks for
-a witness in the original \'etale setting. The global LTop and
-sheaf clauses remain open.
+Book PR 2278 is now independently reviewed and mounted with
+the nondegenerate spaces-product witness, max/min deformations,
+and the corrected (b)--(c)--(d) restriction equivalence.
+The global (a)--(b), LTop and $p_0$ clauses remain open;
+the whole lemma is not yet proved.
 
 \entry{Lemma 6.4.5.6, pp.~655--656}{\#3577}
 In the last sentence read
@@ -955,8 +1027,24 @@ False at infinity: a nonhypercomplete topos $Y$ is a left exact localization of 
 \entry{Lemma 6.5.2.3, pp.~666--667}{\#3085}
 Read that $C'$ is a $\mathcal C'$-localization of $C$. In $\D^1\times\D^1\to\D^1$ (second projection), take the full subcategory on pairs with first coordinate $1$. The fiber map $(0,0)\to(1,0)$ is a localization onto that full subcategory in its fiber, not an equivalence. The printed proof's last line has the intended local objects.
 
+An external follow-up gives the reverse comparison with Cartesian
+closure: a replete reflective subcategory closed under Cartesian
+pullbacks has an ambient reflector with localization units over
+base equivalences; ambient localization with vertical units
+reflects in the strict fiber. This is a reported extension,
+not a mounted proof.
+
 \entry{Lemma 6.5.2.7, p.~668}{\#3250}
 For finite $n$, reflect arrow objects into the $(n-1)$-truncated morphisms, using relative truncation at the original target. The fold $\{0,1\}\to *$ is $0$-connective yet already $0$-truncated, so the printed reflector at rank zero would fix a nonequivalence. Also $D(\infty)=\bigcap_{m<\infty}D(m)$, not the union: the same fold lies in $D(0)$ but not $D(1)$. These are proof corrections. The ambient category for accessibility and colimit closure in the statement on p.~667 is $\operatorname{Fun}(\D^1,\mathcal X)$, not $\mathcal X$.
+
+An external follow-up reports sharpness for any nondegenerate
+$\infty$-topos. Transport of the spaces examples (the diagonal
+at rank zero and $K(\mathbb Z,n)\to *$ at positive ranks)
+along the canonical inverse image gives exactly $n$-connective,
+$n$-truncated maps. The finite-rank tests distinguish every
+finite threshold, so a family of ranks detects the infinite
+intersection exactly when it is unbounded. The terminal topos
+is exceptional. This follow-up is not a mounted proof.
 
 \entry{Proposition 6.5.2.8, p.~668}{\#3672}
 Finality of the zero truncations in the slice uses $1$-connectivity, not $0$-connectivity. A two-point set over a point is $0$-connective but not terminal after zero truncation. The infinity-connectivity premise of the argument already suffices.
@@ -1068,6 +1156,14 @@ conditional). Closed inverse images need not preserve tower
 limits: in $\{0\}\cup\{1/m:m\ge1\}$ the descending tail opens
 containing $0$ have empty interior of their intersection, but
 each restricts to the terminal sheaf at $0$.
+
+A later external argument reports full space-valued descent
+without hypercompleteness by detection on countable closed covers
+of paracompact Hausdorff spaces, shrinking and gluing sections,
+iterated diagonal tests and an $F_\sigma$ basis. This is an
+alternative proof, not a repair of the Kan-lifting assertion.
+The Book counit and this external unit argument are distinct;
+the unrestricted unit is not mounted.
 
 \entry{Corollary 7.1.5.5, p.~708}{\#3673}
 The ambient union $A_v$ of refinement members need not restrict inside $U_v$: take the two-point discrete space $X=Y$ with singleton $U_v$ and every $W_y=X$, then refine by the single open $X$. Choose ambient $T_v$ restricting precisely to $U_v$ and use $A_v\cap T_v$. Every point of $U_v$ occurs in a contributing refinement member, so this restriction is exactly $U_v$. Shrinking preserves local finiteness; use the primed extended coordinates for normalization. Book PR 1441 uses this repair.
@@ -1190,8 +1286,9 @@ Induction and the finite union comparison give a common bound
 strictly below $\alpha$ (empty boundary is the base case).
 This repairs the proof; the mounted theorem remains valid.
 
-Book PR~2318 supplies the finite Alexandrov-chain witness.
-The proof retains the strict rank bound.
+Book PR 2318 is independently reviewed and mounted, with the
+finite Alexandrov-chain witness and strict bounds for arbitrary
+irreducible Noetherian spaces including limit ordinal ranks.
 
 \entry{Remark 7.2.4.11, p.~744}{\#3854}
 In the converse proof choose $K=\varnothing$ if $m\le k$,
@@ -1311,6 +1408,14 @@ and $T_0$ target the inverse-image bijection gives a homeomorphism.
 These are special criteria, not a converse for arbitrary proper
 geometric morphisms.
 
+An external follow-up proposes the general criterion under
+geometric properness: for every irreducible closed $D$ in the
+source, $\overline{p(D)}=\overline{\{y\}}$ implies $y\in p(D)$.
+It reports equivalence of this condition with universal
+closedness using the closed-base-change Frobenius identity
+and a minimal irreducible closed subset. The printed
+unconditional converse remains false; this repair is not mounted.
+
 \entry{Proposition 7.3.2.7, p.~761}{\#3664}
 Use the fully faithful right adjoint $\pi_*:X/U\to X$ to preserve and reflect subterminality. For $\mathrm{Set}\times\mathrm{Set}$ and $U=(1,\varnothing)$ the reflector is the second projection; it sends $(\{0,1\},1)$ to a terminal object without the input being subterminal. The inclusion sends $B$ to $(1,B)$. Merged Book PR 1175 uses the right adjoint.
 
@@ -1376,9 +1481,10 @@ source-level counterexample to the raw point description
 without that bound, not to Proposition 7.3.6.10 for the
 actual Zariski--Riemann space.
 
-Book PR~2286 includes the independently reviewed bounded-valuation
-correction and Gauss-fiber calculation. The global comparison of
-Proposition 7.3.6.10 remains open.
+Book PR 2286 has an independent source review for the bounded-valuation correction and the Gauss-fiber calculation. It is now merged and mounted: the raw Gauss closure is the
+point space of $\mathbb P^1_{\mathbb F_p}$, with the bounded
+$\mathbb A^1_{\mathbb F_p}$ locus open. The global comparison
+of Proposition 7.3.6.10 remains planned.
 
 \section*{HTT, Appendix A}
 
@@ -1397,11 +1503,19 @@ $0$. An enriched functor would require $1\leq 0$ in that coordinate.
 
 The ordinary factorization does not fail. Tensoring $g$ by $(1,0)$
 adds $p$ and changes the ordinary classes; it does not preserve the
-conclusion for the original singleton. Book PR 1247 checks the
-obstruction, not a general corrected enriched construction.
+conclusion for the original singleton. Book PR 1247 checks the obstruction.
 The March 10, 2012 author PDF has the same claim (printed p.~790).
 
-In the powerset family with generators $\varnothing\to g$ ($g\in G$), put $d(B)=\bigcup_{g\subseteq B,\ g\in G}g$. The ordinary middle object for $A\subseteq B$ is forced to be $A\cup d(B)$. The implication-enriched comparisons exist for all arrows precisely when $d(B)=B\cap d(\Omega)$ for every $B\subseteq\Omega$: each supported singleton must itself be a generator. This scoped criterion does not assert a general enriched small-object argument.
+In the powerset family with generators $\varnothing\to g$ ($g\in G$), put $d(B)=\bigcup_{g\subseteq B,\ g\in G}g$. The ordinary middle object for $A\subseteq B$ is forced to be $A\cup d(B)$. The implication-enriched comparisons exist for all arrows precisely when $d(B)=B\cap d(\Omega)$ for every $B\subseteq\Omega$: each supported singleton must itself be a generator. Book PR 2447 verifies this criterion.
+
+More generally, let $V$ be monoidal with pullbacks and let $C$ be a
+tensored and cotensored $V$-category whose underlying category is
+locally presentable. For a small generating family $I$, write $L$ for
+its weak saturation and $R$ for the maps with the ordinary right lifting
+property against $I$. Book PR 2447 proves that an endpoint-preserving
+enriched functorial $(L,R)$-factorization exists exactly when
+$W\odot i\in L$ for every $W\in V$ and $i\in I$. The arrow $p$ above
+witnesses the failure of this condition for the original generator.
 
 \entry{Example A.1.5.4, p.~800}{\#2761}
 Read “morphisms belonging to $S$” as \emph{pushouts of morphisms in
@@ -2190,6 +2304,13 @@ conjunction of the two properties, the singular-complex hint
 suffices for noninjectivity; its wording should clarify the intended
 reading. Lemma 3.1.1 is unaffected.
 
+The independently reviewed and mounted Shared PR 1215 supplies
+a different direct two-color quasicategory. Tagged loops become
+equal in the homotopy category, but the tetrahedral cocycle
+detects a nonzero endosquare flux. Both ledger items 3.1.1 and
+3.1.i are proved. This does not formalize the particular coherent
+nerve described above.
+
 \entry{Definition 10.4.2, p.~315 (2022 PDF)}{\#4714}
 \textbf{Typographical error.}
 The lower-right cell of the unit-coherence pasting is labelled
@@ -2497,8 +2618,10 @@ functors but only one map. For nonempty connected $X$ each
 map has a single label, and the tensor--hom adjunction gives
 the corresponding functor with that object function.
 For arbitrary $X$, keep the chosen function and restrict to
-maps labelled everywhere by it. Shared PR~1161 checks the
-exact comparison and sharpness and is included in the Hub.
+maps labelled everywhere by it. Shared PR 1161 checks the
+exact comparison and sharpness and is independently reviewed,
+merged and mounted. This does not prove an unrestricted
+cotensor statement or all of Observation 4.4.14.
 The degreewise argument on standard simplices is unaffected;
 the coproduct-of-homs description in 4.4.14 is not refuted.
 
