@@ -84,7 +84,7 @@ flowchart LR
 | --- | --- |
 | [Riehl–Verity](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Lean formalization of *Elements of ∞-Category Theory* |
 | [Cisinski](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9) | Lean formalization of *Higher Categories and Homotopical Algebra* |
-| [Higher Algebra](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) | Lurie’s *Higher Algebra*, including pointed and stable ∞-categories (paused) |
+| [Higher Algebra](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) | Lurie’s *Higher Algebra*, including pointed and stable ∞-categories ([active in Lean](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/29#issuecomment-8136716961)) |
 | [Rzk libraries](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/30) | Synthetic formalizations of higher category theory (new proofs and definitions paused) |
 
 <a id="contribute-with-an-ai-agent"></a>
