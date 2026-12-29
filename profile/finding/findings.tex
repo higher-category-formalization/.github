@@ -1325,6 +1325,28 @@ Vanishing of $\pi_k$ for $k<n$ implies $n$-connectivity of $X_{-1}$, not $(n-1)$
 \entry{Notation 7.2.2.22, p.~731}{\#3660}
 The left vertical map in the pullback square defining morphisms of gerbes is $f':X'\to S'$, not the right-side label $f:X\to S$. No change to the pullback condition.
 
+\entry{After Remark 7.2.2.23, p.~732}{\#3855}
+The second projection $\mathrm{Band}(\mathcal X)\to h\mathcal X$
+need not be a Grothendieck fibration when band morphisms are
+homotopy classes of pullback squares, the Book implementation of Notation 7.2.2.22.
+Yonoha gives the following obstruction in spaces.
+
+Take the sign local system $b$ on $BC_2$ with fibre $\mathbb Z$,
+and the constant band $a$ with that fibre over a point.
+The squares $a\to b$ given by $n\mapsto n$ and $n\mapsto -n$
+over the basepoint represent the same morphism $u$.
+Indeed, the nontrivial base loop transports one square to the other.
+Vertical negation $v$ on $a$ is distinct from the identity on the
+discrete fibre, yet $u\circ v=u$.
+
+For any Cartesian lift $t$ over the basepoint, write $u=t\circ s$
+with $s$ vertical. The top map of $s$ is an equivalence since its
+square is a pullback over the identity. Thus $s$ and $s\circ v$
+are distinct vertical factorizations of $u$, contradicting uniqueness.
+The fixed-band pullback uses only the first projection.
+The Lean check covers a model of this obstruction. Its application
+to the actual band projection still requires a formal comparison.
+
 \entry{Lemma 7.2.2.25, pp.~733--734}{\#3662}
 The second mapping space on p.733, representing $Z''$, is $\Map_{\mathrm{Gerb}_n^A}(f,g)$, not the unbanded $\Map_{\mathrm{Gerb}_n}(f,g)$ of $Z'$. On p.734 the third fibre uses $(\psi'')^{-1}\{s^0h\}$, not the repeated $(\psi')^{-1}\{s^0h\}$. The comparison diagram already has the correct label. Here $Z'$ must
 denote the unbanded gerbe mapping space, in which squares
