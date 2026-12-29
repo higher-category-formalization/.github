@@ -8,6 +8,9 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #5727](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5727) | Source correction | `[Scope decision / HA 2.3.4.8] Printed approximation conclusion in HA Proposition 2.3.4.8(2) requires O₁ Kan (erratum)` | — | — |
+| [Hub #5715](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5715) | Source correction | `[Scope decision / HA 4.7.2.8] Printed homotopy pushout in HA Proposition 4.7.2.8 is false (erratum)` | — | — |
+| [Hub #5697](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5697) | Source correction | `[Lane B / HA 1.2.4.9–1.2.4.12] State the spectral sequence of a semisimplicial object of a stable ∞-category and its convergence` | — | — |
 | [Hub #5635](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5635) | Source correction | `[HTT source finding] Lemma 6.1.1.1, pp. 531–532: target slice and join-domain indices` | — | — |
 | [Hub #5340](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5340) | Counterexample | `[Lane B / HTT Book] Remark 6.5.4.9: Hypercomplete pullback sheaf stalk-vs-fiber counterexample (#4003, #4670)` | — | — |
 | [Hub #5339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5339) | Counterexample | `[Lane B / HTT Book] Counterexample 6.5.4.8: Borel-Moore Mayer-Vietoris, filtered compact-soft descent, and sheaf extension (#3644, #4692)` | — | — |
@@ -233,6 +236,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #5640](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5640)<br>*Auto*<br>Source correction | 5.2.1.4<br>IAS p. 339 | `Proposition 5.2.1.4, p. 339: fiber inclusion, filler and horn target` | — | — |
 | [Hub #5530](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5530)<br>Source correction | Prop. 5.2.2.6 (proof)<br>IAS p. 342 | `Proposition 5.2.2.6: coCartesian lifts in the proof` | — | — |
 | [Hub #3585](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3585)<br>Source correction | Lemma 5.2.5.3(3)<br>IAS p. 356 | `Lemma 5.2.5.3(3) — missing diagram factor K in two proof maps` | — | — |
 | [Hub #5289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5289)<br>Source correction | Prop. 5.2.6.3 (proof)<br>IAS p. 361 | `5.2.6.3: co-Yoneda variance and closure under limits, not colimits` | — | — |
@@ -307,6 +311,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #5281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5281)<br>Source correction | §6.1.2 (groupoid objects)<br>IAS pp. 535–536 | `Domain of the groupoid-object presheaf and F_n` | — | — |
+| [Hub #5641](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5641)<br>*Auto*<br>Source correction | 6.1.2.6<br>IAS pp. 539–540 | `Proposition 6.1.2.6: nonmonic weak equivalence in (3) ⇒ (1)` | — | — |
 | [Hub #3344](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3344)<br>Source correction | Prop. 6.1.5.3<br>IAS p. 565 | `Correct the opening hypothesis of Proposition 6.1.5.3` | — | — |
 | [Hub #4226](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4226)<br>Source correction | Prop. 6.1.6.7 (proof)<br>IAS pp. 568–570 | `Proposition 6.1.6.7: pullback stability of κ-compact objects is justified only at ranks sharply above κ′` | [Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/2156#issuecomment-8079579510) | — |
 

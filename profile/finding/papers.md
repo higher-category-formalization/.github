@@ -44,3 +44,16 @@
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#1543](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1543) | Between Lemma 3.43 and Thm. 3.44<br>[arXiv:1711.03160v3](https://arxiv.org/pdf/1711.03160v3#page=31) · p. 31 | The undercategory fixes the source d₁ at x. Its projection returns the target d₀. | — | — |
+
+## Issues awaiting classification
+
+<details>
+<summary>Show issues excluded from the report count</summary>
+
+These issues need more context or cover several passages.
+
+- [Hub #5697](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5697) · `[Lane B / HA 1.2.4.9–1.2.4.12] State the spectral sequence of a semisimplicial object of a stable ∞-category and its convergence`
+- [Hub #5715](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5715) · `[Scope decision / HA 4.7.2.8] Printed homotopy pushout in HA Proposition 4.7.2.8 is false (erratum)`
+- [Hub #5727](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5727) · `[Scope decision / HA 2.3.4.8] Printed approximation conclusion in HA Proposition 2.3.4.8(2) requires O₁ Kan (erratum)`
+
+</details>
