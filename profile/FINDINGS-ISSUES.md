@@ -203,6 +203,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #3585](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3585)<br>Source correction | Lemma 5.2.5.3(3)<br>IAS p. 356 | `Lemma 5.2.5.3(3) — missing diagram factor K in two proof maps` | — | — |
+| [Hub #5289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5289)<br>Source correction | Prop. 5.2.6.3 (proof)<br>IAS p. 361 | `5.2.6.3: co-Yoneda variance and closure under limits, not colimits` | — | — |
 | [Hub #3581](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581)<br>Source correction | Rem. 5.2.6.4<br>IAS pp. 362–363 | `Remark 5.2.6.4 — reversed vertical arrows in five adjunction diagrams` | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581#issuecomment-8120049374) | — |
 | [Hub #3062](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3062)<br>Source correction | Lemma 5.2.6.7<br>IAS p. 364 | `Yoneda target in the proof of Lemma 5.2.6.7` | — | — |
 | [Hub #2959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959)<br>Source correction | Prop. 5.2.8.17 (proof)<br>IAS p. 378 | `Swap the factor subscript in Proposition 5.2.8.17` | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2959#issuecomment-7892039502) | — |
@@ -221,6 +222,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #2106](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2106)<br>Source correction | Prop. 5.3.3.3<br>IAS p. 394 | `Proposition 5.3.3.3 uses a cofinal map into I` | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2106#issuecomment-7892041611) | — |
 | [Hub #3590](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3590)<br>Source correction | Props. 5.3.5.13–14<br>IAS pp. 409–410 | `Gap in the proof of Proposition 5.3.5.14; misprints in the proof of 5.3.5.13` | — | — |
 | [Hub #3536](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3536)<br>Source correction | Def. 5.3.6.5; Prop. 6.5.2.16(2); Prop. 7.3.2.12; Def. 7.3.6.1; Prop. 7.3.6.6 (proof)<br>IAS pp. 415, 671, 762, 780, 782 | `Misprints in 5.3.6.5, 6.5.2.16, 7.3.2.12 and 7.3.6.1` | — | — |
+| [Hub #5282](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5282)<br>Source correction | Prop. 5.3.6.11 (proof)<br>IAS pp. 416–417 | `Three indices in the finite-product cocompletion proof` | — | — |
 
 <a id="section-54"></a>
 
@@ -228,11 +230,13 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #5288](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5288)<br>Source correction | Prop. 5.4.1.4; Lemma 5.4.4.2 (proofs)<br>IAS pp. 421, 432 | `5.4.1.4 Cartesian-lift and based-map types, 5.4.4.2 interval target` | — | — |
 | [Hub #3405](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3405)<br>Source correction | Cor. 5.4.1.5<br>IAS pp. 421–422 | `Condition (6) of Corollary 5.4.1.5 needs the fixed cardinal κ` | — | — |
 | [Hub #3398](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3398)<br>Source correction | Example 5.4.1.8<br>IAS p. 423 | `Functor categories in Example 5.4.1.8 are locally small` | — | — |
 | [Hub #3323](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3323)<br>Source correction | Lemma 5.4.5.6<br>IAS p. 437 | `Correct two primes in the proof of Lemma 5.4.5.6` | — | — |
 | [Hub #2873](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2873)<br>Source correction | Lemma 5.4.5.11<br>IAS pp. 440–441 | `Size hypothesis and proof in Lemma 5.4.5.11` | — | — |
 | [Hub #2872](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2872)<br>Source correction | Lemma 5.4.5.13 and Cor. 5.4.6.7 (proofs)<br>IAS pp. 441, 448 | `Constant endpoint missing in 5.4.5.13 and 5.4.6.7` | — | — |
+| [Hub #5283](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5283)<br>Source correction | Lemma 5.4.5.13; Lemma 5.4.6.1 (proofs)<br>IAS pp. 441, 443 | `5.4.6.1 proof test size and 5.4.5.13 rank labels` | — | — |
 | [Hub #3039](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3039)<br>Source correction | Lemma 5.4.6.4<br>IAS p. 446 | `Target undercategory in the proof of Lemma 5.4.6.4` | — | — |
 | [Hub #3052](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3052)<br>Source correction | Lemma 5.4.6.5<br>IAS p. 447 | `Cofinality rank in the last sentence of the proof of Lemma 5.4.6.5` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759#issuecomment-7999350889)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759#issuecomment-8060070413) | — |
 | [Hub #3053](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3053)<br>Source correction | Props. 5.4.6.6 and 5.5.3.12<br>IAS pp. 447, 469 | `Domain of the projection tests in Propositions 5.4.6.6 and 5.5.3.12` | [Machine](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759#issuecomment-7999350889)<br>[Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/1759#issuecomment-8060070413) | — |
@@ -266,6 +270,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #5281](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5281)<br>Source correction | §6.1.2 (groupoid objects)<br>IAS pp. 535–536 | `Domain of the groupoid-object presheaf and F_n` | — | — |
 | [Hub #3344](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3344)<br>Source correction | Prop. 6.1.5.3<br>IAS p. 565 | `Correct the opening hypothesis of Proposition 6.1.5.3` | — | — |
 | [Hub #4226](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4226)<br>Source correction | Prop. 6.1.6.7 (proof)<br>IAS pp. 568–570 | `Proposition 6.1.6.7: pullback stability of κ-compact objects is justified only at ranks sharply above κ′` | [Independent](https://github.com/higher-category-formalization/higher-topos-theory/pull/2156#issuecomment-8079579510) | — |
 

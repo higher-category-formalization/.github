@@ -488,6 +488,19 @@ In the proof of $(1)\Leftrightarrow(3)$ read \emph{covariant}. The numbered cond
 \entry{Lemma 5.2.5.3(3), p.~356}{\#3585}
 For $\bar g:K\times\Delta^1\to D$, the product diagram is $h(k,s,t)=(\bar g(k,s),t)$ with domain $K\times\Delta^1\times\Delta^1$. Restrict along $\id_K\times\mathrm{diag}$. For $K=D=\varnothing$ the printed nonempty domain cannot map to the required target even though the original diagram exists. Merged Book PR 847 retains the parameter.
 
+\entry{Proposition 5.2.6.3, p.~361}{\#5289}
+\textbf{Variance and closure.} Use the co-Yoneda embedding
+$e^\vee:\mathcal P(C)^{op}\to\operatorname{Fun}(\mathcal P(C),\widehat{\mathcal S})$.
+For each $M$, the composite $e^\vee(M)\circ G$ is the one
+whose corepresentability is required. Corepresentables are stable
+under limits: the limit of functors represented by a colimit of
+objects is corepresented by that colimit. They need not be stable
+under coproducts: two copies of the corepresentable at the initial
+object give a constant two-point functor, whereas every
+corepresentable takes the terminal object to a point.
+Consequently the subcategory of suitable $M$ is colimit-closed,
+as desired. The proof on Yoneda generators then applies unchanged.
+
 \entry{Remark 5.2.6.4, pp.~362--363}{\#3581}
 With $f:D\to D'$ left adjoint to $g:D'\to D$, the first three vertical comparisons (postcompose with $g$, precompose by $\id_C\times f^{op}$, and opposite of precomposition by $f$) must run upward. So do the next two pairs $(g,G)$ and $(g,G^0)$. The two pairs $(f,F^0)$ and $(f,\mathcal P(f))$ run downward. Keep all horizontal arrows. A pointwise mate is $h\mapsto g(h)\eta_d$ with inverse $k\mapsto\epsilon_{d'} f(k)$; this alone is not a coherent family proof.
 
@@ -633,11 +646,57 @@ Book PR~1995 proves the conclusion if one cardinal in the
 ambient universe bounds the number of simplices in each degree
 of every shape in $\mathcal K'$.
 
+\entry{Proposition 5.3.6.11, pp.~416--417}{\#5282}
+\textbf{Incorrect indices.} In the last display of p.~416 read
+$R_1$ for $R$ in the target of $\phi$. On p.~417 put
+$P_i=\mathcal P^{\mathcal K}_{R_i}(C_i)$; then
+$D''=\operatorname{Fun}_{\mathcal K}(P_n,D)$, not the completion
+of $C_n$ at $R_1$. In the first product of the following display
+use $C_i$ in the $i$th factor, not unindexed $C$.
+Proposition 5.3.6.2 identifies $D''$ with
+$D'=\operatorname{Fun}_{R_n}(C_n,D)$ by restriction.
+The two functor categories admit the requisite colimits
+pointwise by interchange of colimits. Curry in the last variable
+and apply the induction hypothesis to the first $n-1$ factors.
+The statement and the mounted indexed restriction proof are unchanged.
+
+\entry{Proposition 5.4.1.4; Lemma 5.4.4.2, pp.~421, 432}{\#5288}
+\textbf{Incorrect types.} For a base edge $f:d\to d'$ and
+total objects $c,c'$, the Cartesian lift is
+$e:f^*c'\to c'$, not an arrow to $d'$. The homotopy fiber of
+$\Map_C(c,c')\to\Map_D(d,d')$ at $f$ is
+$\Map_{C_d}(c,f^*c')$. At a chosen total arrow $g$ above $f$,
+use $g$ in the total mapping space and its corresponding point
+in the fiber, not $f$ as a point of the total space.
+The product projection $N(BC_2)\times\D^1\to\D^1$ has
+two distinct Cartesian lifts of the base edge with the same endpoints.
+
+In 5.4.4.2 the three pieces of data in the universal property
+describe maps $A\to T(K)$, not maps to the later object $K'$.
+In particular if $K=X=Y=*$ they describe $A\to\D^1$.
+These are proof-text repairs, with no change to the statements.
+
 \entry{Corollary 5.4.1.5, pp.~421--422}{\#3405}
 A discrete Kan complex on exactly $\kappa$ vertices is essentially small at a larger small regular cardinal, but its $\pi_0$ has size $\kappa$ and no model with fewer than $\kappa$ nondegenerate simplices can map onto those components. In (6) read essentially $\kappa$-small. The proof already invokes the fixed-cardinal criterion of Proposition 5.4.1.2.
 
 \entry{Example 5.4.1.8, p.~423}{\#3398}
 Take $D=\D^0$ and $C$ discrete with too many objects for the chosen smallness universe. Evaluation identifies $\operatorname{Fun}(D,C)$ with $C$, locally but not essentially small. Replace the opening conclusion by local smallness. For a small model of $D$, the vertices appearing in any small family of transformation diagrams lie in an essentially small full subcategory of $C$. The printed proof and the final presheaf application use this local conclusion.
+
+\entry{Lemma 5.4.2.8 and Proposition 5.4.2.9, pp.~425--426}{\#2446}
+\textbf{Proof gap at equality.} Definition A.2.6.3 and
+Remark A.2.6.4 permit $\omega\ll\omega$. In the printed
+recursion the estimate $|S_\alpha|<\kappa'$ for
+$\alpha<\kappa'$ does not cover $S_\kappa$ if $\kappa=\kappa'$.
+For $I=\mathbb N$ and $S_0=\{0\}$, choosing $\max T+1$
+for each nonempty finite $T$ can give $S_n=\{0,\dots,n\}$
+and $S_\omega=\mathbb N$. This does not refute the lemma.
+Under its literal $\kappa'$-filtered hypothesis, a single
+upper bound of the whole $\kappa'$-small set suffices:
+adjoin that bound, producing a subset with maximum.
+The downstream 5.4.2.9 uses the weaker $\kappa$-filtered
+hypothesis. For strict $\kappa\ll\kappa'$ the recursion gives
+the required small hull; at equality use the single-bound
+argument. The mounted proof distinguishes these cases.
 
 \entry{Lemma 5.4.3.3, p.~430}{\#3640}
 The proof needs a single filtered subset for the family of evaluations $F_C$. Cite 5.4.3.2 instead of the single-diagram 5.4.3.1. Issue 3640's comment points to the mounted simultaneous Kan-colimit comparison; no full additional proof is claimed.
@@ -658,6 +717,21 @@ applying the join lemma without its contractibility premise.
 In part (2), it is the test $K'$, not $K$, that is assumed weakly
 contractible. See Yonatan Harpaz's replacement proof, linked in the
 issue. The cited uses in the book take $K=\D^0$.
+
+\entry{Lemmas 5.4.5.13 and 5.4.6.1, pp.~441, 443}{\#5283}
+\textbf{Ranks in the proof.} In 5.4.5.13 only $\kappa$
+is declared: both the compact-object subcategory and the
+first proof paragraph should use $\kappa$ rather than
+$\tau$. This is distinct from the endpoint correction in
+issue 2872. In 5.4.6.1 use a $\kappa$-small weakly
+contractible test shape, as in Definition 5.4.5.8, to apply
+5.4.5.15. For $\omega\ll\aleph_1$ the nerve of the natural
+numbers has an initial object and countably many nondegenerate
+simplices, so the printed $\tau$-small condition is not enough
+for that invocation. Replacing $\kappa$ by $\tau$ in
+5.4.5.15 would require $\tau\ll\tau$, which fails for
+$\tau=\aleph_1$. The stronger test can be justified separately;
+the mounted proof uses such a route. Neither lemma is refuted.
 
 \entry{Lemma 5.4.6.4, p.~446}{\#3039}
 In the proof square the lower right corner is $\mathcal J_{(fq)|_{K'}/}$. The left column is in $\mathcal I$; the right column, including after restriction, is in $\mathcal J$. No change to the cardinal hypotheses is needed.
@@ -781,6 +855,34 @@ On finite sets take $F(A)$ to be the nerve of the codiscrete groupoid on $A\amal
 
 \entry{Lemma 5.5.9.8, p.~522}{\#3291}
 In the one-object unit simplicial category attach $\partial\D^1\hookrightarrow\D^1$ to the free boundary diagram. Evaluation at the singleton envelope object makes both shifted terms empty: there is no surjection from one index onto a nonempty old family plus one fresh index. The first stage nonetheless contains the fresh edge. The repaired construction attaches a free all-fresh branch and uses the shifted Kan extension for mixed tuples, with the full boundary of each fresh support. This is a correction to the proof, not its statement.
+
+\entry{Remark 6.1.0.7 and introduction to 6.2, pp.~530, 570}{\#5273}
+\textbf{Literature note, not a refutation of the fixed-site claim.}
+Vihaan Dheer, \emph{Every infinity-topos is a sheaf infinity-topos},
+arXiv:2612.22604v1, Theorem 4.1 (p.~23), asserts that for
+every infinity-topos there exists a small site $(C,J)$ with
+$\mathcal X\simeq\operatorname{Shv}(C,J)$. The broad
+reading of the printed remarks must be distinguished from
+the description of localizations of a \emph{fixed}
+presheaf category. Dheer's Example 2.10 (p.~10), using
+HTT Warning 7.2.2.31, gives a nontopological localization
+on the cyclic orbit site. Existence of a different site
+would not make that fixed-site localization topological.
+The cited paper's proof has not been checked here; no
+formal proof credit or conclusion about the separate
+Sullivan premise follows from this literature note.
+
+\entry{Section 6.1.2, pp.~535--536}{\#5281}
+\textbf{Variance.} The representable object and arrow
+classifiers identify values with $\operatorname{Hom}_C(-,X_0)$
+and $\operatorname{Hom}_C(-,X_1)$. Thus the groupoid-valued
+$F$ is defined on $C^{op}$, and so is
+\[F_n(C)=\operatorname{Hom}_{\mathrm{Cat}}([n],F(C)).\]
+For finite sets and $X_0=\{0,1\}$, precomposition along
+$\{0,1\}\to *$ maps the two labels of $*$ diagonally
+into the four labellings of $\{0,1\}$.
+The simplicial-object construction and its mounted
+formalization use the contravariant functors.
 
 \entry{Proposition 6.1.5.3, p.~565}{\#3344}
 The source's opening description of $X$ assumes the presentation that the proposition is proving. Retain the four Giraud hypotheses of the statement. The proof uses presentability and compact finite limits to choose the site, the Ind reflection to construct the localization, and 6.1.5.2 to obtain left exactness.
@@ -1400,6 +1502,20 @@ the mounted Book PR 1335 retains the contextual hypothesis.
 This is an omission of the explicit scope, not a disproof of
 the contextual theorem.
 
+A supplementary obstruction concerns a finite compact
+pair even when intersections remain compact. Choose
+distinct nonseparated points $x,y$ and the sheaf
+$F(U)=C(U,A)$ for $A=\{0,1\}$ discrete. The neighborhood
+colimits at $\{x\},\{y\}$ are each $A$, and at the empty
+set the value is $*$. Any section on a common neighborhood
+has equal values at $x,y$, since unequal values give
+disjoint neighborhoods. Representatives with equal
+common value agree on a smaller neighborhood of both.
+Thus the value on $\{x,y\}$ is $A$, and the comparison
+is the diagonal $A\to A\times A$. This fails even in
+the locally compact Sierpinski space; it concerns
+the literal binary compact pullback condition.
+
 \entry{Corollary 7.3.4.11, p.~775}{\#3668}
 The ambient category for $M_K$ is indexed by $N(K(X))^{op}$. The printed open index $N(U(X))^{op}$ is incorrect. A singleton in an interval is compact but not open. In the diamond, the two upper arrows out of $M_{KU}$ must be labelled $\phi_U$ toward $M_U$ and $\phi_K$ toward $M_K$. The bottom arrows are already correct.
 
@@ -1627,6 +1743,20 @@ not an additional mounted theorem. It fails the printed
 comparison premise of A.3.1.10, so does not refute the
 conditional biconditional.
 
+\textbf{Independent reverse comparisons are insufficient.}
+Take nonnegatively graded vector spaces over $k$ with
+convolution tensor and the trivial model structure.
+The ordinary adjunction is the identity. Equip $G$
+with the enriched hom maps projecting onto degree zero;
+units and composition are preserved since degrees add.
+The identity enrichment of $F$ supplies an independent
+reverse tensor isomorphism, yet the specified $G$ kills
+the degree-one part of the internal hom from $k[0]$
+to $k[1]$. Its actual mate at $S=k[1],X=k[0]$ is zero.
+Thus the corrected mate premise fails; an unrelated
+reverse isomorphism cannot replace it. This is not a
+counterexample to the corrected conditional statement.
+
 \entry{Before Definition A.3.2.1, p.~857}{\#3356}
 In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Merged Book PR 1641 is mounted with the derived right-lax interpretation and comparison to the strong construction for an all-cofibrant base.
 
@@ -1839,6 +1969,17 @@ factorization through $X(p-1,p-1)\simeq0$. These are corrections to
 the proof, not a refutation of the spectral sequence. HA PR \#87
 records the two index corrections.
 
+Two additional local corrections: below the second diagram
+on p.~50 it is the \emph{right} vertical composite that factors
+through $\pi_{p+q-1}X(p-r-1,p-r-1)\simeq0$. In the step
+filtration $F_i=0$ for $i<0$, $F_i=k[0]$ for $i\ge0$,
+the left composite need not vanish (take $p=0,r=1,q=0$).
+In the second pullback square on p.~51 the last term is
+$\pi_{p+q-1}X(p-r-1,p-r)$, not the unbound $\pi_{n-1}$.
+The $p+r$ target on p.~50, including the boundary map,
+is retained; only the composite after $f'$ and the
+following monicity sentence on p.~51 need $p+r-1$.
+
 \entry{Example 1.2.3.27; Prop. 1.2.3.28, pp.~64--65}{\#5170}
 \textbf{Ambiguous uniqueness and a proof error.} The objectwise
 formula $\mathbb Z^n\otimes A\simeq A^n$ does not by itself specify
@@ -1866,6 +2007,16 @@ the truncations agree in the finite degree range as $k$ grows.
 The quasi-isomorphism statement itself is unchanged. HA PR \#81
 states the scoped results; the proof-level correction is separate.
 
+\entry{Remark 1.2.4.3, p.~67}{\#5211}
+\textbf{Shift and sign in the comparison.}
+The value of $X''(n)$ at $[n]$ already gives the normalized term
+$K_n$. The colimit gives $K_n[n]$, so apply $[-n]$ to the colimit.
+With the boundary of 1.2.2.3 and the comparison chosen in the
+specification of 1.2.4.18, the degreewise maps satisfy
+$\theta_n d'=(-1)^{n+1}d\theta_{n+1}$.
+The rescaled maps $(-1)^{n(n+1)/2}\theta_n$ commute with the
+differentials because the consecutive exponents differ by $n+1$.
+
 \entry{Remark 1.3.2.5, p.~89}{\#5160}
 \textbf{False equivalence.} The HTT definition cited here requires the
 corepresented functor to spaces to preserve geometric realizations,
@@ -1890,6 +2041,13 @@ $\mathcal C_{\leq -n}$ by (ii), which says that $F$ carries the
 heart into the heart. Citing (i) would assume the left $t$-exactness
 being proved. The three conditions are unchanged.
 
+\entry{Proposition 1.3.3.7, p.~99}{\#5229}
+\textbf{Ambient category in the proof.}
+The truncation sequence is formed in the source of
+$F:D^-(\mathcal A)\to\mathcal C$. Its third term lies in
+$D^-(\mathcal A)_{\geq 2}$. The printed $\mathcal C_{\geq 2}$
+refers to the target. The recognition criterion is unchanged.
+
 \entry{Proposition 2.1.2.5, p.~179}{\#5082}
 \textbf{Typographical error in proof (3).} The chosen
 $p$-coCartesian lift $\overline\gamma$ of $\gamma\in S_L$ is printed
@@ -1900,16 +2058,22 @@ be in the right class. The subsequent lifting of the triangle gives
 the intended factorization; the proposition itself is unchanged.
 HA PR \#38 states the proposition.
 
-\entry{Proposition 2.2.1.9(2), pp.~196--199}{\#5204}
-\textbf{Base of the fibration.} The proof and the Lean statement
-restrict $p$ to a map $\mathcal D^\otimes\to\mathcal O^\otimes$.
-The printed target is $N(\mathrm{Fin}_*)$. In the reported example,
-take $p$ to be the identity of the trivial $\infty$-operad and all
-fiber localizations to be identities. Then
-$\mathcal D^\otimes=\mathcal O^\otimes$. The active fold
-$\langle 2\rangle\to\langle 1\rangle$ has no lift, so the map to
-$N(\mathrm{Fin}_*)$ cannot be a coCartesian fibration. The integration
-record covers only the statement.
+\entry{Proposition 2.2.1.9, pp.~197--199}{\#5204}
+\textbf{Incorrect base in the statement and proof.}
+In (2) the restriction is
+$p|_{D^\otimes}:D^\otimes\to O^\otimes$, not a coCartesian
+fibration over $N(\mathrm{Fin}_*)$. The first proof triangle
+on p.~199 has the same base slip, although the next
+extension diagram correctly uses $O^\otimes$.
+For the one-color operad with only the unary identity
+operation, take $p=\id_{O^\otimes}$ and identity
+localizations. The hypotheses hold but there is no lift
+of the active binary operation over $\langle2\rangle
+\to\langle1\rangle$. The projection to finite pointed
+sets is therefore not a coCartesian fibration. The
+conclusion over $O^\otimes$ is compatible with the
+relative localization argument. HA PR 107 records the
+corrected statement, not an independent proof of it.
 
 \entry{Cor. 2.3.1.7, p.~245}{\#4442}
 The unit of $\odot$ is $\{\langle1\rangle\}^{\flat}$, as in
@@ -2651,6 +2815,31 @@ equivalence (compare Kerodon, 5.2.4.5). Any subsequent
 argument requiring strict lifting along this comparison
 needs individual rechecking; no general downstream
 strict lifting is asserted here.
+
+\textbf{Image repair.} Write $I=\operatorname{im}(k)$.
+At a mixed cut $i$, the formula for $k$ is
+$x\mapsto(i,x|_{[0,i]},f(x))$. Hence $k$ is monic
+precisely when $f_n$ is injective on every initial-vertex
+fiber for $n\ge1$: the cut zero is necessary and
+every other cut refines it. Membership in $I$ requires
+an actual lift with the prescribed prefix, not just
+membership of the final component in $\operatorname{im}(f)$.
+
+The subsequent source-level proof pairs each nondegenerate
+missing mixed simplex $(i,a,c)$ with $c\notin
+\operatorname{im}(s_i)$ with $(i,a,s_i c)$, using the
+inner horn missing face $i+1$. Existence of a compatible
+lift is equivalent for the pair by duplicating the lift
+at $i$ or taking that face. The changing color excludes
+a degeneracy at $i$; the simplicial identities show that
+the two nondegenerate members are exactly the paired low
+and high simplices. Ordered by dimension of the low
+simplex, then cut, every other face has smaller cut
+or pairs with a smaller-dimensional low simplex.
+Thus the actual image inclusion is inner anodyne,
+giving the equivalence of inner-anodyneness of $k$
+with the monicity criterion above. This repair is
+reported at source level, not as a mounted formal proof.
 
 \section*{Riehl and Verity, Homotopy coherent adjunctions and the formal theory of monads}
 Advances in Mathematics 286 (2016), pp.~802--888.
