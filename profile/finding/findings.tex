@@ -71,7 +71,9 @@ category are the units of $M$. Their ordinary subspace meets the closed
 copy of $X$ exactly in $A$. Book PR 1258 constructs the refinement
 separately, without identifying the two topologies.
 
-\newpage
+\entry{Prop. 1.2.13.8 (proof), p.~49}{\#5550}
+The cone extension $\widetilde p$ is a diagram in $\mathcal C_{/q}$, not in $\mathcal C$. The trivial fibration used in the proof and the subsequent colimit assertion are relative to this slice.
+
 \section*{2. A homotopy that moves the section}
 \entry{HTT, Proposition 2.1.2.11, p.~65}{\#355, \#722}
 The text assumes a “(fiberwise) simplicial homotopy” and concludes
@@ -120,12 +122,17 @@ the desired diagonal for the original square.
 
 \newpage
 \section*{3. Reading the maps in HTT, Chapter 2}
+\entry{Lemma 2.1.3.4 (proof), p.~67}{\#5588}
+The missing bottom simplex is $\Delta^n\times\{0\}$, with its boundary already present. For $n=1$ one adds the bottom edge; attaching only its boundary does not produce the next stage.
+
 \entry{Straightening, pp.~83--87}{\#1306, \#1289}
 In Lemma 2.2.3.7 the final face has vertices $n-i,\ldots,n$.
 Retract to the fiber over its first vertex $n-i$. Taking $i=0$ already
 distinguishes the two indices. In Corollary 2.2.3.14, p.~87, read
 “covariant fibration” as \emph{contravariant fibration}, since the
 structure maps are right fibrations.
+
+On the same page the first equivalence of fibers refers to $f\prime_s$. In the cylinder diagram the starting map on $B\times\{1\}$ is $e\prime:B\to X$, not $\bar e:B\to X\prime$.
 
 \entry{Section 2.3.1, p.~98}{\#3852}
 \textbf{Variance.} In the ordinary profunctor description set
@@ -140,6 +147,9 @@ categories and use inversion. The subsequent adjoint criterion
 $M_F\cong\operatorname{Hom}_C(-,G-)$ is unchanged. The issue
 reports a native ordinary-category Mathlib check.
 
+\entry{Prop. 2.3.2.1 (proof), p.~100}{\#5604}
+The recursion defines $Y(j+1)$ for $0\leq j\leq m$. Its terminal stage is $Y(m+1)=\Delta^m\times\Delta^2$. For $m=0$, the single triangle is attached to the initial horn in the very first step.
+
 \entry{Indices and references, pp.~103--127}{\#1827, \#1831, \#1805, \#1785, \#1786}
 In Lemma 2.3.3.6 the relevant edge joins $0$ to $2$, so the domain
 piece is $\D^{\{0,2\}}\times\D^n$ and $H$ lands in $\D^2\times\D^n$.
@@ -153,6 +163,15 @@ $K\times\{0\}$ as the second summand, not $K\times\D^1$:
 the printed fold duplicates top boundary vertices for $K=\D^1$.
 In the proof of 2.4.2.11 check the three occurrences of $p$ that denote $r$.
 Remarks 2.4.2.13 and 2.4.2.14 use 2.4.1.7 and 2.4.2.7 respectively.
+
+\entry{Prop. 2.3.3.8 (proof), p.~104}{\#5606}
+The face that must be replaced by its chosen representative is $\sigma\prime_0=d_i\sigma\prime$. The original boundary data $\sigma$ need not determine this face: two homotopic long edges in a simplicial nerve can be distinct. The proof then extends the homotopy relative to the prescribed horn.
+
+\entry{Cor. 2.4.2.5 (proof), p.~122}{\#5587}
+The final paragraph must apply Proposition 2.4.2.4 to $p|X\prime$, not to $p$. For example, $\Delta^1\to *$ is Cartesian but is not a right fibration; its subcomplex consisting of Cartesian edges is the discrete pair of vertices.
+
+\entry{Prop. 2.4.3.1 (proof), p.~127}{\#5620}
+The lifting construction of (i) prescribes the target vertex $c$. Choose a Cartesian lift $f\prime:d\to c$. Taking the identity fibration of $[1]$ and $K=\varnothing$ exposes the direction error at the terminal vertex.
 
 \entry{Slices and pullbacks, pp.~130--133}{\#1730, \#626, \#2103}
 Before Proposition 2.4.4.2 use $s_0(\bar e)$ as the slice vertex.
@@ -246,13 +265,8 @@ edge of the square is absent from its upper sheet and vertical
 boundary. The prism inclusion is proper even after pushout: that edge
 is not in the glued subobject. This changes the proof, not the statement.
 
-\entry{Corollary 3.2.1.16, p.~178}{\#5427}
-Write $F$ for marked straightening. The endpoints $s_x,s_y$
-are sections of $\pi:N\times K^\sharp\to N$. Since $[F(\pi)]$
-is invertible in the homotopy category, both $[F(s_x)]$ and
-$[F(s_y)]$ equal its inverse. Postcompose with $[F(h)]$ to get
-$[F(fg)]=[F(\id_N)]$. These endomorphisms of $F(N)$ have the
-wrong codomain to be sections of $F(h)$.
+\entry{Cor. 3.2.1.16 (proof), p.~178}{\#5427}
+Write $F=\mathrm{St}_\phi^+$, $P=N\times K^\sharp$, $\pi:P\to N$, with endpoint sections $s_x,s_y$. By naturality of Corollary 3.2.1.15 and contractibility of $K$, $[F(\pi)]$ is invertible. Its two right inverses coincide, and postcomposition with $[F(h)]$ gives $[F(fg)]=[F(\id_N)]$. The opposite composite is treated similarly. The printed maps $F(fg),F(\id_N)$ are not sections of $F(h)$. The numbered corollary is unchanged; Book PRs implementing the endpoint cancellation are distinct from the adjacent citation corrections in Issue \#3606.
 
 \entry{Corollary 3.2.2.13, p.~187}{\#2711}
 In (2) replace “An edge $\D^1\to Z$” by an edge $e:\D^1\to T$.
@@ -304,6 +318,9 @@ necessity; $K(\mathbb Z,n)$ for $n\ge2$ shows why an ordinary
 terminal homotopy category is insufficient. This is not a
 mounted result and does not change the corrected variance.
 
+\entry{Prop. 3.3.4.5 (proof), p.~221}{\#5589}
+The lower-right corner is $h(\mathrm{Set}_\Delta)_{/K^{op}}$. The right adjoint in that column is the unstraightening over $K^{op}$, consistent with the functors into the upper-right corner.
+
 \entry{Remark 4.1.1.6, p.~225}{\#4115}
 \textbf{Variance of the mapping-space comparison.}
 Put $H=\operatorname{Hom}_{\mathfrak C[D]}(x,y)$,
@@ -349,6 +366,9 @@ $1\to0$ in $V$, impossible. The obstruction concerns strict
 naturality. It leaves individual maps, homotopy-coherent
 comparisons and the natural isomorphism in the homotopy
 category untouched.
+
+\entry{Prop. 4.1.1.8 (proof), pp.~226--227}{\#5593}
+The right fibration is classified using the final object $*$ of spaces; its section space is the fiber of the cone category at $*$. On p.~227 all six fibers in the displayed square must use $\{*\}$ rather than $\{y\}$, where $y$ is the cone apex. The rightmost undercategories are at $y$, not at the otherwise undefined $x$, and their fibers are evaluated at $*$. For a one-vertex diagram with value a two-point space $Y$, the section space has two points, not the four self-maps of $Y$. The cofinality criterion itself is unchanged.
 
 \entry{Corollary 4.1.2.3, p.~229}{\#2467, \#2567}
 The assumption that “$u$ and $v$ are monomorphisms” does not ensure
@@ -477,6 +497,15 @@ Book PR 2294 remains open; the source case remains planned.
 \entry{Remark 4.3.1.2, p.~261}{\#3120}
 The second paragraph uses Proposition 2.1.2.1 for $\mathcal D\to\D^0$, requiring $\mathcal D$ to be an $\infty$-category. Take $f=\id_{\Lambda^2_1}$ and the cone on the empty diagram at $0$. The slice projection has no lift of $1\to2$ starting at $0\to1$: there is no triangle on $0,1,2$. Thus the left-fibration claim can fail. The first paragraph's equivalence criterion for $f$-colimits does not need the added assumption.
 
+\entry{Cor. 4.3.1.11; Prop. 4.3.1.12(1), p.~267}{\#5578}
+The first proof uses the left-hand inner anodyne inclusion against the inner fibration $p$. For $K=\Delta^0$ it is a horn inclusion, which need not be an inner fibration. In Proposition 4.3.1.12(1), the images of edges of $K$ under $\bar q$ must be $p$-coCartesian edges of $X$.
+
+\entry{Lemma 4.3.2.7 (proof), pp.~275--276}{\#5597}
+The successor step refers to $\phi_{\beta\prime+1,\beta\prime}$, not $\phi_{\alpha+1,\alpha}$. In the fiber-product comparison the factor in $\mathcal E$ is $\mathcal E_{\sigma\prime_0/}$, since $q\sigma\prime_0$ belongs to $\mathcal E\prime$. In the square on p.~276 the bottom row is formed after applying $p$ to the diagrams defining the upper row.
+
+\entry{Prop. 4.3.2.8 (proof), p.~277}{\#5598}
+The relevant Kan extension is relative to $p$ and is taken from the restriction of $F^0_C$ to $\mathcal C^0_{/C}$, rather than from its entire cone. The extension with the apex included would already impose the target value and would not yield the needed colimit criterion. With $p=\id_{[2]}$, take $\mathcal C^0=\{0\}$, $\mathcal C^1=\{0,1\}$ and apex $2$: the relative condition differs from absolute left Kan extension. The proposition is unchanged.
+
 \entry{Lemma 4.4.2.1, p.~295}{\#2390}
 The right-hand square has initial span on $\{y,z,y'\}$, so the
 undercategory on the right of $\psi$ should restrict to that span.
@@ -487,25 +516,35 @@ point of the span use itself). The cofinal monomorphism gives
 the required trivial fibration of undercategories. The pasting
 criterion is unchanged.
 
-\entry{After Remark 4.4.5.5, p.~305}{\#5418}
-For a retraction $i:Y\to X$, $r:X\to Y$, the triangle gives
-$r\circ i\simeq\id_Y$. The endomorphism of $X$ is $i\circ r$.
-In the homotopy category $(ir)^2=i(ri)r=ir$. For a point included
-in a two-element set, $ir$ is constant on the set and $ri$ fixes
-the point.
+\entry{Prop. 4.4.2.6 (proof), p.~297}{\#5549}
+Delete the finiteness qualifier in the base case. A disjoint union of countably many copies of $\Delta^0$ is $\aleph_1$-small and zero-dimensional, but is not a finite union. The required colimit uses $\kappa$-small sums.
+
+\entry{Prop. 4.4.4.5 (proof), p.~301}{\#5551}
+The codomain of $\phi_D$ must be $F(D)$, the fiber over $D$. For the represented presheaf on the walking parallel pair $D\rightrightarrows C$, both $\Map(D,C)$ and $F(D)$ have two points, whereas $F(C)$ has only one. The representation criterion is unchanged.
+
+\entry{Before Cor. 4.4.4.9, p.~302}{\#5581}
+\textbf{Counterexample to strict isomorphism.} Let $C=\mathrm{DK}(\mathbb F_2[3])$ and $X=Y$ its sole vertex. For $K=\Delta^1$, the degree-one strict cone fiber has two elements, from $C_3$, because both endpoint restrictions are automatic. If $M=C_{X/}\times_C\{Y\}$, then $M_0$ and $M_1$ are singletons and $M_2$ has two elements. A map $\Delta^1\times\Delta^1\to M$ chooses two triangles independently, giving four elements. Hence the models cannot be strictly isomorphic. An equivalence (and thus an isomorphism in the homotopy category) is sufficient for the numbered corollary; the existing Book comparison in Issue \#3018 uses such models.
+
+\entry{After Rem. 4.4.5.5, p.~305}{\#5418}
+The triangle has $i:Y\to X$ and $r:X\to Y$ with $ri=\id_Y$. The idempotent of $X$ is $ir$, which satisfies $(ir)^2=i(ri)r=ir$ in the homotopy category. The printed composite $ri$ acts on $Y$.
 
 \entry{Counterexample 4.4.5.19, p.~309}{\#5417}
-Read \emph{right homotopy inverse}. In the proposed splitting,
-the stage map $p:BG\to Y$ has a section $j:Y\to BG$ with
-$p\circ j\simeq\id_Y$. This gives the required surjection on
-fundamental groups. A left inverse would give only injectivity.
-The counterexample stands.
+The map from $BG$ to the telescope would admit a right homotopy inverse. Thus the induced homomorphism from $G$ onto the direct limit would be surjective. It is not: the transition endomorphism is injective but not surjective. A left inverse alone would not establish this contradiction.
+
+\entry{Lemma 5.1.2.1; Prop. 5.1.2.2 (proofs), p.~318}{\#5582}
+In Lemma 5.1.2.1, the comparison acts on sections: its target is $\Map_S(S,Y)$ and the vertex $t$ lies in $\mathcal C=\Map_S(S,Y)$. In the next proof the inner fibration from $K\prime$ has target $\Map_S(S,X)$, as the displayed factorization indicates. These corrections concern the types of intermediate maps.
 
 \entry{Lemma 5.1.4.4, p.~322}{\#3663}
 The lifted triangle belongs to $D_{/p}$, where $p:K\to D$ is the original diagram, not $D_{/q}$ for the forgetful projection. Over a two-element set in Set a cone over the entire projection must have empty apex, by its leg to the empty set. The original slice has nonempty objects. Merged Book PR 962 uses the correct slice.
 
+\entry{Lemma 5.1.5.2 (proof), p.~325}{\#5625}
+The model over $S$ is contravariant: use right fibrations, a terminal vertex of the representing right fibration, and the right-anodyne/contravariant lifting argument. Equivalently work with left fibrations over $S^{op}$. For $S=[1]$, the presheaf represented by $0$ has a singleton at $0$ and is empty at $1$; no left fibration over $S$ can have these fibers. The evaluation itself is still classified by a left fibration over $\mathcal P(S)$.
+
 \entry{Lemma 5.1.5.4, p.~326}{\#3131}
 In the proof of $(1)\Leftrightarrow(3)$ read \emph{covariant}. The numbered condition and the limit test with left fibrations in Corollary 3.3.3.4 already have this variance.
+
+\entry{Prop. 5.2.2.6 (proof), p.~342}{\#5530}
+To show $q:X\to\Delta^2$ coCartesian one must start at every object of $X$. The long-edge step composes coCartesian lifts of the short edges. A Cartesian lift has the wrong universal property and need not exist at the specified source. For a chain $[3]\to[2]$ of levels $0,0,1,2$, the coCartesian lift from the first vertex across $0\to1$ is not Cartesian. This is a proof correction, not a refutation of the composition of adjoints.
 
 \entry{Lemma 5.2.5.3(3), p.~356}{\#3585}
 For $\bar g:K\times\Delta^1\to D$, the product diagram is $h(k,s,t)=(\bar g(k,s),t)$ with domain $K\times\Delta^1\times\Delta^1$. Restrict along $\id_K\times\mathrm{diag}$. For $K=D=\varnothing$ the printed nonempty domain cannot map to the required target even though the original diagram exists. Merged Book PR 847 retains the parameter.
@@ -543,6 +582,9 @@ mixed units still requires coherent evidence.
 
 \entry{Lemma 5.2.6.7, p.~364}{\#3062}
 Both proof descriptions of the functor being extended should use $j_{\mathcal C'} f$. Here $f$ lands in $\mathcal C'$, the composite $H G$ has domain $\mathcal P(\mathcal C')$, and the equation $Fj_{\mathcal C}\simeq j_{\mathcal C'}f$ already has the correct types.
+
+\entry{Prop. 5.2.7.4 (proof), p.~366}{\#5585}
+Naturality gives a square with right arrow $L\alpha(C)$ and bottom arrow $\alpha(LC)$. Since precomposition with $\alpha(C)$ is injective on homotopy classes, the two maps are homotopic. The second occurrence of $\alpha(LC)$ in the concluding sentence should be $L\alpha(C)$.
 
 \entry{Proposition 5.2.8.17, p.~378}{\#2959}
 Write $f=s_R(f)s_L(f)$. The degenerate factorization $(f,\id)$ for an
@@ -857,13 +899,11 @@ The printed sharp-bound relation allows $\tau=\kappa$ when $\kappa$ is strongly 
 In $N(\mathrm{Set})$ the surjections contain equivalences and are closed under composition, pushouts and small arrow-category colimits. Over $1$ the induced class is still the surjections. For an inclusion $i:1\to 2$ and the fold $p:2\to1$, both $p$ and $pi$ are surjective but $i$ is not. The slice projection preserves colimits, so ordinary saturation and the small-generation argument survive. For strong saturation assume the original class is already strongly saturated.
 In the ordinary slice of sets the least strongly saturated class containing surjections is exactly the maps preserving the support in $X$. Indeed the support reflector is left adjoint to the inclusion of subsets, its units are surjective, and two-out-of-three forces every map whose reflection is invertible into the saturation. The reflected equivalence class is itself strongly saturated by colimit preservation.
 
-\entry{Lemma 5.5.6.3, p.~493}{\#5489}
-In $(2)\Rightarrow(1)$ take $D\in\mathcal C$, since both
-arguments of $\operatorname{Hom}^{R}_{\mathcal C}(D,C)$
-belong to $\mathcal C$. In the converse use $D=F(0)$, the
-image of the first vertex. The boundary need not have an
-initial object. For $k=-2$ one can take $n=1$, when
-$\partial\D^1$ consists of two isolated vertices.
+\entry{Lemma 5.5.6.3 (proof), p.~493}{\#5489}
+The space $\operatorname{Hom}^R_{\mathcal C}(D,C)$ requires $D\in\mathcal C$ in the first implication, before the auxiliary topological category $\mathcal D$ is introduced. In the converse take $D=F(0)$, the image of the first boundary vertex. For $k=-2,n=1$ the boundary has two isolated vertices and no initial object. The argument only needs the specified vertex, not an initiality property.
+
+\entry{Rem. 5.5.6.10, p.~495}{\#5545}
+The equivalence of the two truncation tests refers to the slice $\mathcal C_{/D}$, since $f:C\to D$ is a morphism of $\mathcal C$ and the fiber comparison is in that slice.
 
 \entry{Remark 5.5.6.27, p.~500}{\#3225}
 In spaces put $A=\{0,1\}\times BC_2$ at the apex and every positive stage, with identity tail maps. Put $\{0,1\}$ at stage zero and send both components to $1$ along every map into it. The tail is coinitial and eventually constant, and the stages have the intended truncation ranks, but the apex map to stage zero is not a truncation. A Postnikov pretower, as actually used in the proof, makes $X(k)\to X(n)$ a truncation for $k\ge n$. Combine this with the eventual equivalence after applying $\tau_{\le n}$. Use the opposite index for the decreasing transitions.
@@ -907,18 +947,8 @@ Book PR 2302 supplies the explicit finite and general rank
 witnesses; it is independently reviewed and mounted. The same proof wording occurs in
 arXiv:math/0608040v4, p.~407.
 
-\entry{Three proof corrections, pp.~509, 519, 776}{\#5522}
-\textbf{Proposition 5.5.8.10(6).} The compact generators
-$E$ belong to $\mathcal P(\mathcal C)$. Their images $L(E)$
-generate $\mathcal P_\Sigma(\mathcal C)$ under filtered colimits.
-
-\textbf{Lemma 5.5.9.9(1).} The right adjoint $G$ must preserve
-fibrations and trivial fibrations. Replace \emph{trivial cofibrations}
-in the proof by \emph{trivial fibrations}.
-
-\textbf{Corollary 7.3.4.12.} In both occurrences in the last
-paragraph write $\mathcal P(N(K(X)))$. Taking presheaves already
-reverses variance, so omit the inner opposite.
+\entry{Prop. 5.5.8.10(6); Lemma 5.5.9.9; Cor. 7.3.4.12, pp.~509, 519, 776}{\#5522}
+On p.~509 the generating subcategory must be $L(\mathcal E)$, the localization of the chosen compact-object subcategory, not $L(\mathcal D)$. The proof then shows that each $LE$ is compact. For a terminal indexing category a two-point compact presheaf is not already product-preserving (the empty product requires a singleton). On p.~519 the right adjoint $G$ preserves fibrations and trivial fibrations, rather than trivial cofibrations. On p.~776 replace the two occurrences of $\mathcal P(N(K(X))^{op})$ by $\mathcal P(N(K(X)))$: contravariance is already built into $\mathcal P$. Compact subsets of an interval distinguish the upward and downward closed subterminal diagrams. The numbered results are unchanged.
 
 \entry{Lemma 5.5.9.7, pp.~519, 524--525}{\#3252}
 On finite sets take $F(A)$ to be the nerve of the codiscrete groupoid on $A\amalg\{*\}$. With output $\{0,1\}$, the two operations from a single one-point factor and a label edge from its point to $*$ give different restricted classes with identical support. Evaluating at ordinary first vertices (and recording undefined otherwise) is invariant under the restricted balancing relations. In the full envelope append the empty factor with a constant $*$ label. Both operations then have empty domain and their $\beta$-images coincide. Thus the strict pullback is not identified with the support image by (i). The separate replacement proof independently reviewed in Book PR 1176 works directly with strict pullbacks; the example does not disprove the weak equivalence.
@@ -941,6 +971,14 @@ would not make that fixed-site localization topological.
 The cited paper's proof has not been checked here; no
 formal proof credit or conclusion about the separate
 Sullivan premise follows from this literature note.
+
+\entry{Lemma 6.1.1.1 and the following diagram, pp.~531--532}{\#5635}
+In the first square and the fiber product defining $q$, use the
+common target slice $\mathcal X_{/Y}$ of $X\to Y$ and $Y'\to Y$.
+The inclusion defining $q'$ has ambient simplicial set
+$(K\star\{x\}\star\{y\})\times\Delta^1$. In the following
+adjunction diagram the source slice is $\mathcal X_{/S}$ for $S\to T$.
+The two assertions of the lemma are unchanged.
 
 \entry{Section 6.1.2, pp.~535--536}{\#5281}
 \textbf{Variance.} The representable object and arrow
@@ -1152,6 +1190,18 @@ and the corrected (b)--(c)--(d) restriction equivalence.
 The global (a)--(b), LTop and $p_0$ clauses remain open;
 the whole lemma is not yet proved.
 
+\entry{Prop. 6.3.6.2 (proof), pp.~635--636}{\#5580}
+The proof first defines $\mathcal Y\prime$ as the objects of $\mathcal Y$ that are $\tau$-compact in $\mathcal X$. Choose a small model of $\mathcal Y\prime$, not of the potentially large $\mathcal Y$, and continue to use $\tau$ as the regular cardinal of compactness. The later application with $\kappa=\omega$ is distinct.
+
+\entry{Prop. 6.4.1.6 (proof), p.~640}{\#5586}
+The presheaves for an $n$-topos are $(n-1)$-truncated. For $n=1$, a hypothetical left-exact colimit-preserving localization of spaces truncated at degree one to sets sends $BC_2$ to a point by colimit preservation, but $*\times_{BC_2}*$ is the two-point group $C_2$. Its image cannot also be the pullback of two points over a point. The corrected category is $\mathcal P_{\le n-1}(\mathcal C)$ as in the following sentence.
+
+\entry{Prop. 6.4.4.7 (proof), p.~652}{\#5622}
+The source of the classifier valued in $\mathrm{Cat}_\infty$ is the full restricted arrow fibration $\mathcal O^n_{\mathcal X}$, not $\mathcal O^{(n)}_{\mathcal X}$, which retains only Cartesian edges. For $n=1$ over the terminal space, the map $\varnothing\to *$ between subobjects is present in the full fiber but absent in the core.
+
+\entry{Prop. 6.4.4.9(iv) (proof), p.~653}{\#5624}
+By definition $\bar W=\bar U\times\mathrm{const}(U_0)$. The bottom-right object of the Cartesian square is $\bar W_{-1}$ itself; its extra factor $U_0$ is duplicated in print. For the equivalence relation with blocks $\{a,b\},\{c\}$, the related-pair set has size five, $W_0$ has size nine and $W_{-1}$ size six; the printed extra product would have size eighteen. The fixed truncation bound for the component pullback is $n-2$.
+
 \entry{Lemma 6.4.5.6, pp.~655--656}{\#3577}
 In the last sentence read
 $\operatorname{Shv}_{\le n-1}(\mathcal C)$, not
@@ -1202,6 +1252,12 @@ Finality of the zero truncations in the slice uses $1$-connectivity, not $0$-con
 
 \entry{Proposition 6.5.2.13, p.~670}{\#3667}
 Hypercompleteness of $Y$ implies that $f^*(u)$ is an equivalence in $Y$, not that $u$ is an equivalence in $X$. For a nonhypercomplete $X$ its hypercompletion inverts infinity-connective nonequivalences. Book PR 1390 uses the repaired image-morphism step.
+
+\entry{Prop. 6.5.2.14 (proof), p.~670}{\#5599}
+The displayed representable $\chi_C(D)=\operatorname{Hom}_{\mathcal C}(D,C)$ is contravariant, so its domain is $\mathcal C^{op}$. On $[1]$ the representable at $0$ has singleton and empty values in that order, ruling out the displayed covariant type.
+
+\entry{Before Counterexample 6.5.4.2, p.~682}{\#5605}
+The base-change comparison is $\psi^*\pi_*\to\pi\prime_*\psi\prime^*$. The target must be a functor to sheaves on $S\prime$; the printed pullback $\pi\prime^*$ has the wrong type. The later display already uses the right adjoint.
 
 \entry{Proposition 7.1.2.1, pp.~692--693}{\#3304}
 For $f:Y\to Z$ over $X$, postcomposition sends $\operatorname{Sing}_X(Y,U)$ to $\operatorname{Sing}_X(Z,U)$, independently of the restriction in the open $U$. At $X=U=*$ and $Y=\varnothing$, $Z=*$ there is not even a reverse map in degree zero. Both model tests and the relative adjunction use the forward map.
@@ -1340,6 +1396,9 @@ $\operatorname{Ind}(C^{\mathrm{op}})$ remains valid.
 \entry{Remark 7.1.6.5, p.~714}{\#3657}
 The unit yields $q_*q^*\to q_*p_*p^*q^*$. Because $\mathrm{Pro}(\mathcal S)$ is defined in the opposite functor category, the shape comparison is $\mathrm{Sh}(Y)\to\mathrm{Sh}(X)$, not its reverse. The final sentence already has that direction.
 
+\entry{Prop. 7.2.1.10 (proof), p.~720}{\#5621}
+\textbf{Proof qualification.} The mapping-space functor for a cover of homotopy dimension $\le n$ gives surjectivity on components only for $n$-connective transitions. In $\mathcal S_{/B\mathbb Z}$ with $n=1$, take $X(0)=U=1$ and for $j\ge1$ the degree-two cover $E=B(2\mathbb Z)\to B\mathbb Z$. The first map is an effective epimorphism, but $E$ has no section, as the subgroup inclusion cannot split. Later transitions are identities. Choose the covering over $X(n)$ instead, lift along the shifted tower, and compose with the early effective epimorphisms. The Book proof in Issue \#3614 uses this repair; the proposition is not refuted.
+
 \entry{Remark 7.2.1.16, p.~723}{\#3851}
 \textbf{Localicity.} The lower corners of the square need not
 be $1$-localic. Let $Q$ be the Hilbert cube and $B$ its basis
@@ -1409,6 +1468,9 @@ Vanishing of $\pi_k$ for $k<n$ implies $n$-connectivity of $X_{-1}$, not $(n-1)$
 
 \entry{Notation 7.2.2.22, p.~731}{\#3660}
 The left vertical map in the pullback square defining morphisms of gerbes is $f':X'\to S'$, not the right-side label $f:X\to S$. No change to the pullback condition.
+
+\entry{Rem. 7.2.2.23, pp.~731--732}{\#3855}
+\textbf{Convention-dependent obstruction.} In the sign local system of $\mathbb Z$ over $B C_2$, homotopy of the base point map can identify the two equivalences $+1,-1$ in the total homotopy-class construction. Distinct identity-base vertical automorphisms then give the same composite from the point to the band over $B C_2$. A Cartesian lift would require unique factorization over the identity base map, which fails. The reported Lean model checks this obstruction; identifying the precise printed band category with that model remains a separate bridge problem. This is not a refutation of the marked-gerbe theorem or of a strict fixed-map fiber convention.
 
 \entry{Lemma 7.2.2.25, pp.~733--734}{\#3662}
 The second mapping space on p.733, representing $Z''$, is $\Map_{\mathrm{Gerb}_n^A}(f,g)$, not the unbanded $\Map_{\mathrm{Gerb}_n}(f,g)$ of $Z'$. On p.734 the third fibre uses $(\psi'')^{-1}\{s^0h\}$, not the repeated $(\psi')^{-1}\{s^0h\}$. The comparison diagram already has the correct label. Here $Z'$ must
@@ -1573,6 +1635,12 @@ Use the fully faithful right adjoint $\pi_*:X/U\to X$ to preserve and reflect su
 \entry{Lemma 7.3.3.5, p.~765}{\#3732}
 The simplicial union $K=(C^0\times D)\amalg_{C^0\times D^0}(C\times D^0)$ is not full: in finite sets, mixed maps $(2,1)\to(1,2)$ are absent even though both endpoints lie in it. Proposition 4.3.2.15 therefore does not apply directly. Haine--Ramzi--Steinebrunner, Fully faithful functors and pushouts of infinity-categories, Cor. 5.9, p.26, identifies the pushout of the full inclusions with its full hull $\bar K$. Apply the same result to the full inverse-image subcategories in each $C_{c/}\times D_{d/}$ to preserve the pointwise Kan extension test (not arbitrary pullback of equivalences). Apply the dual of 4.3.2.15 to the full hull and use the trivial restriction fibration along $K\to\bar K$. No theorem refutation; Book PR 1513 gives a separate direct product argument.
 
+\entry{Prop. 7.3.3.9 (proof), p.~768}{\#5590}
+The middle entry of the second row must use values in $\mathcal P(\mathcal C)$, matching the other row entries and evaluation functor. It is not $\mathcal P(X;\mathcal P(\mathcal X))$. Taking $X$ a point and $\mathcal X$ the terminal left-exact localization of $\mathcal P([1])$ distinguishes the categories by their numbers of subterminal objects (three versus two).
+
+\entry{Lemma 7.3.4.8 (proof), pp.~770--771}{\#5592}
+The pointwise indexing category consists of compact subsets of $K$ lying in a covering open, not all such subsets of $X$. With $X=\{a,b\}$, $K=\{a\}$, separate stalk groups of orders two and three give local order two versus global order six. On p.~771 the constant diagram should have codomain $\mathcal C$, the general coefficient category, not $\mathcal S$.
+
 \entry{Corollary 7.3.4.10, pp.~773--774}{\#3516}
 \textbf{Inherited hypothesis.} Restore locally compact Hausdorff
 as in Theorem 7.3.4.9. Without Hausdorffness, the poset of compact
@@ -1607,9 +1675,7 @@ The ambient category for $M_K$ is indexed by $N(K(X))^{op}$. The printed open in
 \entry{Lemma 7.3.5.1 and Theorem 7.3.5.2, pp.~777--778}{\#3130, \#3322}
 The presheaf is contravariant. In both hypotheses the pullback square starts at $\mathcal F(U\cup V)$, maps to $\mathcal F(U)$ and $\mathcal F(V)$, and ends at $\mathcal F(U\cap V)$. The final proof square of 7.3.5.1 is already oriented this way. In the theorem all four entries concern the same restricted presheaf $\mathcal F_0$, including the intersection term.
 
-The same reversal occurs on p.~683 in condition (2) in the
-proof of Proposition 6.5.4.4. Restriction again goes from the
-value on the union to the value on the intersection.
+The same variance correction applies to Proposition 6.5.4.4, p.~683. In its second condition reverse the four arrows, or interchange the union and intersection corners, so that the square describes restriction from the union to the two opens and then to their intersection.
 
 \entry{(ZR3) before Proposition 7.3.6.10, p.~784}{\#4075}
 \textbf{Point-description clarification.}
@@ -1858,6 +1924,9 @@ counterexample to the corrected conditional statement.
 \entry{Before Definition A.3.2.1, p.~857}{\#3356}
 In projective chain complexes over $\mathbb Z$, the complex $\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2$ in degrees $2,1,0$ is acyclic. Tensoring underived with $(\mathbb Z/2)[0]$ gives nonzero $H_2$. A strong monoidal localization would carry the tensored map from zero to an isomorphism, a contradiction. Use a derived tensor or a cofibrant restriction when justified, and distinguish a separately supplied lax comparison from an invertible one. This does not refute A.3.2.4 under its all-object cofibrancy hypothesis. Merged Book PR 1641 is mounted with the derived right-lax interpretation and comparison to the strong construction for an all-cofibrant base.
 
+\entry{Before Prop. A.3.2.4, p.~858}{\#5546}
+The generating maps $\varnothing\to[0]_S$ and $[1]_A\to[1]_{A\prime}$ are morphisms in $\mathrm{Cat}_S$, not in $S$. The cofibrations in $S$ index the second family.
+
 \entry{A.3.2.17 and A.3.2.20--21, pp.~863--864}{\#3253, \#4222, \#4308}
 The ordinary Cartesian coslice tests (A2) alone and fails (A4). Harpaz's square-zero tensor\footnote{\texttt{mathoverflow.net/a/243418}} gives the stronger example: put $\mathcal B=\{0,1\}/\mathrm{Set}$ and use $\mathrm{Set}\times\mathcal B$ with all maps weak, injections as cofibrations and surjections as fibrations. The tensor has set part $S\times T$ and coslice part $(S\cdot Y)\amalg_{\mathcal B}(T\cdot X)$, where dots denote copowers. It has a cofibrant unit $(1,0_{\mathcal B})$ and preserves colimits in each variable by adjunction. Splitting each set injection into its old labels and complement gives the mixed copower pushout-product condition. The object $(\varnothing,\{0,1\}\to1)$ is not cofibrant.
 
@@ -2053,6 +2122,11 @@ For an object $X$ in the subcategory, the cofiber of $\id_X$ gives zero.
 Closure under fibers then follows from translation and cofiber closure.
 The corrected statement is recorded in HA PR \#48.
 
+The later Book proof, reported in Issue \#5330, separates fiber closure without nonemptiness from stability under the corrected nonempty hypothesis.
+
+\entry{Proposition 1.1.4.5, p.~35}{\#5125, \#5365}
+\textbf{Proof gap, not a false assertion.} Proposition HTT 5.4.7.11 requires a categorical fibration, whereas HA only assumes an inner fibration with coCartesian restrictions to individual edges. For example, in the product of two stable categories with a walking equivalence as base, take the full subcategory with objects $(d,0,0)$ and $(0,d,1)$; for nonzero $d$ the equivalence in the base does not lift to an equivalence. The edge restrictions nevertheless have exact zero transition functors. A repair uses the categorical restrictions over simplices, computes the section category as a homotopy limit of the skeletal pullbacks, and applies stability and exactness to finite sections and the replete subcategory of coCartesian sections. HA PR \#174 supplies the proof; see proof Issue \#5365.
+
 \entry{Proposition 1.2.2.7, pp.~49--51}{\#5188}
 \textbf{Incorrect indices in the proof.} The differential has bidegree
 $(-r,r-1)$, so on p.~50 in the dual argument its incoming source is
@@ -2122,6 +2196,9 @@ maps, and preservation of such colimits by the additive Hom functor
 is equivalent to projectivity (use a simplicial presentation of a
 cokernel for the converse). HA PR \#77 records the corrected claim.
 
+\entry{Lemma 1.4.2.15(2); proof of 1.4.2.13, pp.~144--145}{\#5466}
+\textbf{Typing correction.} For a pushout $\tau$ with initial vertex $W$, let $P(H)$ be the pullback of the cospan of the square $H$. The map $\theta:P(F\tau)\to\Omega_{\mathcal D}F(\Sigma_{\mathcal C}W)$ cannot be followed by the printed $\eta_{\Sigma_{\mathcal C}\tau}$, whose domain is $F(\Sigma_{\mathcal C}W)$. Instead take the comparison $\kappa$ of the coherent square $\Omega_{\mathcal D}F(\Sigma_{\mathcal C}\tau)$, so $\kappa\theta$ has target the pullback of the looped square, as required for a pullback in the arrow category. Loops preserve the pullback. The same correction is needed in the proof of 1.4.2.13. HA PR \#210 states the corrected reading; it does not prove the lemma.
+
 \entry{Proposition 2.1.2.5, p.~179}{\#5082}
 \textbf{Typographical error in proof (3).} The chosen
 $p$-coCartesian lift $\overline\gamma$ of $\gamma\in S_L$ is printed
@@ -2180,6 +2257,12 @@ first to inert arrows, then to their singleton targets, where the
 slice categories $\mathcal C_{y_i/}$ have initial objects.
 This is a proof proposal; the general extension argument is
 not formally verified here.
+
+\entry{Remark 4.2.3.8, p.~529}{\#5535}
+In the final sentence cite Section 4.6.2, not Section 4.4.3.
+Proposition 4.6.2.17 constructs the left adjoint by relative tensor
+product under weaker hypotheses. The preceding assertion about both
+adjoints is unchanged.
 
 \entry{Prop. 7.3.2.6; Cor. 7.3.2.7, p.~1292}{\#4441}
 In 7.3.2.6, $p:\mathcal D\to\mathcal E$ and
