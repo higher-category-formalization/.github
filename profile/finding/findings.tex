@@ -477,22 +477,25 @@ strictified by choosing orbit representatives and conjugating
 by its coherence isomorphisms. The resulting transformation
 groupoids give the mapping-space comparison. The injective
 cardinality obstruction still uses the free group $F$.
-This is a reported paper counterexample, including that
-comparison, not a kernel-checked result.
+
+Book PR 2294 formalizes the mixed-reading counterexample and
+is mounted at \texttt{fa79219d}. The projective comparison is
+a categorical equivalence with nonempty domain. The
+injectively bifibrant nerve is empty. Lean checks both the
+failure of the injective comparison and the absence of an
+equivalence between the two bifibrant nerves.
 
 Separate Book PR 1762 at the independently reviewed head
 \texttt{8cd122ca} proves the comparison for the full ambient
 category and for full subcategories containing both
 projective cofibrant and injective fibrant replacements.
-The latter is a sufficient additional hypothesis; the
-unrestricted printed row remains planned. This is separate
-from the strictification obstruction of issue 3400.
-
-The maintainer's subsequent reading takes the mixed comparison
-as primary with the printed projective chunk definition fixed.
-The injective-only and both-replacement readings are recorded as
-distinct alternatives, not assertions about the author's intent.
-Book PR 2294 remains open; the source case remains planned.
+The adopted mixed reading keeps the printed projective chunk
+condition and switches the model structure used to take
+bifibrant objects. It is recorded as refuted in the mounted
+ledger. Replacing the chunk condition by an injective-only
+condition gives a separate reading with paper-level examples
+in Hub issue 3965. The strictification obstruction in Hub
+issue 3400 concerns Proposition 4.2.4.4.
 
 \entry{Remark 4.3.1.2, p.~261}{\#3120}
 The second paragraph uses Proposition 2.1.2.1 for $\mathcal D\to\D^0$, requiring $\mathcal D$ to be an $\infty$-category. Take $f=\id_{\Lambda^2_1}$ and the cone on the empty diagram at $0$. The slice projection has no lift of $1\to2$ starting at $0\to1$: there is no triangle on $0,1,2$. Thus the left-fibration claim can fail. The first paragraph's equivalence criterion for $f$-colimits does not need the added assumption.
