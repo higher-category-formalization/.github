@@ -8,6 +8,9 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #5418](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5418) | Source correction | `[HTT source erratum] §4.4.5 after Remark 4.4.5.5: reverse the retraction endomorphism composite` | — | — |
+| [Hub #5340](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5340) | Counterexample | `[Lane B / HTT Book] Remark 6.5.4.9: Hypercomplete pullback sheaf stalk-vs-fiber counterexample (#4003, #4670)` | — | — |
+| [Hub #5339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5339) | Counterexample | `[Lane B / HTT Book] Counterexample 6.5.4.8: Borel-Moore Mayer-Vietoris, filtered compact-soft descent, and sheaf extension (#3644, #4692)` | — | — |
 | [Hub #4986](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4986) | Source correction | `[Source corrections] Preview corrected and printed coverage on the organization profile and website` | — | — |
 | [Hub #4985](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4985) | Source correction | `[Source corrections] Validate correction records and coverage arithmetic in CI` | — | — |
 | [Hub #4984](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4984) | Source correction | `[Source corrections] Route unresolved repairs and affected consumers to existing work` | — | — |
@@ -34,6 +37,8 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | [Hub #4665](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4665) | Source correction | `[Lane B / HTT Book] Formalize HTT (ZR3) / Prop. 7.3.6.10 valuation source-erratum (#4075)` | — | — |
 | [Hub #4660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4660) | Source correction | `[Lane B / HTT Book] HTT 6.3.5.21: Arrow-category deformation proof of Lemma 6.3.5.21 (resolving Hub #3665 proof erratum)` | — | — |
 | [Hub #4658](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4658) | Counterexample | `[Lane B / HTT Book] HTT 6.5.4.2: Literal printed transfinite-adjoined sheaf F on Q × [0, 1] for hypercomplete proper base change counterexample` | — | — |
+| [Hub #3606](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3606) | Source correction | `[Lane B / HTT Book] Marked straightening products and cosieve invariance (HTT 3.2.1.13, 3.2.1.15–16)` | — | — |
+| [Hub #2387](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2387) | Source correction | `[Lane B / HTT Book] Formalize cofinal approximation of Idem by linearly ordered sets without largest element (HTT 4.4.5.17–4.4.5.18)` | — | — |
 
 ## Source texts
 
@@ -134,6 +139,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #2957](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2957)<br>Source correction | Prop. 3.2.1.11 (proof, case (1))<br>IAS p. 174 | `Use the initial vertex in the prism computation of Proposition 3.2.1.11` | — | — |
+| [Hub #5427](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5427)<br>*Auto*<br>Source correction | 3.2.1.16<br>IAS p. 178 | `Corollary 3.2.1.16: compare the endpoint sections of the cylinder projection` | — | — |
 | [Hub #2069](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2069)<br>Source correction | Lemma 3.2.2.9<br>IAS p. 183 | `Lemma 3.2.2.9: use the whole last edge in the second pushout` | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2069#issuecomment-7892036817) | — |
 | [Hub #2711](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711)<br>Source correction | Cor. 3.2.2.13 (2)<br>IAS p. 187 | `Name T as the edge target in Corollary 3.2.2.13` | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711#issuecomment-7892037358) | — |
 | [Hub #3384](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3384)<br>Source correction | Rem. 3.2.5.3<br>IAS p. 196 | `HTT 3.2.5.3: the comparison map between the relative nerve and the mapping simplex goes the other way` | — | — |
@@ -182,6 +188,14 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #3120](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3120)<br>Source correction | Rem. 4.3.1.2<br>IAS p. 261 | `Remark 4.3.1.2, second paragraph, needs D to be an ∞-category` | — | — |
+
+<a id="section-44"></a>
+
+##### Section 4.4 — Examples of Colimits
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #5417](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5417)<br>*Auto*<br>Counterexample | 4.4.5.19<br>IAS p. 309 | `Counterexample 4.4.5.19: the canonical telescope map needs a right homotopy inverse` | — | — |
 
 <a id="chapter-5"></a>
 
@@ -692,7 +706,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #4217](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4217)<br>Source correction | Cor. 4.3.8 (proof)<br>2026-07-30 · p. 150 | `Corollary 4.3.8: join-monoid unit and the counit direction in the slice argument` | — | — |
 
-<a id="section-44"></a>
+<a id="section-44-1"></a>
 
 ##### Section 4.4 — Grothendieck base change formulas and Quillen’s Theorem A
 
