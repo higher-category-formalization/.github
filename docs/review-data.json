@@ -279,6 +279,82 @@
   },
   "entries": [
     {
+      "id": "htt-1.1.5.9",
+      "work": "htt",
+      "refs": [
+        "1.1.5.9"
+      ],
+      "chapter": "1",
+      "section": "1.1",
+      "kind": "Example",
+      "title": "Mapping simplicial sets in the coherent realization of a poset",
+      "edition": "2017-04-09",
+      "printed_pages": "23",
+      "pdf_pages": "41",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=41",
+      "hub_issue": 781,
+      "category": [
+        "missing-hypothesis",
+        "scope"
+      ],
+      "severity": "statement",
+      "status": "fixed-in-formalization",
+      "human_review": "supported",
+      "reviewers": [],
+      "lean_links": [
+        {
+          "label": "Finite-support formalization",
+          "repo": "higher-topos-theory",
+          "commit": "d785e711c84a8f7cd1aa1673666729a0dd96da7d",
+          "path": "HigherToposTheory/Chapter1/CoherentPosetHom.lean",
+          "lines": "111-118"
+        }
+      ],
+      "tags": [
+        "missing-hypothesis",
+        "scope",
+        "statement",
+        "fixed-in-formalization",
+        "supported"
+      ],
+      "statement_md": "> **Example 1.1.5.9.** Let $A$ be a partially ordered set. The simplicial category $\\mathfrak{C}[\\mathrm{N}A]$ can be constructed using the following generalization of Definition 1.1.5.1:\n>\n> - The objects of $\\mathfrak{C}[\\mathrm{N}A]$ are the elements of $A$.\n> - Given a pair of elements $a, b \\in A$, the simplicial set $\\operatorname{Map}_{\\mathfrak{C}[\\mathrm{N}A]}(a, b)$ can be identified with $\\mathrm{N}P_{a,b}$, where $P_{a,b}$ denotes the collection of linearly ordered subsets $S \\subseteq A$ with least element $a$ and largest element $b$, partially ordered by inclusion.\n> - Given a sequence of elements $a_0, \\dots, a_n \\in A$, the composition map\n>   $$\\operatorname{Map}_{\\mathfrak{C}[\\mathrm{N}A]}(a_0, a_1) \\times \\cdots \\times \\operatorname{Map}_{\\mathfrak{C}[\\mathrm{N}A]}(a_{n-1}, a_n) \\to \\operatorname{Map}_{\\mathfrak{C}[\\mathrm{N}A]}(a_0, a_n)$$\n>   is induced by the map of partially ordered sets\n>   $$P_{a_0, a_1} \\times \\cdots \\times P_{a_{n-1}, a_n} \\to P_{a_0, a_n}, \\qquad (S_1, \\dots, S_n) \\mapsto S_1 \\cup \\cdots \\cup S_n.$$",
+      "rest_md": "## Background\n\nIn Definition 1.1.5.1, the simplicial category $\\mathfrak{C}[\\Delta^n]$ has objects $0, \\dots, n$, and $\\operatorname{Map}_{\\mathfrak{C}[\\Delta^n]}(i, j)$ is the nerve of the poset of subsets of $[i, j] \\subseteq \\{0, \\dots, n\\}$ containing both $i$ and $j$. Because $[i, j]$ is finite, every such subset is automatically finite.\n\nThe functor $\\mathfrak{C} : \\mathcal{S}\\mathrm{et}_\\Delta \\to \\mathcal{C}\\mathrm{at}_\\Delta$ is defined as the colimit-preserving left Kan extension along $\\Delta \\hookrightarrow \\mathcal{S}\\mathrm{et}_\\Delta$.\n\n## Issue\n\nThe second bullet omits the word **finite** before \"linearly ordered subsets $S \\subseteq A$\". When $A$ is infinite, an arbitrary chain $S \\subseteq A$ with endpoints $a$ and $b$ need not lie in any finite subposet of $A$, so it does not arise from any simplex of $\\mathrm{N}A$.\n\n## Counterexample\n\nTake $A = \\mathbb{Q} \\cap [0, 1]$ with the usual order, and set $a = 0$, $b = 1$.\n\n- The entire set $S = A$ is a linearly ordered subset of $A$ with least element $0$ and largest element $1$, so it gives a vertex of the printed $\\mathrm{N}P_{0,1}$.\n- However, writing $A$ as the filtered union of its finite subposets $A_i$ containing $0$ and $1$, we have $\\mathrm{N}A \\cong \\operatorname{colim}_i \\mathrm{N}A_i$, and since $\\mathfrak{C}$ preserves colimits, $\\mathfrak{C}[\\mathrm{N}A] \\cong \\operatorname{colim}_i \\mathfrak{C}[\\mathrm{N}A_i]$. Every $0$-simplex in $\\operatorname{Map}_{\\mathfrak{C}[\\mathrm{N}A]}(0, 1)$ therefore comes from a chain inside some finite subposet $A_i$, and composition only forms finite unions of such chains. Hence the infinite chain $A$ does not represent a vertex of $\\operatorname{Map}_{\\mathfrak{C}[\\mathrm{N}A]}(0, 1)$.\n\n## Proposed Correction\n\nRestrict $P_{a,b}$ to **finite** linearly ordered subsets:\n$$\\operatorname{Map}_{\\mathfrak{C}[\\mathrm{N}A]}(a, b) \\cong \\mathrm{N}\\{S \\subseteq A : S \\text{ is a finite chain with } \\min S = a,\\ \\max S = b\\}.$$\n\n## Lean Evidence\n\n```lean\n/-- **Finite-support form of HTT Example 1.1.5.9.** The actual simplicial hom\nof the coherent realization, not just its vertices or its homotopy type. -/\ndef homIso (a b : A) :\n    (endpoint a ⟶[SSet.{u}] endpoint b) ≅ nerve (EndpointChain a b) :=\n  letI := homMap_isIso (realizationIso A) ⟨a⟩ ⟨b⟩\n  (asIso ((realizationIso A).hom.map ⟨a⟩ ⟨b⟩)).symm\n```\n\n## Notes\n\n- Related Hub issue: [#781](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/781).\n- Human source check recorded on Hub [#781](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/781): [supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/781#issuecomment-7892024603)."
+    },
+    {
+      "id": "htt-1.2.4.3",
+      "work": "htt",
+      "refs": [
+        "1.2.4.3"
+      ],
+      "chapter": "1",
+      "section": "1.2",
+      "kind": "Proposition",
+      "title": "Wrong citation in the proof of the equivalence lifting criterion",
+      "edition": "2017-04-09",
+      "printed_pages": "61",
+      "pdf_pages": "79",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=79",
+      "hub_issue": 633,
+      "category": [
+        "proof-gap",
+        "typo"
+      ],
+      "severity": "proof",
+      "status": "open",
+      "human_review": "supported",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "proof-gap",
+        "typo",
+        "proof",
+        "open",
+        "supported"
+      ],
+      "statement_md": "The proof of Proposition 1.2.4.3 (presented in §2.1.2, immediately after Corollary 2.1.2.2) considers a lifting diagram\n\n> $$\\begin{array}{ccc} \\{0\\} & \\longrightarrow & \\mathcal{C}_{/\\Delta^{n-2}} \\\\ \\downarrow & & \\downarrow q \\\\ \\Delta^1 & \\xrightarrow{\\phi'} & \\mathcal{C}_{/\\partial\\Delta^{n-2}}. \\end{array}$$\n>\n> The projection map $p : \\mathcal{C}_{/\\partial\\Delta^{n-2}} \\to \\mathcal{C}$ is a right fibration (Corollary 2.1.2.2). Since $\\phi'$ is a preimage of $\\phi$ under $p$, Proposition 2.1.1.5 implies that $\\phi'$ is an equivalence. Because $q$ is a right fibration (Corollary 2.1.2.2 again), the existence of the dotted arrow follows from Proposition 2.1.1.6.",
+      "rest_md": "## Issue\n\nThe second citation, \"Because $q$ is a right fibration (Corollary 2.1.2.2 again)\", is inaccurate.\n\nCorollary 2.1.2.2 only states that for an arbitrary diagram $K \\to \\mathcal{C}$, the projection $\\mathcal{C}_{/K} \\to \\mathcal{C}$ (dual to $\\mathcal{C}_{p/} \\to \\mathcal{C}$) is a right fibration. Here, $q : \\mathcal{C}_{/\\Delta^{n-2}} \\to \\mathcal{C}_{/\\partial\\Delta^{n-2}}$ is a restriction map induced by the inclusion of simplicial sets $\\partial\\Delta^{n-2} \\hookrightarrow \\Delta^{n-2}$, not the projection to $\\mathcal{C}$.\n\n## Proposed Correction\n\nCite the **dual of Proposition 2.1.2.1** applied to the inclusion $A = \\partial\\Delta^{n-2} \\hookrightarrow \\Delta^{n-2} = K$ and the projection $\\mathcal{C} \\to \\Delta^0$ to deduce that $q : \\mathcal{C}_{/\\Delta^{n-2}} \\to \\mathcal{C}_{/\\partial\\Delta^{n-2}}$ is a right fibration. The rest of the proof is unaffected.\n\n## Notes\n\n- Related Hub issue: [#633](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/633).\n- Human source check recorded on Hub [#633](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/633): [supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/633#issuecomment-7892025143).\n- Note that the first citation on the same page also writes \"Corollary 2.1.2.2\" for the right fibration $\\mathcal{C}_{/\\partial\\Delta^{n-2}} \\to \\mathcal{C}$, which is the dual statement of Corollary 2.1.2.2."
+    },
+    {
       "id": "htt-2.1.2.11",
       "work": "htt",
       "refs": [
@@ -319,6 +395,150 @@
       ],
       "statement_md": "> **Proposition 2.1.2.11.** Let $p : X \\to S$ be a map of simplicial sets, let $s : S \\to X$ be a section of $p$, and let $h \\in \\operatorname{Hom}_S(X \\times \\Delta^1, X)$ be a (fiberwise) simplicial homotopy from $s \\circ p = h|X \\times \\{0\\}$ to $\\mathrm{id}_X = h|X \\times \\{1\\}$. Then $s$ is left anodyne.\n\nThe proof constructs a lifting problem against a left fibration $q : Y \\to Z$ with top map $g : S \\to Y$ and bottom map $g' : X \\to Z$, and writes:\n\n> Define\n> $$F_0 : (S \\times \\Delta^1) \\coprod_{S \\times \\{0\\}} (X \\times \\{0\\}) \\to Y$$\n> to be the composition of $g$ with the projection onto $S$. Now consider the diagram\n> $$\\begin{array}{ccc} (S \\times \\Delta^1) \\coprod_{S \\times \\{0\\}} (X \\times \\{0\\}) & \\xrightarrow{F_0} & Y \\\\ \\downarrow & & \\downarrow q \\\\ X \\times \\Delta^1 & \\xrightarrow{g' \\circ h} & Z. \\end{array}$$",
       "rest_md": "## Background\n\nA map $s : S \\to X$ is *left anodyne* if it belongs to the smallest weakly saturated class of morphisms of simplicial sets containing the left horn inclusions $\\Lambda^n_i \\hookrightarrow \\Delta^n$ for $0 \\le i < n$; equivalently, it has the left lifting property with respect to all left fibrations $q : Y \\to Z$.\n\nThe pushout-product $(S \\times \\Delta^1) \\coprod_{S \\times \\{0\\}} (X \\times \\{0\\}) \\hookrightarrow X \\times \\Delta^1$ is left anodyne whenever $s : S \\to X$ is a monomorphism (which holds here because $p \\circ s = \\mathrm{id}_S$).\n\n## Issue\n\nFor the lifting square above to commute along $S \\times \\Delta^1$, one needs\n$$q \\circ F_0|_{S \\times \\Delta^1} = (g' \\circ h)|_{S \\times \\Delta^1},$$\nthat is,\n$$g' \\circ s \\circ \\mathrm{pr}_1 = g' \\circ h \\circ (s \\times \\mathrm{id}_{\\Delta^1}).$$\n\nThe hypothesis only says $h$ is a fiberwise homotopy from $s \\circ p$ to $\\mathrm{id}_X$ over $S$. It does **not** require $h$ to be *relative to the section* $s$, so $h(s \\times \\mathrm{id}_{\\Delta^1})$ can trace a nondegenerate loop in the fiber over $S$.\n\n## Counterexample\n\nLet $M = \\{1, 0\\}$ be the multiplicative monoid with two elements, viewed as a one-object category. Set $X = N(M)$, $S = *$, and let $s : * \\to X$ pick the unique vertex.\n\n- The constant functor $s \\circ p$ sends every arrow to $1$. There is a natural transformation from $s \\circ p$ to $\\mathrm{id}_M$ with component $0$, since $m \\cdot 0 = 0 = 0 \\cdot 1$ for every $m \\in M$. Its nerve is a simplicial homotopy $h : X \\times \\Delta^1 \\to X$ over $*$ from $s \\circ p$ to $\\mathrm{id}_X$, moving the basepoint along the nonidentity loop $0$.\n- Let $M$ act on itself by left multiplication, and let $q : Y \\to X$ be the nerve of the associated category of elements (arrows over $m$ starting at $a$ end at $ma$). Because this projection is a discrete opfibration, $q$ is a left fibration.\n- Consider the lifting square with top map picking $1 \\in Y$ and bottom map $\\mathrm{id}_X$. A diagonal filler would lift the loop $0$ to a loop at $1$, but the unique lift of $0$ starting at $1$ ends at $0$. Hence $s$ is not left anodyne.\n\n## Proposed Correction\n\nAdd the hypothesis that $h$ fixes the section $s$ throughout $\\Delta^1$:\n$$h \\circ (s \\times \\mathrm{id}_{\\Delta^1}) = s \\circ \\mathrm{pr}_1.$$\nWith this equality, $F_0$ (given by $g \\circ \\mathrm{pr}_1$ on $S \\times \\Delta^1$ and $g \\circ p$ on $X \\times \\{0\\}$) agrees on $S \\times \\{0\\}$ because $p \\circ s = \\mathrm{id}_S$, and satisfies $q \\circ F_0 = g' \\circ h$ on both summands.\n\n## Lean Evidence\n\n```lean\n/-- A simplicial homotopy from `p ≫ s` to the identity that fixes the section\nthroughout the interval makes the section left anodyne. The section-cylinder\nequality is the extra hypothesis needed by the argument of HTT 2.1.2.11. -/\ntheorem isLeftAnodyne_of_section_fixedHomotopy {S X : SSet.{u}}\n    (p : X ⟶ S) (s : S ⟶ X) (hs : s ≫ p = 𝟙 S)\n    (h : X ⊗ (Δ[1] : SSet.{u}) ⟶ X)\n    (h₀ : SSet.ι₀ ≫ h = p ≫ s) (h₁ : SSet.ι₁ ≫ h = 𝟙 X)\n    (hfix : (s ▷ (Δ[1] : SSet.{u})) ≫ h = fst S (Δ[1] : SSet.{u}) ≫ s) :\n    IsLeftAnodyne s\n```\n\n## Notes\n\n- Related Hub discussions: [#355](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355), [#722](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/722).\n- Human source check recorded on Hub [#355](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355): [supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/355#issuecomment-7892026179).\n- In the proof diagram, the left summand $(S \\times \\Delta^1)$ maps to $Y$ via $g \\circ \\mathrm{pr}_1$, while $(X \\times \\{0\\})$ maps via $g \\circ p$; the printed sentence writes \"the composition of $g$ with the projection onto $S$\"."
+    },
+    {
+      "id": "htt-2.2.3.7",
+      "work": "htt",
+      "refs": [
+        "2.2.3.7"
+      ],
+      "chapter": "2",
+      "section": "2.2",
+      "kind": "Lemma",
+      "title": "Fiber index typo in the proof of the pointwise unstraightening equivalence",
+      "edition": "2017-04-09",
+      "printed_pages": "83",
+      "pdf_pages": "101",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=101",
+      "hub_issue": 1306,
+      "category": [
+        "wrong-index",
+        "typo"
+      ],
+      "severity": "proof",
+      "status": "open",
+      "human_review": "supported",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "wrong-index",
+        "typo",
+        "proof",
+        "open",
+        "supported"
+      ],
+      "statement_md": "> **Lemma 2.2.3.7.** Let $\\phi : \\mathfrak{C}[\\Delta^n] \\to [n]$ be as in Lemma 2.2.3.1. Suppose we are given a right fibration $X \\to \\Delta^n$, a projectively fibrant diagram $\\mathcal{F} \\in \\mathcal{S}\\mathrm{et}_\\Delta^{[n]}$, and a weak equivalence of diagrams $\\alpha : St_\\phi X \\to \\mathcal{F}$. Then the adjoint map $X \\to \\mathrm{Un}_\\phi \\mathcal{F}$ is a pointwise equivalence of right fibrations over $\\Delta^n$.\n>\n> *Proof.* For $0 \\le i \\le n$, let $X(i) = X \\times_{\\Delta^n} \\Delta^{\\{n-i,\\dots,n\\}} \\subseteq X$. We observe that $(St_\\phi X)(i)$ is canonically isomorphic to the twisted geometric realization $|X(i)|_{Q^\\bullet}$, where $Q^\\bullet$ is defined as in §2.2.2. Since $X \\to \\Delta^n$ is a right fibration, the fiber $X \\times_{\\Delta^n} \\{i\\}$ is a deformation retract of $X(i)$. Using Proposition 2.2.2.7, we conclude that the induced inclusion $|X \\times_{\\Delta^n} \\{n-i\\}|_{Q^\\bullet} \\to |X(i)|_{Q^\\bullet}$ is a weak homotopy equivalence.",
+      "rest_md": "## Issue\n\nIn the sentence \"the fiber $X \\times_{\\Delta^n} \\{i\\}$ is a deformation retract of $X(i)$\", the index $\\{i\\}$ should be $\\{n - i\\}$.\n\nBecause $X(i) = X \\times_{\\Delta^n} \\Delta^{\\{n-i,\\dots,n\\}}$ and $X \\to \\Delta^n$ is a **right** fibration, the fiber that is a deformation retract of $X(i)$ is the fiber over the **initial** vertex $n - i$ of $\\Delta^{\\{n-i,\\dots,n\\}}$ (not the vertex $i$, which need not even lie in $\\{n-i, \\dots, n\\}$ when $i < n - i$).\n\n## Proposed Correction\n\nReplace $X \\times_{\\Delta^n} \\{i\\}$ with $X \\times_{\\Delta^n} \\{n - i\\}$. This matches the very next sentence, which already writes $|X \\times_{\\Delta^n} \\{n-i\\}|_{Q^\\bullet} \\to |X(i)|_{Q^\\bullet}$.\n\n## Notes\n\n- Related Hub issue: [#1306](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1306).\n- Human source check recorded on Hub [#1306](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1306): [supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1306#issuecomment-7892026734)."
+    },
+    {
+      "id": "htt-2.4.1.8",
+      "work": "htt",
+      "refs": [
+        "2.4.1.8"
+      ],
+      "chapter": "2",
+      "section": "2.4",
+      "kind": "Proposition",
+      "title": "Prism horn and pushout typos in the coCartesian edge criterion",
+      "edition": "2017-04-09",
+      "printed_pages": "118–119",
+      "pdf_pages": "136–137",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=136",
+      "hub_issue": 1805,
+      "category": [
+        "typo",
+        "wrong-index"
+      ],
+      "severity": "proof",
+      "status": "open",
+      "human_review": "supported",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "typo",
+        "wrong-index",
+        "proof",
+        "open",
+        "supported"
+      ],
+      "statement_md": "In the proof of Proposition 2.4.1.8 (the \"only if\" direction on p. 118):\n\n> Now, for each $m$ the space $X(m)$ is obtained from $X(m+1)$ by pushout along a horn inclusion $\\Lambda_m^{n+1} \\subseteq \\Delta^{m+1}$.\n\nIn the bottom diagram of p. 118 (the \"if\" direction), the middle-right object is written $X$ rather than $Y$.\n\nIn the \"if\" direction on p. 119:\n\n> Let $K = \\Delta^{\\{1,2,\\dots,n\\}} \\subseteq \\Delta^n$. Then\n> $$F|(\\partial K \\times \\Delta^1) \\coprod_{\\partial K \\times \\{0\\}} (K \\times \\Delta^1)$$\n> carries $\\{1\\} \\times \\Delta^1$ into $e$. By assumption, there exists an extension of $F$ to $K \\times \\Delta^1$ which is compatible with $G$.",
+      "rest_md": "## Issue\n\n1. **Wrong simplex dimension (p. 118).** In the descending prism filtration $X(n+1) \\subseteq \\cdots \\subseteq X(0) = \\Delta^n \\times \\Delta^1$ from Proposition 2.1.2.6, each step attaches an $(n+1)$-simplex along $\\Lambda_m^{n+1} \\subseteq \\Delta^{n+1}$, not $\\Delta^{m+1}$.\n2. **Wrong pushout summand (p. 119).** To apply the assumption of Proposition 2.4.1.8 to the $(n-1)$-simplex $K = \\Delta^{\\{1,\\dots,n\\}}$, the map $F$ is restricted to the **boundary prism plus bottom face**\n   $$(\\partial K \\times \\Delta^1) \\coprod_{\\partial K \\times \\{0\\}} (K \\times \\{0\\}),$$\n   not to $(\\partial K \\times \\Delta^1) \\coprod_{\\partial K \\times \\{0\\}} (K \\times \\Delta^1)$. (The printed pushout already contains $K \\times \\Delta^1$, folds onto the prism, and duplicates boundary vertices rather than forming a proper subcomplex to extend from.)\n3. **Diagram target typo (p. 118).** The lifting diagram at the bottom of p. 118 writes $X$ instead of $Y$ for the domain of $p : Y \\to S$.\n\n## Proposed Correction\n\n- On p. 118, replace $\\Lambda_m^{n+1} \\subseteq \\Delta^{m+1}$ with $\\Lambda_m^{n+1} \\subseteq \\Delta^{n+1}$, and replace $X$ by $Y$ in the lower diagram.\n- On p. 119, replace $K \\times \\Delta^1$ in the second pushout summand by $K \\times \\{0\\}$:\n  $$F|(\\partial K \\times \\Delta^1) \\coprod_{\\partial K \\times \\{0\\}} (K \\times \\{0\\}).$$\n\n## Notes\n\n- Related Hub issue: [#1805](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1805).\n- Human source check recorded on Hub [#1805](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1805): [supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1805#issuecomment-7892029952)."
+    },
+    {
+      "id": "htt-2.4.2.11",
+      "work": "htt",
+      "refs": [
+        "2.4.2.11"
+      ],
+      "chapter": "2",
+      "section": "2.4",
+      "kind": "Proposition",
+      "title": "Three references to p that should be r in the proof of Proposition 2.4.2.11",
+      "edition": "2017-04-09",
+      "printed_pages": "125–126",
+      "pdf_pages": "143–144",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=144",
+      "hub_issue": 1785,
+      "category": [
+        "typo"
+      ],
+      "severity": "proof",
+      "status": "open",
+      "human_review": "supported",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "typo",
+        "proof",
+        "open",
+        "supported"
+      ],
+      "statement_md": "Given a commutative triangle of simplicial sets $X \\xrightarrow{r} Y \\xrightarrow{q} S$ with $q \\circ r = p$, the proof of Proposition 2.4.2.11 (p. 126) reads:\n\n> *Proof.* Suppose we are given a vertex $x'' \\in X$ and an edge $e_0 : y \\to p(x'')$ in $Y$. It is clear that we can construct a $2$-simplex $\\sigma$ in $X$ satisfying $(i)$ through $(iii)$, with $p(e) = q(e_0)$. …\n>\n> To prove that $e$ is locally $r$-Cartesian, we are free to pull back by the edge $p(e) : \\Delta^1 \\to S$ and thereby reduce to the case $S = \\Delta^1$. Then $p$ and $q$ are Cartesian fibrations. Since $e''$ is $p$-Cartesian and $r(e'')$ is $q$-Cartesian, Proposition 2.4.1.3 implies that $e''$ is $r$-Cartesian. Remark 2.4.1.12 implies that $e'$ is locally $p$-Cartesian. It follows from Lemma 2.4.2.7 that $e$ is locally $p$-Cartesian as well.",
+      "rest_md": "## Issue\n\nThree occurrences of $p$ in this proof actually refer to the map $r : X \\to Y$:\n\n1. \"$e_0 : y \\to p(x'')$ in $Y$\" — $p(x'')$ lies in $S$, whereas $e_0$ is an edge in $Y$ ending at $r(x'')$.\n2. \"Remark 2.4.1.12 implies that $e'$ is locally $p$-Cartesian\" — the edge $e'$ lies in a fiber over $S$ and is locally $r_{p(x)}$-Cartesian by $(iii)$, so Remark 2.4.1.12 implies that $e'$ is locally **$r$**-Cartesian.\n3. \"It follows from Lemma 2.4.2.7 that $e$ is locally $p$-Cartesian as well\" — combining $e''$ being $r$-Cartesian and $e'$ being locally $r$-Cartesian yields that $e$ is locally **$r$**-Cartesian (which is what the paragraph set out to prove).\n\n(The occurrence \"Since $e''$ is $p$-Cartesian\" is correct.)\n\n## Proposed Correction\n\nReplace the three occurrences above with $r$:\n1. $e_0 : y \\to r(x'')$ in $Y$,\n2. \"$e'$ is locally $r$-Cartesian\",\n3. \"$e$ is locally $r$-Cartesian as well\".\n\n## Notes\n\n- Related Hub issue: [#1785](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1785).\n- Human source check recorded on Hub [#1785](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1785): [supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1785#issuecomment-7892030460)."
+    },
+    {
+      "id": "htt-2.4.7.10",
+      "work": "htt",
+      "refs": [
+        "2.4.7.10"
+      ],
+      "chapter": "2",
+      "section": "2.4",
+      "kind": "Proposition",
+      "title": "Factor order C × D versus D × C for the correspondence bifibration",
+      "edition": "2017-04-09",
+      "printed_pages": "142",
+      "pdf_pages": "160",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=160",
+      "hub_issue": 1869,
+      "category": [
+        "scope",
+        "proof-gap",
+        "typo"
+      ],
+      "severity": "statement",
+      "status": "fixed-in-formalization",
+      "human_review": "pending",
+      "reviewers": [],
+      "lean_links": [
+        {
+          "label": "Corrected theorem (D × C)",
+          "repo": "higher-topos-theory",
+          "commit": "d785e711c84a8f7cd1aa1673666729a0dd96da7d",
+          "path": "HigherToposTheory/Chapter2/ArrowBifibrations.lean",
+          "lines": "597-615"
+        }
+      ],
+      "tags": [
+        "scope",
+        "proof-gap",
+        "typo",
+        "statement",
+        "fixed-in-formalization",
+        "review-pending"
+      ],
+      "statement_md": "> Let $q : \\mathcal{M} \\to \\Delta^1$ be an inner fibration, which we view as a correspondence from $\\mathcal{C} = q^{-1}\\{0\\}$ to $\\mathcal{D} = q^{-1}\\{1\\}$. Evaluation at the endpoints of $\\Delta^1$ induces maps $\\operatorname{Map}_{\\Delta^1}(\\Delta^1, \\mathcal{M}) \\to \\mathcal{C}$, $\\operatorname{Map}_{\\Delta^1}(\\Delta^1, \\mathcal{M}) \\to \\mathcal{D}$.\n>\n> **Proposition 2.4.7.10.** For every inner fibration $q : \\mathcal{M} \\to \\Delta^1$ as above, the map $p : \\operatorname{Map}_{\\Delta^1}(\\Delta^1, \\mathcal{M}) \\to \\mathcal{C} \\times \\mathcal{D}$ is a bifibration.\n\nThe proof continues:\n\n> To complete the proof that $p$ is a bifibration, we verify that for every $n \\ge 1$, $f_0 : \\Lambda_n^0 \\to X$, and $g : \\Delta^n \\to S \\times T$ with $g|\\Lambda_0^n = p \\circ f_0$, if $(\\pi_S \\circ g)|\\Delta^{\\{0,1\\}}$ is degenerate, then there exists $f : \\Delta^n \\to X$ with $g = p \\circ f$ and $f_0 = f|\\Lambda_0^n$. …\n>\n> We set $K(0) = (\\Delta^n \\times \\{0,1\\}) \\coprod_{\\Lambda_0^n \\times \\{0,1\\}} (\\Lambda_0^n \\times \\Delta^1)$ and, for $0 \\le i \\le n$, let $K(i+1) = K(i) \\cup \\sigma_i$. … We note that for $i < n$, $K(i+1) \\simeq K(i) \\coprod_{\\Lambda_{i+1}^{n+1}} \\Delta^{n+1}$, so that the desired extension exists by virtue of the assumption that $\\mathcal{M}$ is an $\\infty$-category. If $i = n$, we have instead an isomorphism $\\Delta^n \\times \\Delta^1 = K(n+1) \\simeq K(n) \\coprod_{\\Lambda_0^{n+1}} \\Delta^{n+1}$.",
+      "rest_md": "## Background\n\nIn Definition 2.4.7.2, a bifibration $p : X \\to S \\times T$ requires the first outer horn condition ($\\Lambda_0^n \\hookrightarrow \\Delta^n$) when the edge $\\Delta^{\\{0,1\\}}$ becomes degenerate in the **first** factor $S$ (so it is covariant in $S$ and contravariant in $T$).\n\n## Issue\n\n1. **Swapped base factors.** A morphism in $\\operatorname{Map}_{\\Delta^1}(\\Delta^1, \\mathcal{M})$ is a square\n   $$\\begin{array}{ccc} c_0 & \\longrightarrow & d_0 \\\\ \\downarrow & & \\downarrow \\\\ c_1 & \\longrightarrow & d_1 \\end{array}$$\n   with $c_0, c_1 \\in \\mathcal{C}$ and $d_0, d_1 \\in \\mathcal{D}$. Holding the target $d_0 = d_1$ fixed (degenerate in $\\mathcal{D}$) allows lifting along $\\Lambda_0^n$ (contravariant in $\\mathcal{C}$, covariant in $\\mathcal{D}$). Thus under Definition 2.4.7.2, the evaluation map is a bifibration over $\\mathcal{D} \\times \\mathcal{C}$, not $\\mathcal{C} \\times \\mathcal{D}$.\n2. **Proof typos.** The proof retains $X$ and $S \\times T$ from the preceding lemma, and writes $\\Lambda_n^0$ for $\\Lambda_0^n$.\n3. **Filtration issue.** See [#1869](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1869) for the discussion of the prism filtration for $n \\ge 2$ (and note that the statement only assumes $q : \\mathcal{M} \\to \\Delta^1$ is an inner fibration, though $\\Delta^1$ is an $\\infty$-category so $\\mathcal{M}$ is indeed an $\\infty$-category).\n\n## Proposed Correction\n\nReplace the codomain $\\mathcal{C} \\times \\mathcal{D}$ with $\\mathcal{D} \\times \\mathcal{C}$ so that the first factor is covariant ($\\mathcal{D}$) and the second is contravariant ($\\mathcal{C}$), and supply the corrected prism horn extension for $n \\ge 1$.\n\n## Lean Evidence\n\n```lean\ntheorem isBifibration_correspondenceEndpoints [InnerFibration q] :\n    IsBifibration (correspondenceEndpoints q) := by\n  refine ⟨?_, fun n a g sq hg ↦ ?_, fun n a g sq hg ↦ ?_⟩\n  · rw [innerFibration_iff]\n    rintro _ _ _ @⟨n, i, h0, hn⟩\n    constructor\n    intro a g sq\n    exact hasLift_correspondenceEndpoints sq (fun c h₀ h₁ hc hsrc htgt ↦\n      exists_cylinder_innerHornExtension q (n + 1) i h0 hn _ _ c h₀ h₁ _ hc hsrc htgt)\n  · refine hasLift_correspondenceEndpoints sq (fun c h₀ h₁ hc hsrc htgt ↦\n      exists_cylinder_firstHornExtension q n _ _ c h₀ h₁ _ hc hsrc htgt ?_)\n    apply nonempty_invStruct_of_isDegenerateEdge\n    simpa only [Category.assoc] using hg.comp (pullback.fst _ _)\n  · refine hasLift_correspondenceEndpoints sq (fun c h₀ h₁ hc hsrc htgt ↦\n      exists_cylinder_lastHornExtension q n _ _ c h₀ h₁ _ hc hsrc htgt ?_)\n    apply nonempty_invStruct_of_isDegenerateEdge\n    simpa only [Category.assoc] using hg.comp (pullback.fst _ _)\n```\n\n## Notes\n\n- Related Hub issue: [#1869](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1869)."
     },
     {
       "id": "htt-6.5.1.15",
@@ -438,6 +658,209 @@
       ],
       "statement_md": "> **Lemma 1.1.3.3.** Let $\\mathcal{C}$ be a stable $\\infty$-category, and let $\\mathcal{C}' \\subseteq \\mathcal{C}$ be a full subcategory which is stable under cofibers and under translations. Then $\\mathcal{C}'$ is a stable subcategory of $\\mathcal{C}$.\n>\n> *Proof.* It will suffice to show that $\\mathcal{C}'$ is stable under fibers. Let $f : X \\to Y$ be a morphism in $\\mathcal{C}$. Theorem 1.1.2.14 shows that there is a canonical equivalence $\\operatorname{fib}(f) \\simeq \\operatorname{cofib}(f)[-1]$.",
       "rest_md": "## Background\n\nImmediately above this lemma, **Definition 1.1.3.2** (p. 30) defines:\n\n> If $\\mathcal{C}$ is [a] stable $\\infty$-category, and $\\mathcal{C}_0$ is a full subcategory **containing a zero object** and stable under the formation of fibers and cofibers, then $\\mathcal{C}_0$ is itself stable. In this case, we will say that $\\mathcal{C}_0$ is a *stable subcategory* of $\\mathcal{C}$.\n\n## Issue\n\n1. **Missing nonemptiness hypothesis.** Definition 1.1.3.2 requires a stable subcategory to contain a zero object (in particular, to be nonempty). Closure under cofibers and translations is vacuous for the empty subcategory.\n2. **Minor proof typo.** On p. 31, the proof writes \"Let $f : X \\to Y$ be a morphism in $\\mathcal{C}$\" where it intends a morphism in $\\mathcal{C}'$.\n\n## Counterexample\n\nLet $\\mathcal{C} = *$ be the terminal stable $\\infty$-category, and let $\\mathcal{C}' = \\emptyset \\subseteq \\mathcal{C}$ be the empty full subcategory.\n\n- $\\mathcal{C}'$ is vacuously closed under cofibers and under translations.\n- $\\mathcal{C}'$ contains no zero object (it has no objects at all), so it is neither pointed nor a stable subcategory in the sense of Definition 1.1.3.2.\n\n## Proposed Correction\n\nAssume that $\\mathcal{C}'$ is **nonempty** (equivalently, contains a zero object):\n\n> Let $\\mathcal{C}$ be a stable $\\infty$-category, and let $\\mathcal{C}' \\subseteq \\mathcal{C}$ be a **nonempty** full subcategory which is stable under cofibers and under translations. Then $\\mathcal{C}'$ is a stable subcategory of $\\mathcal{C}$.\n\nGiven any object $X \\in \\mathcal{C}'$, the cofiber of $\\mathrm{id}_X : X \\to X$ is a zero object and lies in $\\mathcal{C}'$ by closure under cofibers. (In the proof, read \"a morphism in $\\mathcal{C}'$\" on p. 31.)\n\n## Notes\n\n- Related Hub issue: [#5094](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5094) (independent review comment recorded there).\n- Formalization reference mentioned in the Hub index: `higher-algebra` [PR #48](https://github.com/higher-category-formalization/higher-algebra/pull/48) separates fiber closure from the corrected stability statement."
+    },
+    {
+      "id": "ha-1.3.2.5",
+      "work": "ha",
+      "refs": [
+        "1.3.2.5"
+      ],
+      "chapter": "1",
+      "section": "1.3",
+      "kind": "Remark",
+      "title": "Classical projectivity versus space-valued projectivity in N(A)",
+      "edition": "2017-09-18",
+      "printed_pages": "89",
+      "pdf_pages": "89",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HA.pdf#page=89",
+      "hub_issue": 5160,
+      "category": [
+        "false-claim",
+        "scope"
+      ],
+      "severity": "statement",
+      "status": "open",
+      "human_review": "pending",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "false-claim",
+        "scope",
+        "statement",
+        "open",
+        "review-pending"
+      ],
+      "statement_md": "> **Remark 1.3.2.5.** Let $\\mathcal{A}$ be an abelian category. Then an object $P \\in \\mathcal{A}$ is projective in the sense of Definition 1.3.2.4 if and only if it is projective in the sense of Definition HTT.5.5.8.18, when regarded as an object of the $\\infty$-category $\\mathrm{N}(\\mathcal{A})$ (see Example HTT.5.5.8.21).",
+      "rest_md": "## Background\n\n- **Definition 1.3.2.4** (classical projectivity in an abelian category $\\mathcal{A}$): $P \\in \\mathcal{A}$ is projective if $\\operatorname{Hom}_{\\mathcal{A}}(P, -) : \\mathcal{A} \\to \\mathcal{S}\\mathrm{et}$ carries epimorphisms to surjections (equivalently, preserves coequalizers/geometric realizations of simplicial objects in the $1$-category $\\mathcal{A}$).\n- **Definition HTT.5.5.8.18** (projectivity in an $\\infty$-category $\\mathcal{C}$): $P \\in \\mathcal{C}$ is projective if the **space-valued** corepresentable functor $\\operatorname{Map}_{\\mathcal{C}}(P, -) : \\mathcal{C} \\to \\mathcal{S}$ preserves geometric realizations (colimits indexed by $\\Delta^{\\mathrm{op}}$).\n\n## Issue\n\nBecause $\\mathrm{N}(\\mathcal{A})$ is a $1$-category, the mapping space $\\operatorname{Map}_{\\mathrm{N}(\\mathcal{A})}(P, X)$ is discrete (a $0$-truncated space, equivalent to the set $\\operatorname{Hom}_{\\mathcal{A}}(P, X)$). However, the inclusion $\\mathcal{S}\\mathrm{et} \\hookrightarrow \\mathcal{S}$ does **not** preserve geometric realizations in general!\n\nSpecifically, for a simplicial object $X_\\bullet : \\Delta^{\\mathrm{op}} \\to \\mathcal{A}$, the geometric realization in $\\mathcal{S}$ of a simplicial set $K_\\bullet$ can have nontrivial $\\pi_1$ (it computes the homotopy type $|K_\\bullet|$), whereas $\\operatorname{Map}_{\\mathrm{N}(\\mathcal{A})}(P, \\operatorname{colim}_{\\Delta^{\\mathrm{op}}} X_\\bullet)$ is always a discrete set.\n\n## Counterexample\n\nTake any nonzero projective object $P \\in \\mathcal{A}$ (for example, $P = \\mathbb{Z}$ in $\\mathcal{A} = \\mathcal{A}\\mathrm{b}$).\n\nConsider the simplicial bar construction $B_\\bullet P$ of the abelian group $P$ (or the nerve of the one-object groupoid associated to the additive group $\\operatorname{End}_{\\mathcal{A}}(P)$), realized as a simplicial object in $\\mathcal{A}$:\n- In $\\mathcal{A}$, its geometric realization in $\\mathrm{N}(\\mathcal{A})$ is $0$ (or a discrete object, giving a discrete mapping space from $P$).\n- Applying $\\operatorname{Hom}_{\\mathcal{A}}(P, -)$ degreewise yields a simplicial set whose geometric realization in $\\mathcal{S}$ is the classifying space $B\\operatorname{End}_{\\mathcal{A}}(P)$ (which has $\\pi_1 \\cong \\operatorname{End}_{\\mathcal{A}}(P) \\neq 0$ since $P \\neq 0$).\n\nHence the canonical map $|\\operatorname{Map}_{\\mathrm{N}(\\mathcal{A})}(P, X_\\bullet)|_{\\mathcal{S}} \\to \\operatorname{Map}_{\\mathrm{N}(\\mathcal{A})}(P, |X_\\bullet|_{\\mathrm{N}(\\mathcal{A})})$ fails to be an equivalence in $\\mathcal{S}$. In fact, in $\\mathrm{N}(\\mathcal{A})$, only the zero objects satisfy the $\\mathcal{S}$-valued geometric realization condition of HTT.5.5.8.18.\n\n## Proposed Correction\n\nState the characterization using the **set-valued** functor $\\operatorname{Hom}_{\\mathcal{A}}(P, -) : \\mathrm{N}(\\mathcal{A}) \\to \\mathrm{N}(\\mathcal{S}\\mathrm{et})$ preserving geometric realizations (i.e., taking colimits in $\\mathcal{S}\\mathrm{et}$ rather than in $\\mathcal{S}$), or equivalently preserving effective epimorphisms in $\\mathcal{A}$.\n\n## Notes\n\n- Related Hub issue: [#5160](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5160) (independent review comment recorded there).\n- Formalization reference mentioned in the Hub index: `higher-algebra` [PR #77](https://github.com/higher-category-formalization/higher-algebra/pull/77) states the corrected criterion."
+    },
+    {
+      "id": "ha-2.1.2.5",
+      "work": "ha",
+      "refs": [
+        "2.1.2.5"
+      ],
+      "chapter": "2",
+      "section": "2.1",
+      "kind": "Proposition",
+      "title": "Lifted left/right class typo in the proof of Proposition 2.1.2.5",
+      "edition": "2017-09-18",
+      "printed_pages": "178–179",
+      "pdf_pages": "178–179",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HA.pdf#page=179",
+      "hub_issue": 5082,
+      "category": [
+        "typo"
+      ],
+      "severity": "proof",
+      "status": "open",
+      "human_review": "pending",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "typo",
+        "proof",
+        "open",
+        "review-pending"
+      ],
+      "statement_md": "In step (3) of the proof of Proposition 2.1.2.5 (p. 179):\n\n> (3) Every morphism $\\overline{\\alpha} : \\overline{X} \\to \\overline{Z}$ admits a factorization $\\overline{\\alpha} = \\overline{\\beta} \\circ \\overline{\\gamma}$, where $\\overline{\\gamma} \\in \\overline{S}_L$ and $\\overline{\\beta} \\in \\overline{S}_R$. To prove this, let $\\alpha : X \\to Z$ denote the image of $\\alpha$ under $p$. Using the fact that $(S_L, S_R)$ is a factorization system on $\\mathcal{D}$, we deduce that $\\alpha$ fits into a commutative diagram\n> $$\\begin{array}{ccc} & Y & \\\\ \\gamma \\nearrow & & \\searrow \\beta \\\\ X & \\xrightarrow{\\alpha} & Z \\end{array}$$\n> where $\\gamma \\in S_L$ and $\\beta \\in S_R$. Using assumption $(\\ast)$, we can lift $\\gamma$ to a $p$-coCartesian morphism $\\overline{\\gamma} \\in \\overline{S}_R$. Using the fact that $\\overline{\\gamma}$ is $p$-coCartesian, we can lift the above diagram to a commutative triangle\n> $$\\begin{array}{ccc} & \\overline{Y} & \\\\ \\overline{\\gamma} \\nearrow & & \\searrow \\overline{\\beta} \\\\ \\overline{X} & \\xrightarrow{\\overline{\\alpha}} & \\overline{Z} \\end{array}$$\n> in $\\mathcal{C}$ having the desired properties.",
+      "rest_md": "## Issue\n\n1. **Class swap typo.** The proof writes \"we can lift $\\gamma$ to a $p$-coCartesian morphism $\\overline{\\gamma} \\in \\overline{S}_R$.\" By definition, $\\overline{S}_L$ consists of the $p$-coCartesian morphisms lying over $S_L$, while $\\overline{S}_R$ consists of all morphisms lying over $S_R$. Since $\\gamma \\in S_L$ and $\\overline{\\gamma}$ is chosen to be $p$-coCartesian, $\\overline{\\gamma}$ belongs to $\\overline{S}_L$, not $\\overline{S}_R$. (For example, taking $p = \\mathrm{id}_{\\Delta^1}$ with $S_L$ all morphisms and $S_R$ equivalences, a lift of the nonidentity arrow lies in $\\overline{S}_L$ and not in $\\overline{S}_R$.)\n2. **Minor symbol typo.** Earlier in the same paragraph, \"the image of $\\alpha$ under $p$\" should read \"the image of $\\overline{\\alpha}$ under $p$\".\n\n## Proposed Correction\n\nReplace $\\overline{\\gamma} \\in \\overline{S}_R$ with $\\overline{\\gamma} \\in \\overline{S}_L$, and replace \"the image of $\\alpha$ under $p$\" with \"the image of $\\overline{\\alpha}$ under $p$\". The statement of Proposition 2.1.2.5 is unaffected.\n\n## Notes\n\n- Related Hub issue: [#5082](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5082).\n- Formalization reference mentioned in the Hub index: `higher-algebra` [PR #38](https://github.com/higher-category-formalization/higher-algebra/pull/38)."
+    },
+    {
+      "id": "ha-2.2.1.9",
+      "work": "ha",
+      "refs": [
+        "2.2.1.9"
+      ],
+      "chapter": "2",
+      "section": "2.2",
+      "kind": "Proposition",
+      "title": "Wrong base category N(Fin*) instead of O^⊗",
+      "edition": "2017-09-18",
+      "printed_pages": "197–199",
+      "pdf_pages": "197–199",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HA.pdf#page=197",
+      "hub_issue": 5204,
+      "category": [
+        "false-claim",
+        "typo"
+      ],
+      "severity": "statement",
+      "status": "open",
+      "human_review": "pending",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "false-claim",
+        "typo",
+        "statement",
+        "open",
+        "review-pending"
+      ],
+      "statement_md": "> **Proposition 2.2.1.9.** Let $p : \\mathcal{C}^\\otimes \\to \\mathcal{O}^\\otimes$ be a be a coCartesian fibration of $\\infty$-operads and suppose we are given a family of localization functors $\\{L_X : \\mathcal{C}_X \\to \\mathcal{C}_X\\}_{X \\in \\mathcal{O}}$ which are compatible with the $\\mathcal{O}$-monoidal structure on $\\mathcal{C}$. Let $\\mathcal{D}$ denote the collection of all objects of $\\mathcal{C}$ which lie in the image of some $L_X$, and let $\\mathcal{D}^\\otimes$ be defined as above. Then:\n>\n> (1) There exists a commutative diagram $\\mathcal{C}^\\otimes \\xrightarrow{L^\\otimes} \\mathcal{D}^\\otimes$ over $\\mathcal{O}^\\otimes$ and a natural transformation $\\alpha : \\mathrm{id}_{\\mathcal{C}^\\otimes} \\to L^\\otimes$ which exhibits $L^\\otimes$ as a left adjoint to the inclusion $\\mathcal{D}^\\otimes \\subseteq \\mathcal{C}^\\otimes$ and such that $p(\\alpha)$ is the identity natural transformation from $p$ to itself.\n> (2) The restriction $p|\\mathcal{D}^\\otimes : \\mathcal{D}^\\otimes \\to \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ is a coCartesian fibration of $\\infty$-operads.\n> (3) The inclusion functor $\\mathcal{D}^\\otimes \\subseteq \\mathcal{C}^\\otimes$ is a map of $\\infty$-operads and $L^\\otimes : \\mathcal{C}^\\otimes \\to \\mathcal{D}^\\otimes$ is a $\\mathcal{O}$-monoidal functor.\n\nIn the proof of (1) (p. 199), the first displayed triangle also writes $\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ at the bottom instead of $\\mathcal{O}^\\otimes$:\n\n> $$\\begin{array}{ccc} \\mathcal{C}^\\otimes \\times \\Delta^1 & \\xrightarrow{\\alpha} & \\mathcal{C}^\\otimes \\\\ & \\searrow \\quad \\swarrow p & \\\\ & \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*). & \\end{array}$$",
+      "rest_md": "## Issue\n\n1. **Wrong base in (2) and in the proof diagram.** Assertion (2) claims that $p|\\mathcal{D}^\\otimes : \\mathcal{D}^\\otimes \\to \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ is a coCartesian fibration of $\\infty$-operads. The functor $p$ has codomain $\\mathcal{O}^\\otimes$, not $\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$, and even composing with the structure map $q : \\mathcal{O}^\\otimes \\to \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ need not yield a coCartesian fibration over $\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ unless $\\mathcal{O}^\\otimes$ itself is symmetric monoidal.\n2. **Minor prose typos.** On p. 197: \"be a be a coCartesian fibration\" (duplicated words) and \"is a $\\mathcal{O}$-monoidal functor\". On p. 199: \"Invoking the assumption that the localization functors Invoking the assumption that the localization functors $\\{L_Z\\}_{Z \\in \\mathcal{O}}$\".\n\n## Counterexample\n\nLet $\\mathcal{O}^\\otimes$ be the $\\infty$-operad with a single color $X$ and only the unary identity operation (i.e., the trivial operad $\\operatorname{Triv}^\\otimes$, with no binary active operations). Take $\\mathcal{C}^\\otimes = \\mathcal{O}^\\otimes$, $p = \\mathrm{id}_{\\mathcal{O}^\\otimes}$, and identity localizations $L_X = \\mathrm{id}_{\\mathcal{C}_X}$, so $\\mathcal{D}^\\otimes = \\mathcal{O}^\\otimes$.\n\nThen the composite $\\mathcal{D}^\\otimes = \\mathcal{O}^\\otimes \\to \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ does not admit a coCartesian lift of the unique active morphism $\\langle 2 \\rangle \\to \\langle 1 \\rangle$, because $\\mathcal{O}^\\otimes$ has no binary active operations over it.\n\n## Proposed Correction\n\nReplace $\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ with $\\mathcal{O}^\\otimes$ in assertion (2):\n> (2) The restriction $p|\\mathcal{D}^\\otimes : \\mathcal{D}^\\otimes \\to \\mathcal{O}^\\otimes$ is a coCartesian fibration of $\\infty$-operads.\n\nand replace $\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ with $\\mathcal{O}^\\otimes$ at the bottom of the first triangle on p. 199.\n\n## Notes\n\n- Related Hub issue: [#5204](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5204) (independent review comment recorded there).\n- Formalization reference mentioned in the Hub index: `higher-algebra` [PR #107](https://github.com/higher-category-formalization/higher-algebra/pull/107) records the statement-level repair."
+    },
+    {
+      "id": "ha-2.3.1.7",
+      "work": "ha",
+      "refs": [
+        "2.3.1.7"
+      ],
+      "chapter": "2",
+      "section": "2.3",
+      "kind": "Corollary",
+      "title": "Wrong unit object <0> instead of <1> for the smash product of operads",
+      "edition": "2017-09-18",
+      "printed_pages": "245",
+      "pdf_pages": "245",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HA.pdf#page=245",
+      "hub_issue": 4442,
+      "category": [
+        "typo",
+        "false-claim"
+      ],
+      "severity": "statement",
+      "status": "open",
+      "human_review": "pending",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "typo",
+        "false-claim",
+        "statement",
+        "open",
+        "review-pending"
+      ],
+      "statement_md": "> **Corollary 2.3.1.7.** Let $i : \\{\\langle 0 \\rangle\\}^\\flat \\to \\mathbb{E}_0^{\\otimes,\\natural}$ denote the inclusion. Then composition with $i$ induces weak equivalences of $\\infty$-preoperads\n> $$\\mathbb{E}_0^{\\otimes,\\natural} \\simeq \\mathbb{E}_0^{\\otimes,\\natural} \\odot \\{\\langle 0 \\rangle\\}^\\flat \\to \\mathbb{E}_0^{\\otimes,\\natural} \\odot \\mathbb{E}_0^{\\otimes,\\natural}$$\n> $$\\mathbb{E}_0^{\\natural} \\simeq \\{\\langle 0 \\rangle\\}^\\flat \\odot \\mathbb{E}_0^{\\natural} \\to \\mathbb{E}_0^{\\otimes,\\natural} \\odot \\mathbb{E}_0^{\\otimes,\\natural}.$$",
+      "rest_md": "## Background\n\nIn Notation 2.2.5.1, the smash product functor $\\wedge : \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*) \\times \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*) \\to \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$ sends $(\\langle m \\rangle, \\langle n \\rangle)$ to $\\langle mn \\rangle$. Consequently, its unit object is $\\langle 1 \\rangle$ (since $m \\cdot 1 = m$), while $\\langle 0 \\rangle$ is the absorbing element ($m \\cdot 0 = 0$).\n\nIn the proof of Proposition 2.3.1.6 just above, the map $g : \\Delta^1 \\to \\mathbb{E}_0$ is determined by the unique morphism $\\langle 0 \\rangle \\to \\langle 1 \\rangle$ in $\\mathcal{F}\\mathrm{in}_*$, and induces a weak equivalence $(\\Delta^1)^\\flat \\to \\mathbb{E}_0^{\\otimes,\\natural}$.\n\n## Issue\n\nEvery occurrence of $\\langle 0 \\rangle$ in Corollary 2.3.1.7 should be $\\langle 1 \\rangle$.\n\n- Under the smash product $\\wedge$, $\\langle 0 \\rangle$ is **not** the unit: smashing any $\\infty$-operad with $\\{\\langle 0 \\rangle\\}^\\flat$ collapses every object $\\langle m \\rangle$ to $\\langle 0 \\rangle$, yielding an operad with **no colors** (empty fiber over $\\langle 1 \\rangle$), whereas $\\mathbb{E}_0^\\otimes$ has one color (the object $\\langle 1 \\rangle$).\n- (Also note the minor missing $\\otimes$ superscript in $\\mathbb{E}_0^\\natural$ on the left of the second display.)\n\n## Proposed Correction\n\nReplace $\\langle 0 \\rangle$ by $\\langle 1 \\rangle$ throughout:\n\n> Let $i : \\{\\langle 1 \\rangle\\}^\\flat \\to \\mathbb{E}_0^{\\otimes,\\natural}$ denote the inclusion. Then composition with $i$ induces weak equivalences of $\\infty$-preoperads\n> $$\\mathbb{E}_0^{\\otimes,\\natural} \\simeq \\mathbb{E}_0^{\\otimes,\\natural} \\odot \\{\\langle 1 \\rangle\\}^\\flat \\to \\mathbb{E}_0^{\\otimes,\\natural} \\odot \\mathbb{E}_0^{\\otimes,\\natural}$$\n> $$\\mathbb{E}_0^{\\otimes,\\natural} \\simeq \\{\\langle 1 \\rangle\\}^\\flat \\odot \\mathbb{E}_0^{\\otimes,\\natural} \\to \\mathbb{E}_0^{\\otimes,\\natural} \\odot \\mathbb{E}_0^{\\otimes,\\natural}.$$\n\n## Notes\n\n- Related Hub issue: [#4442](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4442)."
+    },
+    {
+      "id": "ha-2.4.3.18",
+      "work": "ha",
+      "refs": [
+        "2.4.3.18"
+      ],
+      "chapter": "2",
+      "section": "2.4",
+      "kind": "Theorem",
+      "title": "Restriction map need not be a trivial Kan fibration (only an equivalence)",
+      "edition": "2017-09-18",
+      "printed_pages": "302",
+      "pdf_pages": "302",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HA.pdf#page=302",
+      "hub_issue": 4440,
+      "category": [
+        "scope",
+        "false-claim"
+      ],
+      "severity": "statement",
+      "status": "open",
+      "human_review": "pending",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "scope",
+        "false-claim",
+        "statement",
+        "open",
+        "review-pending"
+      ],
+      "statement_md": "> **Theorem 2.4.3.18.** Let $\\mathcal{C}$ be an $\\infty$-category, let $\\mathcal{O}^\\otimes$ and $\\mathcal{D}^\\otimes$ be $\\infty$-operads, and let $\\mathcal{O}'^\\otimes$ denote the fiber product $\\mathcal{C}^{\\amalg} \\times_{\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)} \\mathcal{O}^\\otimes$. Then the construction of Example 2.4.3.5 induces a trivial Kan fibration\n> $$\\theta : \\operatorname{Alg}_{\\mathcal{O}'}(\\mathcal{D}) \\to \\operatorname{Fun}(\\mathcal{C}, \\operatorname{Alg}_{\\mathcal{O}}(\\mathcal{D})).$$\n> In particular (taking $\\mathcal{O}^\\otimes$ to be the commutative $\\infty$-operad), we have a trivial Kan fibration $\\operatorname{Alg}_{\\mathcal{C}}(\\mathcal{D}) \\to \\operatorname{Fun}(\\mathcal{C}, \\operatorname{CAlg}(\\mathcal{D}))$.\n>\n> *Proof.* Note that the map $f : \\mathcal{C} \\times \\mathcal{O}^\\otimes \\to \\mathcal{C}^{\\amalg} \\times_{\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)} \\mathcal{O}^\\otimes$ induces an isomorphism after passing to the fiber over the object $\\mathbf{1} \\in \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$. According to Theorem 2.3.3.23, it will suffice to show that $f$ is an approximation to $\\mathcal{C}^{\\amalg} \\times_{\\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)} \\mathcal{O}^\\otimes$. This follows from Remarks 2.3.3.19 and 2.4.3.6.",
+      "rest_md": "## Issue\n\nThe proof relies on Remark 2.4.3.6, which claims that $\\mathcal{C} \\times \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*) \\to \\mathcal{C}^{\\amalg}$ is an approximation of $\\infty$-operads for an arbitrary $\\infty$-category $\\mathcal{C}$. However, that approximation condition requires $\\mathcal{C}$ to be a **Kan complex** (a heterogeneous active input in $\\mathcal{C} = \\Delta^1$ gives a counterexample; see [#4440](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4440)).\n\nConsequently, $\\theta$ need **not** be vertex-surjective (hence need not be a trivial Kan fibration) for a general $\\infty$-category $\\mathcal{C}$.\n\n## Proposed Correction\n\nReplace \"trivial Kan fibration\" with **equivalence of $\\infty$-categories** (with a corresponding general proof avoiding the false approximation claim for non-Kan $\\mathcal{C}$), and restrict the approximation remark (Remark 2.4.3.6) to the case where $\\mathcal{C}$ is a Kan complex.\n\n## Notes\n\n- Related Hub issue: [#4440](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4440), which covers both Remark 2.4.3.6 (p. 299) and Theorem 2.4.3.18 (p. 302)."
+    },
+    {
+      "id": "ha-7.3.2.6-7",
+      "work": "ha",
+      "refs": [
+        "7.3.2.6",
+        "7.3.2.7"
+      ],
+      "chapter": "7",
+      "section": "7.3",
+      "kind": "Proposition",
+      "title": "Cartesian/coCartesian typos in 7.3.2.6 and missing hypothesis in 7.3.2.7",
+      "edition": "2017-09-18",
+      "printed_pages": "1291–1292",
+      "pdf_pages": "1291–1292",
+      "source_url": "https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1292",
+      "hub_issue": 4441,
+      "category": [
+        "typo",
+        "missing-hypothesis"
+      ],
+      "severity": "statement",
+      "status": "open",
+      "human_review": "pending",
+      "reviewers": [],
+      "lean_links": [],
+      "tags": [
+        "typo",
+        "missing-hypothesis",
+        "statement",
+        "open",
+        "review-pending"
+      ],
+      "statement_md": "In the proof of **Proposition 7.3.2.6** (p. 1292, which assumes $p$ and $q$ are locally *Cartesian* categorical fibrations and $\\alpha : D \\to D'$ is locally $p$-*Cartesian*):\n\n> This is equivalent to the requirement that composition with $\\alpha$ induce a homotopy equivalence\n> $$\\operatorname{Map}_{\\mathcal{D}}(F(C), D) \\to \\operatorname{Map}_{\\mathcal{D}}(F(C), D'),$$\n> which follows from the observation that $F(C) \\in \\mathcal{D} \\times_{\\Delta^1} \\{0\\}$ (since $\\alpha$ is assumed to be locally $p$-coCartesian).\n\nAnd at the end of the proof:\n\n> Choose a locally $p$-coCartesian morphism $D'' \\to D'$ in $\\mathcal{D}$ lying over $\\alpha$. Condition (2) guarantees that the induced map $G(D'') \\to G(D')$ is locally $q$-Cartesian.\n\nImmediately below, **Corollary 7.3.2.7** (p. 1292):\n\n> **Corollary 7.3.2.7.** Suppose we are given a commutative diagram\n> $$\\mathcal{C}^\\otimes \\xrightarrow{F} \\mathcal{D}^\\otimes$$\n> over $\\mathcal{O}^\\otimes$ of $\\infty$-operads, where $p$ and $q$ are coCartesian fibrations. Assume that, for every object $X \\in \\mathcal{O}$, the induced map of fibers $F_X : \\mathcal{C}_X \\to \\mathcal{D}_X$ admits a right adjoint $G_X$. Then $F$ admits a right adjoint $G$ relative to $\\mathcal{O}^\\otimes$. Moreover, $G$ is a map of $\\infty$-operads.",
+      "rest_md": "## Issue\n\n1. **Proposition 7.3.2.6 (proof typos, p. 1292).** Both occurrences of \"locally $p$-coCartesian\" in the proof should be \"locally $p$-**Cartesian**\".\n2. **Corollary 7.3.2.7 (missing hypothesis, p. 1292).** The corollary does not assume that $F$ preserves **coCartesian** morphisms (it only says $F$ is a map of $\\infty$-operads, which preserves *inert* morphisms). By the dual of Proposition 7.3.2.6, the existence of a right adjoint relative to $\\mathcal{O}^\\otimes$ requires $F$ to preserve $p$-coCartesian morphisms over all morphisms in $\\mathcal{O}^\\otimes$, not just inert ones.\n\n## Counterexample\n\nFor Corollary 7.3.2.7, take $\\mathcal{O}^\\otimes = \\mathrm{N}(\\mathcal{F}\\mathrm{in}_*)$, let $\\mathcal{C}^\\otimes = \\mathcal{D}^\\otimes$ be the symmetric monoidal category of vector spaces under tensor product, and consider a lax symmetric monoidal functor $F$ that preserves inert morphisms (so it is a map of $\\infty$-operads) and admits a right adjoint on the fiber over $\\langle 1 \\rangle$, but does not preserve coCartesian morphisms (for example, the constant functor to the zero algebra fails to admit a relative right adjoint on nullary maps; see [#4441](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4441)).\n\n## Proposed Correction\n\n- In the proof of **Proposition 7.3.2.6** (p. 1292), replace both instances of \"locally $p$-coCartesian\" with \"locally $p$-Cartesian\".\n- In **Corollary 7.3.2.7** (p. 1292), add the hypothesis that **$F$ carries $p$-coCartesian morphisms to $q$-coCartesian morphisms** (i.e., $F$ is an $\\mathcal{O}$-monoidal functor, not merely a map of $\\infty$-operads).\n\n## Notes\n\n- Related Hub issue: [#4441](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4441)."
     }
   ]
 }
