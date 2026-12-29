@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Check an HTT passage](../REVIEW.md) · [Review pilot](../audit/README.md)
 
-Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 165 preliminary reports
+Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 169 preliminary reports (4 automatic)
 
 - [Chapter 1 — An Overview of Higher Category Theory](#chapter-1)
 - [Chapter 2 — Fibrations of Simplicial Sets](#chapter-2)
@@ -106,6 +106,7 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 165 prelim
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#2957](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2957) | Prop. 3.2.1.11 (proof, case (1))<br>IAS p. 174 | Use the initial vertex v₀ for the nontrivial prism pushout; evaluation at all other vertices is an isomorphism. | — | — |
+| [#5427](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5427)<br>*Auto* | 3.2.1.16<br>IAS p. 178 | In the final proof paragraph, the factorization and the assertion about sections refer to the wrong maps. | — | — |
 | [#2069](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2069) | Lemma 3.2.2.9<br>IAS p. 183 | The second pushout needs the entire last edge. | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2069#issuecomment-7892036817) | — |
 | [#2711](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711) | Cor. 3.2.2.13 (2)<br>IAS p. 187 | An r-coCartesian edge lies in T, the domain of r ∶ T → S. Its projection to S determines both pullbacks. | [Human · supported](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2711#issuecomment-7892037358) | — |
 | [#3384](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3384) | Rem. 3.2.5.3<br>IAS p. 196 | The canonical strict-fiber isomorphism goes from the opposite mapping simplex to the relative nerve, not conversely. [Book PR #786](https://github.com/higher-category-formalization/higher-topos-theory/pull/786) implements the corrected direction. | — | — |
@@ -163,6 +164,7 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 165 prelim
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#2390](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2390) | Lemma 4.4.2.1 (proof)<br>IAS p. 295 | In the right-square comparison, use the span on {y, z, y′} and a right anodyne inclusion. The pasting law is unchanged; its corrected form is implemented in `HigherToposTheory/Chapter4/PushoutPasting.lean`. | — | — |
+| [#5417](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5417)<br>*Auto* | 4.4.5.19<br>IAS p. 309 | This is a proof-wording correction, not a refutation of the counterexample. | — | — |
 
 <a id="chapter-5"></a>
 
@@ -183,6 +185,7 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 165 prelim
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [#5530](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5530)<br>*Auto* | 5.2.2.6<br>IAS p. 342 | In the proof of Proposition 5.2.2.6, after obtaining the coCartesian fibration q : X → Δ², the lifting condition should quantify over vertices of X, not just C, and require a q-coCartesian lift of a base edge with prescribed source, not a q-Cartesian lift. | — | — |
 | [#3585](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3585) | Lemma 5.2.5.3(3)<br>IAS p. 356 | Restore K in the product domain and in id_K×diag. [Book PR #847](https://github.com/higher-category-formalization/higher-topos-theory/pull/847) uses the corrected restriction. | — | — |
 | [#5289](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5289) | Prop. 5.2.6.3 (proof)<br>IAS p. 361 | Use the co-Yoneda embedding P(C)ᵒᵖ → Fun(P(C), spaces) and compose on the right with G. Corepresentable functors are closed under limits, not colimits; the collection of representing objects is closed under colimits. The proposition is unchanged; the mounted proof uses pointwise Kan extension. | — | — |
 | [#3581](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581) | Rem. 5.2.6.4<br>IAS pp. 362–363 | Reverse eleven vertical arrows across five diagrams; leave the horizontal arrows unchanged. A separate Dold–Kan example on K(F₂,2)² shows that agreement on the 1-skeleton cannot determine an arbitrary pairing comparison. It does not disprove the comparison induced by an actual section; the specified mixed-unit coherence remains to be established. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3581#issuecomment-8120049374) | — |
@@ -237,6 +240,7 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 165 prelim
 | [#3181](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3181) | Lemma 5.5.2.1<br>IAS pp. 462–463 | Use the opposite Yoneda embedding followed by the mapping-space functor represented by f. At a point the printed functor need not recover f. | — | — |
 | [#3104](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3104) | Lemmas 5.5.4.3–4<br>IAS pp. 474–475 | Require κ < τ in addition to the printed sharp-bound relation. At inaccessible equality the global colimit can be an equivalence although no small filtered restriction is. | — | — |
 | [#3232](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3232) | Lemma 5.5.5.10<br>IAS p. 489 | Saturation gives saturation in the slice, not strong saturation. For ordinary sets over X the strong saturation of the epis is precisely the arrows preserving the image in X. | — | — |
+| [#5489](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5489)<br>*Auto* | 5.5.6.3<br>IAS p. 493 | In (2) ⇒ (1), the quantifier is over D ∈ 𝒞, not D ∈ 𝒟: both arguments of Hom^R&#95;𝒞(D,C) live in 𝒞. | — | — |
 | [#3225](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3225) | Rem. 5.5.6.27<br>IAS p. 500 | The converse needs a Postnikov pretower, not just a highly connected pretower; the transition index is opposite. For the separate criterion (*) in Spaces, [bounded native receivers](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3225#issuecomment-8043729603) use eventual (n+1)-truncation equivalences and actual strict Kan-tower projection; arbitrary coherent-tower comparison remains open. | — | — |
 | [#3298](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3298) | Cor. 5.5.7.3<br>IAS p. 502 | In (5), the ambient object in the retract criterion must be κ-compact. | — | — |
 | [#3300](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3300) | Cor. 5.5.7.4<br>IAS p. 502 | The ω-compactness claims in (3) and (5) can fail at n = −1; use κ-compactness in both. | — | — |
@@ -419,6 +423,8 @@ Jacob Lurie · IAS edition of April 9, 2017 (printed page numbers) · 165 prelim
 
 These issues need more context or cover several passages.
 
+- [Hub #2387](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2387) · `[Lane B / HTT Book] Formalize cofinal approximation of Idem by linearly ordered sets without largest element (HTT 4.4.5.17–4.4.5.18)`
+- [Hub #3606](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3606) · `[Lane B / HTT Book] Marked straightening products and cosieve invariance (HTT 3.2.1.13, 3.2.1.15–16)`
 - [Hub #4658](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4658) · `[Lane B / HTT Book] HTT 6.5.4.2: Literal printed transfinite-adjoined sheaf F on Q × [0, 1] for hypercomplete proper base change counterexample`
 - [Hub #4660](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4660) · `[Lane B / HTT Book] HTT 6.3.5.21: Arrow-category deformation proof of Lemma 6.3.5.21 (resolving Hub #3665 proof erratum)`
 - [Hub #4665](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4665) · `[Lane B / HTT Book] Formalize HTT (ZR3) / Prop. 7.3.6.10 valuation source-erratum (#4075)`
@@ -438,6 +444,10 @@ These issues need more context or cover several passages.
 - [Hub #4791](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4791) · `[Lane B / HTT Book] Cor A.3.4.14 erratum repair (#3400): exact (†) criterion, saturated & cofibrant repairs, and FolkCat/closureChunk IsDiagramChunk discharge`
 - [Hub #4798](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4798) · `[Lane B / HTT Book] Thm 7.2.4.14 proof erratum (#3857): 4-point Heyting poset refutation and corrected gluing step`
 - [Hub #4978](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4978) · `Classify source corrections and verify mathematical coverage across projects`
+- [Hub #5339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5339) · `[Lane B / HTT Book] Counterexample 6.5.4.8: Borel-Moore Mayer-Vietoris, filtered compact-soft descent, and sheaf extension (#3644, #4692)`
+- [Hub #5340](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5340) · `[Lane B / HTT Book] Remark 6.5.4.9: Hypercomplete pullback sheaf stalk-vs-fiber counterexample (#4003, #4670)`
+- [Hub #5418](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5418) · `[HTT source erratum] §4.4.5 after Remark 4.4.5.5: reverse the retraction endomorphism composite`
+- [Hub #5522](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5522) · `[HTT source errata] Proof labels in 5.5.8.10(6), 5.5.9.9(1), and 7.3.4.12`
 
 </details>
 
@@ -448,8 +458,8 @@ These issues need more context or cover several passages.
 
 Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
 
-- [Ledger · 5.4.7.12](https://github.com/higher-category-formalization/higher-topos-theory/blob/dbf484f3b7e2e59a0aecf748013faff68c8c58c2/docs/ledger.csv?plain=1#L847) · IAS p. 453 · `refuted` with no matching report number
-- [Ledger · 5.4.7.14](https://github.com/higher-category-formalization/higher-topos-theory/blob/dbf484f3b7e2e59a0aecf748013faff68c8c58c2/docs/ledger.csv?plain=1#L849) · IAS p. 453 · `refuted` with no matching report number
+- [Ledger · 5.4.7.12](https://github.com/higher-category-formalization/higher-topos-theory/blob/a686e3f8ad8f7aa765189f849f4fa2eba5ef3b1a/docs/ledger.csv?plain=1#L847) · IAS p. 453 · `refuted` with no matching report number
+- [Ledger · 5.4.7.14](https://github.com/higher-category-formalization/higher-topos-theory/blob/a686e3f8ad8f7aa765189f849f4fa2eba5ef3b1a/docs/ledger.csv?plain=1#L849) · IAS p. 453 · `refuted` with no matching report number
 
 </details>
 
