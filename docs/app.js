@@ -48,8 +48,19 @@ const filters = [
   ["Needs review", pending]
 ];
 
-let snapshot, projections, rows, filtered, offset = 0, mode = 0;
-const pageSize = 12;
+const validSizes = new Set(["20", "50", "200", "1000", "all"]);
+let snapshot, projections, rows, filtered, offset = 0, mode = 0, pageSizeSetting = "50";
+let reviewByRef = new Map();
+
+function reviewHrefFor(ref) {
+  if (reviewByRef.has(ref)) return "review.html#" + encodeURIComponent(reviewByRef.get(ref));
+  return "review.html#search?work=htt&q=" + encodeURIComponent(ref);
+}
+
+function effectivePageSize() {
+  if (pageSizeSetting === "all") return Math.max(1, filtered.length);
+  return Number(pageSizeSetting) || 50;
+}
 
 function make(tag, text = "", className = "") {
   const node = document.createElement(tag);
@@ -83,12 +94,12 @@ function showGroup(predicate) {
   resetFilters();
   mode = filters.findIndex(([, test]) => test === predicate);
   search();
-  $("filters").children[mode].focus({preventScroll: true});
+  $("filters").children[mode].focus({ preventScroll: true });
   $("explore").scrollIntoView();
 }
 
 function drawScenarios(now) {
-  const {candidates, withCorrections, allResolved} = projections;
+  const { candidates, withCorrections, allResolved } = projections;
   function show(id, count) {
     if (count === null) {
       $(id).textContent = "Estimate unavailable";
@@ -137,17 +148,16 @@ function summary() {
   const change = delta === 0 ? "No net change in coverage"
     : `${fmt(Math.abs(delta))} ${delta > 0 ? "more" : "fewer"} entries covered`;
   $("delta").replaceChildren(make("strong", change + " since 24 Dec. "),
-    `${fmt(rows.filter(refuted).length)} entries were newly marked as refuted. ` +
-    `${fmt(rows.filter(revised).length)} entries changed without a status change.`);
+    `${fmt(rows.filter(refuted).length)} newly refuted. ` +
+    `${fmt(rows.filter(revised).length)} edited without status change.`);
   const removed = [...snapshot.before.keys()].filter(id => !snapshot.after.has(id));
   const added = rows.filter(r => !r.old).length;
   $("population").textContent = added || removed.length
-    ? `References changed. ${added} added and ${removed.length} removed. The table lists current entries.` +
-      (removed.length ? " Removed references include " + removed.slice(0, 10).join(", ") + "." : "")
+    ? `References changed. ${added} added and ${removed.length} removed.` +
+      (removed.length ? " Removed: " + removed.slice(0, 10).join(", ") + "." : "")
     : "";
   $("revision").textContent = "HTT · " + snapshot.sha.slice(0, 7);
-  $("revision").href = $("current").href = file(snapshot.sha);
-  $("current").hidden = false;
+  $("revision").href = file(snapshot.sha);
 }
 
 function resetFilters() {
@@ -165,7 +175,7 @@ function options(id, pairs) {
 function drawControls() {
   const chapters = new Map();
   const kinds = new Set();
-  for (const {entry} of rows) {
+  for (const { entry } of rows) {
     if (!chapters.has(entry.chapter)) chapters.set(entry.chapter, []);
     chapters.get(entry.chapter).push(entry);
     kinds.add(entry.kind);
@@ -199,31 +209,29 @@ function drawControls() {
     button.onclick = () => { mode = index; search(); };
     $("filters").append(button);
   });
-  $("cases").replaceChildren();
-  for (const [ref, [title]] of Object.entries(examples)) {
-    if (!snapshot.after.has(ref)) continue;
-    const button = make("button", ref + " " + title);
-    button.onclick = () => {
-      resetFilters();
-      $("q").value = ref;
-      search();
-      const target = [...$("list").children].find(el => el.dataset.ref === ref);
-      if (target) target.open = true;
-      $("explore").scrollIntoView();
-    };
-    $("cases").append(button);
-  }
 }
 
 function detail(row) {
-  const {entry, old, edits} = row;
+  const { entry, old, edits } = row;
   const panel = make("details"), title = make("summary");
   panel.dataset.ref = entry.id;
   let status = label[entry.status];
   if (old && old.status !== entry.status) status = label[old.status] + " → " + status;
   const changed = edits.length ? edits.join(" + ") + " edited" : old?.status === entry.status ? "No changes" : "Status only";
+  let statusNode;
+  if (entry.status === "refuted") {
+    statusNode = make("a", status, "result" + (refuted(row) ? " rebut" : "") + " review-link");
+    statusNode.href = reviewHrefFor(entry.id);
+    statusNode.title = "Open in Review";
+    statusNode.onclick = ev => {
+      ev.stopPropagation();
+      statusNode.href = reviewHrefFor(entry.id);
+    };
+  } else {
+    statusNode = make("span", status, "result" + (gained(row) ? " gained" : refuted(row) ? " rebut" : ""));
+  }
   title.append(make("span", entry.id, "id"), make("span", `${entry.kind} · p. ${entry.page}`, "small"),
-    make("span", status, "result" + (gained(row) ? " gained" : refuted(row) ? " rebut" : "")),
+    statusNode,
     make("span", old ? changed : "Added entry", "small"));
   panel.append(title);
 
@@ -233,6 +241,14 @@ function detail(row) {
     const source = (sha, item) => file(sha) + "?plain=1#L" + item.line;
     div.append(link("Displayed ledger", source(snapshot.sha, entry)));
     if (old) div.append(link("24 Dec ledger", source(HTT.baseline, old)));
+    if (entry.status === "refuted" || reviewByRef.has(entry.id)) {
+      const rev = make("a", reviewByRef.has(entry.id) ? "Open in Review" : "Search in Review", "review-link");
+      rev.href = reviewHrefFor(entry.id);
+      const ic = make("span", "open_in_new", "material-symbols-outlined is-18");
+      ic.setAttribute("aria-hidden", "true");
+      rev.append(ic);
+      div.append(rev);
+    }
     const example = examples[entry.id]?.[1] || counterexamples[entry.id];
     if (example) div.append(link("Lean example · 26 Dec 2026", book + examplesAt + "/" + example));
     if (candidate(row)) {
@@ -247,23 +263,73 @@ function detail(row) {
       div.append(link("Integer degrees · 26 Dec 2026", book + examplesAt +
         "/HigherToposTheory/Chapter7/InfinityToposTruncationConnectivity.lean#L156-L170"));
     }
-    function describe(label, item) {
-      div.append(make("h3", label), make("p", item.notes || "No note recorded."),
+    function describe(heading, item) {
+      div.append(make("h3", heading), make("p", item.notes || "No note recorded."),
         make("div", item.names.split(" | ").join("\n") || "No declaration listed.", "name"));
     }
     describe("Displayed notes and declarations", entry);
     if (old && edits.length) describe(`24 Dec 2026 · ${old.kind} · p. ${old.page}`, old);
     panel.append(div);
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([div]).catch(() => {});
+    }
   };
   return panel;
 }
 
+function pageSequence(current, total) {
+  if (total <= 9) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = new Set([1, 2, total - 1, total]);
+  for (let p = current - 2; p <= current + 2; p++) {
+    if (p >= 1 && p <= total) pages.add(p);
+  }
+  const sorted = [...pages].sort((a, b) => a - b);
+  const out = [];
+  for (let i = 0; i < sorted.length; i++) {
+    if (i > 0 && sorted[i] - sorted[i - 1] > 1) out.push("…");
+    out.push(sorted[i]);
+  }
+  return out;
+}
+
+function fillPageNumbers(containerId, currentPage, totalPages) {
+  const container = $(containerId);
+  container.replaceChildren();
+  if (totalPages <= 1) return;
+  const size = effectivePageSize();
+  for (const item of pageSequence(currentPage, totalPages)) {
+    if (item === "…") {
+      container.append(make("span", "…", "page-ellipsis"));
+      continue;
+    }
+    const btn = make("button", String(item));
+    btn.type = "button";
+    if (item === currentPage) btn.setAttribute("aria-current", "page");
+    btn.onclick = () => {
+      offset = (item - 1) * size;
+      render();
+      $("explore").scrollIntoView();
+    };
+    container.append(btn);
+  }
+}
+
 function render(expanded = new Set()) {
-  const end = Math.min(offset + pageSize, filtered.length);
-  $("count").textContent = filtered.length
-    ? `${fmt(offset + 1)}–${fmt(end)} of ${fmt(filtered.length)} entries` : "No matching entries";
-  $("prev").disabled = offset === 0;
-  $("next").disabled = end === filtered.length;
+  const size = effectivePageSize();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / size));
+  const currentPage = Math.min(totalPages, Math.floor(offset / size) + 1);
+  offset = (currentPage - 1) * size;
+  const end = Math.min(offset + size, filtered.length);
+  const summaryText = filtered.length
+    ? `${fmt(offset + 1)}–${fmt(end)} of ${fmt(filtered.length)} entries`
+    : "No matching entries";
+  $("count").textContent = $("countBottom").textContent = summaryText;
+  const noPrev = currentPage <= 1 || !filtered.length;
+  const noNext = currentPage >= totalPages || !filtered.length;
+  $("prev").disabled = $("prevBottom").disabled = noPrev;
+  $("next").disabled = $("nextBottom").disabled = noNext;
+  fillPageNumbers("pageNums", currentPage, totalPages);
+  fillPageNumbers("pageNumsBottom", currentPage, totalPages);
   saveView();
   $("list").replaceChildren();
   for (const row of filtered.slice(offset, end)) {
@@ -285,7 +351,7 @@ function search(keepPage = false) {
   const q = $("q").value.trim().toLowerCase();
   const chapter = $("chap").value, kind = $("kind").value;
   filtered = rows.filter(row => {
-    const {entry, old} = row;
+    const { entry, old } = row;
     if (!filters[mode][1](row) || (chapter && entry.chapter !== chapter) || (kind && entry.kind !== kind)) return false;
     if (!q || entry.id.toLowerCase().startsWith(q)) return true;
     if (/^[0-9a.]+$/.test(q)) return false;
@@ -318,7 +384,9 @@ function saveView() {
   const params = new URLSearchParams();
   for (const id of ["q", "chap", "kind"]) if ($(id).value) params.set(id, $(id).value);
   if (mode) params.set("filter", filters[mode][0]);
-  if (offset) params.set("page", offset / pageSize + 1);
+  if (pageSizeSetting !== "50") params.set("size", pageSizeSetting);
+  const size = effectivePageSize();
+  if (offset && size > 0) params.set("page", Math.floor(offset / size) + 1);
   const hash = params.size ? "#" + params : "";
   if (location.hash !== hash) {
     try { history.replaceState(null, "", location.href.split("#")[0] + hash); } catch {}
@@ -333,10 +401,14 @@ function restoreView() {
     $(id).value = params.get(id) || "";
     if ($(id).selectedIndex === -1) $(id).selectedIndex = 0;
   }
+  const sz = params.get("size");
+  pageSizeSetting = validSizes.has(sz) ? sz : "50";
+  $("pageSize").value = pageSizeSetting;
   mode = Math.max(0, filters.findIndex(([title]) => title === params.get("filter")));
   if ($("filters").children[mode].hidden) mode = 0;
   const page = Number(params.get("page"));
-  offset = Number.isInteger(page) && page > 0 && page <= rows.length ? (page - 1) * pageSize : 0;
+  const size = pageSizeSetting === "all" ? rows.length : Number(pageSizeSetting);
+  offset = Number.isInteger(page) && page > 0 && page <= rows.length ? (page - 1) * size : 0;
 }
 
 function status(message, warning = false) {
@@ -347,16 +419,16 @@ function status(message, warning = false) {
 async function applyData(response, cached) {
   const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
   const data = await new Response(stream).json();
-  const {report, evidence} = data;
+  const { report, evidence } = data;
   if (data.baseline !== HTT.baseline || !/^[a-f0-9]{40}$/.test(report.sha) ||
       !Number.isFinite(Date.parse(data.checked)) || data.checked < checked) throw Error("Invalid snapshot");
   if (checked !== data.checked) {
-    const next = {sha: report.sha, before: HTT.parseLedger(data.before), after: HTT.parseLedger(data.after)};
+    const next = { sha: report.sha, before: HTT.parseLedger(data.before), after: HTT.parseLedger(data.after) };
     HTT.check(report, next.after);
     const estimate = Corrections.scenario(next.after, evidence ? {
       candidates: new Map(evidence.candidates), detected: new Set(evidence.detected),
       pending: new Map(evidence.pending)
-    } : {unavailable: true});
+    } : { unavailable: true });
     if (!snapshot || snapshot.sha !== next.sha || projections.unavailable !== estimate.unavailable ||
         JSON.stringify(evidence) !== snapshot.evidence) {
       next.evidence = JSON.stringify(evidence);
@@ -375,7 +447,7 @@ async function refresh() {
   $("refresh").textContent = "Checking…";
   lastAttempt = Date.now();
   try {
-    const response = await fetch(dataURL, {cache: "no-cache", credentials: "omit", signal: AbortSignal.timeout(15000)});
+    const response = await fetch(dataURL, { cache: "no-cache", credentials: "omit", signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw Error("Snapshot unavailable");
     const copy = cache && response.clone();
     await applyData(response, false);
@@ -404,15 +476,31 @@ window.addEventListener("hashchange", () => {
 });
 
 $("q").oninput = $("chap").onchange = $("kind").onchange = () => search();
+$("pageSize").onchange = () => {
+  pageSizeSetting = $("pageSize").value;
+  offset = 0;
+  render();
+};
 $("clear").onclick = () => { resetFilters(); search(); };
 $("showCandidates").onclick = () => showGroup(candidate);
 $("showRefuted").onclick = () => showGroup(allRefuted);
 $("showDetected").onclick = () => showGroup(detected);
 $("showPending").onclick = () => showGroup(pending);
-$("prev").onclick = () => { offset -= pageSize; render(); };
-$("next").onclick = () => { offset += pageSize; render(); };
-$("baseline").href = file(HTT.baseline);
+$("prev").onclick = $("prevBottom").onclick = () => { offset = Math.max(0, offset - effectivePageSize()); render(); $("explore").scrollIntoView(); };
+$("next").onclick = $("nextBottom").onclick = () => { offset += effectivePageSize(); render(); $("explore").scrollIntoView(); };
 $("refresh").onclick = () => refresh();
+fetch("review-data.json", { cache: "no-cache" })
+  .then(r => (r.ok ? r.json() : null))
+  .then(data => {
+    if (!data?.entries) return;
+    const map = new Map();
+    for (const e of data.entries) {
+      if (e.work !== "htt") continue;
+      for (const ref of e.refs || []) map.set(ref, e.id);
+    }
+    reviewByRef = map;
+  })
+  .catch(() => {});
 start();
 setInterval(() => { if (!document.hidden) refresh(); }, period);
 document.addEventListener("visibilitychange", () => {

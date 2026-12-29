@@ -246,6 +246,14 @@ edge of the square is absent from its upper sheet and vertical
 boundary. The prism inclusion is proper even after pushout: that edge
 is not in the glued subobject. This changes the proof, not the statement.
 
+\entry{Corollary 3.2.1.16, p.~178}{\#5427}
+Write $F$ for marked straightening. The endpoints $s_x,s_y$
+are sections of $\pi:N\times K^\sharp\to N$. Since $[F(\pi)]$
+is invertible in the homotopy category, both $[F(s_x)]$ and
+$[F(s_y)]$ equal its inverse. Postcompose with $[F(h)]$ to get
+$[F(fg)]=[F(\id_N)]$. These endomorphisms of $F(N)$ have the
+wrong codomain to be sections of $F(h)$.
+
 \entry{Corollary 3.2.2.13, p.~187}{\#2711}
 In (2) replace “An edge $\D^1\to Z$” by an edge $e:\D^1\to T$.
 For $r:T\to S$, the composite $re$ gives the base edge. The defining
@@ -485,6 +493,13 @@ $r\circ i\simeq\id_Y$. The endomorphism of $X$ is $i\circ r$.
 In the homotopy category $(ir)^2=i(ri)r=ir$. For a point included
 in a two-element set, $ir$ is constant on the set and $ri$ fixes
 the point.
+
+\entry{Counterexample 4.4.5.19, p.~309}{\#5417}
+Read \emph{right homotopy inverse}. In the proposed splitting,
+the stage map $p:BG\to Y$ has a section $j:Y\to BG$ with
+$p\circ j\simeq\id_Y$. This gives the required surjection on
+fundamental groups. A left inverse would give only injectivity.
+The counterexample stands.
 
 \entry{Lemma 5.1.4.4, p.~322}{\#3663}
 The lifted triangle belongs to $D_{/p}$, where $p:K\to D$ is the original diagram, not $D_{/q}$ for the forgetful projection. Over a two-element set in Set a cone over the entire projection must have empty apex, by its leg to the empty set. The original slice has nonempty objects. Merged Book PR 962 uses the correct slice.
@@ -842,6 +857,14 @@ The printed sharp-bound relation allows $\tau=\kappa$ when $\kappa$ is strongly 
 In $N(\mathrm{Set})$ the surjections contain equivalences and are closed under composition, pushouts and small arrow-category colimits. Over $1$ the induced class is still the surjections. For an inclusion $i:1\to 2$ and the fold $p:2\to1$, both $p$ and $pi$ are surjective but $i$ is not. The slice projection preserves colimits, so ordinary saturation and the small-generation argument survive. For strong saturation assume the original class is already strongly saturated.
 In the ordinary slice of sets the least strongly saturated class containing surjections is exactly the maps preserving the support in $X$. Indeed the support reflector is left adjoint to the inclusion of subsets, its units are surjective, and two-out-of-three forces every map whose reflection is invertible into the saturation. The reflected equivalence class is itself strongly saturated by colimit preservation.
 
+\entry{Lemma 5.5.6.3, p.~493}{\#5489}
+In $(2)\Rightarrow(1)$ take $D\in\mathcal C$, since both
+arguments of $\operatorname{Hom}^{R}_{\mathcal C}(D,C)$
+belong to $\mathcal C$. In the converse use $D=F(0)$, the
+image of the first vertex. The boundary need not have an
+initial object. For $k=-2$ one can take $n=1$, when
+$\partial\D^1$ consists of two isolated vertices.
+
 \entry{Remark 5.5.6.27, p.~500}{\#3225}
 In spaces put $A=\{0,1\}\times BC_2$ at the apex and every positive stage, with identity tail maps. Put $\{0,1\}$ at stage zero and send both components to $1$ along every map into it. The tail is coinitial and eventually constant, and the stages have the intended truncation ranks, but the apex map to stage zero is not a truncation. A Postnikov pretower, as actually used in the proof, makes $X(k)\to X(n)$ a truncation for $k\ge n$. Combine this with the eventual equivalence after applying $\tau_{\le n}$. Use the opposite index for the decreasing transitions.
 
@@ -883,6 +906,19 @@ The existing Book proof takes colimits in the Ind-completion;
 Book PR 2302 supplies the explicit finite and general rank
 witnesses; it is independently reviewed and mounted. The same proof wording occurs in
 arXiv:math/0608040v4, p.~407.
+
+\entry{Three proof corrections, pp.~509, 519, 776}{\#5522}
+\textbf{Proposition 5.5.8.10(6).} The compact generators
+$E$ belong to $\mathcal P(\mathcal C)$. Their images $L(E)$
+generate $\mathcal P_\Sigma(\mathcal C)$ under filtered colimits.
+
+\textbf{Lemma 5.5.9.9(1).} The right adjoint $G$ must preserve
+fibrations and trivial fibrations. Replace \emph{trivial cofibrations}
+in the proof by \emph{trivial fibrations}.
+
+\textbf{Corollary 7.3.4.12.} In both occurrences in the last
+paragraph write $\mathcal P(N(K(X)))$. Taking presheaves already
+reverses variance, so omit the inner opposite.
 
 \entry{Lemma 5.5.9.7, pp.~519, 524--525}{\#3252}
 On finite sets take $F(A)$ to be the nerve of the codiscrete groupoid on $A\amalg\{*\}$. With output $\{0,1\}$, the two operations from a single one-point factor and a label edge from its point to $*$ give different restricted classes with identical support. Evaluating at ordinary first vertices (and recording undefined otherwise) is invariant under the restricted balancing relations. In the full envelope append the empty factor with a constant $*$ label. Both operations then have empty domain and their $\beta$-images coincide. Thus the strict pullback is not identified with the support image by (i). The separate replacement proof independently reviewed in Book PR 1176 works directly with strict pullbacks; the example does not disprove the weak equivalence.
@@ -1787,8 +1823,9 @@ require an enriched action of $F$, which is not given.
 Mounted Book PR 2265 checks a Pos-enriched obstruction and
 the simplicial adjunction $\mathrm{Sd}\dashv\mathrm{Ex}$:
 the literal natural reverse tensor mate is not available.
-The ledger marks A.3.1.9 refuted and A.3.1.10 planned,
-retaining the corrected-variance results.
+The ledger marks A.3.1.9 refuted. It records A.3.1.10 as proved
+with the variance correction, requiring the specified forward mate
+to be a weak equivalence for cofibrant inputs.
 
 An independent stronger example uses $X=\D^0$ and
 $K=\D^1/\partial\D^1$. The vertices of $\mathrm{Sd}(K)$
