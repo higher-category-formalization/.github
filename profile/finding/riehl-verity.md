@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/rv.csv)
 
-Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 23 preliminary reports
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 24 preliminary reports
 
 - [Chapter 3 — Comma ∞-Categories](#chapter-3)
 - [Chapter 10 — Change-of-Model Functors](#chapter-10)
@@ -98,6 +98,7 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4401](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4401) | Definition C.1.19<br>2025-06-05 · p. 449 | A fibrant tower is indexed by ωᵒᵖ, not ω. | — | — |
+| [#8](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Proposition C.1.21(i); Exercise C.1.iii(i)–(ii)<br>2025-06-05 · 450, 452 | In nonempty sets with surjections as fibrations and all maps weak equivalences, take i→j⇉k with equal composites, and X_k=2, X_j=2×2, X_i=2 with projections and diagonal. Matching maps are surjective but the diagonal is not, including as limit projection. For all fibrant diagrams in all such categories, the projection to i is a fibration iff each Hom(i,k) has at most one element; a diagram arrow is universally a fibration iff it is epic. Inverse posets suffice for both. Limit existence and the relative-fibration clause are not contradicted. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8#issuecomment-8160095418) | — |
 
 <a id="section-c2"></a>
 
