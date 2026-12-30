@@ -370,6 +370,23 @@ the homotopy category or add a native proof claim.
 \entry{Prop. 4.1.1.8 (proof), pp.~226--227}{\#5593}
 The right fibration is classified using the final object $*$ of spaces; its section space is the fiber of the cone category at $*$. On p.~227 all six fibers in the displayed square must use $\{*\}$ rather than $\{y\}$, where $y$ is the cone apex. The rightmost undercategories are at $y$, not at the otherwise undefined $x$, and their fibers are evaluated at $*$. For a one-vertex diagram with value a two-point space $Y$, the section space has two points, not the four self-maps of $Y$. The cofinality criterion itself is unchanged.
 
+For a section restriction $f:L\to R$ the actual apex
+comparison is $\Map(L,L)\to\Map(L,R)$ by postcomposition
+with $f$. The printed pointwise identification with $f$
+fails, but the family of apex comparisons for all right
+fibrations still detects cofinality. For inhabited $L$,
+constant maps and evaluation at a point exhibit $f$ as a
+retract of this comparison. For empty $L$, adjoin a disjoint
+identity summand to the right fibration. Now the restriction
+is an equivalence by the inhabited case. An original
+$J$-section would extend in the enlarged fibration; the
+separate inhabited test of the constant two-label fibration
+forces its global label to be in the original summand.
+That contradicts $L=\varnothing$, so $R=\varnothing$ too.
+The reverse implication follows by exponentiating the
+section equivalence. This is a follow-up argument, not a
+validation of the erroneous printed pointwise equality.
+
 \entry{Corollary 4.1.2.3, p.~229}{\#2467, \#2567}
 The assumption that “$u$ and $v$ are monomorphisms” does not ensure
 that the map of pushouts is monic. Write $I=\D^1$ and $t:*\to I$
@@ -519,6 +536,21 @@ criterion is unchanged.
 \entry{Prop. 4.4.2.6 (proof), p.~297}{\#5549}
 Delete the finiteness qualifier in the base case. A disjoint union of countably many copies of $\Delta^0$ is $\aleph_1$-small and zero-dimensional, but is not a finite union. The required colimit uses $\kappa$-small sums.
 
+A follow-up isolates the arity condition in 4.4.2.6--7.
+Assume initial objects and pushouts (and their preservation
+in the functor version). Tests at arities $T\subset\kappa$
+universally suffice iff each infinite regular $\rho<\kappa$
+is bounded by some arity in $T$. Finite arities follow
+from pushouts, downward closure follows by empty fibers,
+and a singular arity decomposes into smaller blocks
+indexed by its cofinality. If $\rho$ is missed, the
+poset of subsets of $\rho$ of cardinality less than $\rho$
+has the tested unions but the $\rho$ singletons have no
+upper bound. For preservation use the full powerset and
+the map $S\mapsto[|S|\geq\rho]$ to truth values:
+the tested unions commute with it, the singleton family
+does not. The original propositions stand.
+
 \entry{Prop. 4.4.4.5 (proof), p.~301}{\#5551}
 The codomain of $\phi_D$ must be $F(D)$, the fiber over $D$. For the represented presheaf on the walking parallel pair $D\rightrightarrows C$, both $\Map(D,C)$ and $F(D)$ have two points, whereas $F(C)$ has only one. The representation criterion is unchanged.
 
@@ -527,6 +559,17 @@ The codomain of $\phi_D$ must be $F(D)$, the fiber over $D$. For the represented
 
 \entry{After Rem. 4.4.5.5, p.~305}{\#5418}
 The triangle has $i:Y\to X$ and $r:X\to Y$ with $ri=\id_Y$. The idempotent of $X$ is $ir$, which satisfies $(ir)^2=i(ri)r=ir$ in the homotopy category. The printed composite $ri$ acts on $Y$.
+
+For $X=Y=x$ both composites typecheck. The printed
+choice works for every strong retraction at $x$ precisely
+when $\operatorname{End}_{hC}(x)$ is directly finite:
+$ri=1\Rightarrow ir=1$. Corollary 4.4.5.7 extends a
+weak retraction with specified legs, and the coherent
+idempotent restricts to the class of $ir$. On discrete
+$\mathbb N$ take $i(n)=n+1$, $r(n)=\max(n-1,0)$.
+Then $ri=1$ while $ir$ moves $0$. A follow-up local
+Lean check confirms the coherent restriction and this
+test; it leaves the theorem unchanged.
 
 \entry{Counterexample 4.4.5.19, p.~309}{\#5417}
 The map from $BG$ to the telescope would admit a right homotopy inverse. Thus the induced homomorphism from $G$ onto the direct limit would be surjective. It is not: the transition endomorphism is injective but not surjective. A left inverse alone would not establish this contradiction.
@@ -543,8 +586,35 @@ The model over $S$ is contravariant: use right fibrations, a terminal vertex of 
 \entry{Lemma 5.1.5.4, p.~326}{\#3131}
 In the proof of $(1)\Leftrightarrow(3)$ read \emph{covariant}. The numbered condition and the limit test with left fibrations in Corollary 3.3.3.4 already have this variance.
 
+\entry{Proposition 5.2.1.4, p.~339}{\#5640}
+
+\textbf{Typing and notation.} The restriction of $s'$ to the zero
+fiber has target $\mathcal M$, so the equality below the first diagram
+is $h_0g'=s'|_{\mathcal D\times\{0\}}$. In the next paragraph the
+dotted extension is $s^{\prime\prime\prime}$, and its restriction to $\Delta^{\{0,1\}}$
+is the indicated equivalence. That edge is not in $\Lambda^2_2$,
+the domain of $s''$. In the converse paragraph the amalgamation
+$f':\mathcal D\times\Lambda^2_1\to\mathcal M$ must have target
+$\mathcal M$, not $\mathcal C$. The associated-functor assertion
+and its Book proof (Issue \#2740) are not challenged.
+
 \entry{Prop. 5.2.2.6 (proof), p.~342}{\#5530}
 To show $q:X\to\Delta^2$ coCartesian one must start at every object of $X$. The long-edge step composes coCartesian lifts of the short edges. A Cartesian lift has the wrong universal property and need not exist at the specified source. For a chain $[3]\to[2]$ of levels $0,0,1,2$, the coCartesian lift from the first vertex across $0\to1$ is not Cartesian. This is a proof correction, not a refutation of the composition of adjoints.
+
+For a Cartesian fibration over one edge, with inverse
+transport $k$, a Cartesian lift from each prescribed source
+exists iff $k$ is essentially surjective. This tests the
+wrong property for the coCartesian criterion. For example
+take $C=*$, $D=[1]$, $E=(r<a,r<b)$ and let $g:D\to C$
+be unique. For $g':E\to D$ send the incomparable tips
+to $1$. If $g'(r)=1$, both left adjoints exist, but $0_D$
+has no Cartesian lift over the second edge. If $g'(r)=0$,
+all sources have Cartesian lifts but $1_D$ has no
+coCartesian lift to the last fiber (the two eligible
+targets have no least element). The second example
+tests the lifting criterion alone, outside the second
+adjunction hypothesis. The printed proposition with its
+actual assumptions is unaffected.
 
 \entry{Lemma 5.2.5.3(3), p.~356}{\#3585}
 For $\bar g:K\times\Delta^1\to D$, the product diagram is $h(k,s,t)=(\bar g(k,s),t)$ with domain $K\times\Delta^1\times\Delta^1$. Restrict along $\id_K\times\mathrm{diag}$. For $K=D=\varnothing$ the printed nonempty domain cannot map to the required target even though the original diagram exists. Merged Book PR 847 retains the parameter.
@@ -669,6 +739,24 @@ at $c$ only $(\id_c,\id_c)$ is available and at $t$ there
 are no elements. Thus $P^{op}$ is not right exact (5.3.2.5).
 This stronger counterexample is paper-level and does not alter
 the proved correction using Yoneda.
+
+Even assuming every representable right exact is not enough
+for the printed inference. Take $\kappa=\omega$ and the
+small category of finite sets with natural-valued ordered-pair
+costs zero on the diagonal, and maps not increasing costs.
+Products use maximum. The presheaf $P_T$ of maps into a
+possibly infinite such set $T$ is Ind by its finite subsets.
+Each representable has bounded costs, so every power is
+again of this form, with coordinatewise supremum costs.
+Every finite power of $P_T$ is Ind. For $T=\mathbb N$ with
+$d(i,j)=\max(i,j)$ off the diagonal, the countable power
+has the zero and identity sequences over a singleton.
+A common target in the category of elements would give
+two points of a finite costed set whose mutual cost bounds
+all natural numbers, impossible. This detects failure
+at the countable discrete space although all finite-component
+tests pass. The proposition itself has a separate mounted
+proof and is not refuted.
 
 \entry{Definition 5.3.6.5 and later misprints}{\#3536}
 \textbf{Notation and references.} In Definition 5.3.6.5 (p.~415)
@@ -945,6 +1033,23 @@ The cited paper's proof has not been checked here; no
 formal proof credit or conclusion about the separate
 Sullivan premise follows from this literature note.
 
+\entry{Lemma 6.1.1.1, pp.~531--532}{\#5635}
+
+\textbf{Incorrect targets in the proof.} In the square on p.~531
+the two lower restrictions have common target $\mathcal X_{/Y}$,
+not $\mathcal X_{/Y'}$. Both $f:X\to Y$ and $g:Y'\to Y$ have
+target $Y$. For instance in $N([2])$ take $X=1$, $Y'=0$, $Y=2$
+and $X'=0$. The square is a pullback, but there is no arrow
+$X\to Y'$. Replace the base of both displayed fiber products
+by $\mathcal X_{/Y}$. On p.~532 the inclusion inducing $q'$ is
+\[
+ K^+\subseteq(K\star\{x\}\star\{y\})\times\Delta^1.
+\]
+For $K=\Delta^0$, $K^+$ has five vertices, not at most two.
+After the lemma read $\mathcal X_{/S}$ on the left of the
+adjunction for $f:S\to T$. The assertions remain unchanged;
+Book PR 610 uses the actual edge and terminal vertex.
+
 \entry{Section 6.1.2, pp.~535--536}{\#5281}
 \textbf{Variance.} The representable object and arrow
 classifiers identify values with $\operatorname{Hom}_C(-,X_0)$
@@ -956,6 +1061,30 @@ $\{0,1\}\to *$ maps the two labels of $*$ diagonally
 into the four labellings of $\{0,1\}$.
 The simplicial-object construction and its mounted
 formalization use the contravariant functors.
+
+\entry{Proposition 6.1.2.6, pp.~539--540}{\#5641}
+
+\textbf{Proof gap, not a refutation.} In $(3)\Rightarrow(1)$
+the arbitrary weak homotopy equivalence $f:K\to K'$ is bijective
+on vertices, but need not be mono. For the one-object monoid
+$M=\{1,0\}$ with absorbing zero, its nerve is contractible:
+zero defines a natural transformation from the identity functor
+to the constant functor. The collapse $NM\to\Delta^0$ identifies
+the identity and zero edges. Hence $h'f=gh$ need not be a
+cofibration, and cannot belong to the weakly saturated class of
+higher horn inclusions.
+
+In the printed factorization the map $g:M\to M'$ is a trivial
+Kan fibration bijective on vertices. Choose a section
+$s:M'\to M$. It is mono, bijective on vertices and a weak
+equivalence. Factoring $s$ by higher horns and applying the
+lifting/retract argument shows that $s$ belongs to the higher
+horn class. The restrictions invert $s$, hence $g$ and then $f$.
+The Book proof (PR 682) uses this section argument.
+On p.~539 the restriction is
+$\mathcal C_{/U[K']}\to\mathcal C_{/U[K]}$; on p.~540 the
+exceptional wedge with $S=\{0,1\}$ and $S'=\{0,2\}$ is
+$\Lambda^2_0$, not $\Lambda^2_1$.
 
 \entry{Proposition 6.1.5.3, p.~565}{\#3344}
 The source's opening description of $X$ assumes the presentation that the proposition is proving. Retain the four Giraud hypotheses of the statement. The proof uses presentability and compact finite limits to choose the site, the Ind reflection to construct the localization, and 6.1.5.2 to obtain left exactness.
@@ -1436,8 +1565,42 @@ Restrict to Cartesian squares first, then impose the band.
 Marde\v{s}i\'c's one-dimensional compact Hausdorff example (Theorem 4, p.~291, 1960) has no presentation as an inverse limit of compact polyhedra of dimension at most one. Finite simplicial complexes are such polyhedra. Compact metrizability suffices by the finite-polyhedron inverse-sequence theorem; it is not claimed necessary for a given space. The forward direction is unaffected.
 Alternatively Marde\v{s}i\'c's Theorem 1 (p.~285) retains compact Hausdorffness by using compact metrizable stages of dimension at most $\dim X$. Presenting those stages individually by inverse sequences of polyhedra gives a double inverse limit, not a compatible single polyhedral system; Theorem 4 rules out such a flattening in general. For uncountable $I$, the zero-dimensional product $2^I$ has a cofiltered presentation by its finite coordinate sets, but no sequence of metrizable stages can yield it (it is not first-countable).
 
+\entry{Remarks 7.2.4.3--4, pp.~742--743}{\#2986}
+
+\textbf{Missing separation hypothesis.} In Remark 7.2.4.3
+read $U$ and $X-U$ for the two Heyting subspaces. Remark
+7.2.4.4 asserts the dimension-zero characterization without
+separation. Let $X=\{a,b\}$ have the indiscrete topology.
+Its only compact opens are $\varnothing,X$, both clopen.
+It is a Heyting space of dimension zero, but is not Hausdorff.
+For a $T_0$ Heyting space of dimension at most zero, distinct
+points are distinguished by an open set and hence by a compact
+open in the basis. This compact open is clopen, so it and
+its complement separate the points. The reverse implication
+uses closedness of compact subsets in a Hausdorff space.
+The mounted Book theorem \texttt{hasHeytingDimLE\_zero\_iff\_t2Space}
+includes $T_0$; the \texttt{IndiscreteTwo} example proves
+necessity. See Book PR 953 and the integration of Issue 2986.
+
 \entry{Proposition 7.2.4.5(3), p.~743}{\#3659}
 Start the reverse inclusion with $b\in B$ outside all $B_\beta$. Since $U$ is open, $b\notin U$. The constructed neighbourhood $W$ misses $U$ and contains $b$, hence $b\notin B$, not the printed $b\in B$. This contradicts the starting assumption. The inductive frontier bound used below is $\dim B_\beta<\alpha$. Merged Book PR 953 uses the intended contradiction.
+
+Under quasi-sobriety the frontier equality holds for any
+closed cover: for $b\in\overline U$, patch compactness
+of the intersections with compact-open neighborhoods
+of $b$ supplies $a\in U$ specializing to $b$. A closed
+piece containing $a$ then contains $b$. A finite common
+dimension bound follows using the equivalent finite strict
+specialization-chain bound. Arbitrary closed covers do
+not extend this result to limit ordinals: let $Y$ be
+the one-point compactification of the disjoint sum of
+finite Alexandrov chains of all lengths. Its dimension
+is $\omega$. In $Y\times S$, with $S$ Sierpi\'nski,
+the chains times $S$ and the infinity fiber give a countable
+closed cover by finite-dimensional pieces, but the open
+layer has frontier $Y$, so dimension is $\omega+1$.
+The infinity fiber is not cocompact. These scope tests
+leave the printed finite theorem intact.
 
 \entry{Proposition 7.2.4.7, pp.~743--744}{\#4216}
 The forward induction needs $\dim_H(\partial U)<\alpha$,
@@ -2120,6 +2283,28 @@ the truncations agree in the finite degree range as $k$ grows.
 The quasi-isomorphism statement itself is unchanged. HA PR \#81
 states the scoped results; the proof-level correction is separate.
 
+\entry{Corollary 1.2.4.12, pp.~72--73}{\#5697}
+
+\textbf{False statement with a missing hypothesis.} The hypothesis
+on the unnormalized row complexes is restricted to $q\geq0$,
+but the conclusion ranges over all integers $q$. In the derived
+category of abelian groups set $X_n=\mathbb Z[-n]$ for some $n>0$
+and $X_p=0$ for $p\ne n$, with zero face maps. Its realization
+is $\Sigma^n\mathbb Z[-n]\simeq\mathbb Z[0]$: this is the
+pointwise cofiber of the boundary of the semisimplicial
+representable $[n]$ in the representable, tensored with
+$\mathbb Z[-n]$. The realization of the relative cell is $S^n$.
+Every nonnegative row is zero, yet $A_0=0$ and
+$\pi_0|X|=\mathbb Z$. Any fixed lower cutoff $b$ fails by
+choosing $n>0$ with $-n<b$.
+
+Require row exactness for every integer $q$. The proof on p.~73
+applies Corollary 1.2.4.11 to truncations $\tau_{\geq-n}X$ and
+uses the row with $q\geq-n$, exactly the extra range required.
+The corrected specification is under review in HA PR 328;
+the relative-cell and row tests are distinct from a complete
+formalization of the realization comparison.
+
 \entry{Remark 1.3.2.5, p.~89}{\#5160}
 \textbf{False equivalence.} The HTT definition cited here requires the
 corepresented functor to spaces to preserve geometric realizations,
@@ -2177,6 +2362,29 @@ the initial operad, with no colors. $\mathbb E_0^\otimes$ has a
 color. Replace every occurrence of $\langle0\rangle$ in the
 statement by $\langle1\rangle$.
 
+\entry{Proposition 2.3.4.8(2), p.~278}{\#5727}
+
+\textbf{Reported counterexample.} The proof invokes Corollary
+2.3.3.16, the weak-approximation criterion. The upgrade in
+Corollary 2.3.3.17 has an additional Kan hypothesis on the
+source color category.
+
+Let $C=N([1])$ with product given by minimum, and consider
+the nonunital Cartesian operad of $C$ mapping to the nonunital
+commutative operad. For every positive arity and fixed target
+color, the category of active inputs with product mapping to
+that color is a finite poset with an initial object (all zeros).
+It therefore gives the weak-approximation test; the target
+color category is a point. But over the binary active arrow
+with prescribed target $0$, the allowed tuples are
+$(0,0),(0,1),(1,0)$, with the componentwise order. There
+is no final tuple, so no Cartesian lift targeting $0$.
+The strong approximation conclusion fails. The weak
+conclusion and its strong upgrade when the source is Kan
+are the proposed corrected statements. HA PR 341 and
+the scope decision remain open; no formal refutation is
+credited here.
+
 \entry{Rem. 2.4.3.6; Thm. 2.4.3.18, pp.~299, 302}{\#4440}
 \textbf{False strict lifting assertion.}
 Take $\mathcal C=\{a,b\}$ discrete, $\mathcal O^\otimes=N(\mathrm{Fin}_*)$,
@@ -2204,6 +2412,112 @@ In the final sentence cite Section 4.6.2, not Section 4.4.3.
 Proposition 4.6.2.17 constructs the left adjoint by relative tensor
 product under weaker hypotheses. The preceding assertion about both
 adjoints is unchanged.
+
+\entry{Lemma 4.4.3.20, p.~589}{\#5636}
+
+\textbf{Proof notation.} For $S_- =\{s:\mu(s)<u\}$ and
+$S_+=\{s:\mu(s)>u\}$, take the largest element $s_-$ of
+$S_-$ and the \emph{smallest} element $s_+$ of $S_+$.
+The allowable interval for the image of $u$ is bounded by
+$\nu(s_-)$ and $\nu(s_+)$. For $S=S'=[2]$, $T=[3]$,
+$\mu=(0,2,3)$, $\nu=\id$, $u=1$, the image can be $0$ or
+$1$. Using the largest $s_+$ wrongly allows $2$, contradicting
+monotonicity at $\mu(1)=2$. The theorem is unchanged.
+HA PR 279 uses an independent contraction.
+
+\entry{Proposition 4.4.3.21, pp.~590--591}{\#5628}
+
+\textbf{Proof-gap proposal.} With base arrows
+$[k]\xrightarrow{\alpha}[k']\xrightarrow{\beta}[k'']$ and
+source $\gamma:[n]\to[k]$, write $q=\alpha\gamma$.
+The hull in $[k']$ is $\operatorname{conv}(\operatorname{im}q)$,
+not the printed $\beta\gamma$. The gap is its difference
+from $\operatorname{im}q$. The reduced factorization
+category need not be the stated product before normalization.
+For both base arrows identities on $[0]$, take endpoints
+$[1]\to[0]$ and $[0]\to[0]$ and the collapse as composite.
+There are two nonisomorphic reduced intermediates, $[1]$
+and $[0]$, while the gap is empty. Also take $\gamma=\id_{[1]}$,
+$\alpha=(0,2)$, $\beta:[2]\to[0]$, with endpoint $[1]\to[0]$
+and composite constant at $0$. A gap span sending $1$ to
+$1$ is allowed by the unbounded product but violates monotonicity.
+
+The proposed repair first prunes unused old labels, then
+expands the remaining old rows to retain the original source
+labels; the natural comparison gives a nerve homotopy
+equivalence rather than the claimed categorical equivalence.
+Bound each gap block by the adjacent values of the fixed
+composite and split by its $\beta$-value. These bounded
+span categories have the form of Lemma 4.4.3.19. The
+native factorization-category comparison and flatness proof
+remain separate; HA PR 274 is only the ordered-span provider.
+
+\entry{Proposition 4.7.2.8; Remark 4.7.2.10, pp.~679, 682}{\#5715}
+
+\textbf{Reported false homotopy pushout.} In the Joyal model
+structure the displayed square would require a categorical
+equivalence from the ordinary pushout (the horn inclusion
+times $N(\Delta_+)$ is a cofibration) to $N(\Delta_{-\infty})$.
+Its homotopy category would identify the two composites
+corresponding to
+\[
+ s_{n+1}s_n=\sigma_0s_n.
+\]
+Yet the triangle data of the pushout supply a section
+$d_0s=\id$ and shifted face/degeneracy naturality, not that
+extra-degeneracy relation.
+
+For the reported augmented $2$-coskeleton in sets, let
+$U_{-1}=*$, $U_0=\{0,1\}$, and $U_1$ consist of both
+degenerate edges and an edge $e:0\to1$. Adjoin a
+$2$-simplex $\tau\ne\sigma_0e$ with faces
+$(e,e,\sigma_0(0))$ to the degeneracies in degree two.
+Choose $s_{-1}(*)=0$, $s_0(0)=\sigma_0(0)$,
+$s_0(1)=e$, and on the three edges choose
+$s_1(\sigma_0(0))=\sigma_0\sigma_0(0)$,
+$s_1(\sigma_0(1))=\sigma_1(e)$, $s_1(e)=\tau$.
+The shifted identities extend by the coskeleton but
+$s_1s_0(1)=\tau\ne\sigma_0e$. This distinguishes the
+composites in the pushout homotopy category, while the
+target category identifies them.
+
+The printed complexity is a sum along a string. A
+degeneracy sending two elements to the first ordinary
+vertex, followed by the map sending that vertex to
+$-\infty$, has complexity $2$, instead of $0+1$.
+Thus a composition face can have greater complexity.
+The text says the subset $X(m)$ is \emph{spanned} by
+low-complexity simplices: it is a simplicial subset, but
+need not consist solely of such simplices. The chosen
+section classification in Remark 4.7.2.10 also needs
+the extra relation. This counterexample does not by
+itself refute the existence-only criterion or the other
+consequences of Corollary 4.7.2.9. A scope decision and
+formal refutation remain pending.
+
+\entry{Definition 5.1.0.1; Lemma 5.1.1.3, pp.~758, 761--762}{\#5698}
+
+\textbf{Topology and degenerate cases.} The rectilinear
+affine coefficient locus is not open in the ambient
+Euclidean parameter space: $(a,b)=(1,0)$ is the identity
+on $(-1,1)$, while $(1+\epsilon,0)$ is inadmissible for
+every $\epsilon>0$. Use the subspace topology. The
+puncture-interior conditions defining $U$ are strict,
+so $U$ is relatively open.
+
+For the proof use distances between the images of
+distinct labels $a,b$, not the repeated label $a$ in
+the printed expression. For a constant configuration
+of distinct centers inside the cube the minimum of the
+pairwise distances and boundary distances is positive.
+When labels are empty, or $k=0$, the enlarged constant-map
+locus can overlap $U$; the claimed complement identification
+then fails and the formula with denominator $2k$ is not
+available at $k=0$. The evaluation map in these cases
+is directly a homeomorphism of empty or one-point spaces.
+The homotopy-equivalence statement is unchanged;
+the supplementary review of HA PR 371 checks relative
+openness and the degenerate cases.
 
 \entry{Prop. 7.3.2.6; Cor. 7.3.2.7, p.~1292}{\#4441}
 In 7.3.2.6, $p:\mathcal D\to\mathcal E$ and
@@ -2314,6 +2628,20 @@ not $\{n-1,n\}$. Already for $n=1$ the latter does not denote
 the required edge of the horn. The endpoint composites should
 be $a'c'_n$ and $bc_n$ respectively. This corrects the horn
 argument without changing the proposition.
+
+\entry{Section 3.8.8, p.~125}{\#5007}
+\textbf{Typographical error.} Immediately after the
+smash-product pushout (3.8.8.2) the unpointed adjunction
+should be
+\[
+ \operatorname{Hom}(X\times Y,Z)
+ \cong\operatorname{Hom}(X,\underline{\operatorname{Hom}}(Y,Z)).
+\]
+The printed $Y$ on the left is incorrect. With
+$X=Y=\Delta^0$ and $Z=\Delta^0\amalg\Delta^0$,
+the printed left set has one map and the right set
+has two. The pointed adjunction and the left-unit
+formalization (Shared PR 1318) are unchanged.
 
 \entry{Rem. 3.8.13, pp.~129--130}{\#4279}
 The opposite group has multiplication $(g,h)\mapsto hg$.
