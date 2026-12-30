@@ -91,6 +91,8 @@ flowchart LR
 
 ## Contributions
 
+[**Contributor acknowledgements**](https://github.com/higher-category-formalization/.github/blob/main/profile/CONTRIBUTORS.md) · Recognizing mathematical, technical, review, and community contributions across HCF.
+
 [Work queues by lane](https://github.com/higher-category-formalization/.github/blob/hcf-live-queues/README.md) · [Last refresh](https://github.com/higher-category-formalization/.github/actions/workflows/lane-queues.yml) · Check current assignments and pauses before picking up work.
 
 [**Help verify Higher Topos Theory**](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · Pick one passage by topic, check it against the source and share your reasoning. No Lean experience is required for a source check.

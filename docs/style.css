@@ -19,6 +19,7 @@
   --refuted: #c2410c;
   --unfinished: #e5e7eb;
   --warn: #b45309;
+  --issue-red: #b91c47;
   /* Lean syntax highlight tokens */
   --syn-comment: #6e7781;
   --syn-keyword: #0550ae;
@@ -50,6 +51,7 @@
     --refuted: #fb923c;
     --unfinished: #2e2e35;
     --warn: #fbbf24;
+    --issue-red: #f4728c;
     --syn-comment: #7f8794;
     --syn-keyword: #7aa2f7;
     --syn-string: #9ece6a;
@@ -259,6 +261,29 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
+}
+.issue-label {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 2px 4px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.issue-label .issue-bracket { color: var(--subtle); }
+.issue-label .issue-num { color: var(--issue-red); }
+.issue-label:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+.issue-label:hover .issue-num {
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 .icon-action {
   display: inline-flex;

@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/cisinski.csv)
 
-Denis-Charles Cisinski · Printed pages, with edition dates where available · 29 preliminary reports
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 30 preliminary reports
 
 - [Chapter 2 — Basic homotopical algebra](#chapter-2)
 - [Chapter 3 — The homotopy theory of ∞-categories](#chapter-3)
@@ -69,6 +69,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [#5007](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5007) | §3.8.8, after (3.8.8.2)<br>2026-07-30 · p. 125 | The unpointed adjunction must have Hom(X×Y,Z), not Hom(X×Y,Y). For X=Y=Δ[0] and Z two points, the printed left side has one element and the right two. The pointed adjunction and completed left unit are unchanged. [Source report](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5007#issuecomment-8196130926). | — | — |
 | [#4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279) | Remark 3.8.13<br>2026-07-30 · pp. 129–130 | Opposite multiplication is (g,h)↦hg rather than h⁻¹g⁻¹; inversion is the isomorphism to the opposite group, not its multiplication. The printed law fails even for C₃. | — | — |
 
 <a id="chapter-4"></a>
