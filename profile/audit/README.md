@@ -6,7 +6,7 @@ The **Book** sample asks whether the Lean declarations capture the cited passage
 
 | Sample | Eligible | Selected | New readings | Pending | Prior records |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Book](#book) | 1,212 | 20 | 1 | 19 | 0 |
+| [Book](#book) | 1,212 | 20 | 3 | 17 | 0 |
 | [Findings](#findings) | 145 | 20 | 0 | 20 | 4 |
 
 A reading can be inconclusive. Pending means no new decision is recorded. These counts measure review progress. Neither sample estimates the accuracy of all AI output.
@@ -21,7 +21,7 @@ For [#1805](https://github.com/higher-category-formalization/synthetic-and-analy
 
 ## Book
 
-Matches **1** · Partial **0** · Mismatch **0** · Inconclusive **0**
+Matches **3** · Partial **0** · Mismatch **0** · Inconclusive **0**
 
 [Read a passage first, then open its Lean declarations](BOOK.md) · [Fixed ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv) · Rows marked proved or reused, including definitions.
 
@@ -37,10 +37,10 @@ Matches **1** · Partial **0** · Mismatch **0** · Inconclusive **0**
 | [1.1.5.4](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L31) | Remark p. 22 | [matches](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/764#issuecomment-8115411188) | — |
 | [3.1.0.1](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L294) | Definition p. 146 | Pending | — |
 | [2.3.4.2](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L215) | Example p. 107 | Pending | — |
-| [2.3.2.5](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L205) | Corollary p. 101 | Pending | — |
+| [2.3.2.5](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L205) | Corollary p. 101 | [matches](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1811#issuecomment-8214262835) | — |
 | [5.4.2.10](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L795) | Remark p. 426 | Pending | — |
 | [3.2.1.1](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L333) | Notation p. 170 | Pending | — |
-| [2.1.2.10](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L134) | Corollary p. 65 | Pending | — |
+| [2.1.2.10](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L134) | Corollary p. 65 | [matches](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/344#issuecomment-8209761509) | — |
 | [A.1.3.5](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L1522) | Definition p. 794 | Pending | — |
 | [2.0.0.6](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L117) | Remark p. 54 | Pending | — |
 | [4.3.3.3](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc5b14c375e2f96467bddb248483541777a63b6f/docs/ledger.csv?plain=1#L527) | Remark p. 286 | Pending | — |
