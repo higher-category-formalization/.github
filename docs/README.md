@@ -8,7 +8,7 @@ Choose a chapter or filter by entry type, status or change since [24 December 20
 
 GitHub Actions checks the [Hub report](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) twice an hour. Publication requires a valid ledger matching the Hub totals. If the build fails, Pages keeps the previous deployment. The reader shows the verification time in UTC and flags copies older than three hours. Search, chapter, item type, filter and page are stored in the URL fragment. Copy the URL to share your view.
 
-Only proved and reused entries count toward coverage. The [audit dashboard](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) tracks reviews of the mathematical statements separately.
+Ledger resolution counts proved, reused, refuted and excluded entries. Planned and blocked work, deferrals and pending external inputs remain open. Lean proof coverage counts proofs and reuse. The statement audit tracks reviews of the mathematical statements. [Audit dashboard](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md)
 
 ## How to read the projections
 
