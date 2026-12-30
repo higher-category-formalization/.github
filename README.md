@@ -15,15 +15,15 @@ Formalizations includes 250 local files and 27 files from [upstream sHoTT f3176d
 
 ## Lean core and bridge
 
-[Core fa7d28b](https://github.com/higher-category-formalization/rzk-lean-core/tree/fa7d28b79f31a23447420e94fc87be6c8e03eab0) · [2](https://github.com/higher-category-formalization/rzk-lean-core/compare/f4ac7765b3fda849cdda7a981d48c5327e0e2b82...fa7d28b79f31a23447420e94fc87be6c8e03eab0) Lean files changed since [f4ac776](https://github.com/higher-category-formalization/rzk-lean-core/tree/f4ac7765b3fda849cdda7a981d48c5327e0e2b82). File counts describe activity only.
+[Core cabcb2e](https://github.com/higher-category-formalization/rzk-lean-core/tree/cabcb2e35f5c214d6c4ff442a9a455c26b51361d) · [3](https://github.com/higher-category-formalization/rzk-lean-core/compare/0b675077314d4994d9d48d533bccf31a18bb39af...cabcb2e35f5c214d6c4ff442a9a455c26b51361d) Lean files changed since [0b67507](https://github.com/higher-category-formalization/rzk-lean-core/tree/0b675077314d4994d9d48d533bccf31a18bb39af). File counts describe activity only.
 
 | Component | Lean files | Changed, including removals |
 | --- | ---: | ---: |
-| [RzkCore](https://github.com/higher-category-formalization/rzk-lean-core/tree/fa7d28b79f31a23447420e94fc87be6c8e03eab0/RzkCore) | 93 | 0 |
-| [RzkSource](https://github.com/higher-category-formalization/rzk-lean-core/tree/fa7d28b79f31a23447420e94fc87be6c8e03eab0/RzkSource) | 48 | 1 |
-| [Bridge](https://github.com/higher-category-formalization/rzk-lean-core/tree/fa7d28b79f31a23447420e94fc87be6c8e03eab0/Bridge) | 194 | 0 |
-| [Semantics](https://github.com/higher-category-formalization/rzk-lean-core/tree/fa7d28b79f31a23447420e94fc87be6c8e03eab0/Semantics) | 33 | 0 |
-| [tests](https://github.com/higher-category-formalization/rzk-lean-core/tree/fa7d28b79f31a23447420e94fc87be6c8e03eab0/tests) | 142 | 1 |
+| [RzkCore](https://github.com/higher-category-formalization/rzk-lean-core/tree/cabcb2e35f5c214d6c4ff442a9a455c26b51361d/RzkCore) | 93 | 0 |
+| [RzkSource](https://github.com/higher-category-formalization/rzk-lean-core/tree/cabcb2e35f5c214d6c4ff442a9a455c26b51361d/RzkSource) | 68 | 0 |
+| [Bridge](https://github.com/higher-category-formalization/rzk-lean-core/tree/cabcb2e35f5c214d6c4ff442a9a455c26b51361d/Bridge) | 200 | 3 |
+| [Semantics](https://github.com/higher-category-formalization/rzk-lean-core/tree/cabcb2e35f5c214d6c4ff442a9a455c26b51361d/Semantics) | 33 | 0 |
+| [tests](https://github.com/higher-category-formalization/rzk-lean-core/tree/cabcb2e35f5c214d6c4ff442a9a455c26b51361d/tests) | 154 | 0 |
 
 ## Rezk completeness of S
 
