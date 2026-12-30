@@ -11,7 +11,7 @@ import tempfile
 import audit
 from definition_map import TARGETS
 from findings import human_outcome
-from source_reports import LEDGERS
+from source_reports import LEDGERS, LEDGER_STATUSES
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB = "higher-category-formalization/synthetic-and-analytic-higher-categories"
@@ -20,7 +20,6 @@ BOOK = audit.ORG + "higher-topos-theory"
 # The report used a later guide than the one used to draw the random sample.
 REPORT_GUIDE = "26867bb9fe7a85a88c182656df4b2eed7171014d"
 IDENTITY = ["ref", "kind", "subsection", "pdf_page", "printed_page"]
-STATES = ("proved", "reused", "planned", "blocked", "refuted")
 
 
 def git(path, *args):
@@ -47,7 +46,7 @@ def ledger(text):
     result = {}
     for r in reader:
         ref = r["ref"]
-        if (None in r or None in r.values() or ref in result or r["status"] not in STATES
+        if (None in r or None in r.values() or ref in result or r["status"] not in LEDGER_STATUSES
                 or not re.fullmatch(r"[1-7A](?:\.\d+){3}", ref)):
             raise ValueError("Invalid ledger row")
         result[ref] = r
@@ -166,7 +165,7 @@ def report(hub, profile, repo, book, expected, out):
              "## Book", "",
              "| Entries | Pilot | Current | Change |", "| --- | ---: | ---: | ---: |",
              f"| **Covered** | {before:,} ({before/len(old):.1%}) | {after:,} ({after/len(new):.1%}) | {after-before:+,} |"]
-    for s in STATES:
+    for s in LEDGER_STATUSES:
         lines.append(f"| {s.title()} | {earlier[s]:,} | {latest[s]:,} | {latest[s]-earlier[s]:+,} |")
     same = sum(a == b for _, _, _, a, b, *_ in changes)
     lines += ["", f"All {len(old):,} references remain in the denominator. Coverage counts proved and reused entries. "

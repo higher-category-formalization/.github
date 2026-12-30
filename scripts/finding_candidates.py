@@ -71,7 +71,7 @@ def read_rows(data, digest):
     line = reader.line_num + 1
     for row in reader:
         if (row.keys() != set(FIELDS) or None in row.values() or row["ref"] in rows or
-                row["status"] not in {"planned", "blocked", "proved", "reused", "refuted"}):
+                row["status"] not in sr.LEDGER_STATUSES):
             raise ValueError("Invalid ledger entry")
         coords.append([row[k] for k in FIELDS[:5]])
         rows[row["ref"]] = dict(row, line=line)
