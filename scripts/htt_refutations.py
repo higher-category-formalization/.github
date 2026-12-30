@@ -30,7 +30,7 @@ import re
 import subprocess
 
 from findings import ORG, human_outcome
-from source_reports import LEDGERS, plain
+from source_reports import LEDGERS, LEDGER_STATUSES, plain
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = "docs/ledger.csv"
@@ -90,7 +90,7 @@ def read_ledger(text):
         row = dict(zip(FIELDS, values))
         ref = row["ref"]
         if (not re.fullmatch(REF, ref) or ref in rows
-                or row["status"] not in {"planned", "blocked", "proved", "reused", "refuted"}):
+                or row["status"] not in LEDGER_STATUSES):
             raise ValueError(f"Invalid or duplicate HTT entry at line {line}")
         rows[ref] = dict(row, line=line)
         line = reader.line_num + 1

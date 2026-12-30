@@ -22,9 +22,10 @@ const counterexamples = {
 };
 const label = {
   proved: "Proved", reused: "Reused", refuted: "Refuted",
-  planned: "Planned", blocked: "Blocked", unfinished: "Unfinished"
+  excluded: "Out of scope", planned: "Planned", blocked: "Blocked",
+  deferred: "Deferred", external: "External input", unfinished: "Open"
 };
-const series = ["proved", "reused", "refuted", "unfinished"];
+const series = ["refuted", "excluded", "proved", "reused", "unfinished"];
 const covered = item => item?.status === "proved" || item?.status === "reused";
 const gained = r => covered(r.entry) && !covered(r.old);
 const refuted = r => r.old?.status !== "refuted" && r.entry.status === "refuted";
@@ -41,7 +42,7 @@ const filters = [
   ["Newly covered", gained],
   ["New refutations", refuted],
   ["Same status, edited", revised],
-  ["Unfinished", r => ["planned", "blocked"].includes(r.entry.status)],
+  ["Open", r => HTT.isOpen(r.entry)],
   ["All refuted", allRefuted],
   ["Candidates", candidate],
   ["Auto-detected", detected],
@@ -128,9 +129,12 @@ function drawScenarios(now) {
 function summary() {
   const before = HTT.summarize(snapshot.before.values());
   const now = HTT.summarize(snapshot.after.values());
-  const percent = counts => (100 * counts.covered / counts.total).toFixed(1) + "%";
+  const percent = ({resolved, total}) => resolved === total
+    ? "100%" : Math.min(100 * resolved / total, 99.9).toFixed(1) + "%";
   $("percent").textContent = percent(now);
-  $("fraction").textContent = `${fmt(now.covered)} of ${fmt(now.total)} proved or reused`;
+  $("fraction").textContent = `${fmt(now.resolved)} of ${fmt(now.total)} resolved`;
+  $("proofCoverage").textContent = `Lean proof coverage ${(100 * now.covered / now.total).toFixed(1)}% · `
+    + `${fmt(now.covered)} of ${fmt(now.total)} proved or reused`;
   drawScenarios(now);
   $("mainBars").replaceChildren();
   for (const [title, counts] of [["24 Dec", before], ["Current", now]]) {
@@ -140,6 +144,7 @@ function summary() {
   }
   $("legend").replaceChildren();
   for (const key of series) {
+    if (!now[key] && !before[key]) continue;
     const item = make("span", label[key] + " " + fmt(now[key]));
     item.prepend(make("i", "", key));
     $("legend").append(item);
