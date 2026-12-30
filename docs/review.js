@@ -382,6 +382,21 @@ function renderEntry(entry) {
   const titleText = `${book?.short_title || entry.work.toUpperCase()} ${entry.kind} ${entry.refs.join(", ")}`;
   header.append(el("h1", "entry-title", titleText));
 
+  if (entry.hub_issue) {
+    const issueLabel = el("a", "issue-label");
+    issueLabel.href = HUB_ISSUES + entry.hub_issue;
+    issueLabel.target = "_blank";
+    issueLabel.rel = "noopener noreferrer";
+    issueLabel.title = `Hub issue #${entry.hub_issue}`;
+    issueLabel.setAttribute("aria-label", `Open Hub issue #${entry.hub_issue}`);
+    issueLabel.append(
+      el("span", "issue-bracket", "["),
+      el("span", "issue-num", `#${entry.hub_issue}`),
+      el("span", "issue-bracket", "]")
+    );
+    header.append(issueLabel);
+  }
+
   const srcUrl = safeUrl(entry.source_url);
   if (srcUrl) {
     const linkBtn = el("a", "icon-action");
