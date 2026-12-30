@@ -45,6 +45,19 @@ test("fail closed on malformed ledgers", () => {
   }
 });
 
+test("scope dispositions contribute to resolution or open work according to the status", () => {
+  const statusRows = ["proved", "reused", "refuted", "excluded", "planned", "blocked", "deferred", "external"]
+    .map((status, i) => `1.1.1.${i + 1},Lemma,1.1.1,20,2,${status},,\n`).join("");
+  const rows = HTT.parseLedger(header + statusRows);
+  const totals = HTT.summarize(rows.values());
+  assert.equal(totals.total, 8);
+  assert.equal(totals.covered, 2);
+  assert.equal(totals.resolved, 4);
+  assert.deepEqual([...rows.values()].filter(HTT.isOpen).map(row => row.status),
+    ["planned", "blocked", "deferred", "external"]);
+  assert.equal(totals.unfinished, 4);
+});
+
 test("compare by reference, preserving note-only edits, new entries and reordered rows", () => {
   const before = HTT.parseLedger(csv);
   const after = HTT.parseLedger(header + second + first.replace("continued", "edited") +

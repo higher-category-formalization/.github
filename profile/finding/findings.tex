@@ -2399,6 +2399,14 @@ conclusion over $O^\otimes$ is compatible with the
 relative localization argument. HA PR 107 records the
 corrected statement, not an independent proof of it.
 
+\entry{Remark 2.2.5.4, p.~220}{\#5795}
+The final argument of \(\operatorname{Mul}\) in the target of
+\(\theta_C\) is \(C\). Precomposition sends an \(O''\)-algebra
+\(O''\to C\) and a bifunctor \(O\times O'\to O''\) to a
+bifunctor into \(C\). The mounted Lean theorem
+\texttt{HABook.operadTensorProductCoreCriterion}
+proves the corrected equivalence-core criterion and uniqueness.
+
 \entry{Cor. 2.3.1.7, p.~245}{\#4442}
 The unit of $\odot$ is $\{\langle1\rangle\}^{\flat}$, as in
 2.2.5.13(d), not $\{\langle0\rangle\}^{\flat}$. Indeed
@@ -2408,6 +2416,10 @@ any operad have contractible space of choices, so it represents
 the initial operad, with no colors. $\mathbb E_0^\otimes$ has a
 color. Replace every occurrence of $\langle0\rangle$ in the
 statement by $\langle1\rangle$.
+ The mounted Lean theorem
+\texttt{HABook.pointedOperadTensorUnit}
+proves both corrected comparisons and refutes both printed
+comparisons using the zero-arity test operad.
 
 \entry{Proposition 2.3.4.8(2), p.~278}{\#5727}
 

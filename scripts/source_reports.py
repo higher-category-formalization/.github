@@ -16,6 +16,7 @@ LEDGERS = {
     "riehl-verity": (f"{SHARED}/rv.csv", "2025-06-05", 1097),
     "cisinski": (f"{SHARED}/cisinski.csv", "2026-07-30", 848),
 }
+LEDGER_STATUSES = ("proved", "reused", "refuted", "excluded", "planned", "blocked", "deferred", "external")
 
 
 def printed_pages(data, expected):
