@@ -10,7 +10,7 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 | [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 23 |
 | [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 30 |
 | [Synthetic Category Theory, Vol. I](finding/synthetic-category-theory.md) | Cisinski, Cnossen and Walde | 1 |
-| [Papers](finding/papers.md) | Various authors | 27 |
+| [Papers](finding/papers.md) | Various authors | 30 |
 
 <a id="formalization-and-implementation"></a>
 
