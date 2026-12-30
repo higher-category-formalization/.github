@@ -1029,9 +1029,10 @@ presheaf category. Dheer's Example 2.10 (p.~10), using
 HTT Warning 7.2.2.31, gives a nontopological localization
 on the cyclic orbit site. Existence of a different site
 would not make that fixed-site localization topological.
-The cited paper's proof has not been checked here; no
-formal proof credit or conclusion about the separate
-Sullivan premise follows from this literature note.
+The cited paper's proof has not been checked here. Book PR 2739
+now records the fixed-site negative claim as proved; the
+varying-site reading remains open for source review. No conclusion
+about the separate Sullivan premise follows.
 
 \entry{Lemma 6.1.1.1, pp.~531--532}{\#5635}
 
@@ -1274,6 +1275,25 @@ The proof first defines $\mathcal Y\prime$ as the objects of $\mathcal Y$ that a
 
 \entry{Prop. 6.4.1.6 (proof), p.~640}{\#5586}
 The presheaves for an $n$-topos are $(n-1)$-truncated. For $n=1$, a hypothetical left-exact colimit-preserving localization of spaces truncated at degree one to sets sends $BC_2$ to a point by colimit preservation, but $*\times_{BC_2}*$ is the two-point group $C_2$. Its image cannot also be the pullback of two points over a point. The corrected category is $\mathcal P_{\le n-1}(\mathcal C)$ as in the following sentence.
+
+\entry{Example 6.4.3.3, p.~645}{\#5267}
+\textbf{Qualified refutation.} In the category of finite ordinals
+of cardinality at most eight, the total relation on two points
+has representing objects of four related pairs and eight
+related triples. Related quadruples would require sixteen
+points (test maps from the singleton), so no representing object
+exists. The unrestricted comparison with Hom-wise internal
+equivalence relations therefore fails. The comparison remains
+fully faithful with essential image the relations whose finite
+chains are representable, giving the stated equivalence whenever
+all finite chains exist, in particular when the category has
+pullbacks. The uniform criterion is that the first projection
+of \emph{every} internal equivalence relation have a kernel pair:
+induction uses the kernel-pair relation on the relation object.
+See Hub \#4156 and \#3698 for the finite-chain construction.
+Book PR 2739 and the mounted ledger record only the unrestricted
+reading as refuted. The corresponding positive equivalence is
+retained.
 
 \entry{Prop. 6.4.4.7 (proof), p.~652}{\#5622}
 The source of the classifier valued in $\mathrm{Cat}_\infty$ is the full restricted arrow fibration $\mathcal O^n_{\mathcal X}$, not $\mathcal O^{(n)}_{\mathcal X}$, which retains only Cartesian edges. For $n=1$ over the terminal space, the map $\varnothing\to *$ between subobjects is present in the full fiber but absent in the core.
@@ -2435,35 +2455,89 @@ This is a proof proposal; the general extension argument is
 not formally verified here.
 
 \entry{Proposition 2.4.3.19, pp.~303--304}{\#5853}
-\textbf{Coproducts and mapping spaces.}
-The additive symmetric monoidal Kan complex $K(\mathbb F_2,2)$
-has terminal homotopy category. Its unit has self-mapping space
-$K(\mathbb F_2,1)$, so the unit fails initiality in the infinity-category.
-For the printed one-sided codiagonal laws, take first projection
-on the Cartesian product of pointed finite sets. Two pointed
-two-element sets have a four-element product and a three-element
-wedge. The source report discusses the required mapping-space coherence.
+\textbf{False criterion.} The additive symmetric monoidal Kan complex
+$K(\mathbb F_2,2)$ has terminal homotopy category but noninitial unit:
+its self-mapping space is $K(\mathbb F_2,1)$. In pointed finite sets
+with Cartesian tensor, the projection $\delta_X:X\times X\to X$ to
+the first factor obeys the printed right unit law, pointwise naturality
+and interchange, yet two pointed two-element sets have Cartesian
+product of size four and wedge of size three.
 
-\entry{Definition 3.3.1.4 and Remarks 3.3.1.5--7, pp.~376--377}{\#5854}
-\textbf{The added input must be preserved.}
-Extend the identity of $\langle1\rangle$ by the fold
-$\langle2\rangle\to\langle1\rangle$. The map sending both source inputs
-to the old one, together with the identity on the target, commutes
-with the fold. This is a noninvertible endomorphism in the printed
-full subcategory. The source report cites Pourcelot, Definition 2.6
-and Remark 2.8, for the earlier extension-compatible correction.
+Even both unit laws do not repair pointwise naturality. Enrich finite
+sets in groupoids, using one component for each function $f:S\to T$,
+with automorphism group
+\[
+ M(S,T)=\operatorname{Hom}_{\mathbb F_2}
+ (\mathbb F_2[S]\otimes\mathbb F_2[S],\mathbb F_2[T]).
+\]
+Compose tracks $\alpha$ at $f$ and $\beta$ at $g$ by
+$g_*\alpha+\beta(f_*\otimes f_*)$. Disjoint union extends tracks
+by zero on mixed blocks, yielding a symmetric monoidal enriched
+category. The operator category has a product of these hom-groupoids
+for the inputs grouped over each nonbasepoint output. The grouped
+identity arrows supply coCartesian lifts by composition.
+The empty set is genuinely initial. Ordinary folds satisfy the
+pointwise laws, but restriction to the two singleton inputs on
+fundamental groups is $\mathbb F_2^4\to\mathbb F_2^2$, forgetting
+the mixed terms. It is not an equivalence.
 
-\entry{Rem. 4.2.2.22; Var. 4.2.2.23(2); Prop. 4.2.2.24(2), pp.~519--520}{\#5857}
-\textbf{Retained algebra components.}
-For the Cartesian action of finite sets, let a retained algebra
-component map from a singleton into a two-element set.
-The two local module maps may be isomorphisms and the suffix
-bijection may hold, while the composite module map is an
-inclusion of a two-element set into a four-element set.
-Two distinct maps out of the larger product may agree on that
-image, so the first edge fails global coCartesianity as well.
-Equivalences on all retained algebra components suffice for the
-corrected comparison. The report concerns composition and clause (2).
+Require the actual mapping-space criterion, or a coherent
+codiagonal natural on whole mapping spaces with both unit laws,
+initial unit and the tensor interchange. The inverse to restriction
+sends $(f,g)$ to $\delta_A(f\otimes g)$; the two units give the
+restriction composite and whole-space naturality and interchange
+give the other composite. The first repeated $\psi\phi$ on p.~304
+should read $\phi\psi$. The application on p.~372 uses coherent
+commutative-algebra multiplication; the printed criterion alone
+does not justify it. Source-level report, not a Lean result.
+
+\entry{Definition 3.3.1.4; Remarks 3.3.1.5--7, pp.~376--377}{\#5854}
+\textbf{Known correction.} Pourcelot, arXiv:2302.12206,
+Definition 2.6 and Remark 2.8, restricts the morphisms of the
+extension category to those carrying every newly added input to
+the newly added input. In the printed full undercategory over
+the identity of $\langle1\rangle$, the fold
+$\langle2\rangle\to\langle1\rangle$ has the endomorphism collapsing
+the new input onto the old one, not an equivalence. Over the
+identity of $\langle2\rangle$ the two normalized extensions send
+new input 3 to 1 or 2. Collapsing 3 to an old input gives maps
+both ways between these extensions, so their full category is
+connected rather than the asserted two-point space. For the chain
+$\langle1\rangle\to\langle2\rangle\to\langle1\rangle$, choose the
+bottom chain $\langle2\rangle\to\langle3\rangle\to\langle1\rangle$
+with first map sending the two inputs to 1 and 3. The last-edge
+endomorphism sending 3 to old input 2 cannot lift over the fixed
+full endpoints, since 2 is outside that image.
+
+Use the extension-compatible non-full category, not the core
+indiscriminately when color categories have noninvertible unary
+maps. The output decomposition uses nonempty proper downward-closed
+$S$. This is a known source correction, not a refutation of the
+intended corrected coherence theory or a Lean result.
+
+\entry{Remarks 4.2.2.21--23; Prop. 4.2.2.24, pp.~519--520}{\#5857}
+\textbf{Missing hypothesis.} Here $p$ forgets the module to the
+algebra tuple category, not to $N(\Delta)^{op}$. In finite sets
+with Cartesian action, over a fixed base arrow the local
+$p$-coCartesian condition is invertibility of the module
+map $\mu$, independent of the retained block maps.
+Take $C_1=M=*$ and $C_2=D_1=N=\{0,1\}$. Over the canonical
+inclusion $[1]\to[2]$ use $a_1:C_1\to D_1$ selecting zero
+and $\mu:C_2\times M\cong N$. Follow by the local lift to
+the empty tuple with module $P=D_1\times N$ given by the
+identity on that product. The ordinal suffix condition holds,
+but the composite module map is
+\[
+ C_1\times C_2\times M\xrightarrow{a_1\times\mu}D_1\times N=P,
+\]
+a two-to-four element inclusion. Distinct maps $P\to\{0,1\}$
+can coincide on its image; thus even the global coCartesian
+comparison over the subsequent fixed arrow fails.
+Require the retained maps acting in the subsequent suffix product
+to act by equivalences; equivalences of the individual retained
+maps suffice. For the canonical-inclusion assertion (2), add
+coCartesianity of $p(f)$ over $N(\Delta)^{op}$. Part (1), with an
+empty tail and Cartesian edges, is not refuted. No Lean result.
 
 \entry{Remark 4.2.3.8, p.~529}{\#5535}
 In the final sentence cite Section 4.6.2, not Section 4.4.3.
@@ -2834,6 +2908,38 @@ fibration; composing with the base change of $p$ gives the
 needed categorical fibration. The proposition stands; the
 premise about $p'F$ concerns a limit in $Y'$, not $Y$.
 
+\entry{Sections 6.4.2, 6.4.4, and 6.6.11, pp.~295--296, 315}{\#9}
+\textbf{Missing adjoints and a proof label.} The dual base-change
+formula (6.4.2.3) assumes right adjoints to the horizontal
+restrictions $u^*,v^*$, but uses the vertical right adjoints
+$p_*,q_*$. The intended mate is
+\[
+ q^*v^*p_*F\simeq u^*p^*p_*F\longrightarrow u^*F,
+\]
+transposed along $q^*\dashv q_*$. For horizontal identities
+and both vertical arrows folding a two-point discrete set to
+a point, take the poset with two incomparable minimal points
+$x,y$ below both incomparable $a,b$, and a top above $a,b$.
+The horizontal adjoints exist, but a right adjoint to the
+diagonal would give a product of $a,b$, which has no greatest
+lower bound. On p.~296 the top-left Hom in the proof of 6.4.4
+uses $r_!$; replace this undefined symbol by $v_!$.
+The proper/smooth base-change assertions are not refuted.
+
+\textbf{Incorrect fibration variance.} In 6.6.11, the general
+claim about pushforward of contravariant presheaves must use a
+right fibration $\pi:Y\to A$. For $A=N[1]$, let $Y$ be the nerve
+of $a\to c\leftarrow b$, with $a,b$ over 0 and $c$ over 1,
+a discrete opfibration. The representables $h_a,h_b$ are
+disjoint over $h_c=1$. Left Kan extension sends the three
+representables to $h_0,h_0,h_1$ and the empty presheaf to empty.
+Evaluation at 0 turns the image square into three singleton
+corners and an empty pullback candidate. By 6.5.7 a right
+fibration classified by $G$ instead identifies this pushforward
+with $\mathcal P(A)/G\to\mathcal P(A)$, creating and reflecting
+pullbacks. It need not preserve a terminal object.
+The space-over-point case is unaffected.
+
 \entry{Lemma 6.7.5, p.~317}{\#4263}
 The proof requires $I$ to be $U$-small. For discrete $I$ on a
 $V$-small set $T$ not $U$-small even up to bijection, take $B=*$.
@@ -3101,6 +3207,39 @@ $c$ as though it were a probe of every type.
 The tower of fibrations is a diagram of shape
 $\omega^{op}$, not $\omega$; its arrows go from higher
 to lower stages, as in Proposition C.1.15.
+
+\entry{Prop. C.1.21(i); Exercise C.1.iii(i)--(ii), pp.~450, 452}{\#8}
+\textbf{False clauses for general inverse categories.} In nonempty
+sets take all maps as weak equivalences and surjections as
+fibrations (pullbacks of surjections and countable towers have
+the required properties). Use an inverse category $i\to j
+\rightrightarrows k$ with the two composites identified.
+Let $S$ have two elements, $X_k=X_i=S$, $X_j=S^2$, with
+the projections and diagonal, and $X_i\to X_k=\id$.
+The matching objects at $k,j,i$ are $1,S^2,S$ respectively,
+so the diagram is fibrant. Its diagonal is not a fibration.
+As $i$ is initial, that same arrow is a limit projection.
+Existence of the limit and the relative assertion (ii) are
+not contradicted.
+
+For a small inverse category the universal projection assertion
+at $i$ holds iff $\operatorname{Hom}(i,k)$ has at most one
+element for every $k$. The universal arrow assertion for
+$w:i\to j$ holds iff $w$ is epic. To see sufficiency, a
+pointwise injection of covariant Set-valued weights embeds
+their categories of elements as a full subcategory closed
+under outgoing maps. Each matching slice is the original
+one; adjoining complementary degrees uses matching pullbacks
+and yields a fibration on limits. Apply this to the representable
+weight into the terminal weight, or the representable map
+induced by $w$. For necessity set
+$X_s=S^{\operatorname{Hom}(s,k)}$; its matching maps off $k$
+are isomorphisms, since compatible factorization coordinates
+identify with the composite. At $k$ the matching object is
+terminal. Projection sends a bit to a constant function; an
+arrow restriction is precomposition and fails surjectivity
+if $w$ is not epic. Inverse posets suffice for both, but
+the two conditions are distinct. Author PDF June 5, 2025.
 
 \entry{Proposition C.2.9(i), pp.~455--456}{\#4516}
 \textbf{Hypothesis clarification.}

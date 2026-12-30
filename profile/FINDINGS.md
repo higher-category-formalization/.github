@@ -6,9 +6,9 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 
 | Books and papers | Authors | Reports |
 | --- | --- | ---: |
-| [Higher Topos Theory](finding/htt.md) | Jacob Lurie | 204 |
-| [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 23 |
-| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 30 |
+| [Higher Topos Theory](finding/htt.md) | Jacob Lurie | 205 |
+| [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 24 |
+| [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 31 |
 | [Synthetic Category Theory, Vol. I](finding/synthetic-category-theory.md) | Cisinski, Cnossen and Walde | 1 |
 | [Papers](finding/papers.md) | Various authors | 30 |
 
@@ -31,7 +31,7 @@ The **Checks** column links to evidence for the specific claim reviewed. A dash 
 - **Independent** links to a separate review or reproduction, which may use AI.
 - **Human** means a reader compared the report with the cited edition. Readers can choose to appear under **Checked by**. [How to record your check, with an optional AI template](REVIEW.md#ask-an-ai-to-record-your-check).
 
-Readers have checked **34 of 204 HTT reports** against the source (34 supported). These selected checks cannot establish an overall accuracy rate.
+Readers have checked **34 of 205 HTT reports** against the source (34 supported). These selected checks cannot establish an overall accuracy rate.
 
 [Check an HTT passage](REVIEW.md) · [Review pilot](audit/README.md) · [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
 
