@@ -2370,7 +2370,7 @@ $D^-(\mathcal A)_{\geq 2}$. The printed $\mathcal C_{\geq 2}$
 refers to the target. The recognition criterion is unchanged.
 
 \entry{Lemma 1.4.2.15(2); proof of 1.4.2.13, pp.~144--145}{\#5466}
-\textbf{Typing correction.} For a pushout $\tau$ with initial vertex $W$, let $P(H)$ be the pullback of the cospan of the square $H$. The map $\theta:P(F\tau)\to\Omega_{\mathcal D}F(\Sigma_{\mathcal C}W)$ cannot be followed by the printed $\eta_{\Sigma_{\mathcal C}\tau}$, whose domain is $F(\Sigma_{\mathcal C}W)$. Instead take the comparison $\kappa$ of the coherent square $\Omega_{\mathcal D}F(\Sigma_{\mathcal C}\tau)$, so $\kappa\theta$ has target the pullback of the looped square, as required for a pullback in the arrow category. Loops preserve the pullback. The same correction is needed in the proof of 1.4.2.13. HA PR \#210 states the corrected reading; it does not prove the lemma.
+\textbf{Typing correction.} For a pushout $\tau$ with initial vertex $W$, let $P(H)$ be the pullback of the cospan of the square $H$. The map $\theta:P(F\tau)\to\Omega_{\mathcal D}F(\Sigma_{\mathcal C}W)$ cannot be followed by the printed $\eta_{\Sigma_{\mathcal C}\tau}$, whose domain is $F(\Sigma_{\mathcal C}W)$. Instead take the comparison $\kappa$ of the coherent square $\Omega_{\mathcal D}F(\Sigma_{\mathcal C}\tau)$, so $\kappa\theta$ has target the pullback of the looped square, as required for a pullback in the arrow category. Loops preserve the pullback. The same correction is needed in the proof of 1.4.2.13. HA PR \#210 states the corrected reading. The typed correction is now proved in HA PR \#565 (Hub PR \#5968), and the subsequent 1.4.2.13 criterion is mounted by Hub PR \#5980.
 
 \entry{Proposition 2.1.2.5, p.~179}{\#5082}
 \textbf{Typographical error in proof (3).} The chosen
@@ -2400,12 +2400,18 @@ relative localization argument. HA PR 107 records the
 corrected statement, not an independent proof of it.
 
 \entry{Remark 2.2.5.4, p.~220}{\#5795}
-The final argument of \(\operatorname{Mul}\) in the target of
-\(\theta_C\) is \(C\). Precomposition sends an \(O''\)-algebra
-\(O''\to C\) and a bifunctor \(O\times O'\to O''\) to a
-bifunctor into \(C\). The mounted Lean theorem
-\texttt{HABook.operadTensorProductCoreCriterion}
-proves the corrected equivalence-core criterion and uniqueness.
+\textbf{Incorrect target.} For a bifunctor $P\times Q\to R$,
+an $R$-algebra in $C$ is an operad map $R\to C$. Composition
+therefore induces
+\[
+ \theta_C:\operatorname{Alg}_R(C)^{\simeq}\longrightarrow
+ \operatorname{Mul}(P,Q;C),
+\]
+not $\operatorname{Mul}(P,Q;R)$ (printed $O''$). Definition
+2.2.5.3 and the next sentence of the proof have the correct
+target. The corrected core criterion and uniqueness are
+verified in the mounted HA catalog (proof review on Hub issue
+\#5914); the source text itself is unchanged.
 
 \entry{Cor. 2.3.1.7, p.~245}{\#4442}
 The unit of $\odot$ is $\{\langle1\rangle\}^{\flat}$, as in
@@ -2415,11 +2421,11 @@ The printed factor lies wholly over $\langle0\rangle$; maps into
 any operad have contractible space of choices, so it represents
 the initial operad, with no colors. $\mathbb E_0^\otimes$ has a
 color. Replace every occurrence of $\langle0\rangle$ in the
-statement by $\langle1\rangle$.
- The mounted Lean theorem
-\texttt{HABook.pointedOperadTensorUnit}
-proves both corrected comparisons and refutes both printed
-comparisons using the zero-arity test operad.
+statement by $\langle1\rangle$. The corrected arity-one result is verified in Hub PR \#5939; the subsequent localization and essential-image proofs 2.3.1.8--9 are mounted by Hub PRs \#5979 and \#5973.
+
+The mounted Lean theorem 	exttt{HABook.pointedOperadTensorUnit}
+also refutes each printed arity-zero comparison with the
+zero-arity test operad.
 
 \entry{Proposition 2.3.4.8(2), p.~278}{\#5727}
 
@@ -2438,7 +2444,18 @@ color category is a point. But over the binary active arrow
 with prescribed target $0$, the allowed tuples are
 $(0,0),(0,1),(1,0)$, with the componentwise order. There
 is no final tuple, so no Cartesian lift targeting $0$.
-The strong approximation conclusion fails. The weak
+The strong approximation conclusion fails. Even requiring unital
+operads does not repair it. On the chain $0<1<2$ take
+$x\otimes y=\min(2,x+y)$ with unit $0$, and map its
+symmetric monoidal nerve to the commutative operad. All
+fixed active-map input fibers have the all-zero tuple
+as initial object, including empty inputs. The admissible
+binary inputs targeting $1$ are $(0,0),(0,1),(1,0)$.
+The last two have no common upper bound, hence no terminal
+tuple and no Cartesian lift. Corollary 2.3.3.16 applies
+to this unital example as well. The application in the
+proof of 2.3.4.5(2), p.~281, asks only for weak approximation
+before a separate Kan upgrade. The weak
 conclusion and its strong upgrade when the source is Kan
 are the proposed corrected statements. HA PR 341 and
 the scope decision remain open; no formal refutation is
@@ -2503,6 +2520,53 @@ should read $\phi\psi$. The application on p.~372 uses coherent
 commutative-algebra multiplication; the printed criterion alone
 does not justify it. Source-level report, not a Lean result.
 
+\entry{Lemma 2.4.4.5, pp.~306--307}{\#5729}
+\textbf{Missing hypothesis; counterexample.} Take $n=1$,
+$S=\{s\}$, $B=\D^2$ and
+$A=\partial\D^1\star S=\Lambda^2_2=N(0\to2\leftarrow1)$.
+Let $X=B$ and $Y=A$ with their natural maps to $B$. Nerves
+of ordinary functors are inner fibrations. Both last-cone
+restrictions over $\{1\}\star S$ are the identity of an edge,
+so satisfy the printed product and coCartesian hypotheses.
+Over $A$ the identity defines an allowed functor, but it
+cannot extend to a section $B\to A$: there is no edge
+covering $0\to1$. Thus the asserted trivial Kan fibration
+is not even surjective on vertices.
+
+In the same ordinary-nerve test with one object per base
+vertex and unique last-cone arrows, put $P=\operatorname{Hom}(0,1)$
+and $Q_s=\operatorname{Hom}(0,s)$. Composition can be any
+function $P\to\prod_s Q_s$; restriction of the discrete
+section spaces is exactly this function. A map from one
+element to two misses a boundary despite existence of lifts
+over every base arrow. A map from two elements to one
+has noncontractible extension fiber. For two leaves the
+diagonal from two elements to their square passes the separate
+projection tests but fails the joint test.
+
+The proposed relative product condition is that for every
+$i<n$, $y\in Y_i$, $z\in Y_n$ and actual last-cone coCartesian
+family $z\to z_s$, composition induce an equivalence
+\[
+ \Map_Y^{i\to n}(y,z)\longrightarrow
+       \prod_{s\in S}\Map_Y^{i\to s}(y,z_s)
+\]
+of mapping-space fibers over the indicated base arrows,
+also for the empty product. Here the last-cone product
+hypothesis handles $i=n$. The extra comparison makes the
+last-cone family a relative limit in the entire target, so
+the right Kan extension argument on p.~307 and the
+boundary-face attachment induction can apply.
+In the local use in Theorem 2.4.4.3, pp.~313--314, the
+inert block projections refine to the unary projections
+of the total flattened arity. Applying the operadic
+Segal mapping-space equivalence (2.1.1.10(2)) blockwise
+and then to the whole arity gives this comparison, including
+empty blocks. This is a proposed source-level repair of
+the local step, not verification of the whole wreath-product
+theorem or a Lean proof. The statement scope decision remains
+pending.
+
 \entry{Definition 3.3.1.4; Remarks 3.3.1.5--7, pp.~376--377}{\#5854}
 \textbf{Known correction.} Pourcelot, arXiv:2302.12206,
 Definition 2.6 and Remark 2.8, restricts the morphisms of the
@@ -2556,6 +2620,16 @@ In the final sentence cite Section 4.6.2, not Section 4.4.3.
 Proposition 4.6.2.17 constructs the left adjoint by relative tensor
 product under weaker hypotheses. The preceding assertion about both
 adjoints is unchanged.
+
+\entry{Definition 4.4.2.3; Theorem 4.4.2.8; Proposition 4.4.2.14, pp.~574, 576--577, 579}{\#5714}
+In 4.4.2.3 the extension condition is operadic \(q\)-left Kan
+extension in the sense of Definition 3.1.2.2, as confirmed by
+Proposition 4.4.2.5. In 4.4.2.8 the algebra maps are
+\(A\to A'\) and \(C\to C'\), and the target is the category
+of \((A',C')\)-bimodules. The middle algebra \(B\) is
+unchanged. In 4.4.2.14 the right algebra in the codomain is
+\(C'\). Hub issue \#5714 records the source review. These are
+statement-level corrections.
 
 \entry{Lemma 4.4.3.20, p.~589}{\#5636}
 
@@ -2663,6 +2737,33 @@ The homotopy-equivalence statement is unchanged;
 the supplementary review of HA PR 371 checks relative
 openness and the degenerate cases.
 
+\entry{Proposition 6.1.1.15, p.~1018}{\#5886}
+\textbf{Incorrect target in the proof of (1) implies (2).}
+With $P$ the subsets of either $T$ or $T'$, $P_0$ those of
+size at most one, and $P_1=\{T,T',T\cap T'\}$, the written
+inclusion $N(P_1)\subseteq N(P_0)$ need not exist. For
+$T=\{0,1\}$, $T'=\{2\}$ the vertex $T$ is absent from $P_0$.
+Instead use $j:P_1\hookrightarrow P$. For each $A\in P$,
+the least corner containing $A$ is $T\cap T'$ if it lies
+in both sides, and otherwise the unique side containing it.
+This is an initial object of $A\downarrow j$, so HTT
+4.1.3.1 gives cofinality, exactly what is needed to restrict
+the colimit on $N(P)$. The later left Kan extension from
+$P_0$ is correct. The proposition is unchanged.
+
+\entry{Definition 7.3.1.1(3), pp.~1280--1281}{\#5730}
+\textbf{Incorrect fiber label.} For a presentable fibration
+$p:\mathcal C\to\mathcal D$ and its stable envelope
+$u:\mathcal C'\to\mathcal C$, clause (3) should require
+$u_D:\mathcal C'_D\to\mathcal C_D$ to be a stable envelope
+of $\mathcal C_D$, not of $\mathcal C'_D$. The absolute
+definition on p.~1280 is a map with the category being
+stabilized as codomain. Remark 7.3.1.2 (base a point)
+confirms this reading. The corrected statement is mounted
+by Hub PR \#5956; the comparison over a point is verified
+in Hub PR \#5995. This does not establish all later relative
+existence and tangent-bundle results.
+
 \entry{Prop. 7.3.2.6; Cor. 7.3.2.7, p.~1292}{\#4441}
 In 7.3.2.6, $p:\mathcal D\to\mathcal E$ and
 $q:\mathcal C\to\mathcal E$ are locally Cartesian.
@@ -2677,6 +2778,16 @@ input over $\langle0\rangle\to\langle1\rangle$ into $V$ form
 $\mathrm{Hom}_k(k,V)\cong V$, whereas relative adjunction to the
 projection would require a singleton. The additional premise
 holds in the indicated monoidal application.
+
+\entry{Proposition A.8.11; Remark A.8.19, pp.~1447, 1455}{\#5702}
+In A.8.11 the subcategories are essential images of the right
+adjoints to evaluation. In the ordered set of nonpositive
+integers with \(C_0=\{0\}\) and \(C_1=C\), a left adjoint
+landing in \(C_0\) would give a map \(0\to -1\) by
+adjunction at the image of \(-1\).
+In the diagram of A.8.19, \(j_!\) goes from \(C_1\) to \(C\),
+and the bottom arrow from \(C\) to \(C_1\) has label \(j^*\).
+See the statement review on Hub issue \#5702.
 
 \section*{Cisinski, Higher Categories and Homotopical Algebra}
 Author-distributed July 30, 2026 PDF, printed pages unless noted.
@@ -2920,7 +3031,7 @@ fibration; composing with the base change of $p$ gives the
 needed categorical fibration. The proposition stands; the
 premise about $p'F$ concerns a limit in $Y'$, not $Y$.
 
-\entry{Sections 6.4.2, 6.4.4, and 6.6.11, pp.~295--296, 315}{\#9}
+\entry{Sections 6.4, 6.6, and 7.2--7.4 (grouped report)}{\#9}
 \textbf{Missing adjoints and a proof label.} The dual base-change
 formula (6.4.2.3) assumes right adjoints to the horizontal
 restrictions $u^*,v^*$, but uses the vertical right adjoints
@@ -2937,6 +3048,12 @@ diagonal would give a product of $a,b$, which has no greatest
 lower bound. On p.~296 the top-left Hom in the proof of 6.4.4
 uses $r_!$; replace this undefined symbol by $v_!$.
 The proper/smooth base-change assertions are not refuted.
+In 6.4.9 (p.~298), the statement must quantify over
+$F:A^{op}\to C$ and the proof uses
+$\Phi:X\to\operatorname{Fun}(A^{op},\mathcal S)$,
+evaluated at $x\in X$, not $b$. In 6.4.11 (p.~299)
+the middle expression must be
+$\Phi(u^*u_*R)$, not $\Phi(u^*u_*F)$.
 
 \textbf{Incorrect fibration variance.} In 6.6.11, the general
 claim about pushforward of contravariant presheaves must use a
@@ -2951,6 +3068,53 @@ fibration classified by $G$ instead identifies this pushforward
 with $\mathcal P(A)/G\to\mathcal P(A)$, creating and reflecting
 pullbacks. It need not preserve a terminal object.
 The space-over-point case is unaffected.
+
+\textbf{Arbitrary simplicial indexing in 7.2.2 and 7.2.7--12,
+pp.~332--337.} The raw spine $Z=\Lambda^2_1$ has final
+vertex $2$ in the right-anodyne sense, but $Z/2\to Z$
+misses vertex $0$. Map $Z$ to $C=\D^1$ by $(0,1,1)$.
+The map is cofinal by cancellation from the initial-vertex
+inclusions, and factors through the identity left fibration
+of $C$ classified by the constant point. Every actual edge
+into $2$ maps to an identity. Thus the literal conditions
+hold even with $W$ the identities. For $W=C$ the indexing
+slice in 7.2.8 has only vertices over $1$; its mapping-space
+values into $0$ are empty, but $C[W^{-1}]$ is contractible.
+For $W$ the identities, the colimit over $Z^{op}$ of
+$\Map_C(-,0)$ is a point, whereas $\Map_C(1,0)$ is empty;
+the presheaf and span formulas fail as well.
+
+For the ordinary Ore clause 7.2.12 use the diamond
+$0<a,b<c$ with $a,b$ incomparable, $W$ identities and
+$a\to c$. At each $x$ the spine $(0,x,x)$ gives the
+same literal calculus. The quotient category in 7.2.11
+is unchanged since the original is a poset. An Ore square
+for $a\to c$ and $b\to c$ requires an arrow in $W$
+into $b$, hence the identity, and the nonexistent map
+$b\to a$. Require a quasicategory with terminal $x_0$,
+or a suitable coherent cone of $W$-denominators at each
+vertex and an explicit raw indexing comparison. The
+report identifies this gap, not a formal proof of a general
+repair. This is distinct from the already recorded 7.2.25.
+
+\textbf{Local proof labels in 7.3.3, 7.3.7 and 7.3.12
+(pp.~343--344, 347, 350).} For the Grothendieck
+construction $s\in F_i(a)$, and a map $(u,v)$ requires
+$F_j(v)t=F(u)_a s$. In 7.3.7 the arrow
+$i(f)(e_a)\to e_b$ is evaluated by $v$.
+In 7.3.12 the replacement $L\to D$ should be inner
+anodyne into a quasicategory. Otherwise the comparison
+vertices need not be weak localizations: with $W$ empty
+and $L=C=\D^0$, the vertex inclusion into $\D^1$ is
+an inner fibration but not a categorical equivalence.
+
+In 7.4.11 (p.~365) the bottom Hom in the first triangle
+must have domain $N(\partial(I/i))^{op}$, not
+$N(\partial I)^{op}$. For $I=[1]\amalg\{a\}$ and
+$i=1$, the local matching boundary contains $0$ but
+not the disconnected object $a$. The later product
+square already uses the local boundary. These are
+source-level observations, not new native verification.
 
 \entry{Lemma 6.7.5, p.~317}{\#4263}
 The proof requires $I$ to be $U$-small. For discrete $I$ on a
@@ -3220,7 +3384,49 @@ The tower of fibrations is a diagram of shape
 $\omega^{op}$, not $\omega$; its arrows go from higher
 to lower stages, as in Proposition C.1.15.
 
-\entry{Prop. C.1.21(i); Exercise C.1.iii(i)--(ii), pp.~450, 452}{\#8}
+\entry{Sections 6--10 and Appendix C (grouped report)}{\#8}
+\textbf{Proof-level typing corrections.} In 6.3.14 (p.~205)
+the squares in $\operatorname{Cart}(\mathcal K)$ are between
+Cartesian fibrations. In 7.1.4 (p.~221), the left
+cocartesian fibration in the displayed triangle is $qp_1$,
+not $p_1$. The vertical ordinal maps in the second diagram
+of 7.1.6 (p.~222) are $\sigma^{n-1}\dashv\delta^{n-1}$
+on the left and $\sigma^n\dashv\delta^n$ on the right,
+because the endpoint of bold $n$ is $n-1$. In 7.3.2
+(pp.~228--229) work first in $\operatorname{coCart}(\mathcal K)_{/A}$;
+the right comma construction uses the domain projection.
+The surrounding diagrams have the intended types.
+
+In 8.3.18 (p.~254), strict composition on 1-cells alone
+does not force identity coherence: the one-object bicategory
+from the skeletal monoidal groupoid on $\mathbb Z/2$ with
+each automorphism group $\mathbb Z/2$ has tensor addition
+and normalized associator $\alpha(x,y,z)=xyz$ modulo two.
+This satisfies the pentagon but is nonidentity at $(1,1,1)$.
+In the actual virtual equipment, the universal property of
+the unit cell instead gives identity coherence: nested
+binary cells are equal after inserting the nullary units
+and hence agree by uniqueness. The proposition stands.
+
+\textbf{Scope of 10.1.4(ix), pp.~299--300.} In the finite poset
+$P$, let $x<a<b$, $x<c<d$, $y<b$, $y<d$, with just
+their consequences. Form $Q$ by adding $x<y$. The inclusion
+preserves every existing meet: the only new inequality is
+$x<y$, and a subset containing $y$ with an old meet had
+meet $y$. For the other subsets lower bounds are unchanged.
+But in $\operatorname{Fun}([1],P)$ the product of
+$a\to b$ and $c\to d$ is $x\to x$; in
+$\operatorname{Fun}([1],Q)$ it is $x\to y$.
+Thus the interpretation involving arbitrary existing limits
+is too strong. With all limits of the given shape in both
+categories, the invertible-mate proof applies. Preservation
+of the image of an actual limit cone is not refuted.
+In the proof on p.~300 replace simplicial tensors by
+cotensors, and Cartesian functors by cosmological functors
+in the two-sided fibration preservation sentence.
+
+\textbf{Proposition C.1.21(i); Exercise C.1.iii(i)--(ii),
+pp.~450, 452.}
 \textbf{False clauses for general inverse categories.} In nonempty
 sets take all maps as weak equivalences and surjections as
 fibrations (pullbacks of surjections and countable towers have
