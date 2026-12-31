@@ -9,7 +9,7 @@ import re
 
 from findings import human_outcome
 import report_sources as source
-from source_reports import LEDGERS
+from source_reports import LEDGERS, LEDGER_STATUSES
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "lean-formalizations"
@@ -31,7 +31,7 @@ def ledger(text, total, digest):
     for row in reader:
         ref = row["ref"]
         if (None in row or None in row.values() or ref in rows or not ref
-                or row["status"] not in (*COVERED, "planned", "blocked", "refuted")):
+                or row["status"] not in LEDGER_STATUSES):
             raise ValueError("Invalid or repeated ledger entry")
         if row["status"] in COVERED and not (row["lean_declarations"].strip() and row["notes"].strip()):
             raise ValueError(f"Missing evidence at {ref}")
@@ -76,18 +76,19 @@ def reports(text, rows):
 def counts(rows):
     c = Counter(row["status"] for row in rows.values())
     c["covered"] = c["proved"] + c["reused"]
+    c["resolved"] = c["covered"] + c["refuted"] + c["excluded"]
     return c
 
 
 def chapter_table(old, rows):
-    yield "| Chapter | Proved | Reused | Covered | Change | Planned | Blocked | Refuted |"
-    yield "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+    yield "| Chapter | Resolved | Lean proof coverage | Proof coverage change |"
+    yield "| --- | ---: | ---: | ---: |"
     for chapter in dict.fromkeys(ref.split(".")[0] for ref in rows):
         subset = [r for r in rows if r.startswith(chapter + ".")]
         c = counts({r: rows[r] for r in subset})
         previous = sum(old[r]["status"] in COVERED for r in subset)
-        yield (f"| {chapter} | {c['proved']} | {c['reused']} | {c['covered']}/{len(subset)} "
-               f"| {c['covered']-previous:+} | {c['planned']} | {c['blocked']} | {c['refuted']} |")
+        yield (f"| {chapter} | {c['resolved']}/{len(subset)} | {c['covered']}/{len(subset)} "
+               f"| {c['covered']-previous:+} |")
 
 
 def render(pins, progress, raw=source.raw):
@@ -98,7 +99,8 @@ def render(pins, progress, raw=source.raw):
              f"[Latest checks and change lists]({source.PROFILE}/actions/workflows/shared-books.yml)", "",
              f"Comparing the [previous Shared revision]({BASE}/tree/{prior}) (\x60{prior[:7]}\x60) "
              f"with [the Hub selection]({BASE}/tree/{current}) (\x60{current[:7]}\x60). "
-             "Each numbered entry counts once per book. Only proved and reused entries contribute to coverage. "
+             "Each numbered entry counts once per book. Lean proof coverage counts proofs and reuse. "
+             "Resolution also includes refuted entries and entries whose remaining work is out of scope. "
              "A note or declaration can change without affecting that count.", "",
              "| Book | Edition | Previous | Current | Change | Edited entries |",
              "| --- | --- | ---: | ---: | ---: | ---: |"]

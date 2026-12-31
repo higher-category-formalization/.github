@@ -23,9 +23,11 @@ class Books(unittest.TestCase):
                 s.ledger(HEAD + text, 1, DIGEST)
 
     def test_only_complete_rows_count(self):
-        for status in ("proved", "reused", "planned", "refuted", "blocked"):
+        for status in s.LEDGER_STATUSES:
             rows = s.ledger(HEAD + ROW.replace("planned,,", status + ",named,"), 1, DIGEST)
             self.assertEqual(s.counts(rows)["covered"], int(status in ("proved", "reused")))
+            self.assertEqual(s.counts(rows)["resolved"],
+                             int(status in ("proved", "reused", "refuted", "excluded")))
 
     def test_numbers_only_in_passages(self):
         known = dict.fromkeys(("A.2.vi", "4.1.13", "7.4.7", "7.4.8", "7.4.9", "1.2.3"))

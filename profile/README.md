@@ -13,9 +13,9 @@ The Higher Category Formalization Project (HCF) has two research objectives.
 
 ### Higher Topos Theory in Lean
 
-Each numbered entry counts once, whether it is a definition or a theorem. The green curve counts entries proved in our Lean development. The blue curve adds reused results. Partial results and refuted claims count only toward the total. A separate [audit](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) asks whether the Lean statements match the book.
+Each numbered entry counts once. Ledger resolution counts proofs, reuse, refutations and entries whose remaining work is out of scope. Lean proof coverage counts proofs and reuse. A separate audit checks whether the Lean statements match the book. [Statement audit](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md)
 
-[![HTT ledger coverage over time, with and without reuse](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
+[![HTT progress over time at the Hub's selected ledger revisions](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/htt.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean)
 > **[Explore HTT progress](https://higher-category-formalization.github.io/.github/)** by chapter, reference or Lean declaration. [Download the reader (ZIP)](https://github.com/higher-category-formalization/.github/raw/refs/heads/main/docs/HTT-Progress.zip) · [How it updates](https://github.com/higher-category-formalization/.github/blob/main/docs/README.md)
 
 [Chapter counts and exact ledger revision](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-topos-theory-in-lean) · [Live Book ledger](https://github.com/higher-category-formalization/higher-topos-theory/blob/main/docs/ledger.csv) · [Lean code](https://github.com/higher-category-formalization/higher-topos-theory) · [Reliability pilot · 24 Dec 2026](https://github.com/higher-category-formalization/.github/blob/main/profile/reliability/README.md)
@@ -90,6 +90,8 @@ flowchart LR
 <a id="contribute-with-an-ai-agent"></a>
 
 ## Contributions
+
+[**Contributor acknowledgements**](https://github.com/higher-category-formalization/.github/blob/main/profile/CONTRIBUTORS.md) · Recognizing mathematical, technical, review, and community contributions across HCF.
 
 [Work queues by lane](https://github.com/higher-category-formalization/.github/blob/hcf-live-queues/README.md) · [Last refresh](https://github.com/higher-category-formalization/.github/actions/workflows/lane-queues.yml) · Check current assignments and pauses before picking up work.
 

@@ -7,7 +7,9 @@ const HTT = (() => {
   const progress = raw + "synthetic-and-analytic-higher-categories/main/okf/generated/progress.md";
   const ledger = sha => raw + "higher-topos-theory/" + sha + "/docs/ledger.csv";
   const header = "ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes";
-  const statuses = ["proved", "reused", "refuted", "planned", "blocked"];
+  const openStatuses = ["planned", "blocked", "deferred", "external"];
+  const statuses = ["proved", "reused", "refuted", "excluded", ...openStatuses];
+  const isOpen = entry => openStatuses.includes(entry.status);
   const number = value => Number(value.replaceAll(",", ""));
 
   function readReport(markdown) {
@@ -52,13 +54,15 @@ const HTT = (() => {
   }
 
   function summarize(entries) {
-    const counts = {proved: 0, reused: 0, planned: 0, blocked: 0, refuted: 0, total: 0};
+    const counts = Object.fromEntries(statuses.map(status => [status, 0]));
+    counts.total = 0;
     for (const entry of entries) {
       counts[entry.status]++;
       counts.total++;
     }
     counts.covered = counts.proved + counts.reused;
-    counts.unfinished = counts.planned + counts.blocked;
+    counts.resolved = counts.covered + counts.refuted + counts.excluded;
+    counts.unfinished = counts.total - counts.resolved;
     return counts;
   }
 
@@ -97,6 +101,6 @@ const HTT = (() => {
     return {sha: report.sha, before, after};
   }
 
-  return {baseline, progress, ledger, readReport, parseLedger, summarize, check, compare, update};
+  return {baseline, progress, ledger, readReport, parseLedger, isOpen, summarize, check, compare, update};
 })();
 if (typeof module !== "undefined") module.exports = HTT;

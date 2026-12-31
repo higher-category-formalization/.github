@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/cisinski.csv)
 
-Denis-Charles Cisinski · Printed pages, with edition dates where available · 29 preliminary reports
+Denis-Charles Cisinski · Printed pages, with edition dates where available · 31 preliminary reports
 
 - [Chapter 2 — Basic homotopical algebra](#chapter-2)
 - [Chapter 3 — The homotopy theory of ∞-categories](#chapter-3)
@@ -69,6 +69,7 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [#5007](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5007) | §3.8.8, after (3.8.8.2)<br>2026-07-30 · p. 125 | The unpointed adjunction must have Hom(X×Y,Z), not Hom(X×Y,Y). For X=Y=Δ[0] and Z two points, the printed left side has one element and the right two. The pointed adjunction and completed left unit are unchanged. [Source report](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5007#issuecomment-8196130926). | — | — |
 | [#4279](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4279) | Remark 3.8.13<br>2026-07-30 · pp. 129–130 | Opposite multiplication is (g,h)↦hg rather than h⁻¹g⁻¹; inversion is the isomorphism to the opposite group, not its multiplication. The printed law fails even for C₃. | — | — |
 
 <a id="chapter-4"></a>
@@ -147,6 +148,14 @@ Denis-Charles Cisinski · Printed pages, with edition dates where available · 2
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#4259](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4259) | Prop. 6.2.19 (proof)<br>2026-07-30 · p. 284 | The second cone square is not Cartesian. For two discrete vertices and X=N[1], both cone tips at 1, the comparison is the diagonal N[1] → N([1]×[1]). Insert the relative slice pullback over X; the right-fibration criterion proves the needed comparison. The proposition stands; p′F has its limit in Y′. | — | — |
+
+<a id="section-64"></a>
+
+### Section 6.4 — Kan extensions
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#9](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9) | 6.4.2, 6.4.4, 6.4.9, 6.4.11; 6.6.11; 7.2.2, 7.2.7–12; 7.3.3, 7.3.7, 7.3.12; 7.4.11<br>2026-07-30 · 295–299, 315, 332–337, 343–344, 347, 350, 365 | In 6.4.2 require right adjoints for p*, q*, not u*, v*: the mate uses the p-counit. Even identities horizontally and a two-to-one fold vertically fail in a poset without binary products. In 6.4.4 replace the undefined r_! with v_!. In 6.6.11 require π a right fibration: the left fibration a→c←b over [1] sends the two disjoint representables over h_c to coincident representables over h₁, so left Kan extension does not preserve their pullback. For a right fibration classified by G, pushforward is the slice forgetful functor P(A)/G→P(A), which creates and reflects pullbacks. The space-over-point case and proper/smooth base change are unaffected. In 6.4.9 use F:Aᵒᵖ→C, Φ:X→Fun(Aᵒᵖ,S) and x∈X; in 6.4.11 use R in the middle expression. For 7.2.2/7–12 the raw spine Λ²₁ has final vertex 2 but its slice over 2 misses 0; mapped (0,1,1) to Δ¹ it satisfies the literal calculus yet gives the wrong localization mapping space (all arrows W) or presheaf value (identities W). Require a quasicategory with terminal object or coherent W-denominators at every vertex; the full repair is not formally verified. In 7.3.3 restore F_i(a) and naturality across F(u); 7.3.7 uses v on i(f)e_a→e_b; 7.3.12 requires an inner-anodyne replacement L→D, not arbitrary inner fibration. In 7.4.11 use the local matching boundary ∂(I/i), not whole ∂I. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9#issuecomment-8162069224)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9#issuecomment-8162241701)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9#issuecomment-8162670869)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9#issuecomment-8163347331)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9#issuecomment-8163877489)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9#issuecomment-8164056039) | — |
 
 <a id="section-67"></a>
 

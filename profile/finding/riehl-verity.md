@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Lean ledger](https://github.com/higher-category-formalization/lean-formalizations/blob/main/docs/ledgers/rv.csv)
 
-Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 23 preliminary reports
+Emily Riehl and Dominic Verity · Printed pages, with edition dates where available · 24 preliminary reports
 
 - [Chapter 3 — Comma ∞-Categories](#chapter-3)
 - [Chapter 10 — Change-of-Model Functors](#chapter-10)
@@ -97,6 +97,7 @@ Emily Riehl and Dominic Verity · Printed pages, with edition dates where availa
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [#8](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | 6.3.14; 7.1.4, 7.1.6, 7.3.2; 8.3.18; 10.1.4(ix); C.1.21(i), C.1.iii(i)–(ii)<br>2025-06-05 · 205, 221–222, 228–229, 254, 299–300, 450, 452 | Proof labels: 6.3.14 Cartesian, not cocartesian fibrations; 7.1.4 use qp₁; 7.1.6 reduce vertical ordinal-map exponents by one; 7.3.2 use coCart(K)/A and the domain projection. In 8.3.18 strict 1-cell composition does not force identity coherence (Z/2 with associator xyz); the unit-cell universal property supplies strictness. In 10.1.4(ix), preserving existing limits need not imply preservation of newly appearing internal limits under Fun([1],−); a finite-poset inclusion adding x<y preserves every existing meet but changes a product of arrows. Require completeness for the shape in the mate criterion. On p. 300 use cotensors and cosmological functors. In nonempty sets with surjections as fibrations and all maps weak equivalences, take i→j⇉k with equal composites, and X_k=2, X_j=2×2, X_i=2 with projections and diagonal. Matching maps are surjective but the diagonal is not, including as limit projection. For all fibrant diagrams in all such categories, the projection to i is a fibration iff each Hom(i,k) has at most one element; a diagram arrow is universally a fibration iff it is epic. Inverse posets suffice for both. Limit existence and the relative-fibration clause are not contradicted. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8#issuecomment-8160095418)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8#issuecomment-8163477891)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8#issuecomment-8163831990) | — |
 | [#4401](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4401) | Definition C.1.19<br>2025-06-05 · p. 449 | A fibrant tower is indexed by ωᵒᵖ, not ω. | — | — |
 
 <a id="section-c2"></a>
