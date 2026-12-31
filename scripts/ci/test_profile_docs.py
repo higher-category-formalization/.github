@@ -47,7 +47,7 @@ class ProfileDocs(unittest.TestCase):
         self.assertEqual(list(links("~~~sh\n[x](skip)\n~~~\n[x](README.md)")), [(4, "README.md")])
 
     def test_public_documents(self):
-        docs = [ROOT / "profile" / name for name in ("README.md", "RELATIONS.md", "REVIEW.md")]
+        docs = [ROOT / "profile" / name for name in ("README.md", "RELATIONS.md", "REVIEW.md", "REVIEW-HA.md")]
         docs.extend((ROOT / "profile/reliability").rglob("*.md"))
         docs.extend((ROOT / "scripts").glob("*.md"))
         if (ROOT / "docs/README.md").exists():

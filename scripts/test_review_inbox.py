@@ -134,3 +134,13 @@ class AllGuideReview(unittest.TestCase):
         rows = inbox.all_guides()
         self.assertEqual({r.slug for r in rows.values()},
                          set(inbox.findings.SOURCES) | set(inbox.findings.IMPLEMENTATIONS))
+
+    def test_ha_reply_and_edition_link(self):
+        self.assertTrue(inbox.REVIEW.search("I checked HA 2.3.1.7"))
+        self.assertTrue(inbox.REVIEW.search("I read Higher Algebra, page 245"))
+        self.assertFalse(inbox.REVIEW.search("I checked handlers"))
+        edition = "[Author PDF, 2017-09-18](https://example.org/HA.pdf#page=245)"
+        old = checked().replace("Prop. 2.4.1.8<br>IAS p. 118", f"{edition} | Cor. 2.3.1.7 | 245")
+        new = checked().replace("Prop. 2.4.1.8<br>IAS p. 118", f"Cor. 2.3.1.7<br>{edition} · p. 245")
+        row = inbox.guide_rows("1 preliminary report\n" + new, slug="ha")[URL]
+        self.assertEqual(row.claim, inbox.guide_rows(old, historical=True)[URL].claim)

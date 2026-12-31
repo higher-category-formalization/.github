@@ -2,9 +2,12 @@
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+import csv
+import io
 import json
 import re
 import subprocess
+import tarfile
 
 import finding_candidates as c
 import findings
@@ -74,6 +77,58 @@ def workflows(now, get=api, root=ROOT):
         yield f"[{name}]({PROFILE}/actions/workflows/{name}.yml) · {hours} h", status, warn
 
 
+def percent(count, total):
+    return "100%" if count == total else f"{min(count / total, 0.999):.1%}"
+
+
+def plotted_values(chart):
+    return re.findall(r'font-weight="bold">([\d.]+%)</text>', chart)
+
+
+def ha_archive(pin):
+    # One pinned archive avoids a GitHub API call for every item. Never unpack it to disk.
+    url = f"https://codeload.github.com/{c.ORG}/higher-algebra/tar.gz/{c.revision(pin)}"
+    return subprocess.check_output(["curl", "-fsS", "--retry", "2", "--max-time", "60", url], timeout=200)
+
+
+def ha_counts(pin, data):
+    root = f"higher-algebra-{pin}/"
+    refs, states = [], {}
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        for member in archive:
+            if not member.isfile() or not member.name.startswith(root):
+                continue
+            name = member.name[len(root):]
+            if name == "catalog/items.csv":
+                lines = archive.extractfile(member).read().decode("utf-8-sig").splitlines(True)
+                refs.extend(row["ref"] for row in csv.DictReader(lines, strict=True))
+            elif name.startswith("metadata/") and name.endswith(".json"):
+                item = json.load(archive.extractfile(member))
+                ref = item["ref"]
+                if (name != f"metadata/{ref}.json" or ref in states or
+                        item["state"] not in {"unstarted", "draft", "reviewed", "linked", "verified"}):
+                    raise ValueError("Invalid HA item metadata")
+                states[ref] = item["state"]
+    if not refs or not all(refs) or len(set(refs)) != len(refs) or not states.keys() <= set(refs):
+        raise ValueError("Missing or inconsistent HA catalog")
+    counts = Counter(states.values())
+    return counts["reviewed"] + counts["linked"] + counts["verified"], counts["verified"], len(refs)
+
+
+def ha_status(pin, counts, readme, progress, chart):
+    reviewed, verified, total = counts
+    link = f"{c.BASE}/higher-algebra/blob/{pin}/catalog/items.csv"
+    section = progress.partition("## Higher Algebra in Lean\n")[2].split("\n## ", 1)[0]
+    block = readme.partition("<!-- formalization-progress:start -->")[2].partition(
+        "<!-- formalization-progress:end -->")[0]
+    reviews = f"**{percent(reviewed, total)}** · {reviewed:,} / {total:,} items reviewed"
+    proofs = f"**{percent(verified, total)}** · {verified:,} / {total:,} verified"
+    ok = (all(field in section and field in block for field in (link, reviews, proofs)) and
+          "](ha.svg)" in section and "](okf/generated/ha.svg)" in block and
+          plotted_values(chart) == [percent(reviewed, total), percent(verified, total)])
+    return f"[ha]({link}) · {reviewed:,}/{total:,} reviewed · {verified:,}/{total:,} verified", ok
+
+
 def book_status(slug, pin, ledger, progress, chart):
     repo, path, digest = c.SOURCES[slug]
     counts = Counter(r["status"] for r in c.read_rows(ledger, digest).values())
@@ -81,13 +136,19 @@ def book_status(slug, pin, ledger, progress, chart):
     rate = 100*(p+r)/n
     link = f"{c.BASE}/{repo}/blob/{pin}/{path}"
     if slug == "htt":
+        progress = progress.partition("## Higher Topos Theory in Lean\n")[2].split("\n## ", 1)[0]
         summary = f"{p:,} proved · {r:,} reused · {counts['refuted']:,} refuted"
         row = summary in progress and f"**{rate:.1f}%** ({p+r:,} / {n:,})" in progress
     else:
         row = f"]({link}) — {p:,} proved · {r:,} reused / {n:,} ({rate:.2f}%)" in progress
-    plotted = re.findall(r'font-weight="bold">([\d.]+%)</text>', chart)
-    ok = (link in progress and row and f"]({CHARTS[slug]}.svg)" in progress and
-          plotted == [f"{rate:.1f}%", f"{100*p/n:.1f}%"])
+    plotted = plotted_values(chart)
+    if slug == "htt" or counts["refuted"] or counts["excluded"]:
+        resolved = p + r + counts["refuted"] + counts["excluded"]
+        row = row and f"**{percent(resolved, n)}** · {resolved:,} / {n:,} items resolved" in progress
+        labels = plotted == [percent(resolved, n)] and f">Lean proof coverage {rate:.1f}%</text>" in chart
+    else:
+        labels = plotted == [f"{rate:.1f}%", f"{100*p/n:.1f}%"]
+    ok = link in progress and row and f"]({CHARTS[slug]}.svg)" in progress and labels
     return f"[{slug}]({link}) · {p+r:,}/{n:,} covered · {counts['refuted']} refuted", ok
 
 
@@ -114,12 +175,12 @@ def guide_counts(root=ROOT):
         total = str(len(urls))
         if (not rows or len(summary) != 1 or summary[0].split("|")[-2].strip() != total
                 or re.findall(r"^(?:[^|\n]*? · )?(\d+) preliminary reports?\b", page, re.M) != [total]
-                or (slug == "htt" and f"**{humans} of {total} HTT reports**" not in overview)):
+                or (slug in ("ha", "htt") and f"**{humans} of {total} {slug.upper()} reports**" not in overview)):
             raise ValueError(f"Findings count mismatch in {slug}")
     return len(guides), len(seen)
 
 
-def report(now, get=api, read=c.raw, get_pins=c.pins):
+def report(now, get=api, read=c.raw, get_pins=c.pins, archive=ha_archive):
     hub, mounted = get_pins()
     base = f"{c.BASE}/{c.HUB}/blob/{hub}/okf/generated"
     lines = ["# HCF publication checks", "", f"{now:%Y-%m-%d %H:%M UTC} · [Hub {hub[:9]}]({base}/progress.md)",
@@ -134,6 +195,11 @@ def report(now, get=api, read=c.raw, get_pins=c.pins):
     pages, total = guide_counts()
     lines.append(f"- {pages} Findings guides agree with the overview ({total} report links).")
     progress = read(c.HUB, hub, "okf/generated/progress.md")
+    pin = mounted["higher-algebra"]
+    label, ok = ha_status(pin, ha_counts(pin, archive(pin)), read(c.HUB, hub, "README.md"),
+                          progress, read(c.HUB, hub, "okf/generated/ha.svg"))
+    lines.append(f"- {label} · " + ("README, dashboard and chart agree" if ok else "**check HA progress**"))
+    flags += not ok
     for slug, (repo, path, _) in c.SOURCES.items():
         chart = read(c.HUB, hub, "okf/generated/" + CHARTS[slug]+".svg")
         label, ok = book_status(slug, mounted[repo], read(repo, mounted[repo], path), progress, chart)

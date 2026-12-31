@@ -115,7 +115,7 @@ def identify(title, source):
         if re.search(rf"\b(?:{pattern})\b", text, re.I):
             books.add(slug)
     if HA.search(text):
-        return None if books or ARXIV.search(text) else "papers"
+        return None if books or ARXIV.search(text) else "ha"
     if len(books) == 1:
         return books.pop()
     if not books and ARXIV.search(text):
@@ -367,12 +367,10 @@ def extract(item, repo=None):
         clause = re.search(rf"(?<![\w.]){re.escape(first)}(\((?:[a-z]|[ivx]+|\d{{1,3}})\))", title)
         if clause:
             display += clause[1]
-    if slug == "papers" and HA.search(title + " " + reference):
-        # HA has a catalog, not a page ledger. Require an explicit source page.
-        label = page_label(slug, first, last, reference, body, title)
-        if not label or len(first.split(".")) != 4:
-            return slug, None
-        return slug, Report(slug, first, f"HA · {display}<br>{label}", text)
+    # HA items have four components, or three in Appendices A and B.
+    # page_label requires printed pages for sources without a ledger.
+    if slug == "ha" and not re.fullmatch(r"(?:[1-7]\.\d+|[AB])\.\d+\.\d+", first):
+        return slug, None
     if slug == "papers":
         ids = set(ARXIV.findall(title + " " + reference))
         # Papers cite article pages, including 'arXiv:...vN, pp. 40–41'.

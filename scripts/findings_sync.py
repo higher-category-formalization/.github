@@ -7,12 +7,11 @@ import tempfile
 
 import htt_refutations as h
 import pr_wording
-from findings import HUB
+from findings import HUB, IMPLEMENTATIONS, SOURCES
 
 ROOT = h.ROOT
 HUB_URL = h.BASE + HUB
-GUIDES = ("htt", "cisinski", "riehl-verity", "synthetic-category-theory", "papers",
-          "lean-htt", "lean-shared", "rzk-mrsk", "lean-rzk-bridge")
+GUIDES = (*SOURCES, *IMPLEMENTATIONS)
 ISSUE = re.compile(r"^\| \[[^]]+\]\(" + re.escape(HUB_URL) + r"/issues/(\d+)\)", re.M)
 BOOK_URL = h.BASE + "higher-topos-theory"
 PIN = "external/higher-topos-theory"

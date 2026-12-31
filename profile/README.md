@@ -17,7 +17,7 @@ Each numbered catalog item counts once. Reviewed statements include those with a
 
 [![Higher Algebra statement reviews and verified Lean proofs over time](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/ha.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean)
 
-[Catalog counts and exact revision](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean) · [Available Lean work](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue+is%3Aopen+label%3Atrack%3A04-ha+label%3Alane%3Alean+label%3Akind%3Awork-unit+label%3Astatus%3Aready) · [Lean code](https://github.com/higher-category-formalization/higher-algebra)
+[HA by chapter](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#ha-by-chapter) · [Catalog counts and exact revision](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean) · [Available Lean work](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue+is%3Aopen+label%3Atrack%3A04-ha+label%3Alane%3Alean+label%3Akind%3Awork-unit+label%3Astatus%3Aready) · [Lean code](https://github.com/higher-category-formalization/higher-algebra)
 
 ### Higher Topos Theory in Lean
 
@@ -44,7 +44,7 @@ Browse preliminary reports by book, paper or implementation. Each report links t
 
 We formalize stable ∞-categories, spectra and ∞-operads in Lean. The [catalog](https://github.com/higher-category-formalization/higher-algebra/blob/main/catalog/items.csv) gives each numbered passage matching paths for its statement and proof. For example, [HA 1.1.1.1](https://github.com/higher-category-formalization/.github/blob/main/profile/RELATIONS.md#how-higher-algebra-uses-higher-topos-theory) uses an HTT result to characterize zero objects.
 
-The [Track 04 blueprint](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) describes the mathematical dependencies. [Source reports](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/README.md#jacob-lurie--higher-algebra) document possible corrections to the printed text.
+The [Track 04 blueprint](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) describes the mathematical dependencies. [Source reports](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/ha.md) document possible corrections to the printed text.
 
 ### Higher Topos Theory
 

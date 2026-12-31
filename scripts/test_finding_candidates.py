@@ -51,6 +51,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(list(c.declarations(*args, name)), [])
         self.assertEqual(c.route(c.CORE, "RzkCore/Checker.lean"), "rzk-mrsk")
         self.assertEqual(c.route(c.SHARED, "Lemma.lean"), "lean-shared")
+        self.assertEqual(c.route("higher-algebra", "Lemma.lean"), "ha")
         repo["lean_decl_count"] += 1
         with self.assertRaises(ValueError):
             list(c.declarations(*args, ""))

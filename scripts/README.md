@@ -1,6 +1,6 @@
 # Findings index
 
-GitHub Actions rebuilds the [overview](../profile/FINDINGS.md), nine reading guides and [issue index](../profile/FINDINGS-ISSUES.md) every six hours (00:17, 06:17, 12:17 and 18:17 UTC), on manual dispatch and after the editorial guide, generator or workflow changes on main. New issues in other repositories appear on the next refresh. The PR job runs offline tests with read-only access. Only the main job can publish the eleven named outputs.
+GitHub Actions rebuilds the [overview](../profile/FINDINGS.md), reading guides and [issue index](../profile/FINDINGS-ISSUES.md) every six hours (00:17, 06:17, 12:17 and 18:17 UTC), on manual dispatch and after the editorial guide, generator or workflow changes on main. New issues in other repositories appear on the next refresh. The PR job runs offline tests with read-only access. Only the main job can publish the named outputs.
 
 ## Reporting a finding
 
@@ -15,9 +15,9 @@ Summary: The proof invokes 7.5.20, which also requires the lower-right object to
 ```
 
 - Public issues across the organization enter the search by label or title. A title-only match can enter a guide when a member, owner or collaborator explicitly tags a source erratum, correction, scope note or clarification. Lane assignments, dismissed issues and known transcript-only discrepancies do not become automatic reports.
-- The generator identifies HTT, Riehl–Verity (RV), Cisinski’s single-author book and *Synthetic Category Theory* (CCW) from titles and source citations. A versioned arXiv citation, passage and page can identify a paper. For an implementation report, name the implementation in the title and give a `Code:` or `Declaration:` field.
+- The generator identifies Higher Algebra (HA), HTT, Riehl–Verity (RV), Cisinski’s single-author book and *Synthetic Category Theory* (CCW) from titles and source citations. A versioned arXiv citation, passage and page can identify a paper. For an implementation report, name the implementation in the title and give a `Code:` or `Declaration:` field.
 - It selects a short excerpt from the summary, cited discrepancy, problem or repair. Older reports can use a diagnostic sentence or a descriptive subtitle. This is an extractive summary. Open the linked issue for context and later discussion.
-- Printed page spans in the report take priority. A proof can continue beyond its numbered heading. When pages are absent, an exact reference can supply a starting page marked **(ledger)** from the pinned [HTT](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc43403cd19af649d796949ebb1c4121d042bc77/docs/ledger.csv), [RV](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/rv.csv) or [Cisinski](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/cisinski.csv) ledger. The generator reads only the printed page column. It never downloads a PDF or follows an issue-supplied URL. Give explicit printed pages for CCW and other editions.
+- Printed page spans in the report take priority. A proof can continue beyond its numbered heading. When pages are absent, an exact reference can supply a starting page marked **(ledger)** from the pinned [HTT](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc43403cd19af649d796949ebb1c4121d042bc77/docs/ledger.csv), [RV](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/rv.csv) or [Cisinski](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/cisinski.csv) ledger. The generator reads only the printed page column. It never downloads a PDF or follows an issue-supplied URL. Give explicit printed pages for HA, CCW and other editions.
 - An automatic row appears in the relevant guide and the report count, marked *Auto*. The checks and public credit stay blank. Ambiguous or incomplete issues remain in the [issue index](../profile/FINDINGS-ISSUES.md). When a single destination is known, they also appear collapsed at the end of that guide. Correct the source issue to retry on the next refresh.
 
 ## Implementation findings
@@ -41,10 +41,11 @@ Each book page groups reports by chapter or appendix, then by section. For examp
 
 ### Chapter and section titles
 
-[book_titles.json](book_titles.json) contains the numbered headings for the four reference editions, including sections without reports. A refresh looks up the work, number and cited edition locally. It creates a heading when the first report arrives, preserves links such as `#section-41` and leaves empty sections out of the page. If the section is missing from the cited table of contents, the automatic report stays in the issue index until the reference or catalog is corrected.
+The [HA catalog of headings](../data/books/ha.json) supplies chapter and section titles for Higher Algebra. [book_titles.json](book_titles.json) supplies the other four books, including sections without reports. A refresh looks up the work, number and cited edition locally. It creates a heading when the first report arrives, preserves links such as `#section-41` and leaves empty sections out of the page. If the section is missing from the cited table of contents, the automatic report stays in the issue index until the reference or catalog is corrected.
 
 | Work | Reference edition | Source for headings |
 | --- | --- | --- |
+| Higher Algebra | 2017-09-18 | [Author PDF](https://www.math.ias.edu/~lurie/papers/HA.pdf) · [Book record](../data/books/ha.json) |
 | Higher Topos Theory | 2017-04-09 | IAS, pp. v–vi, [book record](https://github.com/higher-category-formalization/higher-topos-theory/blob/bc43403cd19af649d796949ebb1c4121d042bc77/README.md) |
 | Elements of ∞-Category Theory | 2025-06-05 | pp. v–vii, [edition record](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/README.md#baseline-and-source-verification) |
 | Higher Categories and Homotopical Algebra | 2026-07-30 | pp. v–vi, [edition record](https://github.com/higher-category-formalization/lean-formalizations/blob/b3ce2f5e177cf91870e5e2e3dcb36b79bd2d4a51/docs/ledgers/README.md#baseline-and-source-verification) |
@@ -68,7 +69,7 @@ The last two cells are **Checks** and **Checked by**. Start both with `—`. Rep
 
 Credit a human source reviewer in **Checked by** only with permission for the specific attribution. Leave the dash in place when credit is absent. Never infer checks or attribution from issue closure, the reporter, a merge, a label or a passing build.
 
-The HTT report total includes automatic and editorial rows. Human checks come exclusively from the editorial guide. They measure documented review coverage. They do not estimate the precision of AI reports or the correctness of the Lean library.
+The HA and HTT report totals each include automatic and editorial rows. Human checks come exclusively from the editorial guide. They measure documented review coverage. They do not estimate the precision of AI reports or the correctness of the Lean library.
 
 ## Sampling HTT reports
 
@@ -104,7 +105,7 @@ The [editorial check](https://github.com/higher-category-formalization/.github/a
 
 Run `python3 -B scripts/findings_sync.py` in a full profile checkout with an authenticated GitHub CLI, Git, pdfLaTeX and tikz-cd. The script fetches two exact Book commits as data in a temporary bare repository and writes to `report/`. It compares the two most recent Hub mounts and the current HTT guide with its previous version. The comparison windows are independent. It checks explicit Lean paths in notes, not transitive dependencies. A listed declaration can cover only a witness. Read the corresponding source and report before editing.
 
-The TeX check compares Hub issue numbers across the nine reading guides with the selective mathematical notes. The rebuilt PDF is available in the artifact for optional inspection.
+The TeX check compares Hub issue numbers across the reading guides with the selective mathematical notes. The rebuilt PDF is available in the artifact for optional inspection.
 
 The same run checks present-tense PR descriptions against GitHub. It scans linked HCF PRs in the editorial source across all guides and references such as `Open Book PRs 12 and 13` in TeX, including line wraps. It reports merged and closed-without-merge references separately. A wording flag is a request to read the surrounding text. It does not verify mounting or detect arbitrary paraphrases.
 

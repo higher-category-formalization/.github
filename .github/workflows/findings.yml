@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - profile/finding/README.md
+      - data/books/ha.json
       - scripts/findings.py
       - scripts/finding_candidates.py
       - scripts/book_titles.json
@@ -14,6 +15,7 @@ on:
     paths:
       - 'profile/finding/**'
       - 'profile/FINDINGS*.md'
+      - data/books/ha.json
       - scripts/findings.py
       - scripts/finding_candidates.py
       - scripts/book_titles.json
@@ -62,7 +64,7 @@ jobs:
       - name: Publish only generated pages
         run: |
           pages=(profile/FINDINGS.md profile/FINDINGS-ISSUES.md
-                 profile/finding/{htt,riehl-verity,cisinski,synthetic-category-theory,papers,lean-htt,lean-shared,rzk-mrsk,lean-rzk-bridge}.md)
+                 profile/finding/{ha,htt,riehl-verity,cisinski,synthetic-category-theory,papers,lean-htt,lean-shared,rzk-mrsk,lean-rzk-bridge}.md)
           git add -- "${pages[@]}"
           git diff --cached --check
           if git diff --cached --quiet -- "${pages[@]}"; then

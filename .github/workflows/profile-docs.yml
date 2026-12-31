@@ -7,6 +7,7 @@ on:
       - 'profile/README.md'
       - 'profile/RELATIONS.md'
       - 'profile/REVIEW.md'
+      - 'profile/REVIEW-HA.md'
       - 'profile/reliability/**'
       - 'docs/README.md'
       - 'scripts/*.md'
