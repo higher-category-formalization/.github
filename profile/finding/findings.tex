@@ -1187,8 +1187,11 @@ space coordinates and an equivalence between their products.
 The ten subterminal objects are bit strings $ab\mid cd$
 with $a\wedge b=c\wedge d$. The join of $10\mid00$ and
 $01\mid00$ is top; $00\mid10$ meets each in bottom.
-Distributivity fails. As correctly stated on p.~604, the needed filtered
-index is $S^{op}$, not $S$. This is a reported paper example
+Distributivity fails. Here $S^{op}$ is filtered, with terminal
+object $0$, while $S$ is not. The condition printed on p.~604,
+that $S^{op}$ be filtered, is therefore not sufficient. The
+needed filtered index is $S$, in agreement with the base $N(A)$
+above. This is a reported paper example
 with external checks of the finite lattice, not a mounted
 formalization of the full higher example.
 
@@ -1463,13 +1466,16 @@ limits: in $\{0\}\cup\{1/m:m\ge1\}$ the descending tail opens
 containing $0$ have empty interior of their intersection, but
 each restricts to the terminal sheaf at $0$.
 
-A later external argument reports full space-valued descent
+A later argument gives full space-valued descent
 without hypercompleteness by detection on countable closed covers
 of paracompact Hausdorff spaces, shrinking and gluing sections,
 iterated diagonal tests and an $F_\sigma$ basis. This is an
 alternative proof, not a repair of the Kan-lifting assertion.
-The Book counit and this external unit argument are distinct;
-the unrestricted unit is not mounted.
+The Book now proves 7.1.5.8 along these lines for every
+paracompact Hausdorff space with the final topology of an
+increasing closed exhaustion. The unit follows from the counit
+and joint detection by the triangle identity. The proof does not
+use Lemma 7.1.5.7, which remains refuted as printed.
 
 \entry{Corollary 7.1.5.5, p.~708}{\#3673}
 The ambient union $A_v$ of refinement members need not restrict inside $U_v$: take the two-point discrete space $X=Y$ with singleton $U_v$ and every $W_y=X$, then refine by the single open $X$. Choose ambient $T_v$ restricting precisely to $U_v$ and use $A_v\cap T_v$. Every point of $U_v$ occurs in a contributing refinement member, so this restriction is exactly $U_v$. Shrinking preserves local finiteness; use the primed extended coordinates for normalization. Book PR 1441 uses this repair.
