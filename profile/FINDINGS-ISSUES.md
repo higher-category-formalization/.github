@@ -8,6 +8,7 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
+| [Hub #6241](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6241) | Counterexample | `[Lane B / HTT Book] Formalize the counterexample to the printed HTT Corollary 6.3.5.6` | — | — |
 | [Hub #5340](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5340) | Counterexample | `[Lane B / HTT Book] Remark 6.5.4.9: Hypercomplete pullback sheaf stalk-vs-fiber counterexample (#4003, #4670)` | — | — |
 | [Hub #5339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5339) | Counterexample | `[Lane B / HTT Book] Counterexample 6.5.4.8: Borel-Moore Mayer-Vietoris, filtered compact-soft descent, and sheaf extension (#3644, #4692)` | — | — |
 | [Hub #4986](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4986) | Source correction | `[Source corrections] Preview corrected and printed coverage on the organization profile and website` | — | — |

@@ -483,6 +483,7 @@ These issues need more context or cover several passages.
 - [Hub #4978](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4978) · `Classify source corrections and verify mathematical coverage across projects`
 - [Hub #5339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5339) · `[Lane B / HTT Book] Counterexample 6.5.4.8: Borel-Moore Mayer-Vietoris, filtered compact-soft descent, and sheaf extension (#3644, #4692)`
 - [Hub #5340](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5340) · `[Lane B / HTT Book] Remark 6.5.4.9: Hypercomplete pullback sheaf stalk-vs-fiber counterexample (#4003, #4670)`
+- [Hub #6241](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6241) · `[Lane B / HTT Book] Formalize the counterexample to the printed HTT Corollary 6.3.5.6`
 
 </details>
 
