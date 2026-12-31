@@ -62,6 +62,24 @@ class IndexTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Ambiguous edition"):
             f.edition_pages("2026-12-10 / 2026-11-14", "415")
 
+    def test_ha_editorial_and_automatic_reports_share_a_guide(self):
+        guide = f.GUIDE.read_text(encoding="utf-8")
+        issue = dict(item("HA 2.3.1.7"), body="Printed page: 245\nSummary: A hypothesis is missing.")
+        records = {(f.HUB, n): issue for n in (4442, 999999)}
+        entries, pending = f.catalog(guide, records)
+        pages = f.render_pages(guide, entries, pending)
+        self.assertEqual(pages["ha"].count("[#4442]"), 1)
+        self.assertIn("HA.pdf#page=245", pages["ha"])
+        self.assertIn("### Section 2.3 — Disintegration and Assembly", pages["ha"])
+        self.assertIn("999999)<br>*Auto* | 2.3.1.7<br>p. 245", pages["ha"])
+        self.assertIn('id="jacob-lurie--higher-algebra"', pages["papers"])
+        self.assertIn("(ha.md)", pages["papers"])
+        self.assertNotIn("[#4442]", pages["papers"])
+        self.assertNotIn("999999", pages["papers"])
+        index = f.render_issues(records, entries)
+        self.assertIn("<summary>HA · matching issues</summary>", index)
+        self.assertEqual(index.count("/issues/999999)"), 1)
+
     def test_overview_reflects_changes_to_human_outcomes(self):
         guide = f.GUIDE.read_text(encoding="utf-8")
         row = next(line for line in guide.splitlines() if "[Human · " in line and "IAS p" in line)

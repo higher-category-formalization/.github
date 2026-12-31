@@ -2,7 +2,19 @@
 
 [HCF overview](https://github.com/higher-category-formalization#research-overview) · [Technical comparisons and reuse decisions](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/references/lean-infty-prior-art.md) · [Findings from Formalization](FINDINGS.md)
 
-HCF follows numbered results in Jacob Lurie’s *Higher Topos Theory* (HTT) into Lean. We also study what it takes to interpret a synthetic proof in a concrete model of ∞-categories. Both projects lead to the same practical question. **When two developments name the same theorem, what exactly do their proofs give us?**
+HCF follows numbered results in Jacob Lurie’s *Higher Algebra* (HA) and *Higher Topos Theory* (HTT) into Lean. We also study what it takes to interpret a synthetic proof in a concrete model of ∞-categories. These comparisons raise a practical question. **When two developments name the same theorem, what exactly do their proofs give us?**
+
+## How Higher Algebra uses Higher Topos Theory
+
+HA Definition 1.1.1.1 calls an object zero if it is both initial and final. How does this agree with the definition already in the shared Lean library?
+
+| Where to look | What to compare |
+| --- | --- |
+| [HA statement](https://github.com/higher-category-formalization/higher-algebra/blob/048b25b8b61d269b684e38216c5d4cec18d0d315/HASpec/Ch01/S01/S01/I001.lean) | The statement relates the shared predicates `IsZero` and `IsPointed` to initial and final objects. |
+| [HA proof](https://github.com/higher-category-formalization/higher-algebra/blob/048b25b8b61d269b684e38216c5d4cec18d0d315/HABook/Ch01/S01/S01/I001.lean) | The proof applies HTT’s `isZeroObject_iff_isHInitial_and_isHFinal` to an object, then uses the same equivalence under an existential quantifier for pointedness. |
+| [Review record](https://github.com/higher-category-formalization/higher-algebra/blob/048b25b8b61d269b684e38216c5d4cec18d0d315/metadata/1.1.1.1.json) | Separate links identify the reviews of the statement and the proof. |
+
+For this example, use the [HA dependency versions](https://github.com/higher-category-formalization/higher-algebra/blob/048b25b8b61d269b684e38216c5d4cec18d0d315/lake-manifest.json). HA pins HTT directly and inherits the shared library through HTT. The [Hub progress report](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean) identifies the HA revision used for the current counts. Its HTT chart can use a different HTT revision.
 
 ## One theorem in two Lean libraries
 

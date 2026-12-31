@@ -15,7 +15,7 @@ BASE = f"https://github.com/{ORG}"
 BOOK = "higher-topos-theory"
 SHARED = "lean-formalizations"
 CORE = "rzk-lean-core"
-ROUTES = {**sr.REPOSITORY, CORE: "rzk-mrsk", "higher-algebra": "papers",
+ROUTES = {**sr.REPOSITORY, CORE: "rzk-mrsk", "higher-algebra": "ha",
           "directed-type-theory": "papers"}
 # Digest the ordered reference, kind, subsection and page coordinates only.
 SOURCES = {

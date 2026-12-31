@@ -21,8 +21,8 @@ REPORT = re.compile(re.escape(audit.ORG) + r"([\w.-]+)/(issues|pull)/([1-9]\d*)"
 # Lane E also uses "verdict" and "source check" in integration discussions.
 # Keep low-signal replies accessible without raising them as human candidates.
 REVIEW = re.compile(
-    r"\bhuman source check\b|\bsource check against (?:the )?(?:IAS|HTT|printed|original)"
-    r"|\bI (?:have )?(?:checked|read|verified) (?:the |this )?(?:source|passage|IAS|original|HTT)\b"
+    r"\bhuman source check\b|\bsource check against (?:the )?(?:IAS|HTT|HA|Higher Algebra|printed|original)\b"
+    r"|\bI (?:have )?(?:checked|read|verified) (?:the |this )?(?:source|passage|IAS|original|HTT|HA|Higher Algebra)\b"
     r"|^\s*[*# -]*(?:verdict(?: \(choose one\))?|my reading)\s*[*: —-]+"
     r"(?:supported|partial|disputed|inconclusive)\b", re.I | re.M)
 
@@ -56,6 +56,9 @@ def guide_rows(text, historical=False, slug="htt"):
                 passage = where[-1]
         else:
             issue, passage, summary, checks, credit = cells
+            if slug == "ha":
+                # The public HA guide keeps the PDF link. History stores just the edition.
+                passage = re.sub(r"\[Author PDF, ([0-9-]+)\]\([^)]+\)", r"\1", passage)
         match = re.fullmatch(r"\[(?:[\w.-]+ )?#(\d+)\]\((https://[^)]+)\)(<br>\*Auto\*)?", issue)
         target = REPORT.fullmatch(match[2]) if match else None
         if not target or target[2] != "issues" or target[3] != match[1] or match[2] in result:

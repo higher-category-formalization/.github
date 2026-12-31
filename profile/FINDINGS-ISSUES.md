@@ -890,22 +890,93 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 </details>
 
 <details>
-<summary>Papers · matching issues</summary>
+<summary>HA · matching issues</summary>
 
 ### Jacob Lurie — Higher Algebra
+
+<a id="chapter-1-1"></a>
+
+#### Chapter 1 — Stable ∞-Categories
+
+<a id="section-12-1"></a>
+
+##### Section 1.2 — Stable ∞-Categories and Homological Algebra
 
 | Issue | Passage | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [Hub #5697](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5697)<br>Source correction | Corollary 1.2.4.12<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=72) · pp. 72–73 | `State the spectral sequence of a semisimplicial object of a stable ∞-category and its convergence` | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5697#issuecomment-8191959313) | — |
+
+<a id="chapter-2-2"></a>
+
+#### Chapter 2 — ∞-Operads
+
+<a id="section-23-1"></a>
+
+##### Section 2.3 — Disintegration and Assembly
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4442](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4442)<br>Source correction | Corollary 2.3.1.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=245) · p. 245 | `Corollary 2.3.1.7: the unit is ⟨1⟩, not ⟨0⟩` | [Machine](https://github.com/higher-category-formalization/higher-algebra/blob/92e2069243f1b3f6473d31b19f1ba31a5c2bfb28/HABook/Ch02/S03/S01/I007.lean#L12-L57) | — |
 | [Hub #5727](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5727)<br>Source correction | Proposition 2.3.4.8(2)<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=278) · p. 278 | `Printed approximation conclusion in HA Proposition 2.3.4.8(2) requires O₁ Kan (erratum)` | — | — |
+
+<a id="section-24-2"></a>
+
+##### Section 2.4 — Products and Coproducts
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4440](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4440)<br>Source correction | Remark 2.4.3.6; Theorem 2.4.3.18<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=299) · 299, 302 | `Theorem 2.4.3.18 gives an equivalence, not a trivial Kan fibration; Remark 2.4.3.6 needs C to be a Kan complex` | — | — |
 | [Hub #5853](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5853)<br>Source correction | Proposition 2.4.3.19<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=303) · pp. 303–304 | `Proposition 2.4.3.19: homotopy-category coproducts and pointwise codiagonal naturality do not detect coherent coproducts` | — | — |
+
+<a id="chapter-3-3"></a>
+
+#### Chapter 3 — Algebras and Modules over ∞-Operads
+
+<a id="section-33-1"></a>
+
+##### Section 3.3 — Modules over ∞-Operads
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #5854](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5854)<br>Source correction | Definition 3.3.1.4; Remarks 3.3.1.5–7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=376) · pp. 376–377 | `Definition 3.3.1.4: use Pourcelot's extension-compatible non-full subcategory` | — | — |
+
+<a id="chapter-4-2"></a>
+
+#### Chapter 4 — Associative Algebras and Their Modules
+
+<a id="section-42-1"></a>
+
+##### Section 4.2 — Left and Right Modules
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #5857](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5857)<br>Source correction | Remarks 4.2.2.21–23; Proposition 4.2.2.24<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=519) · pp. 519–520 | `4.2.2.22–24: locally coCartesian module edges need retained-component equivalences` | — | — |
 | [Hub #5535](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5535)<br>Source correction | Remark 4.2.3.8<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=529) · p. 529 | `Remark 4.2.3.8 points to §4.4.3 instead of §4.6.2` | — | — |
+
+<a id="section-47"></a>
+
+##### Section 4.7 — Monads and the Barr-Beck Theorem
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #5715](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5715)<br>Source correction | Proposition 4.7.2.8; Remark 4.7.2.10<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=679) · 679, 682 | `Printed homotopy pushout in HA Proposition 4.7.2.8 is false (erratum)` | — | — |
+
+<a id="chapter-7-2"></a>
+
+#### Chapter 7 — Algebra in the Stable Homotopy Category
+
+<a id="section-73-2"></a>
+
+##### Section 7.3 — The Cotangent Complex Formalism
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
 | [Hub #4441](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/4441)<br>Source correction | Proposition 7.3.2.6; Corollary 7.3.2.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1292) · p. 1292 | `Corollary 7.3.2.7 needs F to preserve coCartesian morphisms` | — | — |
+
+</details>
+
+<details>
+<summary>Papers · matching issues</summary>
 
 ### Emily Riehl and Dominic Verity — Homotopy coherent adjunctions and the formal theory of monads
 

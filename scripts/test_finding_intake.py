@@ -45,9 +45,17 @@ class Intake(unittest.TestCase):
         item = dict(title="[Finding] Higher Algebra 2.3.1.7", labels=[], author_association="OWNER",
                     body="Summary: A second assumption is missing.")
         self.assertIsNone(sr.extract(item)[1])
-        item["body"] += "\nPrinted page: 224"
+        item["body"] += "\nPrinted page: 245"
         report = sr.extract(item)[1]
-        self.assertEqual(report.location, "HA · 2.3.1.7<br>p. 224")
-        self.assertEqual(f.destination(report), ("Jacob Lurie — Higher Algebra",))
+        self.assertEqual(report.slug, "ha")
+        self.assertEqual(report.location, "2.3.1.7<br>p. 245")
+        self.assertEqual(f.destination(report), ("Chapter 2", "Section 2.3"))
         item["title"] += " and HTT"
         self.assertIsNone(sr.extract(item)[1])
+
+    def test_ha_appendix_and_ambiguous_citations(self):
+        item = dict(title="[Finding] HA A.2.1", labels=[], author_association="OWNER",
+                    body="Printed page: 1\nSummary: A second assumption is missing.")
+        self.assertEqual(f.destination(sr.extract(item)[1]), ("Appendix A", "Section A.2"))
+        for title in ("HA 2.3.1", "HA A.2.3.4", "HA 1.2.3.4 and arXiv:1705.07442v5"):
+            self.assertIsNone(sr.extract(dict(item, title="[Finding] " + title))[1])

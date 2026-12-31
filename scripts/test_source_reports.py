@@ -66,13 +66,15 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(f.destination(report), ("Appendix F", "Section F.1"))
 
     def test_catalog_covers_all_numbered_units_and_sections(self):
-        counts = {"htt": (8, 29), "riehl-verity": (18, 83), "cisinski": (7, 52),
+        counts = {"ha": (9, 46), "htt": (8, 29), "riehl-verity": (18, 83), "cisinski": (7, 52),
                   "synthetic-category-theory": (22, 129)}
         self.assertEqual(set(f.BOOK_TITLES), set(f.BOOKS.values()))
         for slug, book in f.BOOK_TITLES.items():
             titles = book["titles"]
             chapters = {k for k in titles if "." not in k}
-            sections = set(titles) - chapters
+            sections = {k for k in titles if k.count(".") == 1}
+            if slug != "ha":
+                self.assertEqual(chapters | sections, set(titles))
             self.assertEqual((len(chapters), len(sections)), counts[slug])
             self.assertEqual({n.partition(".")[0] for n in sections}, chapters)
             self.assertEqual([k for k, v in titles.items() if not v], ["A"] if slug == "htt" else [])
