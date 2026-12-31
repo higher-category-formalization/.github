@@ -2,14 +2,22 @@
 
 The Higher Category Formalization Project (HCF) has two research objectives.
 
-- **Higher Topos Theory in Lean.** We are formalizing Jacob Lurie’s [*Higher Topos Theory*](https://github.com/higher-category-formalization/higher-topos-theory) systematically, including the mathematical prerequisites used in its proofs.
+- **Book formalization in Lean.** We are formalizing Jacob Lurie’s [*Higher Algebra*](https://github.com/higher-category-formalization/higher-algebra) and [*Higher Topos Theory*](https://github.com/higher-category-formalization/higher-topos-theory), including the mathematical prerequisites used in their proofs.
 - **Synthetic proof transfer.** We study which rules and assumptions let us prove results about ∞-categories synthetically and interpret those proofs in concrete models in Lean.
 
-[HTT Progress](#main-formalization-progress) · [Findings](#findings) · [Research Overview](#research-overview) · [Contributions](#contributions) · [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme)
+[HA Progress](#higher-algebra-in-lean) · [HTT Progress](#higher-topos-theory-in-lean) · [Findings](#findings) · [Research Overview](#research-overview) · [Contributions](#contributions) · [Project Hub](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories#readme)
 
 <a id="formalization-progress"></a>
 
 ## Main Formalization Progress
+
+### Higher Algebra in Lean
+
+The chart tracks reviewed statements and verified Lean proofs across the catalog at the revisions selected by the Hub. [Active Lean track](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/29#issuecomment-8136716961)
+
+[![Higher Algebra statement reviews and verified Lean proofs over time](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/ha.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean)
+
+[Catalog counts and exact revision](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean) · [Available Lean work](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue+is%3Aopen+label%3Atrack%3A04-ha+label%3Alane%3Alean+label%3Akind%3Awork-unit+label%3Astatus%3Aready) · [Lean code](https://github.com/higher-category-formalization/higher-algebra)
 
 ### Higher Topos Theory in Lean
 
@@ -84,7 +92,6 @@ flowchart LR
 | --- | --- |
 | [Riehl–Verity](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/8) | Lean formalization of *Elements of ∞-Category Theory* |
 | [Cisinski](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/9) | Lean formalization of *Higher Categories and Homotopical Algebra* |
-| [Higher Algebra](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) | Lurie’s *Higher Algebra*, including pointed and stable ∞-categories (paused) |
 | [Rzk libraries](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/30) | Synthetic formalizations of higher category theory (new proofs and definitions paused) |
 
 <a id="contribute-with-an-ai-agent"></a>
