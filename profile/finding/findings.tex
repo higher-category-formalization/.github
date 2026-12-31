@@ -1400,8 +1400,10 @@ literal inclusion under the original paracompact Hausdorff and
 cellular-support assumptions. It uses finite-pair approximation
 after subdivision, preserving the incoming simplexwise
 supports, rather than requiring one common support family on
-the whole incoming complex. This argument is not a Lean proof
-of the general weak equivalence and does not restore Kan-ness.
+the whole incoming complex. The Book proves the stronger
+statement that the literal inclusion has a simplicial homotopy
+inverse, using the cutoff above and no paracompactness. Neither
+argument restores Kan-ness.
 
 \textbf{Consequence for Lemma 7.1.5.7 (p.~709).}
 Write $M$ for the point support subcomplex just considered.
@@ -2094,8 +2096,20 @@ The identity target square gives a nonfibrant corner. Taking
 the vertical maps to the terminal enriched category instead
 gives a vertical map from that corner to a point that is not
 a fibration. Neither identity-horizontal example refutes the
-homotopy pullback conclusion. The downstream argument in
-A.3.2.24 needs a separate repair. Reviewed Shared draft 857
+homotopy pullback conclusion. The printed proof of
+A.3.2.24 therefore needs a repair. The Book proves that theorem
+without this lemma.
+
+The fibration conditions also name the wrong arrows. In (a) and
+in the conclusion the vertical arrows are induced by $u,u'$, but
+the application on p.~868 uses the horizontal arrows, induced by
+$F,F'$; there $u$ is only a weak equivalence. Read ``horizontal''
+in both places. The nonfibrant corner remains: for an identity
+$G$ the horizontal arrows are isomorphisms, but the lemma still
+asserts that the mapping object from $\mathcal A$ to $\mathcal C$
+is fibrant.
+
+Reviewed Shared draft 857
 recovers the ordinary fixed-label diagonal for a supplied batched
 relative cell complex. It does not establish retract closure, the
 object-adjoining homotopy, or the full theorem.

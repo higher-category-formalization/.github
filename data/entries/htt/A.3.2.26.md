@@ -43,11 +43,15 @@ Lemma A.3.2.26 is used in the proof of Theorem A.3.2.24 (p. 865), which characte
 
 The unrestricted statement of Lemma A.3.2.26 is **false**: as documented by the Lean-checked counterexample in [Hub #2944 comment](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/2944#issuecomment-7884152869), the fixed-object-function mapping-space corners need **not** be fibrant in $\mathbf{S}$, and the indicated vertical arrows need **not** be fibrations! (A subtle issue arises already for the empty/initial map and non-cofibrant/unconstrained $\mathcal{A}$, since the class of morphisms satisfying the conclusion of the lemma involves mapping spaces out of $\mathcal{A}$ itself — and $\operatorname{Map}_{\mathcal{C}\mathrm{at}_{\mathbf{S}}}^{\phi}(\mathcal{A}, \mathcal{C})$ is not assumed fibrant when $\mathcal{A}$ is arbitrary, nor is the right-hand pullback automatically formed from fibrant objects and fibrations.)
 
-Importantly, this counterexample to Lemma A.3.2.26 as printed does **not** refute Theorem A.3.2.24 (p. 865).
+**Wrong arrows in the fibration conditions.** Hypothesis *(a)* and the conclusion both ask that the *vertical* arrows be fibrations. In the displayed squares these are the maps induced by $u$ and $u'$. The proof of Theorem A.3.2.24 uses the *horizontal* arrows, induced by $F$ and $F'$: there $F$ is a local fibration, $F'$ is a fibration and $u$ is only assumed to be a weak equivalence, and p. 868 cites the lemma for a square "in which the horizontal arrows are fibrations". Both occurrences of "vertical" should read "horizontal".
+
+This change does not repair the fibrancy claim. If $G$ is an identity, the horizontal arrows of the conclusion are isomorphisms, but the corner $\operatorname{Map}_{\mathcal{C}\mathrm{at}_{\mathbf{S}}}^{\phi}(\mathcal{A}, \mathcal{C})$ still need not be fibrant.
+
+Importantly, this counterexample to Lemma A.3.2.26 as printed does **not** refute Theorem A.3.2.24 (p. 865), which is [proved in Lean](https://github.com/higher-category-formalization/higher-topos-theory/blob/172a554246dd070391bc174e362a0cbb718f63b1/HigherToposTheory/Chapter3/EnrichedModel/EnrichedFibrations.lean#L610-L612) without the lemma.
 
 ## Proposed Correction
 
-Supply explicit cofibrancy/relative-cell-complex hypotheses on the domain $\mathcal{A}$ and the morphism $G : \mathcal{A} \to \mathcal{B}$ (or work directly with the fixed-label ordinary diagonal for batched relative cell complexes and retracts under those assumptions), ensuring that the mapping objects $\operatorname{Map}_{\mathcal{C}\mathrm{at}_{\mathbf{S}}}^{\phi}(\mathcal{A}, \mathcal{C})$ and $\operatorname{Map}_{\mathcal{C}\mathrm{at}_{\mathbf{S}}}^{F\phi}(\mathcal{A}, \mathcal{D})$ are fibrant and that the relevant restriction maps are fibrations.
+Replace "vertical arrows" by "horizontal arrows" in *(a)* and in the conclusion. In addition, supply explicit cofibrancy/relative-cell-complex hypotheses on the domain $\mathcal{A}$ and the morphism $G : \mathcal{A} \to \mathcal{B}$ (or work directly with the fixed-label ordinary diagonal for batched relative cell complexes and retracts under those assumptions), ensuring that the mapping objects $\operatorname{Map}_{\mathcal{C}\mathrm{at}_{\mathbf{S}}}^{\phi}(\mathcal{A}, \mathcal{C})$ and $\operatorname{Map}_{\mathcal{C}\mathrm{at}_{\mathbf{S}}}^{F\phi}(\mathcal{A}, \mathcal{D})$ are fibrant and that the relevant restriction maps are fibrations.
 
 ## Notes
 
