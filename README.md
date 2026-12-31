@@ -1,8 +1,8 @@
 # HTT reliability updates
 
-Checked 30 Dec 2026, 23:30 UTC · [Hub 8c7b33f](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/8c7b33fb923411e9ba9ae5a81851842d86b0f707/okf/generated/progress.md) · [Book 5c0b910](https://github.com/higher-category-formalization/higher-topos-theory/blob/5c0b910a58d3b959eb06fefd772c463f071b83e7/docs/ledger.csv) · [Guide 60c4e09](https://github.com/higher-category-formalization/.github/blob/60c4e090c4493a86c8a9984389ed4997278f47c3/profile/finding/htt.md)
+Checked 31 Dec 2026, 06:02 UTC · [Hub 524fe9a](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/524fe9ab987f686aae53bb5626971a7814e75b4e/okf/generated/progress.md) · [Book 5c0b910](https://github.com/higher-category-formalization/higher-topos-theory/blob/5c0b910a58d3b959eb06fefd772c463f071b83e7/docs/ledger.csv) · [Guide 1abb772](https://github.com/higher-category-formalization/.github/blob/1abb772fa21f12bc8a3f55cb8de2a4cc0d9305c1/profile/finding/htt.md)
 
-[24 December report](https://github.com/higher-category-formalization/.github/blob/60c4e090c4493a86c8a9984389ed4997278f47c3/profile/reliability/README.md) · [Latest runs and full change lists](https://github.com/higher-category-formalization/.github/actions/workflows/reliability-live.yml)
+[24 December report](https://github.com/higher-category-formalization/.github/blob/1abb772fa21f12bc8a3f55cb8de2a4cc0d9305c1/profile/reliability/README.md) · [Latest runs and full change lists](https://github.com/higher-category-formalization/.github/actions/workflows/reliability-live.yml)
 
 ## Book
 
@@ -36,7 +36,7 @@ All 1,730 references remain in the denominator. Coverage counts proved and reuse
 | Disputed | 0 | 0 | +0 |
 | Inconclusive | 0 | 0 | +0 |
 
-[Fresh readings of the fixed samples](https://github.com/higher-category-formalization/.github/blob/60c4e090c4493a86c8a9984389ed4997278f47c3/profile/audit/README.md) · Book 0/20 · Findings 0/20. Earlier evidence is separate.
+[Fresh readings of the fixed samples](https://github.com/higher-category-formalization/.github/blob/1abb772fa21f12bc8a3f55cb8de2a4cc0d9305c1/profile/audit/README.md) · Book 0/20 · Findings 0/20. Earlier evidence is separate.
 
 ## Selected definitions
 
