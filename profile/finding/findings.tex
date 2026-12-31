@@ -278,10 +278,10 @@ over $S$, hence a map to $\D^1\times_S Y$ over $\D^1$.
 The canonical map is $M^{\mathrm{op}}(\phi)\to N_f(I)$ over $\D^n$: restrict a simplex and transport it to the value at the last vertex of the restriction. Each strict vertex fiber is identified with the corresponding diagram value. For the vertex-zero inclusion $\D^0\to\D^1$, the comparison is $\Lambda^2_1\hookrightarrow\D^2$ with base labels $(0,1,1)$. The only reverse map over the base collapses the fiber over $1$. Book PR 786 implements the corrected map and fiber isomorphisms, not the literal direction.
 
 \entry{Remark 3.2.5.10(3), pp.~197--198}{\#3639}
-False strict identification: for $P=[2]$ and $p=2$ there are four chains ending at 2. In straightening along the counit to the ordinary category, the chains $\{0,2\}$ and $\{0,1,2\}$ agree because the two paths from 2 to 0 have the same composite. The value has at most three vertices, so is not isomorphic to the chain nerve. A reported native check of the forgetful comparison onto $N([n])^{op}$ gives a degreewise splitting; it does not identify the entire straightening value. With the identity of the coherent realization instead, the chain model survives. The minimum map factors through the quotient; the dimension-at-most-one calculation in 3.2.5.17 is unaffected. Merged Book PR 1451 checks the non-isomorphism.
+False strict identification: for $P=[2]$ and $p=2$ there are four chains ending at 2. In straightening along the counit to the ordinary category, the chains $\{0,2\}$ and $\{0,1,2\}$ agree because the two paths from 2 to 0 have the same composite. The value has exactly three vertices, so it cannot be isomorphic to the chain nerve. With the identity of the coherent realization instead, the chain model survives. The minimum map factors through the quotient; the dimension-at-most-one calculation in 3.2.5.17 is unaffected. Merged Book PR 1451 checks the non-isomorphism.
 
-A source-level finite-ordinal refinement of the same quotient
-uses reversed labels and normalized flags with cut $m$,
+Book PR~2446 formalizes the quotient for finite linear orders.
+It uses reversed labels and normalized flags with cut $m$,
 nested sets $B_i\subseteq[m,n]\cup\{t\}$ containing $m,t$,
 $B_0=\{m,t\}$ and maxima $a_i=\max(B_i-\{t\})$.
 The actual map forgets to $(a_i)_i$. Its simplicial section
@@ -293,8 +293,8 @@ is over the base and constant at every vertex, so after any
 base change it induces pointwise equivalences on functors into
 quasicategories. Hence the comparison is universally a
 categorical equivalence in this finite-ordinal case, despite
-a failed Kan horn on $[2]$. This is a paper calculation,
-not a native comparison in arbitrary posets.
+a failed Kan horn on $[2]$. The argument uses a linear order
+and leaves the case of arbitrary posets open.
 
 \entry{Remark 3.2.5.14, pp.~199--200}{\#3349}
 The marked base-change square must have $(\mathrm{Set}_{\D}^{+})_{/N(C)}$ as its lower-right corner. The left adjoint in Remark 3.2.5.13 already has this domain; an ordinary category $C$ does not itself supply the simplicial base. The unmarked diagram in Remark 3.2.5.8 agrees.
@@ -344,8 +344,8 @@ under the original hypothesis, strict naturality, and agreement
 with the common-cylinder comparison. The mounted ledger
 explicitly records this correction.
 
-A source-only refinement rules out any strictly natural simplicial
-map for the uncorrected third arrow. Start with $\D^1$ and
+Book PR~2305 rules out a strictly natural family of simplicial
+maps for the uncorrected third arrow over all quasicategory triples. Start with $\D^1$ and
 construct a Kan complex $V$ with a $C_2$-action by attaching
 horn fillers in free pairs at each stage, leaving the old interval
 fixed. The horn inclusions are monic; the new complementary
@@ -362,10 +362,10 @@ interval given by $\D^1\subset V$ (the short edge is the
 composite). Its left-mapping simplex has $d_0=0$, $d_1=1$.
 The corresponding edge of $Q^1$ runs from the $d_1$ endpoint
 to the $d_0$ endpoint. Equivariance would give a fixed edge
-$1\to0$ in $V$, impossible. This paper argument does not
-exclude individual non-natural maps or homotopy-coherent
-comparisons; it does not refute the natural isomorphism in
-the homotopy category or add a native proof claim.
+$1\to0$ in $V$, impossible. The obstruction concerns strict
+naturality. It leaves individual maps, homotopy-coherent
+comparisons and the natural isomorphism in the homotopy
+category untouched.
 
 \entry{Prop. 4.1.1.8 (proof), pp.~226--227}{\#5593}
 The right fibration is classified using the final object $*$ of spaces; its section space is the fiber of the cone category at $*$. On p.~227 all six fibers in the displayed square must use $\{*\}$ rather than $\{y\}$, where $y$ is the cone apex. The rightmost undercategories are at $y$, not at the otherwise undefined $x$, and their fibers are evaluated at $*$. For a one-vertex diagram with value a two-point space $Y$, the section space has two points, not the four self-maps of $Y$. The cofinality criterion itself is unchanged.
@@ -494,22 +494,25 @@ strictified by choosing orbit representatives and conjugating
 by its coherence isomorphisms. The resulting transformation
 groupoids give the mapping-space comparison. The injective
 cardinality obstruction still uses the free group $F$.
-This is a reported paper counterexample, including that
-comparison, not a kernel-checked result.
+
+Book PR 2294 formalizes the mixed-reading counterexample and
+is mounted at \texttt{fa79219d}. The projective comparison is
+a categorical equivalence with nonempty domain. The
+injectively bifibrant nerve is empty. Lean checks both the
+failure of the injective comparison and the absence of an
+equivalence between the two bifibrant nerves.
 
 Separate Book PR 1762 at the independently reviewed head
 \texttt{8cd122ca} proves the comparison for the full ambient
 category and for full subcategories containing both
 projective cofibrant and injective fibrant replacements.
-The latter is a sufficient additional hypothesis; the
-unrestricted printed row remains planned. This is separate
-from the strictification obstruction of issue 3400.
-
-The maintainer's subsequent reading takes the mixed comparison
-as primary with the printed projective chunk definition fixed.
-The injective-only and both-replacement readings are recorded as
-distinct alternatives, not assertions about the author's intent.
-Book PR 2294 remains open; the source case remains planned.
+The adopted mixed reading keeps the printed projective chunk
+condition and switches the model structure used to take
+bifibrant objects. It is recorded as refuted in the mounted
+ledger. Replacing the chunk condition by an injective-only
+condition gives a separate reading with paper-level examples
+in Hub issue 3965. The strictification obstruction in Hub
+issue 3400 concerns Proposition 4.2.4.4.
 
 \entry{Remark 4.3.1.2, p.~261}{\#3120}
 The second paragraph uses Proposition 2.1.2.1 for $\mathcal D\to\D^0$, requiring $\mathcal D$ to be an $\infty$-category. Take $f=\id_{\Lambda^2_1}$ and the cone on the empty diagram at $0$. The slice projection has no lift of $1\to2$ starting at $0\to1$: there is no triangle on $0,1,2$. Thus the left-fibration claim can fail. The first paragraph's equivalence criterion for $f$-colimits does not need the added assumption.
@@ -737,8 +740,8 @@ actual category of elements of $P(-)^2$ has
 $(a,(f,g))$ and $(a,(g,f))$ with no common target:
 at $c$ only $(\id_c,\id_c)$ is available and at $t$ there
 are no elements. Thus $P^{op}$ is not right exact (5.3.2.5).
-This stronger counterexample is paper-level and does not alter
-the proved correction using Yoneda.
+Book PR~2419 formalizes this terminal-base example.
+The proved correction uses Yoneda.
 
 Even assuming every representable right exact is not enough
 for the printed inference. Take $\kappa=\omega$ and the
@@ -830,6 +833,9 @@ These are proof-text repairs, with no change to the statements.
 
 \entry{Corollary 5.4.1.5, pp.~421--422}{\#3405}
 A discrete Kan complex on exactly $\kappa$ vertices is essentially small at a larger small regular cardinal, but its $\pi_0$ has size $\kappa$ and no model with fewer than $\kappa$ nondegenerate simplices can map onto those components. In (6) read essentially $\kappa$-small. The proof already invokes the fixed-cardinal criterion of Proposition 5.4.1.2.
+Book PR~2441 proves the corrected six-way equivalence for
+uncountable regular $\kappa$ and gives a connected example
+as well, the classifying space of a free group on $\kappa$ generators.
 
 \entry{Example 5.4.1.8, p.~423}{\#3398}
 Take $D=\D^0$ and $C$ discrete with too many objects for the chosen smallness universe. Evaluation identifies $\operatorname{Fun}(D,C)$ with $C$, locally but not essentially small. Replace the opening conclusion by local smallness. For a small model of $D$, the vertices appearing in any small family of transformation diagrams lie in an essentially small full subcategory of $C$. The printed proof and the final presheaf application use this local conclusion.
@@ -891,8 +897,14 @@ In the proof square the lower right corner is $\mathcal J_{(fq)|_{K'}/}$. The le
 \entry{Lemma 5.4.6.5, p.~447}{\#3052}
 The final use of Lemma 5.4.6.3 uses $\kappa$-cofinality of $u,v$, supplied by 5.4.6.4 and 5.4.5.11, together with the distinct $\tau$-small bound on the colimits. Read $\kappa$-cofinal in that sentence.
 
-\entry{Propositions 5.4.6.6 and 5.5.3.12, pp.~447, 469}{\#3053}
+\entry{Propositions 5.4.6.6 and 5.5.3.12, pp.~447--448, 469}{\#3053}
 The two tests use $p'f,q'f$ where $p',q'$ start at $\mathcal X'$. Use $f:\mathcal C\to\mathcal X'$ in both statements and the first proof's continuity criterion; the special case is $f=\id_{\mathcal X'}$.
+
+In the last cone diagram on p.~448, use the right cone on
+$(\mathcal Y'^\tau)_{/Y'}$ with $Y'=p'X'$. Its map to
+$\mathcal Y'$ presents $Y'$ by compact objects. The label $q$
+belongs on the next arrow $\mathcal Y'\to\mathcal Y$, with
+$Y=qY'$.
 
 \entry{Lemma 5.4.5.13 and Corollary 5.4.6.7, pp.~441, 448}{\#2872}
 The printed pullback fixes only one end of $K\times\D^1$.
@@ -930,7 +942,7 @@ stability under equivalence so the intersection computes
 the homotopy pullback; .11 has a related repleteness issue.
 Book PR 1486 gives the corrected conditional version.
 
-\entry{Proposition 5.4.7.11, pp.~452--453}{\#4252}
+\entry{Proposition 5.4.7.11 and Remarks 5.4.7.12, 5.4.7.14, pp.~452--453}{\#4252}
 \textbf{Missing repleteness.} In the ambient category of
 quasicategories take the full subcategory on objects isomorphic to
 $\operatorname{cosk}_0(A)$ for $|A|=2^{2^k}$, $k\geq0$.
@@ -945,6 +957,23 @@ vertices, not an allowed cardinality. It is equivalent to an
 allowed object but does not literally belong to the subcategory.
 Repleteness is the needed qualification, as in issue 3700.
 Book PR~2146 formalizes this counterexample.
+
+\textbf{Remark 5.4.7.12.} Over $\D^0$, the functor with value
+$\operatorname{cosk}_0(2)$ classifies the coCartesian fibration
+$\operatorname{cosk}_0(8)\to\D^0$ because the two contractible
+Kan complexes are equivalent. The functor factors through the
+subcategory, yet the actual fibre has eight vertices. Thus
+hypothesis (ii) fails (Book PR~2248).
+
+\textbf{Remark 5.4.7.14.} The same projection over $\D^2$ as
+in 5.4.7.11 is also Cartesian. With no marked edges the section
+object is unchanged, so the dual conclusion fails for the same
+reason (Book PR~2257). The corrected classifier criterion
+assumes repleteness. For 5.4.7.11 and 5.4.7.14 the Lean proofs
+also assume closure under strict
+products, pullbacks along categorical fibrations and limits of
+towers of categorical fibrations. Deriving these hypotheses
+from (a) has not been formalized.
 
 \entry{Lemma 5.5.2.1, pp.~462--463}{\#3181}
 The printed composite uses $\Map(f,-)$. Take $S=\D^0$, $f=\varnothing$: the Yoneda vertex is $*$, so $\Map(\varnothing,*)\simeq *$, not $\varnothing$. The typed composite is
@@ -970,9 +999,10 @@ The equivalence of the two truncation tests refers to the slice $\mathcal C_{/D}
 \entry{Remark 5.5.6.27, p.~500}{\#3225}
 In spaces put $A=\{0,1\}\times BC_2$ at the apex and every positive stage, with identity tail maps. Put $\{0,1\}$ at stage zero and send both components to $1$ along every map into it. The tail is coinitial and eventually constant, and the stages have the intended truncation ranks, but the apex map to stage zero is not a truncation. A Postnikov pretower, as actually used in the proof, makes $X(k)\to X(n)$ a truncation for $k\ge n$. Combine this with the eventual equivalence after applying $\tau_{\le n}$. Use the opposite index for the decreasing transitions.
 
-For the separate criterion $(*)$ in Spaces, a reported
-bounded native assembly uses actual inverse towers of Kan
-complexes with Kan-fibration transitions. Eventual equivalence
+Book PR~2430 proves the corrected converse. For the separate
+criterion $(*)$ in Spaces, it treats strict inverse towers of
+Kan complexes with Kan-fibration transitions, including
+injectively fibrant inverse sequences. Eventual equivalence
 of the supplied $(n+1)$-truncations gives RLP against the
 finite boundary maps in the required degrees; cofinal tail
 restriction and inverse-limit lifting give the RLP for the
@@ -1187,8 +1217,11 @@ space coordinates and an equivalence between their products.
 The ten subterminal objects are bit strings $ab\mid cd$
 with $a\wedge b=c\wedge d$. The join of $10\mid00$ and
 $01\mid00$ is top; $00\mid10$ meets each in bottom.
-Distributivity fails. As correctly stated on p.~604, the needed filtered
-index is $S^{op}$, not $S$. This is a reported paper example
+Distributivity fails. Here $S^{op}$ is filtered, with terminal
+object $0$, while $S$ is not. The condition printed on p.~604,
+that $S^{op}$ be filtered, is therefore not sufficient. The
+needed filtered index is $S$, in agreement with the base $N(A)$
+above. This is a reported paper example
 with external checks of the finite lattice, not a mounted
 formalization of the full higher example.
 
@@ -1196,7 +1229,22 @@ formalization of the full higher example.
 The input is $\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal C$ and $F:\mathcal C\to\mathcal D$. The induced colimit diagram in (2) is $F\bar f_\alpha:K_\alpha^{\triangleright}\to\mathcal D$. Part (1) and the construction of $\mathcal D$ in the proof agree.
 
 \entry{Remark 6.3.4.10, p.~615}{\#3636}
-Taking adjoint mates reverses natural transformations. The proposed corepresenter of the core of $\mathrm{Fun}(C,\mathrm{Fun}_*(X,Y))$ is $\mathrm{Fun}(C^{op},X)$ rather than $\mathrm{Fun}(C,X)$. For the poset $V$ of two minima below one maximum, the ordinary functor posets $\mathrm{Fun}(V,V^{op})$ and $\mathrm{Fun}(V,V)$ have nine and eleven elements. This discriminates the evaluation-family models; the ordinary walking-cospan classification is separately checked. Higher evaluation classification and the mapping-space equivalence remain independent obligations. Book PR~1414 provides related ingredients. Book PR~1829 superseded the closed proposal in PR~1442. The comparison above remains a separate question.
+Taking adjoint mates reverses natural transformations.
+Let $C$ be the nerve of the poset $V$ with two minima below
+one maximum. Set $X$ equal to the $\infty$-category of spaces
+and $Y=\mathrm{Fun}(C,X)$. The printed corepresenter
+$\mathrm{Fun}(C,X)$ gives eleven components in
+$\Map_{\mathrm{RTop}}(\mathrm{Fun}(C,X),Y)$, while
+$\Map_{\widehat{\mathrm{Cat}}_\infty}(C,\theta_X(Y))$ has nine.
+These counts come from monotone maps $V\to V$ and
+$V\to V^{op}$, respectively.
+
+Book PR~2369 proves this discrepancy for the mapping spaces.
+For a small $\infty$-category $C$ and an $\infty$-topos $X$,
+it proves that $\mathrm{Fun}(C^{op},X)$ corepresents
+$e_C\circ\theta_X$ and that $\theta_X$ preserves small limits.
+Book PR~1414 provides earlier ingredients. Book PR~1829
+superseded the closed proposal in PR~1442.
 
 \entry{Prop. 6.3.5.5 and Cor. 6.3.5.6, pp.~618, 620--621}{\#3571}
 \textbf{Strict versus homotopy fibre.} Let $\mathcal X=\mathcal S$,
@@ -1225,6 +1273,17 @@ retracted diagram gives $F(1_U)=*$ and $F|_{\mathcal X}\simeq\id$.
 Right Kan extension from $\mathcal X$ alone would instead give
 $U$ at $1_U$, since the corresponding coslice has initial
 object $\id_U$. The latter is a companion proof correction.
+
+\entry{Remark 6.3.5.7 and proof of Corollary 6.3.5.9, pp.~618--619}{\#3570}
+In 6.3.5.7, the projection is $\mathcal X_{/V}\to\mathcal X$.
+Its right adjoint is $\varphi^*:\mathcal X\to\mathcal Z$, with
+$\mathcal Z=\mathcal X_{/V}$. In the converse of 6.3.5.9, the
+two slice equivalences are $\mathcal X\simeq\mathcal Z_{/U}$
+and $\mathcal Y\simeq\mathcal Z_{/V}$, supplied by $h_*$ and
+$g_*$, respectively. The arrow $U\to V$ determines an object
+$W$ of $\mathcal Z_{/V}\simeq\mathcal Y$, with
+$\mathcal X\simeq\mathcal Y_{/W}$. The review of Book PR~1408
+records both corrections.
 
 \entry{Remarks 6.3.5.17--18, p.~627}{\#3916}
 The printed definition of $S'$ in the universe-enlargement
@@ -1397,8 +1456,10 @@ literal inclusion under the original paracompact Hausdorff and
 cellular-support assumptions. It uses finite-pair approximation
 after subdivision, preserving the incoming simplexwise
 supports, rather than requiring one common support family on
-the whole incoming complex. This argument is not a Lean proof
-of the general weak equivalence and does not restore Kan-ness.
+the whole incoming complex. The Book proves the stronger
+statement that the literal inclusion has a simplicial homotopy
+inverse, using the cutoff above and no paracompactness. Neither
+argument restores Kan-ness.
 
 \textbf{Consequence for Lemma 7.1.5.7 (p.~709).}
 Write $M$ for the point support subcomplex just considered.
@@ -1463,13 +1524,16 @@ limits: in $\{0\}\cup\{1/m:m\ge1\}$ the descending tail opens
 containing $0$ have empty interior of their intersection, but
 each restricts to the terminal sheaf at $0$.
 
-A later external argument reports full space-valued descent
+A later argument gives full space-valued descent
 without hypercompleteness by detection on countable closed covers
 of paracompact Hausdorff spaces, shrinking and gluing sections,
 iterated diagonal tests and an $F_\sigma$ basis. This is an
 alternative proof, not a repair of the Kan-lifting assertion.
-The Book counit and this external unit argument are distinct;
-the unrestricted unit is not mounted.
+The Book now proves 7.1.5.8 along these lines for every
+paracompact Hausdorff space with the final topology of an
+increasing closed exhaustion. The unit follows from the counit
+and joint detection by the triangle identity. The proof does not
+use Lemma 7.1.5.7, which remains refuted as printed.
 
 \entry{Corollary 7.1.5.5, p.~708}{\#3673}
 The ambient union $A_v$ of refinement members need not restrict inside $U_v$: take the two-point discrete space $X=Y$ with singleton $U_v$ and every $W_y=X$, then refine by the single open $X$. Choose ambient $T_v$ restricting precisely to $U_v$ and use $A_v\cap T_v$. Every point of $U_v$ occurs in a contributing refinement member, so this restriction is exactly $U_v$. Shrinking preserves local finiteness; use the primed extended coordinates for normalization. Book PR 1441 uses this repair.
@@ -1569,7 +1633,7 @@ Vanishing of $\pi_k$ for $k<n$ implies $n$-connectivity of $X_{-1}$, not $(n-1)$
 The left vertical map in the pullback square defining morphisms of gerbes is $f':X'\to S'$, not the right-side label $f:X\to S$. No change to the pullback condition.
 
 \entry{Rem. 7.2.2.23, pp.~731--732}{\#3855}
-\textbf{Convention-dependent obstruction.} In the sign local system of $\mathbb Z$ over $B C_2$, homotopy of the base point map can identify the two equivalences $+1,-1$ in the total homotopy-class construction. Distinct identity-base vertical automorphisms then give the same composite from the point to the band over $B C_2$. A Cartesian lift would require unique factorization over the identity base map, which fails. The reported Lean model checks this obstruction; identifying the precise printed band category with that model remains a separate bridge problem. This is not a refutation of the marked-gerbe theorem or of a strict fixed-map fiber convention.
+\textbf{Convention-dependent obstruction.} In the sign local system of $\mathbb Z$ over $B C_2$, homotopy of the base point map can identify the two equivalences $+1,-1$ in the total homotopy-class construction. Distinct identity-base vertical automorphisms then give the same composite from the point to the band over $B C_2$. If $u$ is the identified map from the point-band and $t$ a proposed Cartesian lift, write $u=t\circ s$ with $s$ vertical. The fibre map of $s$ is an equivalence, so $s$ and $s\circ(-1)$ are distinct factorizations of $u$ over the identity. The fixed-band pullback on p.~732 needs only the first projection. The reported Lean model checks this obstruction; identifying the precise printed band category with that model remains a separate bridge problem. This is not a refutation of the marked-gerbe theorem or of a strict fixed-map fiber convention.
 
 \entry{Lemma 7.2.2.25, pp.~733--734}{\#3662}
 The second mapping space on p.733, representing $Z''$, is $\Map_{\mathrm{Gerb}_n^A}(f,g)$, not the unbanded $\Map_{\mathrm{Gerb}_n}(f,g)$ of $Z'$. On p.734 the third fibre uses $(\psi'')^{-1}\{s^0h\}$, not the repeated $(\psi')^{-1}\{s^0h\}$. The comparison diagram already has the correct label. Here $Z'$ must
@@ -1680,9 +1744,9 @@ by 7.2.4.5. In the finite poset $a<g$, $b<g$ with isolated
 $d$, use upper opens $U=\{a,g,d\}$, $V_\alpha=\{b,g,d\}$,
 $K=\{g\}$. Then $V'=\{d\}$ and the printed right hand side
 is $\{g,d\}$, not $U$. The corrected deletion is $\{b\}$.
-The example satisfies the required numerical bound at $k=-1$.
-The mounted proof uses the corrected subtraction; this is
-not a counterexample to the vanishing theorem.
+Book PR~2450 verifies this example with the required bound
+at $k=-1$. The proof of the vanishing theorem uses the
+corrected subtraction.
 
 \entry{Corollary 7.2.4.15, p.~747}{\#3856}
 \textbf{Missing spectrality.} Put $B=[0,\omega_1]$,
@@ -1871,11 +1935,19 @@ $0$. An enriched functor would require $1\leq 0$ in that coordinate.
 
 The ordinary factorization does not fail. Tensoring $g$ by $(1,0)$
 adds $p$ and changes the ordinary classes; it does not preserve the
-conclusion for the original singleton. Book PR 1247 checks the
-obstruction, not a general corrected enriched construction.
+conclusion for the original singleton. Book PR 1247 checks the obstruction.
 The March 10, 2012 author PDF has the same claim (printed p.~790).
 
-In the powerset family with generators $\varnothing\to g$ ($g\in G$), put $d(B)=\bigcup_{g\subseteq B,\ g\in G}g$. The ordinary middle object for $A\subseteq B$ is forced to be $A\cup d(B)$. The implication-enriched comparisons exist for all arrows precisely when $d(B)=B\cap d(\Omega)$ for every $B\subseteq\Omega$: each supported singleton must itself be a generator. This scoped criterion does not assert a general enriched small-object argument.
+In the powerset family with generators $\varnothing\to g$ ($g\in G$), put $d(B)=\bigcup_{g\subseteq B,\ g\in G}g$. The ordinary middle object for $A\subseteq B$ is forced to be $A\cup d(B)$. The implication-enriched comparisons exist for all arrows precisely when $d(B)=B\cap d(\Omega)$ for every $B\subseteq\Omega$: each supported singleton must itself be a generator. Book PR 2447 verifies this criterion.
+
+More generally, let $V$ be monoidal with pullbacks and let $C$ be a
+tensored and cotensored $V$-category whose underlying category is
+locally presentable. For a small generating family $I$, write $L$ for
+its weak saturation and $R$ for the maps with the ordinary right lifting
+property against $I$. Book PR 2447 proves that an endpoint-preserving
+enriched functorial $(L,R)$-factorization exists exactly when
+$W\odot i\in L$ for every $W\in V$ and $i\in I$. The arrow $p$ above
+witnesses the failure of this condition for the original generator.
 
 \entry{Example A.1.5.4, p.~800}{\#2761}
 Read “morphisms belonging to $S$” as \emph{pushouts of morphisms in
@@ -2014,8 +2086,9 @@ require an enriched action of $F$, which is not given.
 Mounted Book PR 2265 checks a Pos-enriched obstruction and
 the simplicial adjunction $\mathrm{Sd}\dashv\mathrm{Ex}$:
 the literal natural reverse tensor mate is not available.
-The ledger marks A.3.1.9 refuted and A.3.1.10 planned,
-retaining the corrected-variance results.
+The ledger marks A.3.1.9 refuted. It records A.3.1.10 as proved
+with the variance correction, requiring the specified forward mate
+to be a weak equivalence for cofibrant inputs.
 
 An independent stronger example uses $X=\D^0$ and
 $K=\D^1/\partial\D^1$. The vertices of $\mathrm{Sd}(K)$
@@ -2026,8 +2099,8 @@ $K\to\mathrm{Sd}(K)$ sends the generating edge to a
 degeneracy and factors through a point, so cannot be a
 weak equivalence. The corrected mate
 $\mathrm{Sd}(K)\to K$ is a weak equivalence.
-This pointwise obstruction is independent reviewer evidence,
-not an additional mounted theorem. It fails the printed
+Book PR~2469 formalizes this pointwise obstruction.
+The example fails the printed
 comparison premise of A.3.1.10, so does not refute the
 conditional biconditional.
 
@@ -2088,8 +2161,20 @@ The identity target square gives a nonfibrant corner. Taking
 the vertical maps to the terminal enriched category instead
 gives a vertical map from that corner to a point that is not
 a fibration. Neither identity-horizontal example refutes the
-homotopy pullback conclusion. The downstream argument in
-A.3.2.24 needs a separate repair. Reviewed Shared draft 857
+homotopy pullback conclusion. The printed proof of
+A.3.2.24 therefore needs a repair. The Book proves that theorem
+without this lemma.
+
+The fibration conditions also name the wrong arrows. In (a) and
+in the conclusion the vertical arrows are induced by $u,u'$, but
+the application on p.~868 uses the horizontal arrows, induced by
+$F,F'$; there $u$ is only a weak equivalence. Read ``horizontal''
+in both places. The nonfibrant corner remains: for an identity
+$G$ the horizontal arrows are isomorphisms, but the lemma still
+asserts that the mapping object from $\mathcal A$ to $\mathcal C$
+is fibrant.
+
+Reviewed Shared draft 857
 recovers the ordinary fixed-label diagonal for a supplied batched
 relative cell complex. It does not establish retract closure, the
 object-adjoining homotopy, or the full theorem.
@@ -2303,6 +2388,17 @@ the truncations agree in the finite degree range as $k$ grows.
 The quasi-isomorphism statement itself is unchanged. HA PR \#81
 states the scoped results; the proof-level correction is separate.
 
+\entry{Remark 1.2.4.3, p.~67}{\#5211}
+\textbf{Shift and sign in the comparison.}
+The value of $X''(n)$ at $[n]$ already gives the normalized term
+$K_n$. The colimit gives $K_n[n]$, so apply $[-n]$ to the colimit.
+With the boundary of 1.2.2.3 and the comparison chosen in the
+specification of 1.2.4.18, the degreewise maps satisfy
+$\theta_n d'=(-1)^{n+1}d\theta_{n+1}$.
+The rescaled maps $(-1)^{n(n+1)/2}\theta_n$ commute with the
+differentials because the consecutive exponents differ by $n+1$.
+The corrected comparison is verified in HA PR 497 (Hub PR 6047).
+
 \entry{Corollary 1.2.4.12, pp.~72--73}{\#5697}
 
 \textbf{False statement with a missing hypothesis.} The hypothesis
@@ -2341,6 +2437,25 @@ colimit in an ordinary category is the coequalizer of the two face
 maps, and preservation of such colimits by the additive Hom functor
 is equivalent to projectivity (use a simplicial presentation of a
 cokernel for the converse). HA PR \#77 records the corrected claim.
+The mounted theorem \texttt{HABook.projectiveObjectsNerve}
+proves the set-valued criterion and the characterization of
+projective objects in the nerve.
+
+\entry{Remark 1.3.3.6, p.~98}{\#5219}
+\textbf{Reference in the proof.} In the proof of
+$(\mathrm{ii})\Rightarrow(\mathrm{i})$, the last term lies in
+$\mathcal C_{\leq -n}$ by (ii), which says that $F$ carries the
+heart into the heart. Citing (i) would assume the left $t$-exactness
+being proved. The three conditions are unchanged; the corrected criterion
+is now verified as \texttt{HABook.leftTExactCriterion}.
+
+\entry{Proposition 1.3.3.7, pp.~99--100}{\#5229}
+\textbf{Ambient category in the proof.}
+The truncation sequence is formed in the source of
+$F:D^-(\mathcal A)\to\mathcal C$. Its third term lies in
+$D^-(\mathcal A)_{\geq 2}$. The printed $\mathcal C_{\geq 2}$
+refers to the target. The recognition criterion is unchanged;
+HA PR 695 (Hub PR 6142) proves it at the corrected scope.
 
 \entry{Lemma 1.4.2.15(2); proof of 1.4.2.13, pp.~144--145}{\#5466}
 \textbf{Typing correction.} For a pushout $\tau$ with initial vertex $W$, let $P(H)$ be the pullback of the cospan of the square $H$. The map $\theta:P(F\tau)\to\Omega_{\mathcal D}F(\Sigma_{\mathcal C}W)$ cannot be followed by the printed $\eta_{\Sigma_{\mathcal C}\tau}$, whose domain is $F(\Sigma_{\mathcal C}W)$. Instead take the comparison $\kappa$ of the coherent square $\Omega_{\mathcal D}F(\Sigma_{\mathcal C}\tau)$, so $\kappa\theta$ has target the pullback of the looped square, as required for a pullback in the arrow category. Loops preserve the pullback. The same correction is needed in the proof of 1.4.2.13. HA PR \#210 states the corrected reading. The typed correction is now proved in HA PR \#565 (Hub PR \#5968), and the subsequent 1.4.2.13 criterion is mounted by Hub PR \#5980.
@@ -2395,6 +2510,10 @@ any operad have contractible space of choices, so it represents
 the initial operad, with no colors. $\mathbb E_0^\otimes$ has a
 color. Replace every occurrence of $\langle0\rangle$ in the
 statement by $\langle1\rangle$. The corrected arity-one result is verified in Hub PR \#5939; the subsequent localization and essential-image proofs 2.3.1.8--9 are mounted by Hub PRs \#5979 and \#5973.
+
+The mounted Lean theorem 	exttt{HABook.pointedOperadTensorUnit}
+also refutes each printed arity-zero comparison with the
+zero-arity test operad.
 
 \entry{Proposition 2.3.4.8(2), p.~278}{\#5727}
 
@@ -2590,6 +2709,16 @@ Proposition 4.6.2.17 constructs the left adjoint by relative tensor
 product under weaker hypotheses. The preceding assertion about both
 adjoints is unchanged.
 
+\entry{Definition 4.4.2.3; Theorem 4.4.2.8; Proposition 4.4.2.14, pp.~574, 576--577, 579}{\#5714}
+In 4.4.2.3 the extension condition is operadic \(q\)-left Kan
+extension in the sense of Definition 3.1.2.2, as confirmed by
+Proposition 4.4.2.5. In 4.4.2.8 the algebra maps are
+\(A\to A'\) and \(C\to C'\), and the target is the category
+of \((A',C')\)-bimodules. The middle algebra \(B\) is
+unchanged. In 4.4.2.14 the right algebra in the codomain is
+\(C'\). Hub issue \#5714 records the source review. These are
+statement-level corrections.
+
 \entry{Lemma 4.4.3.20, p.~589}{\#5636}
 
 \textbf{Proof notation.} For $S_- =\{s:\mu(s)<u\}$ and
@@ -2737,6 +2866,17 @@ input over $\langle0\rangle\to\langle1\rangle$ into $V$ form
 $\mathrm{Hom}_k(k,V)\cong V$, whereas relative adjunction to the
 projection would require a singleton. The additional premise
 holds in the indicated monoidal application.
+
+\entry{Proposition A.8.11; Remark A.8.19, pp.~1447, 1455}{\#5702}
+In A.8.11 the subcategories are essential images of the right
+adjoints to evaluation. In the ordered set of nonpositive
+integers with \(C_0=\{0\}\) and \(C_1=C\), a left adjoint
+landing in \(C_0\) would give a map \(0\to -1\) by
+adjunction at the image of \(-1\).
+In the diagram of A.8.19, \(j_!\) goes from \(C_1\) to \(C\),
+and the bottom arrow from \(C\) to \(C_1\) has label \(j^*\).
+See the statement review on Hub issue \#5702. The corrected
+statements now have verified proofs, mounted by Hub PRs 6142 and 6067.
 
 \section*{Cisinski, Higher Categories and Homotopical Algebra}
 Author-distributed July 30, 2026 PDF, printed pages unless noted.
@@ -3732,6 +3872,19 @@ tensor and an object whose initial map is not a cofibration, while
 satisfying (A1)--(A4). The Book mounts the checked witness at commit \texttt{245a0136}. This is independent verification of
 the cofibrancy counterexample in Hub issue 3253, not a separate
 source erratum or a failure of the intrinsic strict-inversion test.
+
+\entry{Endpoint labels in a strict hypercover refinement test}{\#4070}
+The terminal target in the original test makes both lift equations
+automatic. Take $U=yX$, $L=\D^1$, $K=\partial\D^1$, and let $E$
+be the nerve of the two-object codiscrete category. The projection
+$(U\times L)\times E\to U\times L$ is objectwise a trivial Kan
+fibration. Prescribe the label $j$ over endpoint $j$. A section
+with these labels solves both equations; swapping them still
+solves the projection equation but violates the boundary equation
+at $(\id_X,0)$. Book PR 2218 records the independently reviewed
+scoped regression, not yet mounted. This is a test of the
+implementation, not a proof or refutation of the full HTT
+Example 7.1.6.9(2).
 
 \entry{Rzk declarations and checker tests}{\#1833, \#689}
 In \texttt{rzk-shott}, \texttt{I-detects-discreteness} uses an equivalence
