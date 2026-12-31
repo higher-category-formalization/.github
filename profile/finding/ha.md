@@ -189,14 +189,3 @@ Jacob Lurie · Printed pages · 32 preliminary reports
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#5702](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5702) | Proposition A.8.11; Remark A.8.19<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1447) · 1447, 1455 | In A.8.11 the recollement subcategories are essential images of the right adjoints to evaluation. For the poset of nonpositive integers with C₀={0} and C₁=C, a left adjoint with image C₀ would force 0→−1. In the A.8.19 diagram, j_! goes from C₁ to C, and the bottom arrow C→C₁ is j^*. [Statement review and counterexample](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5702#issuecomment-8192754505). Mounted statements [A.8.11](https://github.com/higher-category-formalization/higher-algebra/blob/6f7873269fd96802baa112916a60fa54a01175d3/HASpec/AppA/S08/I011.lean#L21-L38) and [A.8.19](https://github.com/higher-category-formalization/higher-algebra/blob/6f7873269fd96802baa112916a60fa54a01175d3/HASpec/AppA/S08/I019.lean#L23-L32). The corrected A.8.11 and A.8.19 are now verified by [HABook.correspondenceOfRecollement](https://github.com/higher-category-formalization/higher-algebra/blob/581cb3f57443aac2125d791b2f09f534a962ce39/HABook/AppA/S08/I011.lean) and [HABook.stableRecollementAdjoints](https://github.com/higher-category-formalization/higher-algebra/blob/581cb3f57443aac2125d791b2f09f534a962ce39/HABook/AppA/S08/I019.lean), mounted by Hub #6142 and #6067. | — | — |
-
-## Evidence awaiting review
-
-<details>
-<summary>Review candidates (1) · excluded from counts</summary>
-
-Ledger links flag missing passage numbers. Declaration names and merged PR titles are search results and can overlap existing reports. A merged PR may still await integration. No check or credit is inferred.
-
-- [Merged PR · higher-algebra #409](https://github.com/higher-category-formalization/higher-algebra/pull/409) · &#91;HA 2.3.1.7&#93; State the corrected tensor unit maps and refute both printed claims
-
-</details>
