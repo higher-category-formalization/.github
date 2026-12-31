@@ -13,7 +13,7 @@ The Higher Category Formalization Project (HCF) has two research objectives.
 
 ### Higher Algebra in Lean
 
-The chart tracks reviewed statements and verified Lean proofs across the catalog at the revisions selected by the Hub. [Active Lean track](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/29#issuecomment-8136716961)
+Each numbered catalog item counts once. Reviewed statements include those with a linked or verified proof. Only verified proofs count toward Lean proof coverage. [Review criteria](https://github.com/higher-category-formalization/higher-algebra/blob/main/docs/reviews.md) · [Active Lean track](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/29#issuecomment-8136716961)
 
 [![Higher Algebra statement reviews and verified Lean proofs over time](https://raw.githubusercontent.com/higher-category-formalization/synthetic-and-analytic-higher-categories/main/okf/generated/ha.svg)](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/generated/progress.md#higher-algebra-in-lean)
 
@@ -34,11 +34,17 @@ Each numbered entry counts once. Ledger resolution counts proofs, reuse, refutat
 
 Browse preliminary reports by book, paper or implementation. Each report links to the discussion and any recorded checks.
 
-[Check an HTT passage](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · [HTT audit dashboard](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) · [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
+[Check an HA passage](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW-HA.md) · [Check an HTT passage](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · [HTT audit dashboard](https://github.com/higher-category-formalization/.github/blob/main/profile/audit/README.md) · [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
 
 ## Research Overview
 
 [**Relations with Other Projects**](https://github.com/higher-category-formalization/.github/blob/main/profile/RELATIONS.md) compares our work with other Lean and Rzk libraries, including two formalizations of the same cofinality criterion.
+
+### Higher Algebra
+
+We formalize stable ∞-categories, spectra and ∞-operads in Lean. The [catalog](https://github.com/higher-category-formalization/higher-algebra/blob/main/catalog/items.csv) gives each numbered passage matching paths for its statement and proof. For example, [HA 1.1.1.1](https://github.com/higher-category-formalization/.github/blob/main/profile/RELATIONS.md#how-higher-algebra-uses-higher-topos-theory) uses an HTT result to characterize zero objects.
+
+The [Track 04 blueprint](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/blueprint/04-higher-algebra.md) describes the mathematical dependencies. [Source reports](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/README.md#jacob-lurie--higher-algebra) document possible corrections to the printed text.
 
 ### Higher Topos Theory
 
@@ -101,6 +107,8 @@ flowchart LR
 [**Contributor acknowledgements**](https://github.com/higher-category-formalization/.github/blob/main/profile/CONTRIBUTORS.md) · Recognizing mathematical, technical, review, and community contributions across HCF.
 
 [Work queues by lane](https://github.com/higher-category-formalization/.github/blob/hcf-live-queues/README.md) · [Last refresh](https://github.com/higher-category-formalization/.github/actions/workflows/lane-queues.yml) · Check current assignments and pauses before picking up work.
+
+[**Help verify Higher Algebra**](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW-HA.md) · Check a passage against the September 2017 edition. For Lean work, choose a [ready Track 04 issue](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues?q=is%3Aissue+is%3Aopen+label%3Atrack%3A04-ha+label%3Alane%3Alean+label%3Akind%3Awork-unit+label%3Astatus%3Aready) and follow the [HA contributor guide](https://github.com/higher-category-formalization/higher-algebra/blob/main/AGENTS.md).
 
 [**Help verify Higher Topos Theory**](https://github.com/higher-category-formalization/.github/blob/main/profile/REVIEW.md) · Pick one passage by topic, check it against the source and share your reasoning. No Lean experience is required for a source check.
 
