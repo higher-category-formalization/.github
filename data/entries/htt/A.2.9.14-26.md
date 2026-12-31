@@ -61,7 +61,7 @@ Key affected passages:
 
 ## Background
 
-In the standard definition of a Reedy category, the degree function strictly raises degrees on non-identity morphisms of $\mathcal{J}^R$ and strictly lowers degrees on non-identity morphisms of $\mathcal{J}^L$. Consequently, every object $J \in \mathcal{J}$ has $\operatorname{End}_{\mathcal{J}^R}(J) = \{\mathrm{id}_J\}$ and $\operatorname{End}_{\mathcal{J}^L}(J) = \{\mathrm{id}_J\}$, and by unique factorization $\operatorname{End}_{\mathcal{J}}(J) = \{\mathrm{id}_J\}$.
+In the standard definition of a Reedy category, the degree function strictly raises degrees on non-identity morphisms of $\mathcal{J}^R$ and strictly lowers degrees on non-identity morphisms of $\mathcal{J}^L$. Consequently, every object $J \in \mathcal{J}$ has $\operatorname{End}_{\mathcal{J}^R}(J) = \{\mathrm{id}_J\}$ and $\operatorname{End}_{\mathcal{J}^L}(J) = \{\mathrm{id}_J\}$. This does not make every endomorphism in $\mathcal{J}$ trivial: in $\Delta$ the composite $[1] \to [0] \to [1]$ is a non-identity endomorphism that belongs to neither $\Delta^L$ nor $\Delta^R$. Such endomorphisms factor through an object of lower degree, and they are the case treated by Lemma A.2.9.17.
 
 Lurie's Definition A.2.9.1 (p. 835) replaces the degree function by the relation $\preceq_0$ ($X \preceq_0 Y$ if there is a morphism $X \to Y$ in $\mathcal{J}^R$ or $Y \to X$ in $\mathcal{J}^L$), and defines $X \prec_0 Y$ to mean $X \preceq_0 Y$ **and $X \neq Y$**. Because condition (1) only forbids non-identity *isomorphisms*, any monoid with no non-trivial units (such as the free monoid $\mathbb{N}$ on one generator $t$, placed in $\mathcal{J}^R$ or $\mathcal{J}^L$) satisfies Definition A.2.9.1.
 
