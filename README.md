@@ -1,8 +1,8 @@
 # HTT reliability updates
 
-Checked 31 Dec 2026, 23:27 UTC · [Hub 932e31b](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/932e31b2f4faa0eb95ebd7ed6b915737f2571230/okf/generated/progress.md) · [Book 172a554](https://github.com/higher-category-formalization/higher-topos-theory/blob/172a554246dd070391bc174e362a0cbb718f63b1/docs/ledger.csv) · [Guide 0fab771](https://github.com/higher-category-formalization/.github/blob/0fab7715115baa679c30c78588d58b84d166b4da/profile/finding/htt.md)
+Checked 01 Jan 2027, 06:36 UTC · [Hub cd95959](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/cd95959a4102d0cfc6c2e8cf8dd1e4b3edc46ed5/okf/generated/progress.md) · [Book 172a554](https://github.com/higher-category-formalization/higher-topos-theory/blob/172a554246dd070391bc174e362a0cbb718f63b1/docs/ledger.csv) · [Guide b78dacb](https://github.com/higher-category-formalization/.github/blob/b78dacbbd3269d2af1da3384197a3b04394f9517/profile/finding/htt.md)
 
-[24 December report](https://github.com/higher-category-formalization/.github/blob/0fab7715115baa679c30c78588d58b84d166b4da/profile/reliability/README.md) · [Latest runs and full change lists](https://github.com/higher-category-formalization/.github/actions/workflows/reliability-live.yml)
+[24 December report](https://github.com/higher-category-formalization/.github/blob/b78dacbbd3269d2af1da3384197a3b04394f9517/profile/reliability/README.md) · [Latest runs and full change lists](https://github.com/higher-category-formalization/.github/actions/workflows/reliability-live.yml)
 
 ## Book
 
@@ -26,9 +26,9 @@ All 1,730 references remain in the denominator. Coverage counts proved and reuse
 
 | Reports | Pilot | Current | Change |
 | --- | ---: | ---: | ---: |
-| Reports | 146 | 206 | +60 |
-| Any check | 37 | 58 | +21 |
-| Machine | 6 | 20 | +14 |
+| Reports | 146 | 219 | +73 |
+| Any check | 37 | 60 | +23 |
+| Machine | 6 | 22 | +16 |
 | Independent | 3 | 19 | +16 |
 | Human | 32 | 34 | +2 |
 | Supported | 32 | 34 | +2 |
@@ -36,7 +36,7 @@ All 1,730 references remain in the denominator. Coverage counts proved and reuse
 | Disputed | 0 | 0 | +0 |
 | Inconclusive | 0 | 0 | +0 |
 
-[Fresh readings of the fixed samples](https://github.com/higher-category-formalization/.github/blob/0fab7715115baa679c30c78588d58b84d166b4da/profile/audit/README.md) · Book 3/20 · Findings 0/20. Earlier evidence is separate.
+[Fresh readings of the fixed samples](https://github.com/higher-category-formalization/.github/blob/b78dacbbd3269d2af1da3384197a3b04394f9517/profile/audit/README.md) · Book 3/20 · Findings 0/20. Earlier evidence is separate.
 
 ## Selected definitions
 
