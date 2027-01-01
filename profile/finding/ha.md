@@ -260,3 +260,14 @@ Jacob Lurie · Printed pages · 49 preliminary reports
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#6416](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6416) | Corollary B.3.15; application B.3.16<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1499) · pp. 1499–1501 | The pullback comparison is a categorical equivalence of simplicial sets; the arbitrary A and B need not be ∞-categories. In B.3.16 take g=id on Δ², σ=id, so D×_EΛ²₁=Λ²₁ is not a quasicategory. The proof already uses the correct categorical-equivalence language. B.3.15, its application B.3.16 ([#6415](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6415)) and the flatness definition B.3.1 are verified and mounted via [HA #1033](https://github.com/higher-category-formalization/higher-algebra/pull/1033) / [Hub #6682](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/6682). The latter is not an additional source error. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6416#issuecomment-8275116035)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6661#issuecomment-8277340269) | — |
+
+## Issues awaiting classification
+
+<details>
+<summary>Show issues excluded from the report count</summary>
+
+These issues need more context or cover several passages.
+
+- [Hub #6752](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752) · `[HA source erratum] 4.3.1.12 and 4.3.2.8: strict fibers over two algebras are empty unless they agree at ⟨0⟩`
+
+</details>
