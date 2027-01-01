@@ -2726,7 +2726,7 @@ the initial operad, with no colors. $\mathbb E_0^\otimes$ has a
 color. Replace every occurrence of $\langle0\rangle$ in the
 statement by $\langle1\rangle$. The corrected arity-one result is verified in Hub PR \#5939; the subsequent localization and essential-image proofs 2.3.1.8--9 are mounted by Hub PRs \#5979 and \#5973.
 
-The mounted Lean theorem 	exttt{HABook.pointedOperadTensorUnit}
+The mounted Lean theorem \texttt{HABook.pointedOperadTensorUnit}
 also refutes each printed arity-zero comparison with the
 zero-arity test operad.
 
@@ -2748,8 +2748,25 @@ allowed by Definition 2.3.3.6 is to a weak approximation that is
 a categorical fibration, not to a stronger approximation.
 The theorem itself retains the arbitrary weak-approximation
 scope. The exact statement review on HA PR 311 confirms the
-relative base and the full scope; the statement is now mounted
-by Hub PR 6254, without proof credit.
+relative base and the full scope; the statement was mounted
+by Hub PR 6254. The further proof repairs are recorded in Issue 6459.
+
+\entry{Theorem 2.3.3.23 (proof), pp.~267--268}{\#6459}
+\textbf{Proof-reading correction.} In the inner factorization the
+source arity of $\beta:C\to C'$ is $p(f(C))$, while the outer indexing
+is by $p(X)$. The chosen locally coCartesian lift is initial, not final,
+in the outgoing fixed-projection comma component. The transported
+inert crossing in the outer component is likewise initial in the
+equivalence case. In (b$'$), the chosen arrows must be inert, not
+arbitrary arrows over the given base projection. For the identity
+approximation a noninvertible unary map (for example a constant map
+of a two-point set) can project to $\id_{\langle1\rangle}$ without
+being inert. Compare the explicit inert condition on p.~296
+(2.4.2.11); see Issues 5677 and 6372 for the other typing corrections.
+Both original cases, including the locally constant case and nullary
+inputs, and the full Kan-extension comparisons are retained.
+The corrected proof is verified and mounted by HA PR 1041 and
+Hub PR 6697, with the independent proof review in Issue 6459.
 
 \entry{Proposition 2.3.4.8(2), p.~278}{\#5727}
 
@@ -2914,10 +2931,34 @@ empty blocks. This is a proposed source-level repair of
 the local step, not verification of the whole wreath-product
 theorem or a Lean proof. On January 1, 2027, the maintainer
 approved condition (R) at statement level for HA PR 624.
-The reviewed head is unchanged; at this check the PR is not
-mounted. Issue 6379 records the formal negative example
-with standard axioms separately. The general corrected lemma
-and its actual block-projection application remain open.
+The corrected lemma with (R), including the empty family, is now
+verified in HA PR 950, integrated in HA PR 958 and mounted in Hub
+PR 6577 (independent proof review in Issue 6428). Issue 6379
+records the formal negative example with standard axioms separately.
+The application in 2.4.4.3(C) attaches the individual unary inert
+projections, with no leaf in arity zero. The mapping-space comparison
+may be supplied by their Segal comparison, but the complete
+successor-square and transfinite assembly for that application
+remain open.
+
+\entry{Corollary 3.1.1.21(2), pp.~328--329}{\#6409}
+\textbf{Incorrect cone target.} Replace the lower-right vertex
+$O^\otimes$ of the square in (2) by $O^\otimes_{\mathrm{act}}$.
+For the commutative operad take $q=\id_{N(\mathrm{Fin}_*)}$.
+Its strict unary fibers are terminal, and the transports preserve
+colimits. Take $K=\D^0$ and the bottom cone with edge the
+pointed map $\langle1\rangle\to\langle1\rangle$ sending the sole
+ordinary input to the basepoint. There is no active lift of this
+edge under the identity. Thus the literal implication (1) to (2)
+fails even with these terminal fibers. The active target is required
+by the operadic colimit criterion in Definition 3.1.1.2 and the
+criterion of Proposition 3.1.1.13. Keep both directions for all
+$\kappa$-small shapes and the specified unary apex. The consumer
+3.4.4.6 uses active cones already. The corrected statement was
+reviewed and approved in Issue 6409; its proof
+\texttt{HABook.operadicKappaColimitCompatibility} is now verified
+in HA PR 1059, integrated through HA PR 1060 and Hub PR 6742
+(independent proof review in Issue 6655).
 
 \entry{Definition 3.3.1.4; Remarks 3.3.1.5--7, pp.~376--377}{\#5854}
 \textbf{Known correction.} Pourcelot, arXiv:2302.12206,
@@ -2942,6 +2983,56 @@ indiscriminately when color categories have noninvertible unary
 maps. The output decomposition uses nonempty proper downward-closed
 $S$. This is a known source correction, not a refutation of the
 intended corrected coherence theory or a Lean result.
+
+\entry{Remark 3.3.3.7 (proof), pp.~389--390}{\#6656}
+\textbf{Wrong map.} Lemma 3.3.3.3 supplies the trivial Kan fibration
+$\theta=(e_0^0,e_1^0):K^0_O\to O^\otimes\times O^\otimes$,
+not the second evaluation $e_1^0$ by itself. This is the map
+used to define $\phi$ in Remark 3.3.3.6.
+For $O^\otimes=N(\mathrm{Fin}_*)$ the strict fiber of $e_1^0$
+over $\langle0\rangle$ is isomorphic to $N(\mathrm{Fin}_*)$,
+since the map to the nullary pointed set is unique. This fiber is
+weakly contractible (it has a terminal object), but not Kan
+or categorically equivalent to a point: the two adjacent edges
+$\langle1\rangle\to\langle0\rangle\to\langle1\rangle$ compose
+to the collapse, not to the identity chosen as the long edge.
+The resulting $\partial\D^2$ has no filler. The final categorical
+equivalence of the remark is unchanged. The precise source
+report is Hub Issue 3710, comment 8279030679, with the independent
+precision check in comment 8279220967. Issue 6656 is the
+downstream consumer 3.4.1.5, now verified via Hub PR 6726;
+it is not itself a distinct erratum report.
+
+\entry{Lemma 3.4.2.2, pp.~417--419}{\#6115}
+\textbf{Missing hypothesis; counterexample.} Let $X=N(P)$
+where $P$ is the poset $a<b,a<x$ with $b,x$ incomparable.
+Let $X^0=N(\{a<b\})$ and $p:X\to\D^1$ send $a$ to $0$,
+$b,x$ to $1$. Its restriction $p_0$ is an isomorphism; the
+edge $a\to b$ is $p_0$-coCartesian but is not $p$-coCartesian,
+since $a\to x$ cannot factor through $b$. Put $q=N([1])\to *$.
+The constant $1$ map on $X^0$ gives an edge of the target $B'$
+of the printed trivial fibration. Its fiberwise left Kan
+extensions require $a=b=1$ and $x=0$ (the comma over $x$ in
+the fiber is empty), but an extension to $X$ would have to take
+$a<x$ to $1\leq0$. Hence the printed trivial Kan fibration
+$A'\to B'$ is not surjective on this edge.
+
+Require every $p_0$-coCartesian edge to remain $p$-coCartesian
+in $X$. After pullback over a simplex, the ambient coCartesian
+lifts give the required comma factorizations through the full
+fiber of $X^0$ and their contractible space of choices.
+There is a separate scope issue: HTT 4.3.2.2, 4.3.2.13 and
+4.3.2.15 concern diagrams of $\infty$-categories; assuming
+$Z$ an $\infty$-category makes $Y$ one as well, and the
+pullbacks over $\D^n$ are $\infty$-categories without imposing
+this condition on $S$. This is a sufficient first case, not a
+second counterexample. The corrected bounded case, with
+ambient coCartesian preservation and arbitrary $S$, is verified
+by HA PR 1049 and mounted by Hub PR 6713. General simplicial
+$Z$ remains expressly in scope in Issue 6718 and is not proved
+or refuted here. The application 3.4.2.1 uses source evaluation
+and the diagonal identity-arrow section, which is coCartesian;
+it lies in the bounded case.
 
 \entry{Remarks 4.2.2.21--23; Prop. 4.2.2.24, pp.~519--520}{\#5857}
 \textbf{Missing hypothesis.} Here $p$ forgets the module to the
@@ -2972,6 +3063,28 @@ In the final sentence cite Section 4.6.2, not Section 4.4.3.
 Proposition 4.6.2.17 constructs the left adjoint by relative tensor
 product under weaker hypotheses. The preceding assertion about both
 adjoints is unchanged.
+
+\entry{Proposition 4.2.4.2 (proof), pp.~529--530}{\#6432}
+\textbf{Incorrect marking equation.} For a map of pointed sets
+$\alpha:(\langle n\rangle,S)\to(\langle m\rangle,S')$,
+the surviving marked inputs must satisfy
+\[
+ \alpha^{-1}(S')=S\setminus\alpha^{-1}(\{*\}).
+\]
+On active arrows this is $\alpha^{-1}(S')=S$. Simply swapping
+the source and target in the printed starred formula would
+reject the inert associative projection from arity two to arity
+one retaining one unmarked input, contradicting the associative
+inclusion. In the active slices the final objects are $\id_a$
+and the binary action $(\langle2\rangle,\{1\})\to m$.
+The marked input is last in the chosen order on its fiber,
+not necessarily last numerically. Collapse the preceding algebra
+inputs and the final marked input separately, including no algebra
+inputs, to obtain the unique factorization. The bounded final-object
+provider is independently verified and mounted via HA PR 1004
+and Hub PR 6625. The general wide-subcategory restriction and
+the two conclusions of the full proposition (Issue 6224) remain
+separate; this is not a refutation of the proposition.
 
 \entry{Definition 4.4.2.3; Theorem 4.4.2.8; Proposition 4.4.2.14, pp.~574, 576--577, 579}{\#5714}
 In 4.4.2.3 the extension condition is operadic \(q\)-left Kan
@@ -3021,6 +3134,46 @@ composite and split by its $\beta$-value. These bounded
 span categories have the form of Lemma 4.4.3.19. The
 native factorization-category comparison and flatness proof
 remain separate; HA PR 274 is only the ordered-span provider.
+
+\entry{Proposition 4.5.1.4 (proof), pp.~594--596}{\#6129}
+\textbf{Two distinct proof gaps.} In the mapping cylinder the
+two-cut example gives no terminal object in the comma category
+needed for the asserted right adjoint to $J_0\subset J$.
+Right cofinality, not an adjoint, is what the argument needs.
+For $y\in J_0$ the incoming comma has terminal $\id_y$.
+Otherwise let $x$ over $y$ have cut data $g:[m]\to[k]$,
+with selected input $i$ at the last slot. Append a last slot
+$k+1$ and move only $i$ there, keeping $g$ on old cuts.
+Extend a morphism $h$ of cuts by sending the appended last slot
+to the appended last slot. The old-cut inclusion and the map
+$g^+:[m+1]\to[k+1]$ extending $g$ with $m+1\mapsto k+1$
+give natural arrows
+\[
+ \id\ \longleftarrow\ F\ \longrightarrow\ \mathrm{const}_c
+\]
+to the fixed split $c$ of $y$; this contracts the incoming comma.
+
+The separate claimed outgoing cospan for $J_0\to J_1$ on p.~596
+is also incomplete: for the crossing with identity pointed map
+on $\langle1\rangle$ and target $([1],0)$ with the input at
+the last slot, both cuts $0,1$ occur over the same pointed map.
+Use $J'_0$ with the same objects, but require the level-zero
+morphisms $h:[k']\to[k]$ to satisfy $h(k')=k$.
+In the incoming comma append the last slot as above, now using
+the collapses (which commute with $h^+$ by last-slot preservation)
+to obtain $\id\to F\to\mathrm{const}$. For the outgoing
+comma to the level-one target encoded by $g:[l]\to[m]$, the
+factorization through $t'$ is unique and the factorizations
+through $s,s'$ occur uniquely precisely when $g$ is constantly
+$m$. This leaves a point or a contractible cospan; the null
+target has just its identity. Keep the $J_1\to J_2$ argument
+and condition (iii$'$). In the middle square on p.~596 read
+$F_0([0],1)$ at lower right, not the duplicated $F_0([m],1)$.
+Both proof corrections were approved while retaining the
+original proposition and are now verified in HA PR 1057,
+integrated through HA PR 1058 and Hub PR 6737
+(independent proof review in Issue 6129). Neither is a
+counterexample to the proposition.
 
 \entry{Example 4.7.2.7, pp.~678--679}{\#6269}
 \textbf{Extra singleton in the index.} The printed join
@@ -3146,6 +3299,20 @@ unit was mounted by Hub PR 6033. It does not prove 4.7.4.19;
 the proof uses the mate reversal and compatibility with
 restriction in the comparison of 4.7.4.18.
 
+\entry{After Prop. 4.8.2.7; proof of 4.8.2.9, pp.~718--719}{\#6222}
+\textbf{Typographical error.} The localization unit at the algebra
+$A$ is
+\[
+ e\otimes\id_A:A\simeq\mathbf{1}\otimes A\longrightarrow E\otimes A,
+\]
+not a map $A\to E\otimes E$. In Cartesian finite sets take
+$E=\mathbf{1}$, $e=\id$, and the two-element commutative monoid
+$A=C_2$. Localization is identity, so $A$ is local, but
+$A\not\simeq E\otimes E$. This tests the printed essential-image
+sentence, not the proposition. With the corrected unit, the
+full-faithfulness and essential-image conclusions are verified
+by HA PR 1051 and mounted through Hub PR 6726.
+
 \entry{Definition 5.1.0.1; Lemma 5.1.1.3, pp.~758, 761--762}{\#5698}
 
 \textbf{Topology and degenerate cases.} The rectilinear
@@ -3257,6 +3424,23 @@ and B.4.1 have the stronger input on paper; B.2.11 was
 verified by a separate argument. The corrected B.1.7
 numbered statement is not mounted, and its scope decision
 remains pending.
+
+\entry{Corollary B.3.15 and use in B.3.16, pp.~1499--1501}{\#6416, \#6415}
+\textbf{Wording.} For a categorical equivalence $A\to B$
+of arbitrary simplicial sets, the map
+$A\times_D C\to B\times_D C$ in the statement is a
+categorical equivalence of simplicial sets, not in general
+an equivalence of $\infty$-categories.
+In the application B.3.16, write
+$D''=D\times_E\Lambda^2_1$ and $D'=D\times_E\D^2$.
+For $g=\id_{\D^2}$ and $\sigma=\id_{\D^2}$, the domain
+$D''=\Lambda^2_1$ is not a quasicategory; the missing inner
+horn is its identity inclusion. The source proof itself
+uses categorical equivalence, so the conclusion of B.3.16
+does not require a new correction. The actual comparison
+and composition of flat categorical fibrations, together with
+B.3.1, are verified via HA PR 1033 and Hub PR 6682
+(independent proof review in Issue 6661).
 
 \newpage
 \section*{Cisinski, Higher Categories and Homotopical Algebra}
@@ -4246,6 +4430,35 @@ out of the coproduct, contradicting Cantor's theorem. The homotopy
 category is therefore thin under that hypothesis. The per-shape theorem
 has no such global premise. This is a statement-scope finding in the
 formalization; the smaller indexing universe of Book PR 1107 avoids the argument.
+
+\entry{HTT ledger coverage (formalization only)}{\#3144, \#3139}
+The existing mounted proof of 3.3.3.4 still assumes
+\texttt{ClassifiedSectionMapCompatible}; derive this from the
+actual arrow and edge lift in the classified left fibration.
+For 5.5.8.11 the terminal and binary cases are available,
+but the arbitrary finite-family reduction has not yet been proved
+(the predicate is \texttt{IsFiniteProductPreserving}).
+The owner agrees that both ledger entries should be
+\texttt{planned} until the missing steps are complete.
+Book PR 2958 proposes that change alone, preserving the
+retained declarations. At this check it is not mounted;
+neither printed statement is refuted or excluded.
+
+\entry{HA relative tensor product specification (implementation only)}{\#6436, \#6660}
+An arbitrary fiber equivalence in the old formal statement of
+4.8.4.3 need not agree with the specified classification map.
+In the ordinary poset example ($C=N=2$, $M=2\times2$,
+meet tensor and scalar meet actions), exchanging $b$ and $z$
+leaves the apex unchanged, but $a\wedge z$ separates points
+that $b\wedge z$ identifies, so cannot factor through $\mu$.
+The corrected specification induces its strict fiber maps from
+the single coCartesian comparison $\Theta$ over the base
+inclusion; the map $\mu$ is given by the actual pushforward,
+not by a free identification. The revised statements in
+4.8.4.3 and 4.8.4.6 were independently reviewed and mounted
+in HA PR 1041 / Hub PR 6697. This is a flaw in the earlier
+formalization, not an error in the printed theorem;
+the full proof and existence obligations remain separate.
 
 \entry{Machine-checked square-zero model for HTT A.3.2.17}{\#3373}
 Book PR 1204 checks Harpaz's model in Lean, including the square-zero
