@@ -2,7 +2,7 @@
 
 [Findings](../FINDINGS.md) · [Source texts](#source-texts) · [Implementation](#formalization-and-implementation) · [Mathematical notes (PDF)](findings.pdf)
 
-This page contains the editorial reports. The [individual guides](../FINDINGS.md) also include automatic summaries of new issues.
+This page contains the editorial reports. The [individual guides](../FINDINGS.md) also include automatic summaries of new issues. The generated overview and individual guides refresh together after editorial updates; the report totals in that snapshot can lag behind this editorial guide and PDF.
 
 These reports are preliminary. A gap in a proof can leave the theorem intact. Some implementation examples illustrate a limitation the author already describes. Follow an issue number to read the argument or suggest a correction.
 
