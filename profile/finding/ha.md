@@ -3,7 +3,7 @@
 
 [All findings](../FINDINGS.md) · [Reading the checks](../FINDINGS.md#reading-the-checks) · [How to add your check](../REVIEW.md#ask-an-ai-to-record-your-check) · [Check an HA passage](../REVIEW-HA.md) · [Detailed notes](../../data/entries/ha) · [Lean catalog](https://github.com/higher-category-formalization/higher-algebra/blob/main/catalog/items.csv)
 
-Jacob Lurie · Printed pages · 49 preliminary reports
+Jacob Lurie · Printed pages · 50 preliminary reports
 
 - [Chapter 1 — Stable ∞-Categories](#chapter-1)
 - [Chapter 2 — ∞-Operads](#chapter-2)
@@ -147,6 +147,14 @@ Jacob Lurie · Printed pages · 49 preliminary reports
 | [#5535](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5535) | Remark 4.2.3.8<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=529) · p. 529 | In the final sentence read §4.6.2 for [§4.4.3](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=580). The cited [Proposition 4.6.2.17](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=627) constructs the left adjoint to restriction by relative tensor product under weaker hypotheses. The preceding assertion about both adjoints is unchanged. | — | — |
 | [#6432](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6432) | Proposition 4.2.4.2 (proof)<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=530) · pp. 529–530 | <a id="finding-6432"></a> Correct the inverse-image marking equation to α⁻¹(S′)=S∖α⁻¹({*}) for surviving colors; on active arrows α⁻¹(S′)=S. Merely swapping the printed starred formula rejects an inert associative projection dropping one ordinary input. The binary final object (⟨2⟩,{1})→m places the marked input last in the chosen fiber order, not necessarily last numerically. Both final objects and unique factorizations, including zero algebra inputs, are verified by the bounded provider in [Hub #6625](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/6625). The full proposition [#6224](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6224) and general restriction equivalence stay separate. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3710#issuecomment-8271685002)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6432#issuecomment-8275780149) | — |
 
+<a id="section-43"></a>
+
+### Section 4.3 — Bimodules
+
+| Issue | Passage | Report | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [#6752](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752) | Definition 4.3.1.12; Corollary 4.3.2.8 (second conclusion)<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=538) · 538, 548–549 | The two associative suboperads of BM share ⟨0⟩. In the two-copy example the unit condition on B holds and left A-modules exist, but the strict double fiber is empty when the arity-zero vertices differ. The joint restriction cannot lift an equivalence from a compatible to a mismatched pair, so the categorical-fibration assertion also fails. The first conclusion is unchanged. The [approved strict version](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/3710#issuecomment-8283927103) requires equality of the actual vertices at ⟨0⟩; the compatible example is nonvacuous. The corrected statement is mounted via [HA #1083](https://github.com/higher-category-formalization/higher-algebra/pull/1083) / [Hub #6820](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/6820); [HA #1084](https://github.com/higher-category-formalization/higher-algebra/pull/1084) is a submitted, not mounted, proof. Arbitrary-pair homotopy fibers and comparison remain open. In Construction 4.6.3.9 (p. 633) check the actual pair A ⊗ Aʳᵉᵛ and the unit algebra before applying the strict form to the evaluation module and then reversing. | [Machine](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752#issuecomment-8286158066)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752#issuecomment-8284195021) | — |
+
 <a id="section-44"></a>
 
 ### Section 4.4 — The Relative Tensor Product
@@ -251,7 +259,7 @@ Jacob Lurie · Printed pages · 49 preliminary reports
 
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [#6335](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6335) | Lemma B.1.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1471) · pp. 1471–1472 | Missing strength in the hypothesis: local coCartesianity on the triangle tests only edge 01. At n=2, Λ²₀=N(1←0→2)→Δ² is inner, and its restriction to 01 is an isomorphism, but no filler exists (edge 1→2 missing). Require genuine coCartesianity in the whole 01n pullback. Independent all-dimensional Lean replay and a second library proof in HA #914 (including the B.1.6 consumer) are submitted evidence, not a mounted numbered proof. #6189 scope decision remains open. | [Machine](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6335#issuecomment-8265625163)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6335#issuecomment-8265625163) | — |
+| [#6335](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6335) | Lemma B.1.7<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1471) · pp. 1471–1472 | Missing strength in the hypothesis: local coCartesianity on the triangle tests only edge 01. At n=2, Λ²₀=N(1←0→2)→Δ² is inner, and its restriction to 01 is an isomorphism, but no filler exists (edge 1→2 missing). Require genuine coCartesianity in the whole 01n pullback. Independent all-dimensional Lean replay and a second library proof in HA #914 (including the B.1.6 consumer) establish the corrected library lemma; it is mounted as a B.1.6 dependency via [HA #919](https://github.com/higher-category-formalization/higher-algebra/pull/919) / [Hub #6425](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/6425), not as a numbered B.1.7 proof. #6189 scope decision remains open. | [Machine](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6335#issuecomment-8265625163)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6335#issuecomment-8265625163) | — |
 
 <a id="section-b3"></a>
 
@@ -260,14 +268,3 @@ Jacob Lurie · Printed pages · 49 preliminary reports
 | Issue | Passage | Report | Checks | Checked by |
 | --- | --- | --- | --- | --- |
 | [#6416](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6416) | Corollary B.3.15; application B.3.16<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=1499) · pp. 1499–1501 | The pullback comparison is a categorical equivalence of simplicial sets; the arbitrary A and B need not be ∞-categories. In B.3.16 take g=id on Δ², σ=id, so D×_EΛ²₁=Λ²₁ is not a quasicategory. The proof already uses the correct categorical-equivalence language. B.3.15, its application B.3.16 ([#6415](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6415)) and the flatness definition B.3.1 are verified and mounted via [HA #1033](https://github.com/higher-category-formalization/higher-algebra/pull/1033) / [Hub #6682](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/pull/6682). The latter is not an additional source error. | [Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6416#issuecomment-8275116035)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6661#issuecomment-8277340269) | — |
-
-## Issues awaiting classification
-
-<details>
-<summary>Show issues excluded from the report count</summary>
-
-These issues need more context or cover several passages.
-
-- [Hub #6752](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752) · `[HA source erratum] 4.3.1.12 and 4.3.2.8: strict fibers over two algebras are empty unless they agree at ⟨0⟩`
-
-</details>

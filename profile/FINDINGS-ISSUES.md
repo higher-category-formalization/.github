@@ -8,7 +8,6 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 
 | Issue | Topic | Issue title | Checks | Checked by |
 | --- | --- | --- | --- | --- |
-| [Hub #6752](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752) | Source correction | `[HA source erratum] 4.3.1.12 and 4.3.2.8: strict fibers over two algebras are empty unless they agree at ⟨0⟩` | — | — |
 | [Hub #6241](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6241) | Counterexample | `[Lane B / HTT Book] Formalize the counterexample to the printed HTT Corollary 6.3.5.6` | — | — |
 | [Hub #5340](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5340) | Counterexample | `[Lane B / HTT Book] Remark 6.5.4.9: Hypercomplete pullback sheaf stalk-vs-fiber counterexample (#4003, #4670)` | — | — |
 | [Hub #5339](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5339) | Counterexample | `[Lane B / HTT Book] Counterexample 6.5.4.8: Borel-Moore Mayer-Vietoris, filtered compact-soft descent, and sheaf extension (#3644, #4692)` | — | — |
@@ -967,6 +966,14 @@ This search uses issue titles and labels. A match or a closed issue alone does n
 | --- | --- | --- | --- | --- |
 | [Hub #5857](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5857)<br>Source correction | Remarks 4.2.2.21–23; Proposition 4.2.2.24<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=519) · pp. 519–520 | `4.2.2.22–24: locally coCartesian module edges need retained-component equivalences` | — | — |
 | [Hub #5535](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/5535)<br>Source correction | Remark 4.2.3.8<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=529) · p. 529 | `Remark 4.2.3.8 points to §4.4.3 instead of §4.6.2` | — | — |
+
+<a id="section-43-2"></a>
+
+##### Section 4.3 — Bimodules
+
+| Issue | Passage | Issue title | Checks | Checked by |
+| --- | --- | --- | --- | --- |
+| [Hub #6752](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752)<br>Source correction | Definition 4.3.1.12; Corollary 4.3.2.8 (second conclusion)<br>[Author PDF, 2017-09-18](https://www.math.ias.edu/~lurie/papers/HA.pdf#page=538) · 538, 548–549 | `4.3.1.12 and 4.3.2.8: strict fibers over two algebras are empty unless they agree at ⟨0⟩` | [Machine](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752#issuecomment-8286158066)<br>[Independent](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/6752#issuecomment-8284195021) | — |
 
 <a id="section-47"></a>
 

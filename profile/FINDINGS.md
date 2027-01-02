@@ -6,7 +6,7 @@ These preliminary reports describe missing hypotheses, gaps in proofs and unexpe
 
 | Books and papers | Authors | Reports |
 | --- | --- | ---: |
-| [Higher Algebra](finding/ha.md) | Jacob Lurie | 49 |
+| [Higher Algebra](finding/ha.md) | Jacob Lurie | 50 |
 | [Higher Topos Theory](finding/htt.md) | Jacob Lurie | 219 |
 | [Elements of ∞-Category Theory](finding/riehl-verity.md) | Emily Riehl and Dominic Verity | 24 |
 | [Higher Categories and Homotopical Algebra](finding/cisinski.md) | Denis-Charles Cisinski | 31 |
@@ -32,7 +32,7 @@ The **Checks** column links to evidence for the specific claim reviewed. A dash 
 - **Independent** links to a separate review or reproduction, which may use AI.
 - **Human** means a reader compared the report with the cited edition. Readers can choose to appear under **Checked by**. [How to record your check, with an optional AI template](REVIEW.md#ask-an-ai-to-record-your-check).
 
-Readers have checked **0 of 49 HA reports** and **34 of 219 HTT reports** (34 supported) against the source. These selected checks cannot establish an overall accuracy rate.
+Readers have checked **0 of 50 HA reports** and **34 of 219 HTT reports** (34 supported) against the source. These selected checks cannot establish an overall accuracy rate.
 
 [Check an HA passage](REVIEW-HA.md) · [Check an HTT passage](REVIEW.md) · [HTT review pilot](audit/README.md) · [Notes on proposed errata (PDF)](https://github.com/higher-category-formalization/.github/blob/main/profile/finding/findings.pdf)
 
