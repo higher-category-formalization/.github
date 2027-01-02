@@ -3086,6 +3086,41 @@ and Hub PR 6625. The general wide-subcategory restriction and
 the two conclusions of the full proposition (Issue 6224) remain
 separate; this is not a refutation of the proposition.
 
+\entry{Definition 4.3.1.12; Cor. 4.3.2.8, pp.~538, 548--549}{\#6752}
+\textbf{Missing strict-fiber hypothesis.} The two associative
+suboperads of $\mathcal{BM}^{\otimes}$ share $\langle0\rangle$.
+The strict double fiber of Definition 4.3.1.12 is empty if
+the prescribed vertices differ, even if the arity-zero
+fiber is contractible. Take the product of
+$\mathcal{BM}^{\otimes}$ with the nerve of the indiscrete
+groupoid on two objects, projecting to the first factor.
+All arrows of the second factor are equivalences. Choose
+algebra sections $A,B$ in distinct constant copies.
+The unit condition on $B$ holds and left modules over $A$
+exist, but no bimodule restricts literally to both sections.
+The second conclusion
+\[
+ {}_A\operatorname{BMod}_B(\mathcal M)
+ \longrightarrow \operatorname{LMod}_A(\mathcal M)
+\]
+fails for the printed strict fibers; the first is unchanged.
+The approved strict form assumes equality of the actual
+vertices $A(\langle0\rangle)=B(\langle0\rangle)$.
+The reported independent Lean test checks the mismatch,
+a nonvacuous same-copy pair, unrestricted refutation and
+conditional application, not the corrected general proof.
+The statement is mounted (HA PR 1083, Hub PR 6820);
+HA PR 1084 submits the strict proof, not yet mounted.
+Arbitrary-pair homotopy fibers and their comparison with
+compatible strict fibers remain open. The joint restriction is not a categorical fibration: an
+equivalence from a compatible pair to a mismatched pair cannot lift.
+In Construction 4.6.3.9 (p.~633), apply the strict form
+to the evaluation module with left algebra
+$A\otimes A^{\mathrm{rev}}$ and right unit algebra, then reverse.
+Check equality of zero vertices or use a normalization/comparison:
+contractibility alone does not give literal equality.
+The downstream proof remains separate.
+
 \entry{Definition 4.4.2.3; Theorem 4.4.2.8; Proposition 4.4.2.14, pp.~574, 576--577, 579}{\#5714}
 In 4.4.2.3 the extension condition is operadic \(q\)-left Kan
 extension in the sense of Definition 3.1.2.2, as confirmed by
@@ -3419,7 +3454,8 @@ The independent all-dimensional Lean replay (issue \#6335)
 and a second proof submitted as library code in HA PR 914
 prove the corrected horn lemma. The latter also checks the
 actual B.1.6 application using the distinguished face in
-the categorical pattern. The other cited uses in B.2.7
+the categorical pattern; the corrected library lemma is
+mounted as a B.1.6 dependency via HA PR 919 and Hub PR 6425. The other cited uses in B.2.7
 and B.4.1 have the stronger input on paper; B.2.11 was
 verified by a separate argument. The corrected B.1.7
 numbered statement is not mounted, and its scope decision
